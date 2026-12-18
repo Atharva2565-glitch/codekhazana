@@ -1144,7 +1144,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>CGPA Calculator</title><style>\n*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fffbeb;color:#451a03;padding:28px}main{max-width:780px;margin:auto}.card{background:white;border:1px solid #fde68a;border-radius:24px;padding:26px;box-shadow:0 20px 55px rgba(245,158,11,.14)}h1{margin-top:0}.row{display:grid;grid-template-columns:1.5fr .7fr .9fr auto;gap:9px;align-items:end;margin-bottom:10px}@media(max-width:620px){.row{grid-template-columns:1fr 1fr}}label{font-size:.75rem;font-weight:800;letter-spacing:.05em}input{width:100%;padding:12px;border:1.5px solid #fde68a;border-radius:11px}.btns{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer}.add{background:#f59e0b;color:#451a03}.calc{background:#451a03;color:#fde68a}.del{background:#fee2e2;color:#991b1b}.result{font-size:1.15rem;background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:18px}.result b{font-size:2rem;color:#b45309}\n</style></head><body><main><div class=\"card\"><h1>🎓 SGPA / CGPA Calculator</h1><p>Enter subjects, credits and grade points (O=10 … F=0). SGPA = Σ(credit × grade point) ÷ Σcredits.</p><div id=\"rows\"></div><div class=\"btns\"><button class=\"add\" id=\"add\" type=\"button\">+ Add subject</button><button class=\"calc\" id=\"calc\" type=\"button\">Calculate</button></div><div class=\"result\" id=\"result\">Add subjects and press Calculate.</div></div></main><script>\nvar rows=document.getElementById('rows');\nfunction addRow(name,credit,gp){var d=document.createElement('div');d.className='row';d.innerHTML='<div><label>SUBJECT</label><input class=\"name\" value=\"'+(name||'')+'\" placeholder=\"Maths\"></div><div><label>CREDITS</label><input class=\"credit\" type=\"number\" min=\"0\" step=\"0.5\" value=\"'+(credit||4)+'\"></div><div><label>GRADE PT</label><input class=\"gp\" type=\"number\" min=\"0\" max=\"10\" step=\"0.5\" value=\"'+(gp||8)+'\"></div><button type=\"button\" class=\"del\">✕</button>';d.querySelector('.del').onclick=function(){d.remove();calc();};rows.appendChild(d);}\nfunction calc(){var total=0,weighted=0;rows.querySelectorAll('.row').forEach(function(r){var c=Number(r.querySelector('.credit').value)||0,g=Number(r.querySelector('.gp').value)||0;total+=c;weighted+=c*g;});result.innerHTML=total?('Your SGPA: <b>'+(weighted/total).toFixed(2)+'</b> over '+total+' credits'):'Add at least one subject.';}\ndocument.getElementById('add').onclick=function(){addRow('',3,8)};\ndocument.getElementById('calc').onclick=calc;\naddRow('Mathematics',4,9);addRow('Physics',4,8);addRow('Programming',5,9);addRow('English',2,7);\n</script></body></html>",
+  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>CGPA Calculator</title><style>\n*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fffbeb;color:#451a03;padding:28px}main{max-width:780px;margin:auto}.card{background:white;border:1px solid #fde68a;border-radius:24px;padding:26px;box-shadow:0 20px 55px rgba(245,158,11,.14)}h1{margin-top:0}.row{display:grid;grid-template-columns:1.5fr .7fr .9fr auto;gap:9px;align-items:end;margin-bottom:10px}@media(max-width:620px){.row{grid-template-columns:1fr 1fr}}label{font-size:.75rem;font-weight:800;letter-spacing:.05em}input{width:100%;padding:12px;border:1.5px solid #fde68a;border-radius:11px}.btns{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer}.add{background:#f59e0b;color:#451a03}.calc{background:#451a03;color:#fde68a}.del{background:#fee2e2;color:#991b1b}.result{font-size:1.15rem;background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:18px}.result b{font-size:2rem;color:#b45309}\n</style></head><body><main><div class=\"card\"><h1>🎓 SGPA / CGPA Calculator</h1><p>Enter subjects, credits and grade points (O=10 … F=0). SGPA = Σ(credit × grade point) ÷ Σcredits.</p><div id=\"rows\"></div><div class=\"btns\"><button class=\"add\" id=\"add\" type=\"button\">+ Add subject</button><button class=\"calc\" id=\"calc\" type=\"button\">Calculate</button></div><div class=\"result\" id=\"result\">Add subjects and press Calculate.</div></div></main><script>\nvar rows=document.getElementById('rows');\nfunction addRow(name,credit,gp){var d=document.createElement('div');d.className='row';d.innerHTML='<div><label>SUBJECT</label><input class=\"name\" value=\"'+(name||'')+'\" placeholder=\"Maths\"></div><div><label>CREDITS</label><input class=\"credit\" type=\"number\" min=\"0\" step=\"0.5\" value=\"'+(credit||4)+'\"></div><div><label>GRADE PT</label><input class=\"gp\" type=\"number\" min=\"0\" max=\"10\" step=\"0.5\" value=\"'+(gp||8)+'\"></div><button type=\"button\" class=\"del\">✕</button>';d.querySelector('.del').onclick=function(){d.remove();calc();};rows.appendChild(d);}\nfunction calc(){var total=0,weighted=0;rows.querySelectorAll('.row').forEach(function(r){var c=Number(r.querySelector('.credit').value)||0,g=Number(r.querySelector('.gp').value)||0;total+=c;weighted+=c*g;});result.innerHTML=total?('Your SGPA: <b>'+(weighted/total).toFixed(2)+'</b> over '+total+' credits'):'Add at least one subject.';}\ndocument.getElementById('add').onclick=function(){addRow('',3,8)};\ndocument.getElementById('calc').onclick=calc;\naddRow('Mathematics',4,9);addRow('Physics',4,8);addRow('Programming',5,9);addRow('English',2,7);calc();\n</script></body></html>",
   "previewHeight": 620,
   "files": [
    {
@@ -1160,7 +1160,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "var rows=document.getElementById('rows');\nfunction addRow(name,credit,gp){var d=document.createElement('div');d.className='row';d.innerHTML='<div><label>SUBJECT</label><input class=\"name\" value=\"'+(name||'')+'\" placeholder=\"Maths\"></div><div><label>CREDITS</label><input class=\"credit\" type=\"number\" min=\"0\" step=\"0.5\" value=\"'+(credit||4)+'\"></div><div><label>GRADE PT</label><input class=\"gp\" type=\"number\" min=\"0\" max=\"10\" step=\"0.5\" value=\"'+(gp||8)+'\"></div><button type=\"button\" class=\"del\">✕</button>';d.querySelector('.del').onclick=function(){d.remove();calc();};rows.appendChild(d);}\nfunction calc(){var total=0,weighted=0;rows.querySelectorAll('.row').forEach(function(r){var c=Number(r.querySelector('.credit').value)||0,g=Number(r.querySelector('.gp').value)||0;total+=c;weighted+=c*g;});result.innerHTML=total?('Your SGPA: <b>'+(weighted/total).toFixed(2)+'</b> over '+total+' credits'):'Add at least one subject.';}\ndocument.getElementById('add').onclick=function(){addRow('',3,8)};\ndocument.getElementById('calc').onclick=calc;\naddRow('Mathematics',4,9);addRow('Physics',4,8);addRow('Programming',5,9);addRow('English',2,7);"
+    "code": "var rows=document.getElementById('rows');\nfunction addRow(name,credit,gp){var d=document.createElement('div');d.className='row';d.innerHTML='<div><label>SUBJECT</label><input class=\"name\" value=\"'+(name||'')+'\" placeholder=\"Maths\"></div><div><label>CREDITS</label><input class=\"credit\" type=\"number\" min=\"0\" step=\"0.5\" value=\"'+(credit||4)+'\"></div><div><label>GRADE PT</label><input class=\"gp\" type=\"number\" min=\"0\" max=\"10\" step=\"0.5\" value=\"'+(gp||8)+'\"></div><button type=\"button\" class=\"del\">✕</button>';d.querySelector('.del').onclick=function(){d.remove();calc();};rows.appendChild(d);}\nfunction calc(){var total=0,weighted=0;rows.querySelectorAll('.row').forEach(function(r){var c=Number(r.querySelector('.credit').value)||0,g=Number(r.querySelector('.gp').value)||0;total+=c;weighted+=c*g;});result.innerHTML=total?('Your SGPA: <b>'+(weighted/total).toFixed(2)+'</b> over '+total+' credits'):'Add at least one subject.';}\ndocument.getElementById('add').onclick=function(){addRow('',3,8)};\ndocument.getElementById('calc').onclick=calc;\naddRow('Mathematics',4,9);addRow('Physics',4,8);addRow('Programming',5,9);addRow('English',2,7);\ncalc();\n"
    }
   ],
   "howto": "Grade scales vary by university — keep the credit formula visible and let users map marks to points.",
@@ -2198,6 +2198,2740 @@ window.CODEKHAZANA_SNIPPETS = [
    }
   ],
   "howto": "Replace the array with your real projects (title, emoji/cover, one-line pitch, stack).",
+  "featured": false
+ },
+ {
+  "id": "animated-gradient-text",
+  "title": "Animated Gradient Text",
+  "category": "Animations & Effects",
+  "desc": "Rainbow-shifting gradient headline you can drop into any hero — pure CSS, zero JS.",
+  "icon": "🌈",
+  "difficulty": "Beginner",
+  "tags": [
+   "animation",
+   "gradient",
+   "text",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:#0f0c1d;font-family:Inter,system-ui;padding:30px}.rainbow{font-size:clamp(2rem,6vw,4rem);line-height:1.1;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6,#06b6d4,#22c55e,#f59e0b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}@keyframes flow{to{background-position:300% 0}}p{color:#a5b4c8}</style></head><body><h1 class=\"rainbow\">Make headlines impossible to ignore ✨</h1><p>Hover/tap — the gradient keeps flowing forever.</p></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><h1 class=\"rainbow\">Make headlines impossible to ignore ✨</h1><p>Hover/tap — the gradient keeps flowing forever.</p>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:#0f0c1d;font-family:Inter,system-ui;padding:30px}.rainbow{font-size:clamp(2rem,6vw,4rem);line-height:1.1;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6,#06b6d4,#22c55e,#f59e0b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}@keyframes flow{to{background-position:300% 0}}p{color:#a5b4c8}"
+   }
+  ],
+  "howto": "Edit the gradient stops and animation-duration (6s) to taste. Works on any text element.",
+  "featured": true
+ },
+ {
+  "id": "floating-bubbles",
+  "title": "Floating Bubbles Background",
+  "category": "Animations & Effects",
+  "desc": "Gentle rising bubbles over a deep gradient — instant ambience for heroes and landing pages.",
+  "icon": "🫧",
+  "difficulty": "Beginner",
+  "tags": [
+   "animation",
+   "background",
+   "bubbles",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;overflow:hidden;background:linear-gradient(160deg,#082f49,#164e63);font-family:Inter,system-ui;color:white}.bubbles i{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(125,211,252,.12));animation:rise linear infinite}.bubbles i:nth-child(1){left:8%;width:46px;height:46px;animation-duration:11s}.bubbles i:nth-child(2){left:22%;width:26px;height:26px;animation-duration:8s;animation-delay:-3s}.bubbles i:nth-child(3){left:38%;width:64px;height:64px;animation-duration:14s;animation-delay:-6s}.bubbles i:nth-child(4){left:55%;width:34px;height:34px;animation-duration:9s;animation-delay:-2s}.bubbles i:nth-child(5){left:68%;width:52px;height:52px;animation-duration:12s;animation-delay:-8s}.bubbles i:nth-child(6){left:80%;width:28px;height:28px;animation-duration:7s;animation-delay:-4s}.bubbles i:nth-child(7){left:90%;width:40px;height:40px;animation-duration:10s;animation-delay:-1s}.bubbles i:nth-child(8){left:47%;width:20px;height:20px;animation-duration:6.5s;animation-delay:-5s}@keyframes rise{to{transform:translateY(-115vh)}}main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;align-content:center;text-align:center;padding:20px}h1{font-size:clamp(2.2rem,7vw,4rem);margin:0}p{color:#bae6fd}</style></head><body><div class=\"bubbles\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><main><h1>Float away 🫧</h1><p>Eight bubbles, pure CSS keyframes, zero images.</p></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"bubbles\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><main><h1>Float away 🫧</h1><p>Eight bubbles, pure CSS keyframes, zero images.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;overflow:hidden;background:linear-gradient(160deg,#082f49,#164e63);font-family:Inter,system-ui;color:white}.bubbles i{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(125,211,252,.12));animation:rise linear infinite}.bubbles i:nth-child(1){left:8%;width:46px;height:46px;animation-duration:11s}.bubbles i:nth-child(2){left:22%;width:26px;height:26px;animation-duration:8s;animation-delay:-3s}.bubbles i:nth-child(3){left:38%;width:64px;height:64px;animation-duration:14s;animation-delay:-6s}.bubbles i:nth-child(4){left:55%;width:34px;height:34px;animation-duration:9s;animation-delay:-2s}.bubbles i:nth-child(5){left:68%;width:52px;height:52px;animation-duration:12s;animation-delay:-8s}.bubbles i:nth-child(6){left:80%;width:28px;height:28px;animation-duration:7s;animation-delay:-4s}.bubbles i:nth-child(7){left:90%;width:40px;height:40px;animation-duration:10s;animation-delay:-1s}.bubbles i:nth-child(8){left:47%;width:20px;height:20px;animation-duration:6.5s;animation-delay:-5s}@keyframes rise{to{transform:translateY(-115vh)}}main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;align-content:center;text-align:center;padding:20px}h1{font-size:clamp(2.2rem,7vw,4rem);margin:0}p{color:#bae6fd}"
+   }
+  ],
+  "howto": "Tune nth-child sizes/durations. Negative delays randomize start heights so bubbles never sync up.",
+  "featured": true
+ },
+ {
+  "id": "parallax-layers",
+  "title": "Mouse Parallax Layers",
+  "category": "Animations & Effects",
+  "desc": "Move your mouse — layered shapes drift at different depths. Touch-safe tilt on mobile.",
+  "icon": "🪐",
+  "difficulty": "Intermediate",
+  "tags": [
+   "parallax",
+   "mouse",
+   "animation",
+   "interactive"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 0%,#312e81,transparent 65%),#0b0812;font-family:Inter,system-ui;color:white;overflow:hidden}.scene{position:relative;width:min(760px,92vw);height:430px;display:grid;place-items:center}.layer{position:absolute;transition:transform .25s ease-out;will-change:transform}.l1{font-size:5rem;top:6%;left:8%}.l2{font-size:2.2rem;top:16%;right:14%}.l3{font-size:2.6rem;bottom:14%;left:12%}.l4{font-size:3rem;bottom:10%;right:8%}.card{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:26px;padding:34px;text-align:center;max-width:420px}.card h1{margin:0 0 8px}.card p{color:#c4b5fd;line-height:1.6}</style></head><body><div class=\"scene\" id=\"scene\"><div class=\"layer l1\" data-depth=\"14\">🪐</div><div class=\"layer l2\" data-depth=\"30\">⭐</div><div class=\"layer l3\" data-depth=\"8\">✨</div><div class=\"layer l4\" data-depth=\"22\">💎</div><div class=\"card\"><h1>Move your mouse</h1><p>Each layer has a data-depth. The closer the layer, the farther it travels.</p></div></div><script>var layers=document.querySelectorAll('.layer');\ndocument.addEventListener('pointermove',function(e){var cx=(e.clientX/innerWidth-.5)*2, cy=(e.clientY/innerHeight-.5)*2;layers.forEach(function(el){var d=Number(el.dataset.depth);el.style.transform='translate('+(-cx*d)+'px,'+(-cy*d)+'px)';});});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"scene\" id=\"scene\"><div class=\"layer l1\" data-depth=\"14\">🪐</div><div class=\"layer l2\" data-depth=\"30\">⭐</div><div class=\"layer l3\" data-depth=\"8\">✨</div><div class=\"layer l4\" data-depth=\"22\">💎</div><div class=\"card\"><h1>Move your mouse</h1><p>Each layer has a data-depth. The closer the layer, the farther it travels.</p></div></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 0%,#312e81,transparent 65%),#0b0812;font-family:Inter,system-ui;color:white;overflow:hidden}.scene{position:relative;width:min(760px,92vw);height:430px;display:grid;place-items:center}.layer{position:absolute;transition:transform .25s ease-out;will-change:transform}.l1{font-size:5rem;top:6%;left:8%}.l2{font-size:2.2rem;top:16%;right:14%}.l3{font-size:2.6rem;bottom:14%;left:12%}.l4{font-size:3rem;bottom:10%;right:8%}.card{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:26px;padding:34px;text-align:center;max-width:420px}.card h1{margin:0 0 8px}.card p{color:#c4b5fd;line-height:1.6}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var layers=document.querySelectorAll('.layer');\ndocument.addEventListener('pointermove',function(e){var cx=(e.clientX/innerWidth-.5)*2, cy=(e.clientY/innerHeight-.5)*2;layers.forEach(function(el){var d=Number(el.dataset.depth);el.style.transform='translate('+(-cx*d)+'px,'+(-cy*d)+'px)';});});"
+   }
+  ],
+  "howto": "Change data-depth values (higher = moves more). On touch devices it simply stays still — graceful by default.",
+  "featured": true
+ },
+ {
+  "id": "magnetic-button",
+  "title": "Magnetic Button",
+  "category": "Animations & Effects",
+  "desc": "The button gently pulls toward your cursor and springs back — premium micro-interaction.",
+  "icon": "🧲",
+  "difficulty": "Intermediate",
+  "tags": [
+   "button",
+   "hover",
+   "magnetic",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fdf4ff,#eff6ff);font-family:Inter,system-ui;color:#3b0764;text-align:center;padding:22px}.zone{padding:70px 90px;display:grid;place-items:center}#mag{border:0;border-radius:999px;padding:18px 34px;font-size:1.05rem;font-weight:900;background:linear-gradient(120deg,#a855f7,#ec4899);color:white;cursor:pointer;transition:transform .18s ease-out;box-shadow:0 18px 40px rgba(168,85,247,.35)}</style></head><body><main><h1>Hover near me 🧲</h1><p>The button follows your cursor within its zone.</p><div class=\"zone\" id=\"zone\"><button id=\"mag\">🎯 Hover me</button></div></main><script>var zone=document.getElementById('zone'),btn=document.getElementById('mag');\nzone.addEventListener('pointermove',function(e){var r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;var dx=e.clientX-cx,dy=e.clientY-cy;btn.style.transform='translate('+(dx*.32)+'px,'+(dy*.32)+'px) scale(1.05)';});\nzone.addEventListener('pointerleave',function(){btn.style.transform='translate(0,0) scale(1)';});\nbtn.addEventListener('click',function(){btn.textContent='🎉 Caught me!';setTimeout(function(){btn.textContent='🎯 Hover me'},1400);});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Hover near me 🧲</h1><p>The button follows your cursor within its zone.</p><div class=\"zone\" id=\"zone\"><button id=\"mag\">🎯 Hover me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fdf4ff,#eff6ff);font-family:Inter,system-ui;color:#3b0764;text-align:center;padding:22px}.zone{padding:70px 90px;display:grid;place-items:center}#mag{border:0;border-radius:999px;padding:18px 34px;font-size:1.05rem;font-weight:900;background:linear-gradient(120deg,#a855f7,#ec4899);color:white;cursor:pointer;transition:transform .18s ease-out;box-shadow:0 18px 40px rgba(168,85,247,.35)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var zone=document.getElementById('zone'),btn=document.getElementById('mag');\nzone.addEventListener('pointermove',function(e){var r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;var dx=e.clientX-cx,dy=e.clientY-cy;btn.style.transform='translate('+(dx*.32)+'px,'+(dy*.32)+'px) scale(1.05)';});\nzone.addEventListener('pointerleave',function(){btn.style.transform='translate(0,0) scale(1)';});\nbtn.addEventListener('click',function(){btn.textContent='🎉 Caught me!';setTimeout(function(){btn.textContent='🎯 Hover me'},1400);});"
+   }
+  ],
+  "howto": "The .32 factor controls pull strength. Pair with a spring transition for extra juice.",
+  "featured": true
+ },
+ {
+  "id": "typing-effect",
+  "title": "Typing Text Effect",
+  "category": "Animations & Effects",
+  "desc": "Typewriter headline that types, pauses and deletes phrases forever — portfolio classic.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "typing",
+   "typewriter",
+   "hero",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f172a;color:#e2e8f0;font-family:Inter,system-ui;text-align:center;padding:22px}h1{font-size:clamp(2.2rem,7vw,4rem);margin:0;color:white}h2{font-size:clamp(1.3rem,4vw,2rem);color:#94a3b8}#typed{color:#38bdf8}.cursor{color:#38bdf8;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}</style></head><body><main><h1>Hi, I'm Atharva 👋</h1><h2>I build <span id=\"typed\"></span><span class=\"cursor\">|</span></h2><p>JavaScript types and deletes phrases automatically.</p></main><script>var words=['web apps 🚀','clean UIs ✨','APIs & backends 🛠️','mini games 🎮'],wi=0,ci=0,del=false,el=document.getElementById('typed');\n(function tick(){var word=words[wi];el.textContent=word.slice(0,ci);\n if(!del){ci++;if(ci>word.length){del=true;return setTimeout(tick,1600);}}\n else{ci--;if(ci===0){del=false;wi=(wi+1)%words.length;}}\n setTimeout(tick,del?45:95);})();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Hi, I'm Atharva 👋</h1><h2>I build <span id=\"typed\"></span><span class=\"cursor\">|</span></h2><p>JavaScript types and deletes phrases automatically.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f172a;color:#e2e8f0;font-family:Inter,system-ui;text-align:center;padding:22px}h1{font-size:clamp(2.2rem,7vw,4rem);margin:0;color:white}h2{font-size:clamp(1.3rem,4vw,2rem);color:#94a3b8}#typed{color:#38bdf8}.cursor{color:#38bdf8;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var words=['web apps 🚀','clean UIs ✨','APIs & backends 🛠️','mini games 🎮'],wi=0,ci=0,del=false,el=document.getElementById('typed');\n(function tick(){var word=words[wi];el.textContent=word.slice(0,ci);\n if(!del){ci++;if(ci>word.length){del=true;return setTimeout(tick,1600);}}\n else{ci--;if(ci===0){del=false;wi=(wi+1)%words.length;}}\n setTimeout(tick,del?45:95);})();"
+   }
+  ],
+  "howto": "Edit the words array. Speeds: 95ms typing, 45ms deleting, 1600ms pause.",
+  "featured": true
+ },
+ {
+  "id": "confetti-button",
+  "title": "Confetti Celebration Button",
+  "category": "Animations & Effects",
+  "desc": "Click for a burst of confetti — tiny canvas engine, zero libraries.",
+  "icon": "🎉",
+  "difficulty": "Beginner",
+  "tags": [
+   "confetti",
+   "celebration",
+   "button",
+   "canvas"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fff7ed,#fdf4ff);font-family:Inter,system-ui;color:#431407;text-align:center;padding:22px}main{position:relative;z-index:2}button{border:0;border-radius:999px;padding:17px 30px;font-size:1.05rem;font-weight:900;background:linear-gradient(120deg,#f59e0b,#ec4899);color:white;cursor:pointer;box-shadow:0 16px 38px rgba(236,72,153,.35)}#fx{position:fixed;inset:0;pointer-events:none}</style></head><body><main><h1>Celebrate! 🎉</h1><p>Every click launches 80 paper pieces from the button.</p><button id=\"party\">🎉 Celebrate</button></main><canvas id=\"fx\"></canvas><script>var c=document.getElementById('fx'),x=c.getContext('2d');function fit(){c.width=innerWidth;c.height=innerHeight}fit();addEventListener('resize',fit);\nvar parts=[],cols=['#f59e0b','#ec4899','#8b5cf6','#06b6d4','#22c55e'];\ndocument.getElementById('party').onclick=function(e){for(var i=0;i<90;i++){parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*12,vy:-Math.random()*11-4,g:.28,w:5+Math.random()*7,h:6+Math.random()*8,r:Math.random()*7,vr:(Math.random()-.5)*.3,c:cols[i%cols.length]});} };\n(function loop(){x.clearRect(0,0,c.width,c.height);parts=parts.filter(function(p){return p.y<c.height+30});parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});requestAnimationFrame(loop);})();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Celebrate! 🎉</h1><p>Every click launches 80 paper pieces from the button.</p><button id=\"party\">🎉 Celebrate</button></main><canvas id=\"fx\"></canvas>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fff7ed,#fdf4ff);font-family:Inter,system-ui;color:#431407;text-align:center;padding:22px}main{position:relative;z-index:2}button{border:0;border-radius:999px;padding:17px 30px;font-size:1.05rem;font-weight:900;background:linear-gradient(120deg,#f59e0b,#ec4899);color:white;cursor:pointer;box-shadow:0 16px 38px rgba(236,72,153,.35)}#fx{position:fixed;inset:0;pointer-events:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var c=document.getElementById('fx'),x=c.getContext('2d');function fit(){c.width=innerWidth;c.height=innerHeight}fit();addEventListener('resize',fit);\nvar parts=[],cols=['#f59e0b','#ec4899','#8b5cf6','#06b6d4','#22c55e'];\ndocument.getElementById('party').onclick=function(e){for(var i=0;i<90;i++){parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*12,vy:-Math.random()*11-4,g:.28,w:5+Math.random()*7,h:6+Math.random()*8,r:Math.random()*7,vr:(Math.random()-.5)*.3,c:cols[i%cols.length]});} };\n(function loop(){x.clearRect(0,0,c.width,c.height);parts=parts.filter(function(p){return p.y<c.height+30});parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});requestAnimationFrame(loop);})();"
+   }
+  ],
+  "howto": "Increase the 90 count for bigger bursts. Canvas is pointer-events:none so clicks pass through.",
+  "featured": true
+ },
+ {
+  "id": "tilt-card",
+  "title": "3D Tilt Card",
+  "category": "Animations & Effects",
+  "desc": "Cards that tilt toward your cursor with a moving shine — instant premium feel.",
+  "icon": "🃏",
+  "difficulty": "Intermediate",
+  "tags": [
+   "tilt",
+   "3d",
+   "card",
+   "hover"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(600px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;font-family:Inter,system-ui;color:white;padding:22px;perspective:900px}.tilt{width:min(340px,90vw);background:linear-gradient(160deg,#1e1b3a,#14102a);border:1px solid #3b2a63;border-radius:26px;padding:38px 30px;text-align:center;transform-style:preserve-3d;transition:transform .15s ease-out;position:relative;overflow:hidden}.shine{position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 45%);pointer-events:none}.icon{font-size:3.4rem;transform:translateZ(45px)}.tilt h2{transform:translateZ(35px)}.tilt p{color:#b6aed6;line-height:1.6;transform:translateZ(25px)}.pill{display:inline-block;margin-top:14px;background:#312e81;border-radius:999px;padding:8px 15px;font-weight:800;transform:translateZ(30px)}</style></head><body><main><div class=\"tilt\" id=\"tilt\"><div class=\"shine\"></div><div class=\"icon\">🚀</div><h2>Tilt me</h2><p>Move your mouse across the card. The shine follows your cursor.</p><span class=\"pill\">Atharva · Developer</span></div></main><script>var card=document.getElementById('tilt');\ncard.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;card.style.transform='rotateY('+((px-.5)*16)+'deg) rotateX('+((.5-py)*16)+'deg)';card.style.setProperty('--mx',(px*100)+'%');card.style.setProperty('--my',(py*100)+'%');});\ncard.addEventListener('pointerleave',function(){card.style.transform='rotateY(0) rotateX(0)';});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"tilt\" id=\"tilt\"><div class=\"shine\"></div><div class=\"icon\">🚀</div><h2>Tilt me</h2><p>Move your mouse across the card. The shine follows your cursor.</p><span class=\"pill\">Atharva · Developer</span></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(600px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;font-family:Inter,system-ui;color:white;padding:22px;perspective:900px}.tilt{width:min(340px,90vw);background:linear-gradient(160deg,#1e1b3a,#14102a);border:1px solid #3b2a63;border-radius:26px;padding:38px 30px;text-align:center;transform-style:preserve-3d;transition:transform .15s ease-out;position:relative;overflow:hidden}.shine{position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 45%);pointer-events:none}.icon{font-size:3.4rem;transform:translateZ(45px)}.tilt h2{transform:translateZ(35px)}.tilt p{color:#b6aed6;line-height:1.6;transform:translateZ(25px)}.pill{display:inline-block;margin-top:14px;background:#312e81;border-radius:999px;padding:8px 15px;font-weight:800;transform:translateZ(30px)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var card=document.getElementById('tilt');\ncard.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;card.style.transform='rotateY('+((px-.5)*16)+'deg) rotateX('+((.5-py)*16)+'deg)';card.style.setProperty('--mx',(px*100)+'%');card.style.setProperty('--my',(py*100)+'%');});\ncard.addEventListener('pointerleave',function(){card.style.transform='rotateY(0) rotateX(0)';});"
+   }
+  ],
+  "howto": "Tilt max is ±8deg from the 16 factor. translateZ on children creates the layered depth.",
+  "featured": true
+ },
+ {
+  "id": "marquee-strip",
+  "title": "Infinite Marquee Strip",
+  "category": "Animations & Effects",
+  "desc": "Seamless scrolling text ribbon — duplicate content once and translate -50%.",
+  "icon": "🎞️",
+  "difficulty": "Beginner",
+  "tags": [
+   "marquee",
+   "scrolling",
+   "ribbon",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;background:#0f172a;color:#e2e8f0;font-family:Inter,system-ui;overflow-x:hidden}.track{background:linear-gradient(90deg,#f59e0b,#ec4899);color:white;overflow:hidden;padding:14px 0;transform:rotate(-1.2deg) scale(1.02);margin-top:38px}.seq{display:flex;gap:0;width:max-content;animation:scroll 18s linear infinite}.seq:hover{animation-play-state:paused}.seq span{font-weight:900;letter-spacing:.12em;padding:0 18px;white-space:nowrap}@keyframes scroll{to{transform:translateX(-50%)}}main{text-align:center;padding:70px 20px}h1{color:white}</style></head><body><div class=\"track\"><div class=\"seq\" id=\"seq\"></div></div><main><h1>Keep scrolling →</h1><p>Two identical sequences, one keyframe loop = perfectly endless.</p></main><script>var words=['HTML','CSS','JAVASCRIPT','REACT','NODE.JS','MONGODB','PYTHON','GSAP'];var one=words.map(function(w){return '<span>'+w+' ✦</span>'}).join('');document.getElementById('seq').innerHTML=one+one;</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"track\"><div class=\"seq\" id=\"seq\"></div></div><main><h1>Keep scrolling →</h1><p>Two identical sequences, one keyframe loop = perfectly endless.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;background:#0f172a;color:#e2e8f0;font-family:Inter,system-ui;overflow-x:hidden}.track{background:linear-gradient(90deg,#f59e0b,#ec4899);color:white;overflow:hidden;padding:14px 0;transform:rotate(-1.2deg) scale(1.02);margin-top:38px}.seq{display:flex;gap:0;width:max-content;animation:scroll 18s linear infinite}.seq:hover{animation-play-state:paused}.seq span{font-weight:900;letter-spacing:.12em;padding:0 18px;white-space:nowrap}@keyframes scroll{to{transform:translateX(-50%)}}main{text-align:center;padding:70px 20px}h1{color:white}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var words=['HTML','CSS','JAVASCRIPT','REACT','NODE.JS','MONGODB','PYTHON','GSAP'];var one=words.map(function(w){return '<span>'+w+' ✦</span>'}).join('');document.getElementById('seq').innerHTML=one+one;"
+   }
+  ],
+  "howto": "The -50% trick requires the track to contain exactly two copies. Hover pauses it.",
+  "featured": false
+ },
+ {
+  "id": "scroll-reveal",
+  "title": "Scroll Reveal on View",
+  "category": "Animations & Effects",
+  "desc": "Elements fade/slide in when they scroll into view — IntersectionObserver, no library.",
+  "icon": "👀",
+  "difficulty": "Beginner",
+  "tags": [
+   "scroll",
+   "reveal",
+   "intersection-observer",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:34px 20px}main{max-width:760px;margin:auto}h1{text-align:center}.card{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:26px;margin:16px 0;opacity:0;transform:translateY(36px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}.card.visible{opacity:1;transform:none}.card h2{margin:0 0 6px}.card p{color:#64748b;line-height:1.65}</style></head><body><main><h1>Scroll down ↓</h1><p>Each card reveals itself at 15% visibility, once.</p><div id=\"list\"></div></main><script>var list=document.getElementById('list');\n['⚡ Fast to load','🎯 Zero dependencies','📱 Works on touch','♿ Respects visitors','🚀 Feel of GSAP, size of a tweet'].forEach(function(t){var d=document.createElement('div');d.className='card';d.innerHTML='<h2>'+t+'</h2><p>This card revealed itself the moment 15% entered the viewport. Swap the emoji and copy for your own sections.</p>';list.appendChild(d);});\nvar io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});},{threshold:.15});\ndocument.querySelectorAll('.card').forEach(function(c){io.observe(c)});</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Scroll down ↓</h1><p>Each card reveals itself at 15% visibility, once.</p><div id=\"list\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:34px 20px}main{max-width:760px;margin:auto}h1{text-align:center}.card{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:26px;margin:16px 0;opacity:0;transform:translateY(36px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}.card.visible{opacity:1;transform:none}.card h2{margin:0 0 6px}.card p{color:#64748b;line-height:1.65}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var list=document.getElementById('list');\n['⚡ Fast to load','🎯 Zero dependencies','📱 Works on touch','♿ Respects visitors','🚀 Feel of GSAP, size of a tweet'].forEach(function(t){var d=document.createElement('div');d.className='card';d.innerHTML='<h2>'+t+'</h2><p>This card revealed itself the moment 15% entered the viewport. Swap the emoji and copy for your own sections.</p>';list.appendChild(d);});\nvar io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});},{threshold:.15});\ndocument.querySelectorAll('.card').forEach(function(c){io.observe(c)});"
+   }
+  ],
+  "howto": "threshold .15 means 15% visible triggers. unobserve() makes each animation play once.",
+  "featured": true
+ },
+ {
+  "id": "gooey-blob",
+  "title": "Morphing Blob Shape",
+  "category": "Animations & Effects",
+  "desc": "A blob that continuously morphs its border-radius with a gradient — pure CSS magic.",
+  "icon": "🫠",
+  "difficulty": "Beginner",
+  "tags": [
+   "blob",
+   "morph",
+   "css-animation",
+   "shape"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fdf4ff,#eff6ff);font-family:Inter,system-ui;color:#3b0764;text-align:center;padding:22px}.blob{width:210px;height:210px;margin:0 auto 26px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);border-radius:58% 42% 55% 45%/55% 48% 52% 45%;animation:morph 9s ease-in-out infinite}@keyframes morph{0%,100%{border-radius:58% 42% 55% 45%/55% 48% 52% 45%}33%{border-radius:45% 55% 48% 52%/60% 40% 60% 40%}66%{border-radius:52% 48% 62% 38%/45% 62% 38% 55%}}h1{margin:0 0 8px}p{color:#6d28d9}</style></head><body><main><div class=\"blob\">✨</div><h1>Morphing blob</h1><p>One element, one keyframe, endless organic motion.</p></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"blob\">✨</div><h1>Morphing blob</h1><p>One element, one keyframe, endless organic motion.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fdf4ff,#eff6ff);font-family:Inter,system-ui;color:#3b0764;text-align:center;padding:22px}.blob{width:210px;height:210px;margin:0 auto 26px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);border-radius:58% 42% 55% 45%/55% 48% 52% 45%;animation:morph 9s ease-in-out infinite}@keyframes morph{0%,100%{border-radius:58% 42% 55% 45%/55% 48% 52% 45%}33%{border-radius:45% 55% 48% 52%/60% 40% 60% 40%}66%{border-radius:52% 48% 62% 38%/45% 62% 38% 55%}}h1{margin:0 0 8px}p{color:#6d28d9}"
+   }
+  ],
+  "howto": "Put an icon/image inside; tune duration for calm (12s) or playful (5s) energy.",
+  "featured": false
+ },
+ {
+  "id": "skeleton-loading",
+  "title": "Skeleton Loading Screens",
+  "category": "Animations & Effects",
+  "desc": "Shimmering placeholder cards while data loads — perceived performance, zero spinners.",
+  "icon": "🦴",
+  "difficulty": "Beginner",
+  "tags": [
+   "skeleton",
+   "loading",
+   "shimmer",
+   "ux"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:30px;text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:900px;margin:22px auto}.sk{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:20px}.shimmer{background:linear-gradient(100deg,#e2e8f0 40%,#f8fafc 50%,#e2e8f0 60%);background-size:200% 100%;animation:sh 1.4s infinite;border-radius:12px}@keyframes sh{to{background-position:-200% 0}}.img{height:130px}.line{height:16px;margin-top:12px}.line.short{width:60%}.card{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:20px;text-align:center}.card .emoji{font-size:3rem}button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;background:#2563eb;color:white;cursor:pointer}</style></head><body><main><h1>Loading states that feel instant</h1><div class=\"grid\" id=\"grid\"></div><button id=\"reload\">↻ Simulate reload</button><p id=\"note\">Skeleton pulses for 1.8s, then real cards swap in.</p></main><script>var grid=document.getElementById('grid');\nfunction skeletons(){grid.innerHTML='';for(var i=0;i<3;i++){var d=document.createElement('div');d.className='sk';d.innerHTML='<div class=\"shimmer img\"></div><div class=\"shimmer line\"></div><div class=\"shimmer line short\"></div>';grid.appendChild(d);}}\nfunction real(){grid.innerHTML='';[['🚀','Rocket Launch','#dbeafe'],['🌈','Rainbow Day','#fce7f3'],['🎧','Music Vibes','#dcfce7']].forEach(function(p){var d=document.createElement('div');d.className='card';d.innerHTML='<div class=\"emoji\" style=\"background:'+p[2]+';border-radius:14px;padding:26px\">'+p[0]+'</div><h3>'+p[1]+'</h3><p>Real content loaded.</p>';grid.appendChild(d);});}\nfunction cycle(){skeletons();setTimeout(real,1800);}\ndocument.getElementById('reload').onclick=cycle;cycle();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Loading states that feel instant</h1><div class=\"grid\" id=\"grid\"></div><button id=\"reload\">↻ Simulate reload</button><p id=\"note\">Skeleton pulses for 1.8s, then real cards swap in.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:30px;text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:900px;margin:22px auto}.sk{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:20px}.shimmer{background:linear-gradient(100deg,#e2e8f0 40%,#f8fafc 50%,#e2e8f0 60%);background-size:200% 100%;animation:sh 1.4s infinite;border-radius:12px}@keyframes sh{to{background-position:-200% 0}}.img{height:130px}.line{height:16px;margin-top:12px}.line.short{width:60%}.card{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:20px;text-align:center}.card .emoji{font-size:3rem}button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;background:#2563eb;color:white;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var grid=document.getElementById('grid');\nfunction skeletons(){grid.innerHTML='';for(var i=0;i<3;i++){var d=document.createElement('div');d.className='sk';d.innerHTML='<div class=\"shimmer img\"></div><div class=\"shimmer line\"></div><div class=\"shimmer line short\"></div>';grid.appendChild(d);}}\nfunction real(){grid.innerHTML='';[['🚀','Rocket Launch','#dbeafe'],['🌈','Rainbow Day','#fce7f3'],['🎧','Music Vibes','#dcfce7']].forEach(function(p){var d=document.createElement('div');d.className='card';d.innerHTML='<div class=\"emoji\" style=\"background:'+p[2]+';border-radius:14px;padding:26px\">'+p[0]+'</div><h3>'+p[1]+'</h3><p>Real content loaded.</p>';grid.appendChild(d);});}\nfunction cycle(){skeletons();setTimeout(real,1800);}\ndocument.getElementById('reload').onclick=cycle;cycle();"
+   }
+  ],
+  "howto": "Match skeleton heights to real content to avoid layout shift.",
+  "featured": true
+ },
+ {
+  "id": "cursor-glow",
+  "title": "Cursor Glow Follower",
+  "category": "Animations & Effects",
+  "desc": "A soft radial glow trails your cursor — instant atmosphere for dark heroes.",
+  "icon": "🔦",
+  "difficulty": "Intermediate",
+  "tags": [
+   "cursor",
+   "glow",
+   "mouse",
+   "hero"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;background:#0b0812;color:white;font-family:Inter,system-ui;display:grid;place-items:center;text-align:center;overflow:hidden}.glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(168,85,247,.35),rgba(245,158,11,.14) 45%,transparent 70%);transform:translate(-50%,-50%);left:50%;top:50%}main{position:relative;z-index:1}h1{font-size:clamp(2rem,6vw,3.6rem);margin:0}p{color:#a79fc0}</style></head><body><main><h1>Move your mouse ✨</h1><p>The glow eases behind the pointer with lerp smoothing.</p></main><div class=\"glow\" id=\"glow\"></div><script>var gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;\ndocument.addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;});\n(function loop(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;glow.style.left=gx+'px';glow.style.top=gy+'px';requestAnimationFrame(loop);})();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Move your mouse ✨</h1><p>The glow eases behind the pointer with lerp smoothing.</p></main><div class=\"glow\" id=\"glow\"></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;background:#0b0812;color:white;font-family:Inter,system-ui;display:grid;place-items:center;text-align:center;overflow:hidden}.glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(168,85,247,.35),rgba(245,158,11,.14) 45%,transparent 70%);transform:translate(-50%,-50%);left:50%;top:50%}main{position:relative;z-index:1}h1{font-size:clamp(2rem,6vw,3.6rem);margin:0}p{color:#a79fc0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;\ndocument.addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;});\n(function loop(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;glow.style.left=gx+'px';glow.style.top=gy+'px';requestAnimationFrame(loop);})();"
+   }
+  ],
+  "howto": "The .12 lerp factor controls trail smoothness. Hide on touch: @media (hover:none){.glow{display:none}}.",
+  "featured": false
+ },
+ {
+  "id": "text-stroke-hover",
+  "title": "Outlined Text Hover",
+  "category": "Animations & Effects",
+  "desc": "Giant outlined words that fill with color on hover — bold portfolio typography.",
+  "icon": "🔤",
+  "difficulty": "Beginner",
+  "tags": [
+   "typography",
+   "outline",
+   "hover",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;font-family:Inter,system-ui;text-align:center;padding:22px}.outline{font-size:clamp(3.4rem,13vw,7.5rem);line-height:1;margin:0;color:transparent;-webkit-text-stroke:2.5px #431407;letter-spacing:.02em}.outline.grad{-webkit-text-stroke:2.5px #db2777;transition:.3s;cursor:default}.outline.grad:hover{color:#db2777;-webkit-text-stroke:2.5px transparent}p{color:#78716c;font-weight:700}</style></head><body><main><h1 class=\"outline\">CODE</h1><h1 class=\"outline grad\">KHAZANA</h1><p>Hover / tap the second word.</p></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1 class=\"outline\">CODE</h1><h1 class=\"outline grad\">KHAZANA</h1><p>Hover / tap the second word.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;font-family:Inter,system-ui;text-align:center;padding:22px}.outline{font-size:clamp(3.4rem,13vw,7.5rem);line-height:1;margin:0;color:transparent;-webkit-text-stroke:2.5px #431407;letter-spacing:.02em}.outline.grad{-webkit-text-stroke:2.5px #db2777;transition:.3s;cursor:default}.outline.grad:hover{color:#db2777;-webkit-text-stroke:2.5px transparent}p{color:#78716c;font-weight:700}"
+   }
+  ],
+  "howto": "text-stroke needs -webkit prefix (works in all modern browsers). Fill color appears on hover.",
+  "featured": false
+ },
+ {
+  "id": "wave-divider",
+  "title": "Animated Wave Divider",
+  "category": "Animations & Effects",
+  "desc": "Layered SVG waves drifting over a section break — the friendliest section transition.",
+  "icon": "🌊",
+  "difficulty": "Beginner",
+  "tags": [
+   "wave",
+   "svg",
+   "divider",
+   "section"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui}.top{background:#2563eb;color:white;padding:90px 24px 60px;text-align:center}.top h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:0}.waves{position:relative;height:120px;background:#2563eb;overflow:hidden}.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}.w1{fill:rgba(255,255,255,.35);animation:slide 9s linear infinite}.w2{fill:#fff;animation:slide 14s linear infinite reverse}@keyframes slide{to{transform:translateX(-50%)}}.bottom{background:#fff;color:#0f172a;padding:70px 24px 90px;text-align:center}.bottom h2{margin-top:0}</style></head><body><section class=\"top\"><h1>Section one</h1><p>And the wave below flows into the next color.</p></section><div class=\"waves\"><svg viewBox=\"0 0 1200 120\" preserveAspectRatio=\"none\"><path class=\"w1\" d=\"M0,60 C300,110 600,10 900,60 C1050,85 1150,70 1200,60 L1200,120 L0,120 Z\"/></svg><svg viewBox=\"0 0 1200 120\" preserveAspectRatio=\"none\"><path class=\"w2\" d=\"M0,70 C350,20 650,115 950,65 C1080,45 1160,60 1200,70 L1200,120 L0,120 Z\"/></svg></div><section class=\"bottom\"><h2>Section two</h2><p>Two translucent SVG layers, sliding opposite directions.</p></section></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><section class=\"top\"><h1>Section one</h1><p>And the wave below flows into the next color.</p></section><div class=\"waves\"><svg viewBox=\"0 0 1200 120\" preserveAspectRatio=\"none\"><path class=\"w1\" d=\"M0,60 C300,110 600,10 900,60 C1050,85 1150,70 1200,60 L1200,120 L0,120 Z\"/></svg><svg viewBox=\"0 0 1200 120\" preserveAspectRatio=\"none\"><path class=\"w2\" d=\"M0,70 C350,20 650,115 950,65 C1080,45 1160,60 1200,70 L1200,120 L0,120 Z\"/></svg></div><section class=\"bottom\"><h2>Section two</h2><p>Two translucent SVG layers, sliding opposite directions.</p></section>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui}.top{background:#2563eb;color:white;padding:90px 24px 60px;text-align:center}.top h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:0}.waves{position:relative;height:120px;background:#2563eb;overflow:hidden}.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}.w1{fill:rgba(255,255,255,.35);animation:slide 9s linear infinite}.w2{fill:#fff;animation:slide 14s linear infinite reverse}@keyframes slide{to{transform:translateX(-50%)}}.bottom{background:#fff;color:#0f172a;padding:70px 24px 90px;text-align:center}.bottom h2{margin-top:0}"
+   }
+  ],
+  "howto": "Each SVG layer is 200% wide; translating -50% loops seamlessly. Swap fills to match your section colors.",
+  "featured": false
+ },
+ {
+  "id": "progress-steps",
+  "title": "Animated Progress Steps",
+  "category": "Animations & Effects",
+  "desc": "Checkout-style stepper that fills and checks off steps as you advance.",
+  "icon": "👣",
+  "difficulty": "Intermediate",
+  "tags": [
+   "steps",
+   "progress",
+   "checkout",
+   "ui"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;font-family:Inter,system-ui;color:#0f172a;padding:22px;text-align:center}.steps{display:flex;align-items:flex-start;justify-content:center;margin:36px 0 18px}.step{display:flex;flex-direction:column;align-items:center;gap:8px;width:86px}.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:white;border:2px solid #cbd5e1;font-weight:900;transition:.3s;z-index:1}.step.active .dot{background:#2563eb;color:white;border-color:#2563eb}.step.done .dot{background:#22c55e;color:white;border-color:#22c55e}.bar{flex:1;height:4px;background:#e2e8f0;margin-top:22px;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#22c55e;transition:width .4s}.row{display:flex;gap:10px;justify-content:center}button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;background:#2563eb;color:white}button.alt{background:#e2e8f0;color:#0f172a}</style></head><body><main><h1>Place your order</h1><div class=\"steps\" id=\"steps\"></div><p id=\"msg\">Step 1 of 4</p><div class=\"row\"><button id=\"prev\">← Back</button><button id=\"next\">Continue →</button></div></main><script>var labels=['Cart','Address','Payment','Done'],current=1,steps=document.getElementById('steps');\nlabels.forEach(function(label,i){var d=document.createElement('div');d.className='step';d.innerHTML='<div class=\"dot\">'+(i+1)+'</div><small>'+label+'</small>';steps.appendChild(d);if(i<labels.length-1){var b=document.createElement('div');b.className='bar';b.innerHTML='<i></i>';steps.appendChild(b);}});\nfunction paint(){steps.querySelectorAll('.step').forEach(function(s,i){s.classList.toggle('done',i<current);s.classList.toggle('active',i===current-1);s.querySelector('.dot').textContent=i<current-1?'✓':String(i+1);});steps.querySelectorAll('.bar i').forEach(function(fill,i){fill.style.width=i<current-1?'100%':'0%';});msg.textContent='Step '+current+' of '+labels.length+(current===labels.length?' — all done 🎉':'');}\ndocument.getElementById('next').onclick=function(){current=Math.min(labels.length,current+1);paint();};\ndocument.getElementById('prev').onclick=function(){current=Math.max(1,current-1);paint();};\npaint();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Place your order</h1><div class=\"steps\" id=\"steps\"></div><p id=\"msg\">Step 1 of 4</p><div class=\"row\"><button id=\"prev\">← Back</button><button id=\"next\">Continue →</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;font-family:Inter,system-ui;color:#0f172a;padding:22px;text-align:center}.steps{display:flex;align-items:flex-start;justify-content:center;margin:36px 0 18px}.step{display:flex;flex-direction:column;align-items:center;gap:8px;width:86px}.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:white;border:2px solid #cbd5e1;font-weight:900;transition:.3s;z-index:1}.step.active .dot{background:#2563eb;color:white;border-color:#2563eb}.step.done .dot{background:#22c55e;color:white;border-color:#22c55e}.bar{flex:1;height:4px;background:#e2e8f0;margin-top:22px;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#22c55e;transition:width .4s}.row{display:flex;gap:10px;justify-content:center}button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;background:#2563eb;color:white}button.alt{background:#e2e8f0;color:#0f172a}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var labels=['Cart','Address','Payment','Done'],current=1,steps=document.getElementById('steps');\nlabels.forEach(function(label,i){var d=document.createElement('div');d.className='step';d.innerHTML='<div class=\"dot\">'+(i+1)+'</div><small>'+label+'</small>';steps.appendChild(d);if(i<labels.length-1){var b=document.createElement('div');b.className='bar';b.innerHTML='<i></i>';steps.appendChild(b);}});\nfunction paint(){steps.querySelectorAll('.step').forEach(function(s,i){s.classList.toggle('done',i<current);s.classList.toggle('active',i===current-1);s.querySelector('.dot').textContent=i<current-1?'✓':String(i+1);});steps.querySelectorAll('.bar i').forEach(function(fill,i){fill.style.width=i<current-1?'100%':'0%';});msg.textContent='Step '+current+' of '+labels.length+(current===labels.length?' — all done 🎉':'');}\ndocument.getElementById('next').onclick=function(){current=Math.min(labels.length,current+1);paint();};\ndocument.getElementById('prev').onclick=function(){current=Math.max(1,current-1);paint();};\npaint();"
+   }
+  ],
+  "howto": "Drive current from your form validation; bars fill between completed steps.",
+  "featured": false
+ },
+ {
+  "id": "register-form",
+  "title": "Register Form (Full)",
+  "category": "Login & Auth",
+  "desc": "Complete signup: name, email, password strength, confirm match and terms checkbox.",
+  "icon": "📝",
+  "difficulty": "Beginner",
+  "tags": [
+   "register",
+   "signup",
+   "form",
+   "validation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ecfccb,#fef9c3);font-family:Inter,system-ui;padding:22px;color:#365314}.card{width:min(440px,100%);background:white;border:1px solid #d9f99d;border-radius:26px;padding:32px;box-shadow:0 22px 60px rgba(101,163,13,.15)}h1{margin:0 0 4px}.sub{color:#78716c;margin:0 0 16px}label{display:block;font-weight:800;font-size:.8rem;letter-spacing:.05em;margin:15px 0 6px}input{width:100%;padding:13px;border:1.5px solid #d9f99d;border-radius:12px;font-size:1rem}input:focus{outline:3px solid #ecfccb;border-color:#65a30d}.check{display:flex;gap:9px;align-items:flex-start;font-weight:600;letter-spacing:0}.check input{width:auto;margin-top:2px}button{width:100%;margin-top:20px;border:0;border-radius:999px;padding:15px;background:linear-gradient(90deg,#65a30d,#059669);color:white;font-weight:900;cursor:pointer}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:11px 13px;margin-bottom:12px}.foot{text-align:center;color:#78716c;margin-top:18px}.foot a{color:#65a30d;font-weight:800}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Create account</h1><p class=\"sub\">Free forever. No spam, ever.</p><div class=\"err\" id=\"err\"></div><label>Full name</label><input id=\"name\" placeholder=\"Atharva Suryawanshi\"><label>Email</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>Password</label><input id=\"pw\" type=\"password\" placeholder=\"At least 8 characters\"><label>Confirm password</label><input id=\"pw2\" type=\"password\" placeholder=\"Repeat password\"><label class=\"check\"><input type=\"checkbox\" id=\"terms\"> I agree to the Terms & Privacy Policy</label><button>Create my account</button><p class=\"foot\">Already have an account? <a href=\"#\">Sign in</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');function fail(m){err.textContent=m;err.style.display='block';}\nif(name.value.trim().length<2)return fail('Please enter your full name.');\nif(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim()))return fail('Enter a valid email address.');\nif(pw.value.length<8)return fail('Password must be at least 8 characters.');\nif(pw.value!==pw2.value)return fail('Passwords do not match.');\nif(!terms.checked)return fail('Please accept the Terms to continue.');\nerr.style.display='none';document.querySelector('button').textContent='Account created ✓ (demo)';});</script></body></html>",
+  "previewHeight": 680,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Create account</h1><p class=\"sub\">Free forever. No spam, ever.</p><div class=\"err\" id=\"err\"></div><label>Full name</label><input id=\"name\" placeholder=\"Atharva Suryawanshi\"><label>Email</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>Password</label><input id=\"pw\" type=\"password\" placeholder=\"At least 8 characters\"><label>Confirm password</label><input id=\"pw2\" type=\"password\" placeholder=\"Repeat password\"><label class=\"check\"><input type=\"checkbox\" id=\"terms\"> I agree to the Terms & Privacy Policy</label><button>Create my account</button><p class=\"foot\">Already have an account? <a href=\"#\">Sign in</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ecfccb,#fef9c3);font-family:Inter,system-ui;padding:22px;color:#365314}.card{width:min(440px,100%);background:white;border:1px solid #d9f99d;border-radius:26px;padding:32px;box-shadow:0 22px 60px rgba(101,163,13,.15)}h1{margin:0 0 4px}.sub{color:#78716c;margin:0 0 16px}label{display:block;font-weight:800;font-size:.8rem;letter-spacing:.05em;margin:15px 0 6px}input{width:100%;padding:13px;border:1.5px solid #d9f99d;border-radius:12px;font-size:1rem}input:focus{outline:3px solid #ecfccb;border-color:#65a30d}.check{display:flex;gap:9px;align-items:flex-start;font-weight:600;letter-spacing:0}.check input{width:auto;margin-top:2px}button{width:100%;margin-top:20px;border:0;border-radius:999px;padding:15px;background:linear-gradient(90deg,#65a30d,#059669);color:white;font-weight:900;cursor:pointer}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:11px 13px;margin-bottom:12px}.foot{text-align:center;color:#78716c;margin-top:18px}.foot a{color:#65a30d;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');function fail(m){err.textContent=m;err.style.display='block';}\nif(name.value.trim().length<2)return fail('Please enter your full name.');\nif(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim()))return fail('Enter a valid email address.');\nif(pw.value.length<8)return fail('Password must be at least 8 characters.');\nif(pw.value!==pw2.value)return fail('Passwords do not match.');\nif(!terms.checked)return fail('Please accept the Terms to continue.');\nerr.style.display='none';document.querySelector('button').textContent='Account created ✓ (demo)';});"
+   }
+  ],
+  "howto": "All five checks run client-side — mirror them server-side too; never trust the browser alone.",
+  "featured": true
+ },
+ {
+  "id": "profile-settings-form",
+  "title": "Profile Settings Form",
+  "category": "Forms & Inputs",
+  "desc": "Avatar upload preview, name/bio fields and notification toggles in one settings page.",
+  "icon": "👤",
+  "difficulty": "Intermediate",
+  "tags": [
+   "profile",
+   "settings",
+   "avatar",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:28px}main{max-width:720px;margin:auto;background:white;border:1px solid #e2e8f0;border-radius:24px;padding:30px;box-shadow:0 18px 50px rgba(15,23,42,.08)}.head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.avatar{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,#93c5fd,#c4b5fd);display:grid;place-items:center;font-size:2.5rem;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.upload{background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}h1{margin:0}p{color:#64748b;margin:4px 0 0}label{display:block;font-weight:800;font-size:.82rem;letter-spacing:.04em;margin:18px 0 7px}input:not([type=checkbox]),textarea{width:100%;padding:13px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:1rem;font-family:inherit}textarea{resize:vertical}.switchrow{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:13px 15px}button{margin-top:20px;border:0;border-radius:999px;padding:14px 26px;background:#2563eb;color:white;font-weight:900;cursor:pointer}#msg{color:#059669;font-weight:800}</style></head><body><main><div class=\"head\"><div class=\"avatar\" id=\"avatar\">🧑‍💻</div><div><h1>Profile settings</h1><p>How you appear to the world.</p></div><label class=\"upload\">Change photo<input type=\"file\" id=\"file\" accept=\"image/*\" hidden></label></div><form id=\"f\"><label>Display name</label><input id=\"name\" value=\"Atharva Suryawanshi\"><label>Headline</label><input id=\"headline\" value=\"Full-stack developer\"><label>Bio</label><textarea id=\"bio\" rows=\"3\">Building useful web apps with JavaScript and Python.</textarea><label class=\"switchrow\"><span>Email notifications</span><input type=\"checkbox\" id=\"toggle1\" checked></label><label class=\"switchrow\"><span>Weekly digest</span><input type=\"checkbox\" id=\"toggle2\"></label><button>Save changes</button><p id=\"msg\"></p></form></main><script>file.addEventListener('change',function(){var f=file.files[0];if(!f)return;avatar.innerHTML='';var img=document.createElement('img');img.src=URL.createObjectURL(f);avatar.appendChild(img);});\ndocument.getElementById('f').addEventListener('submit',function(e){e.preventDefault();msg.textContent='✓ Saved (demo) — name: '+name.value;});</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"head\"><div class=\"avatar\" id=\"avatar\">🧑‍💻</div><div><h1>Profile settings</h1><p>How you appear to the world.</p></div><label class=\"upload\">Change photo<input type=\"file\" id=\"file\" accept=\"image/*\" hidden></label></div><form id=\"f\"><label>Display name</label><input id=\"name\" value=\"Atharva Suryawanshi\"><label>Headline</label><input id=\"headline\" value=\"Full-stack developer\"><label>Bio</label><textarea id=\"bio\" rows=\"3\">Building useful web apps with JavaScript and Python.</textarea><label class=\"switchrow\"><span>Email notifications</span><input type=\"checkbox\" id=\"toggle1\" checked></label><label class=\"switchrow\"><span>Weekly digest</span><input type=\"checkbox\" id=\"toggle2\"></label><button>Save changes</button><p id=\"msg\"></p></form></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:28px}main{max-width:720px;margin:auto;background:white;border:1px solid #e2e8f0;border-radius:24px;padding:30px;box-shadow:0 18px 50px rgba(15,23,42,.08)}.head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.avatar{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,#93c5fd,#c4b5fd);display:grid;place-items:center;font-size:2.5rem;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.upload{background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}h1{margin:0}p{color:#64748b;margin:4px 0 0}label{display:block;font-weight:800;font-size:.82rem;letter-spacing:.04em;margin:18px 0 7px}input:not([type=checkbox]),textarea{width:100%;padding:13px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:1rem;font-family:inherit}textarea{resize:vertical}.switchrow{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:13px 15px}button{margin-top:20px;border:0;border-radius:999px;padding:14px 26px;background:#2563eb;color:white;font-weight:900;cursor:pointer}#msg{color:#059669;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "file.addEventListener('change',function(){var f=file.files[0];if(!f)return;avatar.innerHTML='';var img=document.createElement('img');img.src=URL.createObjectURL(f);avatar.appendChild(img);});\ndocument.getElementById('f').addEventListener('submit',function(e){e.preventDefault();msg.textContent='✓ Saved (demo) — name: '+name.value;});"
+   }
+  ],
+  "howto": "Avatar preview uses object URLs — upload the real file to your API on save.",
+  "featured": false
+ },
+ {
+  "id": "search-bar-advanced",
+  "title": "Advanced Search Bar",
+  "category": "Forms & Inputs",
+  "desc": "Search input with recent searches, popular tags and keyboard hints.",
+  "icon": "🔎",
+  "difficulty": "Intermediate",
+  "tags": [
+   "search",
+   "input",
+   "ui",
+   "tags"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:linear-gradient(135deg,#e0f2fe,#fae8ff);color:#075985;padding:40px 20px}main{max-width:720px;margin:auto;text-align:center}h1{margin-bottom:22px}.box{display:flex;align-items:center;gap:10px;background:white;border:1.5px solid #bae6fd;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 18px 45px rgba(2,132,199,.14)}.box input{flex:1;border:0;outline:0;font-size:1.05rem;min-width:0}.box kbd{background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:4px 8px;color:#0284c7}.row{margin-top:16px;color:#0369a1;font-weight:700}.row button{border:1px solid #bae6fd;background:white;border-radius:999px;padding:7px 13px;margin:3px;font-weight:800;cursor:pointer;color:#0369a1}ul{list-style:none;padding:0;text-align:left}li{background:white;border:1px solid #e0f2fe;border-radius:13px;padding:13px 16px;margin:9px 0;font-weight:700}</style></head><body><main><h1>Search anything</h1><div class=\"box\"><span>⌕</span><input id=\"q\" placeholder=\"e.g. login, dashboard, weather…\"><kbd>↵</kbd></div><div class=\"row\"><span>Popular:</span><span id=\"tags\"></span></div><p id=\"out\">Start typing — matches appear as you go.</p><ul id=\"results\"></ul></main><script>var data=['Glass Login','OTP Verification Flow','JWT Auth API','Weather Widget','Pomodoro Timer','Snake Game','Dashboard Layout','Pricing Table','GitHub Profile README Generator'],q=document.getElementById('q'),results=document.getElementById('results'),out=document.getElementById('out');\n['login','weather','game','timer'].forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){q.value=t;run();};tags.appendChild(b);});\nfunction run(){var v=q.value.trim().toLowerCase(),hits=data.filter(function(x){return x.toLowerCase().indexOf(v)>=0});results.innerHTML=hits.map(function(h){return '<li>'+h+'</li>'}).join('');out.textContent=v?('Found '+hits.length+' match(es) for “'+q.value+'”'):'Start typing — matches appear as you go.';}\nq.addEventListener('input',run);</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Search anything</h1><div class=\"box\"><span>⌕</span><input id=\"q\" placeholder=\"e.g. login, dashboard, weather…\"><kbd>↵</kbd></div><div class=\"row\"><span>Popular:</span><span id=\"tags\"></span></div><p id=\"out\">Start typing — matches appear as you go.</p><ul id=\"results\"></ul></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:linear-gradient(135deg,#e0f2fe,#fae8ff);color:#075985;padding:40px 20px}main{max-width:720px;margin:auto;text-align:center}h1{margin-bottom:22px}.box{display:flex;align-items:center;gap:10px;background:white;border:1.5px solid #bae6fd;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 18px 45px rgba(2,132,199,.14)}.box input{flex:1;border:0;outline:0;font-size:1.05rem;min-width:0}.box kbd{background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:4px 8px;color:#0284c7}.row{margin-top:16px;color:#0369a1;font-weight:700}.row button{border:1px solid #bae6fd;background:white;border-radius:999px;padding:7px 13px;margin:3px;font-weight:800;cursor:pointer;color:#0369a1}ul{list-style:none;padding:0;text-align:left}li{background:white;border:1px solid #e0f2fe;border-radius:13px;padding:13px 16px;margin:9px 0;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var data=['Glass Login','OTP Verification Flow','JWT Auth API','Weather Widget','Pomodoro Timer','Snake Game','Dashboard Layout','Pricing Table','GitHub Profile README Generator'],q=document.getElementById('q'),results=document.getElementById('results'),out=document.getElementById('out');\n['login','weather','game','timer'].forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){q.value=t;run();};tags.appendChild(b);});\nfunction run(){var v=q.value.trim().toLowerCase(),hits=data.filter(function(x){return x.toLowerCase().indexOf(v)>=0});results.innerHTML=hits.map(function(h){return '<li>'+h+'</li>'}).join('');out.textContent=v?('Found '+hits.length+' match(es) for “'+q.value+'”'):'Start typing — matches appear as you go.';}\nq.addEventListener('input',run);"
+   }
+  ],
+  "howto": "Recent searches: push queries to localStorage on Enter and render them above the tags.",
+  "featured": false
+ },
+ {
+  "id": "pricing-toggle",
+  "title": "Pricing with Monthly/Yearly Toggle",
+  "category": "Commerce UI",
+  "desc": "Animated price switch — yearly shows discounted amounts with a save badge.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "toggle",
+   "saas",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;text-align:center;padding:44px 20px}h1{margin:0 0 22px}.toggle{display:flex;gap:12px;align-items:center;justify-content:center;font-weight:900}.toggle em{color:#059669;font-style:normal;background:#dcfce7;border-radius:999px;padding:3px 9px;font-size:.78rem}#switch{width:62px;height:32px;border-radius:999px;border:0;background:#cbd5e1;position:relative;cursor:pointer}#switch i{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:white;transition:.25s;box-shadow:0 3px 9px rgba(0,0,0,.25)}#switch.on{background:#2563eb}#switch.on i{left:34px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:900px;margin:30px auto}.card{background:white;border:1px solid #e2e8f0;border-radius:22px;padding:28px}.card.hot{border:2px solid #2563eb;transform:scale(1.03)}.price{font-size:2.3rem;font-weight:900}.card button{width:100%;margin-top:18px;border:1.5px solid #2563eb;background:white;color:#2563eb;border-radius:999px;padding:12px;font-weight:900;cursor:pointer}.card.hot button{background:#2563eb;color:white}</style></head><body><main><h1>Simple pricing</h1><div class=\"toggle\"><span>Monthly</span><button id=\"switch\" role=\"switch\" aria-checked=\"false\" aria-label=\"Toggle yearly billing\"><i></i></button><span>Yearly <em>−20%</em></span></div><div class=\"grid\" id=\"grid\"></div></main><script>var plans=[['Starter',0,0],['Pro',499,399],['Team',1499,1199]],yearly=false,grid=document.getElementById('grid');\nfunction render(){grid.innerHTML='';plans.forEach(function(p,i){var price=yearly?p[2]:p[1];var d=document.createElement('div');d.className='card'+(i===1?' hot':'');d.innerHTML='<h3>'+p[0]+'</h3><div class=\"price\">₹'+price+'<small style=\"font-size:.9rem;color:#64748b\">/mo'+(yearly&&price?' billed yearly':'')+'</small></div><p>'+(i===0?'For trying things out':i===1?'For most developers':'For teams that ship')+'</p><button>Choose '+p[0]+'</button>';grid.appendChild(d);});}\ndocument.getElementById('switch').onclick=function(){yearly=!yearly;this.classList.toggle('on',yearly);this.setAttribute('aria-checked',yearly);render();};\nrender();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Simple pricing</h1><div class=\"toggle\"><span>Monthly</span><button id=\"switch\" role=\"switch\" aria-checked=\"false\" aria-label=\"Toggle yearly billing\"><i></i></button><span>Yearly <em>−20%</em></span></div><div class=\"grid\" id=\"grid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;text-align:center;padding:44px 20px}h1{margin:0 0 22px}.toggle{display:flex;gap:12px;align-items:center;justify-content:center;font-weight:900}.toggle em{color:#059669;font-style:normal;background:#dcfce7;border-radius:999px;padding:3px 9px;font-size:.78rem}#switch{width:62px;height:32px;border-radius:999px;border:0;background:#cbd5e1;position:relative;cursor:pointer}#switch i{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:white;transition:.25s;box-shadow:0 3px 9px rgba(0,0,0,.25)}#switch.on{background:#2563eb}#switch.on i{left:34px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:900px;margin:30px auto}.card{background:white;border:1px solid #e2e8f0;border-radius:22px;padding:28px}.card.hot{border:2px solid #2563eb;transform:scale(1.03)}.price{font-size:2.3rem;font-weight:900}.card button{width:100%;margin-top:18px;border:1.5px solid #2563eb;background:white;color:#2563eb;border-radius:999px;padding:12px;font-weight:900;cursor:pointer}.card.hot button{background:#2563eb;color:white}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,0],['Pro',499,399],['Team',1499,1199]],yearly=false,grid=document.getElementById('grid');\nfunction render(){grid.innerHTML='';plans.forEach(function(p,i){var price=yearly?p[2]:p[1];var d=document.createElement('div');d.className='card'+(i===1?' hot':'');d.innerHTML='<h3>'+p[0]+'</h3><div class=\"price\">₹'+price+'<small style=\"font-size:.9rem;color:#64748b\">/mo'+(yearly&&price?' billed yearly':'')+'</small></div><p>'+(i===0?'For trying things out':i===1?'For most developers':'For teams that ship')+'</p><button>Choose '+p[0]+'</button>';grid.appendChild(d);});}\ndocument.getElementById('switch').onclick=function(){yearly=!yearly;this.classList.toggle('on',yearly);this.setAttribute('aria-checked',yearly);render();};\nrender();"
+   }
+  ],
+  "howto": "Prices live in the plans array. Add a strike-through monthly price for the discount effect.",
+  "featured": true
+ },
+ {
+  "id": "badge-collection",
+  "title": "Badge & Chip Collection",
+  "category": "UI Components",
+  "desc": "Status pills, count badges, avatar groups and tag chips — copy-paste micro-UI.",
+  "icon": "🏷️",
+  "difficulty": "Beginner",
+  "tags": [
+   "badges",
+   "chips",
+   "pills",
+   "ui"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:36px 22px}main{max-width:760px;margin:auto}section{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:22px;margin:16px 0}.badge{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:900;margin:3px}.green{background:#dcfce7;color:#166534}.amber{background:#fef3c7;color:#92400e}.red{background:#fee2e2;color:#991b1b}.blue{background:#dbeafe;color:#1e40af}.iconbtn{position:relative;border:1px solid #e2e8f0;background:white;border-radius:13px;padding:11px 14px;font-size:1.1rem;cursor:pointer}.iconbtn i{position:absolute;top:-7px;right:-7px;background:#ef4444;color:white;border-radius:999px;font-size:.68rem;font-style:normal;font-weight:900;padding:2px 7px}.stack{display:inline-flex}.stack span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#6366f1;color:white;font-weight:900;font-size:.78rem;border:2px solid white;margin-left:-9px}.stack span:first-child{margin-left:0}.stack span:nth-child(2){background:#ec4899}.stack span:nth-child(3){background:#f59e0b}.stack span:nth-child(4){background:#e2e8f0;color:#334155}.chip{display:inline-flex;gap:7px;align-items:center;background:#eef2ff;color:#4338ca;border-radius:999px;padding:7px 12px;font-weight:800;margin:3px}</style></head><body><main><h1>Badges & chips</h1><section><h2>Status</h2><span class=\"badge green\">● Active</span> <span class=\"badge amber\">● Pending</span> <span class=\"badge red\">● Failed</span> <span class=\"badge blue\">● Info</span></section><section><h2>Counts</h2><button class=\"iconbtn\">🔔<i>3</i></button> <button class=\"iconbtn\">✉️<i>12</i></button></section><section><h2>Avatars</h2><div class=\"stack\"><span>AK</span><span>PS</span><span>RV</span><span>+9</span></div> <span class=\"chip\">react <b>✕</b></span> <span class=\"chip\">node.js <b>✕</b></span></section></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Badges & chips</h1><section><h2>Status</h2><span class=\"badge green\">● Active</span> <span class=\"badge amber\">● Pending</span> <span class=\"badge red\">● Failed</span> <span class=\"badge blue\">● Info</span></section><section><h2>Counts</h2><button class=\"iconbtn\">🔔<i>3</i></button> <button class=\"iconbtn\">✉️<i>12</i></button></section><section><h2>Avatars</h2><div class=\"stack\"><span>AK</span><span>PS</span><span>RV</span><span>+9</span></div> <span class=\"chip\">react <b>✕</b></span> <span class=\"chip\">node.js <b>✕</b></span></section></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:36px 22px}main{max-width:760px;margin:auto}section{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:22px;margin:16px 0}.badge{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:900;margin:3px}.green{background:#dcfce7;color:#166534}.amber{background:#fef3c7;color:#92400e}.red{background:#fee2e2;color:#991b1b}.blue{background:#dbeafe;color:#1e40af}.iconbtn{position:relative;border:1px solid #e2e8f0;background:white;border-radius:13px;padding:11px 14px;font-size:1.1rem;cursor:pointer}.iconbtn i{position:absolute;top:-7px;right:-7px;background:#ef4444;color:white;border-radius:999px;font-size:.68rem;font-style:normal;font-weight:900;padding:2px 7px}.stack{display:inline-flex}.stack span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#6366f1;color:white;font-weight:900;font-size:.78rem;border:2px solid white;margin-left:-9px}.stack span:first-child{margin-left:0}.stack span:nth-child(2){background:#ec4899}.stack span:nth-child(3){background:#f59e0b}.stack span:nth-child(4){background:#e2e8f0;color:#334155}.chip{display:inline-flex;gap:7px;align-items:center;background:#eef2ff;color:#4338ca;border-radius:999px;padding:7px 12px;font-weight:800;margin:3px}"
+   }
+  ],
+  "howto": "CSS-only. The count bubble positions with top/right offsets — reuse for cart/notification icons.",
+  "featured": false
+ },
+ {
+  "id": "avatar-group",
+  "title": "Avatar Group + Tooltips",
+  "category": "UI Components",
+  "desc": "Overlapping avatars with hover tooltips and an overflow counter.",
+  "icon": "👥",
+  "difficulty": "Beginner",
+  "tags": [
+   "avatars",
+   "tooltip",
+   "group",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#eff6ff,#fdf4ff);font-family:Inter,system-ui;color:#1e3a8a;text-align:center;padding:22px}.group{display:flex;justify-content:center;margin:24px}.ava{position:relative;width:58px;height:58px;margin-left:-14px;border-radius:50%;border:3px solid white;display:grid;place-items:center;font-size:1.5rem;cursor:pointer;transition:.2s;background:#dbeafe}.ava:first-child{margin-left:0}.ava:hover{transform:translateY(-8px) scale(1.08);z-index:2}.ava::after{content:attr(data-name);position:absolute;bottom:112%;left:50%;transform:translateX(-50%) translateY(4px);background:#111827;color:white;font-size:.75rem;font-weight:800;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}.ava:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}.more{background:#312e81!important;color:white;font-weight:900;font-size:1rem}</style></head><body><main><h1>Team online 🟢</h1><div class=\"group\" id=\"group\"></div><p>Hover an avatar.</p></main><script>var people=[['🧑‍💻','Atharva · dev'],['👩‍🎨','Priya · design'],['🧑‍🚀','Rahul · devops'],['👩‍🔬','Sneha · data'],['🧑‍🏫','Kiran · mentor']];\npeople.forEach(function(p){var d=document.createElement('div');d.className='ava';d.textContent=p[0];d.setAttribute('data-name',p[1]);group.appendChild(d);});\nvar more=document.createElement('div');more.className='ava more';more.textContent='+7';more.setAttribute('data-name','7 more online');group.appendChild(more);</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Team online 🟢</h1><div class=\"group\" id=\"group\"></div><p>Hover an avatar.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#eff6ff,#fdf4ff);font-family:Inter,system-ui;color:#1e3a8a;text-align:center;padding:22px}.group{display:flex;justify-content:center;margin:24px}.ava{position:relative;width:58px;height:58px;margin-left:-14px;border-radius:50%;border:3px solid white;display:grid;place-items:center;font-size:1.5rem;cursor:pointer;transition:.2s;background:#dbeafe}.ava:first-child{margin-left:0}.ava:hover{transform:translateY(-8px) scale(1.08);z-index:2}.ava::after{content:attr(data-name);position:absolute;bottom:112%;left:50%;transform:translateX(-50%) translateY(4px);background:#111827;color:white;font-size:.75rem;font-weight:800;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}.ava:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}.more{background:#312e81!important;color:white;font-weight:900;font-size:1rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var people=[['🧑‍💻','Atharva · dev'],['👩‍🎨','Priya · design'],['🧑‍🚀','Rahul · devops'],['👩‍🔬','Sneha · data'],['🧑‍🏫','Kiran · mentor']];\npeople.forEach(function(p){var d=document.createElement('div');d.className='ava';d.textContent=p[0];d.setAttribute('data-name',p[1]);group.appendChild(d);});\nvar more=document.createElement('div');more.className='ava more';more.textContent='+7';more.setAttribute('data-name','7 more online');group.appendChild(more);"
+   }
+  ],
+  "howto": "Tooltip via ::after + data-name. Swap emoji avatars for <img> in production.",
+  "featured": false
+ },
+ {
+  "id": "accordion-v2",
+  "title": "Animated Accordion (Smooth)",
+  "category": "UI Components",
+  "desc": "Buttery height animations with rotating chevrons and single-open behavior.",
+  "icon": "🎚️",
+  "difficulty": "Beginner",
+  "tags": [
+   "accordion",
+   "animation",
+   "faq",
+   "ui"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#fff7ed;color:#431407;padding:36px 20px}main{max-width:720px;margin:auto}h1{text-align:center}.item{background:white;border:1px solid #fed7aa;border-radius:18px;margin:11px 0;overflow:hidden}.q{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:19px 21px;font-size:1rem;font-weight:900;cursor:pointer;color:#431407;text-align:left}.chev{transition:transform .3s;color:#ea580c;font-size:1.2rem}.item.open .chev{transform:rotate(180deg)}.a{max-height:0;overflow:hidden;transition:max-height .35s ease}.a p{margin:0;padding:0 21px 19px;color:#78716c;line-height:1.65}</style></head><body><main><h1>Accordion, but smooth ✨</h1><div id=\"list\"></div></main><script>var faqs=[['How fast is delivery?','Same-day dispatch for orders before 2pm, delivery in 2–4 days across India.'],['Can I return an item?','Yes — 7-day no-questions returns with free pickup.'],['Is there a warranty?','Every product carries at least a 1-year warranty, extendable at checkout.']];\nvar list=document.getElementById('list');\nfaqs.forEach(function(f,i){var item=document.createElement('div');item.className='item'+(i===0?' open':'');var b=document.createElement('button');b.className='q';b.innerHTML='<span></span><span class=\"chev\">⌄</span>';b.firstChild.textContent=f[0];var a=document.createElement('div');a.className='a';a.innerHTML='<p>'+f[1]+'</p>';b.onclick=function(){var was=item.classList.contains('open');list.querySelectorAll('.item').forEach(function(x){x.classList.remove('open');x.querySelector('.a').style.maxHeight='0px'});if(!was){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}};item.append(b,a);list.appendChild(item);});\nrequestAnimationFrame(function(){var a=list.querySelector('.item.open .a');if(a)a.style.maxHeight=a.scrollHeight+'px';});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Accordion, but smooth ✨</h1><div id=\"list\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#fff7ed;color:#431407;padding:36px 20px}main{max-width:720px;margin:auto}h1{text-align:center}.item{background:white;border:1px solid #fed7aa;border-radius:18px;margin:11px 0;overflow:hidden}.q{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:19px 21px;font-size:1rem;font-weight:900;cursor:pointer;color:#431407;text-align:left}.chev{transition:transform .3s;color:#ea580c;font-size:1.2rem}.item.open .chev{transform:rotate(180deg)}.a{max-height:0;overflow:hidden;transition:max-height .35s ease}.a p{margin:0;padding:0 21px 19px;color:#78716c;line-height:1.65}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var faqs=[['How fast is delivery?','Same-day dispatch for orders before 2pm, delivery in 2–4 days across India.'],['Can I return an item?','Yes — 7-day no-questions returns with free pickup.'],['Is there a warranty?','Every product carries at least a 1-year warranty, extendable at checkout.']];\nvar list=document.getElementById('list');\nfaqs.forEach(function(f,i){var item=document.createElement('div');item.className='item'+(i===0?' open':'');var b=document.createElement('button');b.className='q';b.innerHTML='<span></span><span class=\"chev\">⌄</span>';b.firstChild.textContent=f[0];var a=document.createElement('div');a.className='a';a.innerHTML='<p>'+f[1]+'</p>';b.onclick=function(){var was=item.classList.contains('open');list.querySelectorAll('.item').forEach(function(x){x.classList.remove('open');x.querySelector('.a').style.maxHeight='0px'});if(!was){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}};item.append(b,a);list.appendChild(item);});\nrequestAnimationFrame(function(){var a=list.querySelector('.item.open .a');if(a)a.style.maxHeight=a.scrollHeight+'px';});"
+   }
+  ],
+  "howto": "Works with any content height because max-height is set from scrollHeight, not a guessed pixel value.",
+  "featured": false
+ },
+ {
+  "id": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "category": "UI Components",
+  "desc": "Clickable dropdown with outside-click close, Escape support and checkmarks.",
+  "icon": "⬇️",
+  "difficulty": "Beginner",
+  "tags": [
+   "dropdown",
+   "menu",
+   "popover",
+   "ui"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f5f3ff;color:#4c1d95;padding:44px 20px;text-align:center}.wrap{position:relative;display:inline-block}#btn{border:1px solid #ddd6fe;background:white;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;box-shadow:0 12px 30px rgba(124,58,237,.14)}.menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);width:240px;background:white;border:1px solid #ede9fe;border-radius:18px;box-shadow:0 24px 60px rgba(76,29,149,.18);padding:7px;opacity:0;pointer-events:none;transition:.18s;text-align:left}.menu.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}.menu button{width:100%;display:flex;justify-content:space-between;border:0;background:none;padding:12px 13px;border-radius:11px;font-weight:800;cursor:pointer;color:#3b0764}.menu button:hover{background:#f5f3ff}.menu hr{border:0;border-top:1px solid #ede9fe;margin:6px 4px}.menu .danger{color:#be123c}#out{color:#7c3aed;font-weight:700}</style></head><body><main><h1>Click the button ↓</h1><div class=\"wrap\"><button id=\"btn\">⚙️ Options ▾</button><div class=\"menu\" id=\"menu\"><button>✏️ Edit<span>⌘E</span></button><button>👥 Share<span>⌘S</span></button><button id=\"favBtn\">⭐ Favorite</button><hr><button class=\"danger\">🗑 Delete</button></div></div><p id=\"out\">Menu closes on outside click or Escape.</p></main><script>var menu=document.getElementById('menu');\nbtn.onclick=function(e){e.stopPropagation();menu.classList.toggle('show');};\ndocument.addEventListener('click',function(e){if(!menu.contains(e.target))menu.classList.remove('show');});\ndocument.addEventListener('keydown',function(e){if(e.key==='Escape')menu.classList.remove('show');});\nmenu.querySelectorAll('button').forEach(function(b){b.onclick=function(){out.textContent='You clicked: '+b.textContent.trim();menu.classList.remove('show');};});</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Click the button ↓</h1><div class=\"wrap\"><button id=\"btn\">⚙️ Options ▾</button><div class=\"menu\" id=\"menu\"><button>✏️ Edit<span>⌘E</span></button><button>👥 Share<span>⌘S</span></button><button id=\"favBtn\">⭐ Favorite</button><hr><button class=\"danger\">🗑 Delete</button></div></div><p id=\"out\">Menu closes on outside click or Escape.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f5f3ff;color:#4c1d95;padding:44px 20px;text-align:center}.wrap{position:relative;display:inline-block}#btn{border:1px solid #ddd6fe;background:white;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;box-shadow:0 12px 30px rgba(124,58,237,.14)}.menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);width:240px;background:white;border:1px solid #ede9fe;border-radius:18px;box-shadow:0 24px 60px rgba(76,29,149,.18);padding:7px;opacity:0;pointer-events:none;transition:.18s;text-align:left}.menu.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}.menu button{width:100%;display:flex;justify-content:space-between;border:0;background:none;padding:12px 13px;border-radius:11px;font-weight:800;cursor:pointer;color:#3b0764}.menu button:hover{background:#f5f3ff}.menu hr{border:0;border-top:1px solid #ede9fe;margin:6px 4px}.menu .danger{color:#be123c}#out{color:#7c3aed;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var menu=document.getElementById('menu');\nbtn.onclick=function(e){e.stopPropagation();menu.classList.toggle('show');};\ndocument.addEventListener('click',function(e){if(!menu.contains(e.target))menu.classList.remove('show');});\ndocument.addEventListener('keydown',function(e){if(e.key==='Escape')menu.classList.remove('show');});\nmenu.querySelectorAll('button').forEach(function(b){b.onclick=function(){out.textContent='You clicked: '+b.textContent.trim();menu.classList.remove('show');};});"
+   }
+  ],
+  "howto": "stopPropagation on the trigger prevents the document closer from instantly re-hiding it.",
+  "featured": false
+ },
+ {
+  "id": "image-carousel",
+  "title": "Image Carousel (Auto)",
+  "category": "UI Components",
+  "desc": "Auto-playing slideshow with dots, arrows and swipe-friendly transitions.",
+  "icon": "🎠",
+  "difficulty": "Intermediate",
+  "tags": [
+   "carousel",
+   "slider",
+   "images",
+   "ui"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#0b1020;color:#e5e7eb;padding:34px 18px;text-align:center}.t{color:white}.car{position:relative;max-width:720px;margin:22px auto;border-radius:24px;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.45)}.track{display:flex;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.slide{min-width:100%;height:330px;display:grid;place-items:center;font-size:5.2rem;position:relative}.slide span{position:absolute;bottom:16px;left:0;right:0;font-size:1rem;font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.5)}.arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.5rem;font-weight:900;cursor:pointer;z-index:2}.left{left:14px}.right{right:14px}.dots{display:flex;gap:8px;justify-content:center;margin-top:14px}.dots button{width:11px;height:11px;border-radius:50%;border:0;background:#475569;cursor:pointer;padding:0}.dots button.active{background:white;transform:scale(1.35)}#cap{color:#94a3b8;font-weight:700}</style></head><body><main><h1 class=\"t\">Destinations</h1><div class=\"car\"><div class=\"track\" id=\"track\"></div><button class=\"arrow left\" id=\"prevBtn\">‹</button><button class=\"arrow right\" id=\"nextBtn\">›</button><div class=\"dots\" id=\"dots\"></div></div><p id=\"cap\"></p></main><script>var slides=[['🌄','Mountain Sunrise','#7c2d12'],['🌊','Ocean Breeze','#0369a1'],['🌸','Spring Blossom','#be185d'],['🏜️','Desert Dunes','#a16207']];\nvar idx=0,track=document.getElementById('track'),dots=document.getElementById('dots');\nslides.forEach(function(s,i){var d=document.createElement('div');d.className='slide';d.style.background='linear-gradient(140deg,'+s[2]+',#0b1020)';d.innerHTML=s[0]+'<span>'+s[1]+'</span>';track.appendChild(d);var b=document.createElement('button');b.onclick=function(){go(i)};dots.appendChild(b);});\nfunction go(n){idx=(n+slides.length)%slides.length;track.style.transform='translateX(-'+(idx*100)+'%)';cap.textContent=slides[idx][1]+' · '+(idx+1)+' / '+slides.length;dots.querySelectorAll('button').forEach(function(d,j){d.classList.toggle('active',j===idx)});}\ndocument.getElementById('nextBtn').onclick=function(){go(idx+1);restart();};\ndocument.getElementById('prevBtn').onclick=function(){go(idx-1);restart();};\nvar timer=setInterval(function(){go(idx+1)},3500);\nfunction restart(){clearInterval(timer);timer=setInterval(function(){go(idx+1)},3500);}\ngo(0);</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1 class=\"t\">Destinations</h1><div class=\"car\"><div class=\"track\" id=\"track\"></div><button class=\"arrow left\" id=\"prevBtn\">‹</button><button class=\"arrow right\" id=\"nextBtn\">›</button><div class=\"dots\" id=\"dots\"></div></div><p id=\"cap\"></p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#0b1020;color:#e5e7eb;padding:34px 18px;text-align:center}.t{color:white}.car{position:relative;max-width:720px;margin:22px auto;border-radius:24px;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.45)}.track{display:flex;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.slide{min-width:100%;height:330px;display:grid;place-items:center;font-size:5.2rem;position:relative}.slide span{position:absolute;bottom:16px;left:0;right:0;font-size:1rem;font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.5)}.arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.5rem;font-weight:900;cursor:pointer;z-index:2}.left{left:14px}.right{right:14px}.dots{display:flex;gap:8px;justify-content:center;margin-top:14px}.dots button{width:11px;height:11px;border-radius:50%;border:0;background:#475569;cursor:pointer;padding:0}.dots button.active{background:white;transform:scale(1.35)}#cap{color:#94a3b8;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var slides=[['🌄','Mountain Sunrise','#7c2d12'],['🌊','Ocean Breeze','#0369a1'],['🌸','Spring Blossom','#be185d'],['🏜️','Desert Dunes','#a16207']];\nvar idx=0,track=document.getElementById('track'),dots=document.getElementById('dots');\nslides.forEach(function(s,i){var d=document.createElement('div');d.className='slide';d.style.background='linear-gradient(140deg,'+s[2]+',#0b1020)';d.innerHTML=s[0]+'<span>'+s[1]+'</span>';track.appendChild(d);var b=document.createElement('button');b.onclick=function(){go(i)};dots.appendChild(b);});\nfunction go(n){idx=(n+slides.length)%slides.length;track.style.transform='translateX(-'+(idx*100)+'%)';cap.textContent=slides[idx][1]+' · '+(idx+1)+' / '+slides.length;dots.querySelectorAll('button').forEach(function(d,j){d.classList.toggle('active',j===idx)});}\ndocument.getElementById('nextBtn').onclick=function(){go(idx+1);restart();};\ndocument.getElementById('prevBtn').onclick=function(){go(idx-1);restart();};\nvar timer=setInterval(function(){go(idx+1)},3500);\nfunction restart(){clearInterval(timer);timer=setInterval(function(){go(idx+1)},3500);}\ngo(0);"
+   }
+  ],
+  "howto": "Any manual nav restarts the autoplay timer so slides never jump mid-read.",
+  "featured": true
+ },
+ {
+  "id": "data-table",
+  "title": "Sortable Data Table",
+  "category": "UI Components",
+  "desc": "Click headers to sort, filter by status, search rows — a complete admin table pattern.",
+  "icon": "📋",
+  "difficulty": "Intermediate",
+  "tags": [
+   "table",
+   "sorting",
+   "filter",
+   "admin"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:30px}main{max-width:880px;margin:auto}.bar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}input,select{padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:.95rem}input{flex:1;min-width:200px}table{width:100%;border-collapse:collapse;background:white;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #f1f5f9}th{background:#f8fafc;cursor:pointer;user-select:none}.pill{border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:900}.Delivered{background:#dcfce7;color:#166534}.Shipped{background:#dbeafe;color:#1e40af}.Processing{background:#fef3c7;color:#92400e}#count{color:#64748b;font-weight:700}</style></head><body><main><h1>Orders</h1><div class=\"bar\"><input id=\"q\" placeholder=\"Search orders…\"><select id=\"status\"><option value=\"all\">All statuses</option><option>Delivered</option><option>Shipped</option><option>Processing</option></select></div><table><thead><tr><th data-k=\"id\">Order ↕</th><th data-k=\"customer\">Customer ↕</th><th data-k=\"amount\">Amount ↕</th><th>Status</th></tr></thead><tbody id=\"body\"></tbody></table><p id=\"count\"></p></main><script>var rows=[['#1042','Priya Sharma',2499,'Delivered'],['#1043','Rahul Verma',899,'Shipped'],['#1044','Sneha Patel',4150,'Processing'],['#1045','Arjun Mehta',1299,'Delivered'],['#1046','Kavya Nair',2599,'Shipped'],['#1047','Dev Patel',799,'Processing']];\nvar sortKey='id',dir=1;\nfunction render(){var qtxt=document.getElementById('q').value.toLowerCase(),st=document.getElementById('status').value;\nvar list=rows.filter(function(r){return (st==='all'||r[3]===st)&&(r.join(' ').toLowerCase().indexOf(qtxt)>=0);});\nvar keyIdx={id:0,customer:1,amount:2}[sortKey];\nlist.sort(function(a,b){var x=a[keyIdx],y=b[keyIdx];return (x>y?1:x<y?-1:0)*dir;});\ndocument.getElementById('body').innerHTML=list.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>₹'+r[2].toLocaleString('en-IN')+'</td><td><span class=\"pill '+r[3]+'\">'+r[3]+'</span></td></tr>'}).join('')||'<tr><td colspan=\"4\">No matching orders.</td></tr>';\ncount.textContent=list.length+' order(s) shown';}\ndocument.querySelectorAll('th[data-k]').forEach(function(th){th.onclick=function(){if(sortKey===th.dataset.k)dir*=-1;else{sortKey=th.dataset.k;dir=1;}render();};});\ndocument.getElementById('q').addEventListener('input',render);document.getElementById('status').addEventListener('change',render);render();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Orders</h1><div class=\"bar\"><input id=\"q\" placeholder=\"Search orders…\"><select id=\"status\"><option value=\"all\">All statuses</option><option>Delivered</option><option>Shipped</option><option>Processing</option></select></div><table><thead><tr><th data-k=\"id\">Order ↕</th><th data-k=\"customer\">Customer ↕</th><th data-k=\"amount\">Amount ↕</th><th>Status</th></tr></thead><tbody id=\"body\"></tbody></table><p id=\"count\"></p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:30px}main{max-width:880px;margin:auto}.bar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}input,select{padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:.95rem}input{flex:1;min-width:200px}table{width:100%;border-collapse:collapse;background:white;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #f1f5f9}th{background:#f8fafc;cursor:pointer;user-select:none}.pill{border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:900}.Delivered{background:#dcfce7;color:#166534}.Shipped{background:#dbeafe;color:#1e40af}.Processing{background:#fef3c7;color:#92400e}#count{color:#64748b;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var rows=[['#1042','Priya Sharma',2499,'Delivered'],['#1043','Rahul Verma',899,'Shipped'],['#1044','Sneha Patel',4150,'Processing'],['#1045','Arjun Mehta',1299,'Delivered'],['#1046','Kavya Nair',2599,'Shipped'],['#1047','Dev Patel',799,'Processing']];\nvar sortKey='id',dir=1;\nfunction render(){var qtxt=document.getElementById('q').value.toLowerCase(),st=document.getElementById('status').value;\nvar list=rows.filter(function(r){return (st==='all'||r[3]===st)&&(r.join(' ').toLowerCase().indexOf(qtxt)>=0);});\nvar keyIdx={id:0,customer:1,amount:2}[sortKey];\nlist.sort(function(a,b){var x=a[keyIdx],y=b[keyIdx];return (x>y?1:x<y?-1:0)*dir;});\ndocument.getElementById('body').innerHTML=list.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>₹'+r[2].toLocaleString('en-IN')+'</td><td><span class=\"pill '+r[3]+'\">'+r[3]+'</span></td></tr>'}).join('')||'<tr><td colspan=\"4\">No matching orders.</td></tr>';\ncount.textContent=list.length+' order(s) shown';}\ndocument.querySelectorAll('th[data-k]').forEach(function(th){th.onclick=function(){if(sortKey===th.dataset.k)dir*=-1;else{sortKey=th.dataset.k;dir=1;}render();};});\ndocument.getElementById('q').addEventListener('input',render);document.getElementById('status').addEventListener('change',render);render();"
+   }
+  ],
+  "howto": "Sorting keys map header data-k values to column indexes — add employees/products the same way.",
+  "featured": true
+ },
+ {
+  "id": "features-grid",
+  "title": "Features Grid Section",
+  "category": "Landing Sections",
+  "desc": "Six-card feature grid with gradient icons — the workhorse of every SaaS landing page.",
+  "icon": "✨",
+  "difficulty": "Beginner",
+  "tags": [
+   "features",
+   "grid",
+   "landing",
+   "saas"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:56px 20px;text-align:center}.kick{color:#2563eb;font-weight:900;letter-spacing:.18em;font-size:.78rem}h1{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0 34px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1020px;margin:auto;text-align:left}.card{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:26px;transition:.2s}.card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(15,23,42,.1)}.icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:14px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}</style></head><body><main><p class=\"kick\">WHY US</p><h1>Everything you need.<br>Nothing you don't.</h1><div class=\"grid\" id=\"grid\"></div></main><script>var feats=[['⚡','Blazing fast','Optimized bundles and lazy loading keep pages under a second.','#dbeafe'],['🔒','Secure by default','HTTPS, hashed passwords and sane defaults out of the box.','#dcfce7'],['📱','Mobile first','Layouts that feel native on phones, tablets and desktops.','#fae8ff'],['🎨','Beautiful themes','Swap colors with CSS variables — no rebuild needed.','#ffedd5'],['🧩','Modular','Copy only the pieces you need, skip the rest.','#e0f2fe'],['🤝','Great docs','Every snippet explains itself. No guesswork.','#fef3c7']];\nfeats.forEach(function(f){var d=document.createElement('div');d.className='card';d.innerHTML='<div class=\"icon\" style=\"background:'+f[3]+'\">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p>';grid.appendChild(d);});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"kick\">WHY US</p><h1>Everything you need.<br>Nothing you don't.</h1><div class=\"grid\" id=\"grid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:56px 20px;text-align:center}.kick{color:#2563eb;font-weight:900;letter-spacing:.18em;font-size:.78rem}h1{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0 34px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1020px;margin:auto;text-align:left}.card{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:26px;transition:.2s}.card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(15,23,42,.1)}.icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:14px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var feats=[['⚡','Blazing fast','Optimized bundles and lazy loading keep pages under a second.','#dbeafe'],['🔒','Secure by default','HTTPS, hashed passwords and sane defaults out of the box.','#dcfce7'],['📱','Mobile first','Layouts that feel native on phones, tablets and desktops.','#fae8ff'],['🎨','Beautiful themes','Swap colors with CSS variables — no rebuild needed.','#ffedd5'],['🧩','Modular','Copy only the pieces you need, skip the rest.','#e0f2fe'],['🤝','Great docs','Every snippet explains itself. No guesswork.','#fef3c7']];\nfeats.forEach(function(f){var d=document.createElement('div');d.className='card';d.innerHTML='<div class=\"icon\" style=\"background:'+f[3]+'\">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p>';grid.appendChild(d);});"
+   }
+  ],
+  "howto": "Six cards, one array. Change icons/colors/data without touching layout code.",
+  "featured": true
+ },
+ {
+  "id": "cta-banner",
+  "title": "CTA Banner Section",
+  "category": "Landing Sections",
+  "desc": "Bold call-to-action banner with gradient, buttons and trust line.",
+  "icon": "📢",
+  "difficulty": "Beginner",
+  "tags": [
+   "cta",
+   "banner",
+   "landing"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;padding:34px}.cta{max-width:980px;margin:auto;text-align:center;color:white;border-radius:30px;padding:64px 28px;background:radial-gradient(600px 300px at 20% 0%,rgba(255,255,255,.25),transparent 60%),linear-gradient(120deg,#7c3aed,#db2777 55%,#f59e0b);box-shadow:0 28px 70px rgba(219,39,119,.3)}.cta h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px}.cta p{color:#fce7f3;max-width:560px;margin:0 auto 28px;line-height:1.65}.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.row a{text-decoration:none;font-weight:900;border-radius:999px;padding:15px 28px}.primary{background:white;color:#be185d}.ghost{border:1.5px solid rgba(255,255,255,.7);color:white}.cta small{display:block;margin-top:22px;color:#fbcfe8}</style></head><body><section class=\"cta\"><h1>Ready to ship something great?</h1><p>Join 12,000+ developers building faster with ready-made, tested code.</p><div class=\"row\"><a class=\"primary\" href=\"#\">Start free →</a><a class=\"ghost\" href=\"#\">Book a demo</a></div><small>Free plan forever · No credit card · Cancel anytime</small></section></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><section class=\"cta\"><h1>Ready to ship something great?</h1><p>Join 12,000+ developers building faster with ready-made, tested code.</p><div class=\"row\"><a class=\"primary\" href=\"#\">Start free →</a><a class=\"ghost\" href=\"#\">Book a demo</a></div><small>Free plan forever · No credit card · Cancel anytime</small></section>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;padding:34px}.cta{max-width:980px;margin:auto;text-align:center;color:white;border-radius:30px;padding:64px 28px;background:radial-gradient(600px 300px at 20% 0%,rgba(255,255,255,.25),transparent 60%),linear-gradient(120deg,#7c3aed,#db2777 55%,#f59e0b);box-shadow:0 28px 70px rgba(219,39,119,.3)}.cta h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px}.cta p{color:#fce7f3;max-width:560px;margin:0 auto 28px;line-height:1.65}.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.row a{text-decoration:none;font-weight:900;border-radius:999px;padding:15px 28px}.primary{background:white;color:#be185d}.ghost{border:1.5px solid rgba(255,255,255,.7);color:white}.cta small{display:block;margin-top:22px;color:#fbcfe8}"
+   }
+  ],
+  "howto": "One section, two buttons, trust line. Drop it above any footer.",
+  "featured": false
+ },
+ {
+  "id": "team-section",
+  "title": "Team Section",
+  "category": "Landing Sections",
+  "desc": "Team member cards with role, socials placeholder and hover lift.",
+  "icon": "👥",
+  "difficulty": "Beginner",
+  "tags": [
+   "team",
+   "about",
+   "cards",
+   "people"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:48px 20px;text-align:center}h1{margin:0 0 30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;max-width:960px;margin:auto}.card{background:white;border:1px solid #e2e8f0;border-radius:22px;padding:28px 20px;transition:.2s}.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(15,23,42,.12)}.face{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem}.card h3{margin:0}.card .role{color:#2563eb;font-weight:800;font-size:.85rem}.card p{color:#64748b;line-height:1.55}.social{display:flex;gap:8px;justify-content:center}.social a{width:36px;height:36px;border-radius:50%;background:#f1f5f9;display:grid;place-items:center;text-decoration:none}</style></head><body><main><h1>Meet the makers</h1><div class=\"grid\" id=\"grid\"></div></main><script>var team=[['🧑‍💻','Atharva Suryawanshi','Founder · Full-stack','#dbeafe','Building CodeKhazana and tools developers love.'],['👩‍🎨','Priya Sharma','Design Lead','#fae8ff','Turns rough ideas into polished interfaces.'],['🧑‍🚀','Rahul Verma','Backend Engineer','#dcfce7','APIs, auth and everything that scales.'],['👩‍🔬','Sneha Patel','ML Explorer','#fef3c7','Models, data and experiments.']];\nteam.forEach(function(m){var d=document.createElement('div');d.className='card';d.innerHTML='<div class=\"face\" style=\"background:'+m[3]+'\">'+m[0]+'</div><h3>'+m[1]+'</h3><div class=\"role\">'+m[2]+'</div><p>'+m[4]+'</p><div class=\"social\"><a href=\"#\" aria-label=\"GitHub\">🐙</a><a href=\"#\" aria-label=\"LinkedIn\">in</a><a href=\"#\" aria-label=\"Twitter\">𝕏</a></div>';grid.appendChild(d);});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Meet the makers</h1><div class=\"grid\" id=\"grid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:48px 20px;text-align:center}h1{margin:0 0 30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;max-width:960px;margin:auto}.card{background:white;border:1px solid #e2e8f0;border-radius:22px;padding:28px 20px;transition:.2s}.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(15,23,42,.12)}.face{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem}.card h3{margin:0}.card .role{color:#2563eb;font-weight:800;font-size:.85rem}.card p{color:#64748b;line-height:1.55}.social{display:flex;gap:8px;justify-content:center}.social a{width:36px;height:36px;border-radius:50%;background:#f1f5f9;display:grid;place-items:center;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var team=[['🧑‍💻','Atharva Suryawanshi','Founder · Full-stack','#dbeafe','Building CodeKhazana and tools developers love.'],['👩‍🎨','Priya Sharma','Design Lead','#fae8ff','Turns rough ideas into polished interfaces.'],['🧑‍🚀','Rahul Verma','Backend Engineer','#dcfce7','APIs, auth and everything that scales.'],['👩‍🔬','Sneha Patel','ML Explorer','#fef3c7','Models, data and experiments.']];\nteam.forEach(function(m){var d=document.createElement('div');d.className='card';d.innerHTML='<div class=\"face\" style=\"background:'+m[3]+'\">'+m[0]+'</div><h3>'+m[1]+'</h3><div class=\"role\">'+m[2]+'</div><p>'+m[4]+'</p><div class=\"social\"><a href=\"#\" aria-label=\"GitHub\">🐙</a><a href=\"#\" aria-label=\"LinkedIn\">in</a><a href=\"#\" aria-label=\"Twitter\">𝕏</a></div>';grid.appendChild(d);});"
+   }
+  ],
+  "howto": "Replace emoji faces with photos; keep role + one-line bio structure.",
+  "featured": false
+ },
+ {
+  "id": "stats-band",
+  "title": "Stats Band Section",
+  "category": "Landing Sections",
+  "desc": "Animated stat counters in a gradient band — proof, quantified.",
+  "icon": "📊",
+  "difficulty": "Beginner",
+  "tags": [
+   "stats",
+   "counters",
+   "proof",
+   "band"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui}.band{background:linear-gradient(120deg,#1e3a8a,#6d28d9);padding:56px 22px;text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px;max-width:960px;margin:auto}.grid b{display:block;font-size:2.5rem;color:white;font-family:Consolas,monospace}.grid span{color:#c4b5fd;font-weight:800;letter-spacing:.1em;font-size:.78rem;text-transform:uppercase}</style></head><body><section class=\"band\"><div class=\"grid\"><div><b data-n=\"12500\" data-suffix=\"+\">0</b><span>Happy users</span></div><div><b data-n=\"480\" data-suffix=\"+\">0</b><span>Projects shipped</span></div><div><b data-n=\"99\" data-suffix=\"%\">0</b><span>Satisfaction</span></div><div><b data-n=\"24\" data-suffix=\"/7\">0</b><span>Support</span></div></div></section><script>var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,target=Number(el.dataset.n),suffix=el.dataset.suffix||'',start=null;function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/1500);el.textContent=Math.floor(target*(1-Math.pow(1-p,3))).toLocaleString('en-IN')+suffix;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);io.unobserve(el);});},{threshold:.4});\ndocument.querySelectorAll('[data-n]').forEach(function(el){io.observe(el)});</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><section class=\"band\"><div class=\"grid\"><div><b data-n=\"12500\" data-suffix=\"+\">0</b><span>Happy users</span></div><div><b data-n=\"480\" data-suffix=\"+\">0</b><span>Projects shipped</span></div><div><b data-n=\"99\" data-suffix=\"%\">0</b><span>Satisfaction</span></div><div><b data-n=\"24\" data-suffix=\"/7\">0</b><span>Support</span></div></div></section>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui}.band{background:linear-gradient(120deg,#1e3a8a,#6d28d9);padding:56px 22px;text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px;max-width:960px;margin:auto}.grid b{display:block;font-size:2.5rem;color:white;font-family:Consolas,monospace}.grid span{color:#c4b5fd;font-weight:800;letter-spacing:.1em;font-size:.78rem;text-transform:uppercase}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,target=Number(el.dataset.n),suffix=el.dataset.suffix||'',start=null;function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/1500);el.textContent=Math.floor(target*(1-Math.pow(1-p,3))).toLocaleString('en-IN')+suffix;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);io.unobserve(el);});},{threshold:.4});\ndocument.querySelectorAll('[data-n]').forEach(function(el){io.observe(el)});"
+   }
+  ],
+  "howto": "Counters animate once when visible. Works in heroes, footers and about pages alike.",
+  "featured": false
+ },
+ {
+  "id": "sidebar-nav",
+  "title": "Dashboard Sidebar Navigation",
+  "category": "Navigation",
+  "desc": "Collapsible icon sidebar with active states and a bottom user block.",
+  "icon": "🧭",
+  "difficulty": "Intermediate",
+  "tags": [
+   "sidebar",
+   "navigation",
+   "dashboard"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;display:flex;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a}.side{width:248px;min-height:100vh;background:#0f172a;color:#cbd5e1;padding:22px 14px;display:flex;flex-direction:column;transition:width .25s}.side.closed{width:72px}.side.closed .brand span,.side.closed .who{display:none}.brand{color:white;font-weight:900;font-size:1.15rem;padding:4px 10px 22px}.nav a{display:flex;gap:12px;align-items:center;color:#cbd5e1;text-decoration:none;padding:12px;border-radius:11px;font-weight:700;white-space:nowrap}.nav a:hover,.nav a.active{background:#1e293b;color:white}.user{margin-top:auto;display:flex;gap:11px;align-items:center;background:#1e293b;border-radius:14px;padding:11px}.ava{width:40px;height:40px;border-radius:50%;background:#2563eb;color:white;display:grid;place-items:center;font-weight:900}.who b{display:block;color:white}.who small{color:#94a3b8}main{flex:1;padding:28px}#toggle{border:0;background:#2563eb;color:white;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer}</style></head><body><aside class=\"side\" id=\"side\"><div class=\"brand\">◆ <span>Nova</span></div><nav><a class=\"active\" href=\"#\">🏠 <span>Home</span></a><a href=\"#\">📁 <span>Projects</span></a><a href=\"#\">👥 <span>Team</span></a><a href=\"#\">📊 <span>Reports</span></a><a href=\"#\">⚙️ <span>Settings</span></a></nav><div class=\"user\"><div class=\"ava\">A</div><div class=\"who\"><b>Atharva</b><small>Admin</small></div></div></aside><main><button id=\"toggle\">☰ Toggle</button><h1>Dashboard</h1><p>Click toggle — labels collapse into an icon rail.</p></main><script>document.getElementById('toggle').onclick=function(){side.classList.toggle('closed')};\ndocument.querySelectorAll('.nav a').forEach(function(a){a.onclick=function(){document.querySelectorAll('.nav a').forEach(function(x){x.classList.remove('active')});a.classList.add('active');};});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><aside class=\"side\" id=\"side\"><div class=\"brand\">◆ <span>Nova</span></div><nav><a class=\"active\" href=\"#\">🏠 <span>Home</span></a><a href=\"#\">📁 <span>Projects</span></a><a href=\"#\">👥 <span>Team</span></a><a href=\"#\">📊 <span>Reports</span></a><a href=\"#\">⚙️ <span>Settings</span></a></nav><div class=\"user\"><div class=\"ava\">A</div><div class=\"who\"><b>Atharva</b><small>Admin</small></div></div></aside><main><button id=\"toggle\">☰ Toggle</button><h1>Dashboard</h1><p>Click toggle — labels collapse into an icon rail.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;display:flex;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a}.side{width:248px;min-height:100vh;background:#0f172a;color:#cbd5e1;padding:22px 14px;display:flex;flex-direction:column;transition:width .25s}.side.closed{width:72px}.side.closed .brand span,.side.closed .who{display:none}.brand{color:white;font-weight:900;font-size:1.15rem;padding:4px 10px 22px}.nav a{display:flex;gap:12px;align-items:center;color:#cbd5e1;text-decoration:none;padding:12px;border-radius:11px;font-weight:700;white-space:nowrap}.nav a:hover,.nav a.active{background:#1e293b;color:white}.user{margin-top:auto;display:flex;gap:11px;align-items:center;background:#1e293b;border-radius:14px;padding:11px}.ava{width:40px;height:40px;border-radius:50%;background:#2563eb;color:white;display:grid;place-items:center;font-weight:900}.who b{display:block;color:white}.who small{color:#94a3b8}main{flex:1;padding:28px}#toggle{border:0;background:#2563eb;color:white;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('toggle').onclick=function(){side.classList.toggle('closed')};\ndocument.querySelectorAll('.nav a').forEach(function(a){a.onclick=function(){document.querySelectorAll('.nav a').forEach(function(x){x.classList.remove('active')});a.classList.add('active');};});"
+   }
+  ],
+  "howto": "Active class moves on click — hook it to your router for real pages.",
+  "featured": false
+ },
+ {
+  "id": "mega-menu",
+  "title": "Mega Menu Dropdown",
+  "category": "Navigation",
+  "desc": "Full-width dropdown panel with grouped links — for rich site navigation.",
+  "icon": "🗂️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "mega-menu",
+   "dropdown",
+   "navigation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a}nav{display:flex;gap:26px;align-items:center;background:white;border-bottom:1px solid #e2e8f0;padding:16px 26px;position:relative}.logo{font-weight:900}.item>button{border:0;background:none;font-weight:800;cursor:pointer;font-size:1rem}.item{position:static}.mega{position:absolute;left:4%;right:4%;top:100%;background:white;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 28px 70px rgba(15,23,42,.16);padding:26px;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:22px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}.item:hover .mega,.item:focus-within .mega{opacity:1;visibility:visible;transform:none}.mega h4{margin:0 0 10px;color:#64748b}.mega a{display:block;padding:7px 0;font-weight:700}.mega a:hover{color:#2563eb}.promo{background:linear-gradient(135deg,#dbeafe,#fae8ff);border-radius:16px;padding:18px}main{text-align:center;padding:70px 20px}</style></head><body><nav><span class=\"logo\">◆ Studio</span><div class=\"item\"><button>Products ▾</button><div class=\"mega\"><div><h4>Build</h4><a href=\"#\">Web Apps</a><a href=\"#\">Mobile Apps</a><a href=\"#\">APIs</a></div><div><h4>Design</h4><a href=\"#\">UI Kits</a><a href=\"#\">Icons</a><a href=\"#\">Templates</a></div><div class=\"promo\"><b>New 🎉</b><p>Try the design-system starter — free.</p><a href=\"#\">Explore →</a></div></div></div><a href=\"#\">Pricing</a><a href=\"#\">Blog</a></nav><main><h1>Hover Products</h1><p>The panel opens on hover (and focus) with grouped columns.</p></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav><span class=\"logo\">◆ Studio</span><div class=\"item\"><button>Products ▾</button><div class=\"mega\"><div><h4>Build</h4><a href=\"#\">Web Apps</a><a href=\"#\">Mobile Apps</a><a href=\"#\">APIs</a></div><div><h4>Design</h4><a href=\"#\">UI Kits</a><a href=\"#\">Icons</a><a href=\"#\">Templates</a></div><div class=\"promo\"><b>New 🎉</b><p>Try the design-system starter — free.</p><a href=\"#\">Explore →</a></div></div></div><a href=\"#\">Pricing</a><a href=\"#\">Blog</a></nav><main><h1>Hover Products</h1><p>The panel opens on hover (and focus) with grouped columns.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a}nav{display:flex;gap:26px;align-items:center;background:white;border-bottom:1px solid #e2e8f0;padding:16px 26px;position:relative}.logo{font-weight:900}.item>button{border:0;background:none;font-weight:800;cursor:pointer;font-size:1rem}.item{position:static}.mega{position:absolute;left:4%;right:4%;top:100%;background:white;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 28px 70px rgba(15,23,42,.16);padding:26px;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:22px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}.item:hover .mega,.item:focus-within .mega{opacity:1;visibility:visible;transform:none}.mega h4{margin:0 0 10px;color:#64748b}.mega a{display:block;padding:7px 0;font-weight:700}.mega a:hover{color:#2563eb}.promo{background:linear-gradient(135deg,#dbeafe,#fae8ff);border-radius:16px;padding:18px}main{text-align:center;padding:70px 20px}"
+   }
+  ],
+  "howto": "Pure CSS hover/focus reveal. Add a small JS delay on mouseleave for fancy sites.",
+  "featured": false
+ },
+ {
+  "id": "multi-step-form",
+  "title": "Multi-Step Form Wizard",
+  "category": "Forms & Inputs",
+  "desc": "3-step signup wizard with validation per step and a progress indicator.",
+  "icon": "🧙",
+  "difficulty": "Intermediate",
+  "tags": [
+   "form",
+   "wizard",
+   "multi-step",
+   "validation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f5f3ff;color:#3b0764;padding:30px 18px}.bar{height:9px;background:#ede9fe;border-radius:99px;overflow:hidden;max-width:640px;margin:0 auto 22px}.bar i{display:block;height:100%;width:33%;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:.3s}main{max-width:640px;margin:auto;background:white;border:1px solid #ede9fe;border-radius:26px;padding:32px;box-shadow:0 22px 60px rgba(124,58,237,.13)}.step{display:none}.step.active{display:block}label{display:block;font-weight:800;font-size:.82rem;margin:16px 0 7px}input,select{width:100%;padding:13px;border:1.5px solid #ddd6fe;border-radius:12px;font-size:1rem;font-family:inherit}.check{display:flex;gap:9px;align-items:center;font-weight:600}.check input{width:auto}.row{display:flex;gap:10px;margin-top:24px}.row button{flex:1;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#7c3aed;color:white}.row .ghost{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}.err{color:#be123c;min-height:20px;font-weight:700}.review{background:#faf5ff;border:1px solid #ede9fe;border-radius:16px;padding:18px;line-height:1.8}</style></head><body><main><div class=\"bar\"><i id=\"fill\"></i></div><form id=\"f\" novalidate><section class=\"step active\" data-step=\"1\"><h1>Account</h1><label>Name<input id=\"name\" placeholder=\"Your name\"></label><label>Email<input id=\"email\" type=\"email\" placeholder=\"you@example.com\"></label></section><section class=\"step\" data-step=\"2\"><h1>Preferences</h1><label>Experience level<select id=\"level\"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label class=\"check\"><input type=\"checkbox\" id=\"news\"> Send me the weekly digest</label></section><section class=\"step\" data-step=\"3\"><h1>Review</h1><div id=\"review\" class=\"review\"></div></section><p class=\"err\" id=\"err\"></p><div class=\"row\"><button type=\"button\" id=\"prev\" class=\"ghost\">← Back</button><button type=\"button\" id=\"next\">Continue →</button></div></form></main><script>var step=1;\nfunction show(){document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('active',Number(s.dataset.step)===step)});fill.style.width=(step/3*100)+'%';prev.style.visibility=step===1?'hidden':'visible';next.textContent=step===3?'Create account ✓':'Continue →';}\nfunction validStep(){err.textContent='';if(step===1){if(name.value.trim().length<2){err.textContent='Please enter your name.';return false;}if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim())){err.textContent='Enter a valid email.';return false;}}return true;}\ndocument.getElementById('next').onclick=function(){if(step===3){this.textContent='Done ✓';err.textContent='';return;}if(!validStep())return;step++;if(step===3){review.innerHTML='👤 <b>'+name.value+'</b><br>✉️ '+email.value+'<br>🎯 Level: '+level.value+'<br>📰 Digest: '+(news.checked?'yes':'no');}show();};\ndocument.getElementById('prev').onclick=function(){step=Math.max(1,step-1);show();};\nshow();</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"bar\"><i id=\"fill\"></i></div><form id=\"f\" novalidate><section class=\"step active\" data-step=\"1\"><h1>Account</h1><label>Name<input id=\"name\" placeholder=\"Your name\"></label><label>Email<input id=\"email\" type=\"email\" placeholder=\"you@example.com\"></label></section><section class=\"step\" data-step=\"2\"><h1>Preferences</h1><label>Experience level<select id=\"level\"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label class=\"check\"><input type=\"checkbox\" id=\"news\"> Send me the weekly digest</label></section><section class=\"step\" data-step=\"3\"><h1>Review</h1><div id=\"review\" class=\"review\"></div></section><p class=\"err\" id=\"err\"></p><div class=\"row\"><button type=\"button\" id=\"prev\" class=\"ghost\">← Back</button><button type=\"button\" id=\"next\">Continue →</button></div></form></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f5f3ff;color:#3b0764;padding:30px 18px}.bar{height:9px;background:#ede9fe;border-radius:99px;overflow:hidden;max-width:640px;margin:0 auto 22px}.bar i{display:block;height:100%;width:33%;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:.3s}main{max-width:640px;margin:auto;background:white;border:1px solid #ede9fe;border-radius:26px;padding:32px;box-shadow:0 22px 60px rgba(124,58,237,.13)}.step{display:none}.step.active{display:block}label{display:block;font-weight:800;font-size:.82rem;margin:16px 0 7px}input,select{width:100%;padding:13px;border:1.5px solid #ddd6fe;border-radius:12px;font-size:1rem;font-family:inherit}.check{display:flex;gap:9px;align-items:center;font-weight:600}.check input{width:auto}.row{display:flex;gap:10px;margin-top:24px}.row button{flex:1;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#7c3aed;color:white}.row .ghost{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}.err{color:#be123c;min-height:20px;font-weight:700}.review{background:#faf5ff;border:1px solid #ede9fe;border-radius:16px;padding:18px;line-height:1.8}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var step=1;\nfunction show(){document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('active',Number(s.dataset.step)===step)});fill.style.width=(step/3*100)+'%';prev.style.visibility=step===1?'hidden':'visible';next.textContent=step===3?'Create account ✓':'Continue →';}\nfunction validStep(){err.textContent='';if(step===1){if(name.value.trim().length<2){err.textContent='Please enter your name.';return false;}if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim())){err.textContent='Enter a valid email.';return false;}}return true;}\ndocument.getElementById('next').onclick=function(){if(step===3){this.textContent='Done ✓';err.textContent='';return;}if(!validStep())return;step++;if(step===3){review.innerHTML='👤 <b>'+name.value+'</b><br>✉️ '+email.value+'<br>🎯 Level: '+level.value+'<br>📰 Digest: '+(news.checked?'yes':'no');}show();};\ndocument.getElementById('prev').onclick=function(){step=Math.max(1,step-1);show();};\nshow();"
+   }
+  ],
+  "howto": "Validation runs per-step; final step renders a review from collected values.",
+  "featured": true
+ },
+ {
+  "id": "otp-inputs",
+  "title": "OTP/PIN Inputs (Auto-Advance)",
+  "category": "Forms & Inputs",
+  "desc": "Six-box PIN entry with auto-advance, backspace retreat and paste autofill.",
+  "icon": "🔢",
+  "difficulty": "Beginner",
+  "tags": [
+   "otp",
+   "pin",
+   "input",
+   "auth"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ecfeff,#fdf4ff);font-family:Inter,system-ui;padding:20px;text-align:center}.card{background:white;border:1px solid #e0e7ff;border-radius:26px;padding:34px;width:min(480px,100%);box-shadow:0 22px 60px rgba(37,99,235,.13)}.lock{font-size:2.6rem}.otp{display:flex;gap:9px;justify-content:center;margin:22px 0}.otp input{width:52px;height:62px;text-align:center;font-size:1.5rem;font-weight:900;border:2px solid #bfdbfe;border-radius:15px}.otp input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 4px #dbeafe}#msg{min-height:22px;font-weight:800}button{border:0;background:#2563eb;color:white;border-radius:999px;padding:14px 30px;font-weight:900;cursor:pointer}</style></head><body><main><div class=\"card\"><div class=\"lock\">🔐</div><h1>Enter verification code</h1><p>Demo code is <b>246810</b>. Paste works too — try Ctrl+V.</p><div class=\"otp\" id=\"otp\"></div><p id=\"msg\"></p><button id=\"verify\">Verify</button></div></main><script>var wrap=document.getElementById('otp'),boxes=[];\nfor(var i=0;i<6;i++){var inp=document.createElement('input');inp.maxLength=1;inp.inputMode='numeric';inp.setAttribute('aria-label','Digit '+(i+1));\ninp.addEventListener('input',function(){this.value=this.value.replace(/[^0-9]/g,'');var idx=boxes.indexOf(this);if(this.value&&idx<5)boxes[idx+1].focus();});\ninp.addEventListener('keydown',function(e){var idx=boxes.indexOf(this);if(e.key==='Backspace'&&!this.value&&idx>0)boxes[idx-1].focus();});\ninp.addEventListener('paste',function(e){e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text').replace(/[^0-9]/g,'').slice(0,6);boxes.forEach(function(b,j){b.value=t[j]||'';});if(t.length===6)boxes[5].focus();});\nwrap.appendChild(inp);boxes.push(inp);}\ndocument.getElementById('verify').onclick=function(){var code=boxes.map(function(b){return b.value}).join('');msg.style.color=code==='246810'?'#059669':'#dc2626';msg.textContent=code==='246810'?'✓ Correct code!':'✕ Wrong code — try 246810.';};\nboxes[0].focus();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"card\"><div class=\"lock\">🔐</div><h1>Enter verification code</h1><p>Demo code is <b>246810</b>. Paste works too — try Ctrl+V.</p><div class=\"otp\" id=\"otp\"></div><p id=\"msg\"></p><button id=\"verify\">Verify</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ecfeff,#fdf4ff);font-family:Inter,system-ui;padding:20px;text-align:center}.card{background:white;border:1px solid #e0e7ff;border-radius:26px;padding:34px;width:min(480px,100%);box-shadow:0 22px 60px rgba(37,99,235,.13)}.lock{font-size:2.6rem}.otp{display:flex;gap:9px;justify-content:center;margin:22px 0}.otp input{width:52px;height:62px;text-align:center;font-size:1.5rem;font-weight:900;border:2px solid #bfdbfe;border-radius:15px}.otp input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 4px #dbeafe}#msg{min-height:22px;font-weight:800}button{border:0;background:#2563eb;color:white;border-radius:999px;padding:14px 30px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var wrap=document.getElementById('otp'),boxes=[];\nfor(var i=0;i<6;i++){var inp=document.createElement('input');inp.maxLength=1;inp.inputMode='numeric';inp.setAttribute('aria-label','Digit '+(i+1));\ninp.addEventListener('input',function(){this.value=this.value.replace(/[^0-9]/g,'');var idx=boxes.indexOf(this);if(this.value&&idx<5)boxes[idx+1].focus();});\ninp.addEventListener('keydown',function(e){var idx=boxes.indexOf(this);if(e.key==='Backspace'&&!this.value&&idx>0)boxes[idx-1].focus();});\ninp.addEventListener('paste',function(e){e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text').replace(/[^0-9]/g,'').slice(0,6);boxes.forEach(function(b,j){b.value=t[j]||'';});if(t.length===6)boxes[5].focus();});\nwrap.appendChild(inp);boxes.push(inp);}\ndocument.getElementById('verify').onclick=function(){var code=boxes.map(function(b){return b.value}).join('');msg.style.color=code==='246810'?'#059669':'#dc2626';msg.textContent=code==='246810'?'✓ Correct code!':'✕ Wrong code — try 246810.';};\nboxes[0].focus();"
+   }
+  ],
+  "howto": "Paste fills all boxes at once. Demo code here is 246810.",
+  "featured": false
+ },
+ {
+  "id": "range-slider-group",
+  "title": "Custom Range Sliders",
+  "category": "Forms & Inputs",
+  "desc": "Styled range inputs with live value bubbles — brightness, price, volume patterns.",
+  "icon": "🎚️",
+  "difficulty": "Beginner",
+  "tags": [
+   "slider",
+   "range",
+   "input",
+   "ui"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:34px 20px}main{max-width:640px;margin:auto}.row{display:flex;justify-content:space-between;font-weight:900;margin-top:22px}output{background:#0f172a;color:white;border-radius:999px;padding:5px 12px;font-family:Consolas,monospace}input[type=range]{width:100%;accent-color:#f59e0b;height:34px}.preview{margin-top:26px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:white;border-radius:20px;padding:36px;font-weight:900;font-size:1.3rem;transition:filter .2s}</style></head><body><main><h1>Slider playground</h1><div class=\"row\"><label>Brightness</label><output id=\"o1\">60%</output></div><input type=\"range\" id=\"r1\" min=\"0\" max=\"100\" value=\"60\"><div class=\"row\"><label>Max price (₹)</label><output id=\"o2\">₹5,000</output></div><input type=\"range\" id=\"r2\" min=\"500\" max=\"10000\" step=\"100\" value=\"5000\"><div class=\"row\"><label>Zoom</label><output id=\"o3\">1.0×</output></div><input type=\"range\" id=\"r3\" min=\"50\" max=\"200\" value=\"100\"><div class=\"preview\" id=\"pv\">Preview</div></main><script>function paint(){o1.textContent=r1.value+'%';o2.textContent='₹'+Number(r2.value).toLocaleString('en-IN');o3.textContent=(r3.value/100).toFixed(1)+'×';pv.style.filter='brightness('+(0.5+r1.value/200)+')';pv.style.transform='scale('+(0.85+r3.value/1000)+')';}\n['r1','r2','r3'].forEach(function(id){document.getElementById(id).addEventListener('input',paint)});paint();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Slider playground</h1><div class=\"row\"><label>Brightness</label><output id=\"o1\">60%</output></div><input type=\"range\" id=\"r1\" min=\"0\" max=\"100\" value=\"60\"><div class=\"row\"><label>Max price (₹)</label><output id=\"o2\">₹5,000</output></div><input type=\"range\" id=\"r2\" min=\"500\" max=\"10000\" step=\"100\" value=\"5000\"><div class=\"row\"><label>Zoom</label><output id=\"o3\">1.0×</output></div><input type=\"range\" id=\"r3\" min=\"50\" max=\"200\" value=\"100\"><div class=\"preview\" id=\"pv\">Preview</div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:34px 20px}main{max-width:640px;margin:auto}.row{display:flex;justify-content:space-between;font-weight:900;margin-top:22px}output{background:#0f172a;color:white;border-radius:999px;padding:5px 12px;font-family:Consolas,monospace}input[type=range]{width:100%;accent-color:#f59e0b;height:34px}.preview{margin-top:26px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:white;border-radius:20px;padding:36px;font-weight:900;font-size:1.3rem;transition:filter .2s}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paint(){o1.textContent=r1.value+'%';o2.textContent='₹'+Number(r2.value).toLocaleString('en-IN');o3.textContent=(r3.value/100).toFixed(1)+'×';pv.style.filter='brightness('+(0.5+r1.value/200)+')';pv.style.transform='scale('+(0.85+r3.value/1000)+')';}\n['r1','r2','r3'].forEach(function(id){document.getElementById(id).addEventListener('input',paint)});paint();"
+   }
+  ],
+  "howto": "accent-color handles modern browsers in one line — add custom thumbs only if you need brand-exact shapes.",
+  "featured": false
+ },
+ {
+  "id": "weight-converter",
+  "title": "Unit Converter (kg/lb, °C/°F…)",
+  "category": "Finance & Math Tools",
+  "desc": "One converter, many unit pairs — type freely, both directions update live.",
+  "icon": "🔁",
+  "difficulty": "Beginner",
+  "tags": [
+   "converter",
+   "units",
+   "calculator"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:linear-gradient(135deg,#eff6ff,#ecfeff);color:#082f49;padding:32px 20px}main{max-width:560px;margin:auto}.card{background:white;border:1px solid #bae6fd;border-radius:24px;padding:28px;box-shadow:0 20px 55px rgba(2,132,199,.13)}label{display:block;font-weight:800;font-size:.8rem;letter-spacing:.05em;margin:14px 0 7px}select,input{width:100%;padding:14px;border:1.5px solid #bae6fd;border-radius:13px;font-size:1.05rem}.result{margin-top:20px;background:#f0f9ff;border-radius:16px;padding:20px;font-size:1.2rem;text-align:center}.result b{font-size:1.7rem;color:#0369a1}#hint{color:#64748b;text-align:center}</style></head><body><main><h1>🔁 Unit Converter</h1><div class=\"card\"><label>Convert</label><select id=\"kind\"><option value=\"kg\">Kilograms → Pounds</option><option value=\"temp\">Celsius → Fahrenheit</option><option value=\"km\">Km → Miles</option><option value=\"m\">Meters → Feet</option></select><label>Value</label><input id=\"val\" type=\"number\" value=\"70\"><div class=\"result\">= <b id=\"out\">—</b></div><p id=\"hint\"></p></div></main><script>function calc(){var v=Number(val.value)||0,outTxt='',hint='';\nif(kind.value==='kg'){outTxt=(v*2.20462).toFixed(2)+' lb';hint='1 kg = 2.20462 lb';}\nelse if(kind.value==='temp'){outTxt=(v*9/5+32).toFixed(1)+' °F';hint='°F = °C × 9/5 + 32';}\nelse if(kind.value==='km'){outTxt=(v*0.621371).toFixed(2)+' miles';hint='1 km = 0.621371 miles';}\nelse{outTxt=(v*3.28084).toFixed(2)+' ft';hint='1 m = 3.28084 ft';}\ndocument.getElementById('out').textContent=outTxt;document.getElementById('hint').textContent=hint;}\n['val','kind'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});calc();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>🔁 Unit Converter</h1><div class=\"card\"><label>Convert</label><select id=\"kind\"><option value=\"kg\">Kilograms → Pounds</option><option value=\"temp\">Celsius → Fahrenheit</option><option value=\"km\">Km → Miles</option><option value=\"m\">Meters → Feet</option></select><label>Value</label><input id=\"val\" type=\"number\" value=\"70\"><div class=\"result\">= <b id=\"out\">—</b></div><p id=\"hint\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:linear-gradient(135deg,#eff6ff,#ecfeff);color:#082f49;padding:32px 20px}main{max-width:560px;margin:auto}.card{background:white;border:1px solid #bae6fd;border-radius:24px;padding:28px;box-shadow:0 20px 55px rgba(2,132,199,.13)}label{display:block;font-weight:800;font-size:.8rem;letter-spacing:.05em;margin:14px 0 7px}select,input{width:100%;padding:14px;border:1.5px solid #bae6fd;border-radius:13px;font-size:1.05rem}.result{margin-top:20px;background:#f0f9ff;border-radius:16px;padding:20px;font-size:1.2rem;text-align:center}.result b{font-size:1.7rem;color:#0369a1}#hint{color:#64748b;text-align:center}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function calc(){var v=Number(val.value)||0,outTxt='',hint='';\nif(kind.value==='kg'){outTxt=(v*2.20462).toFixed(2)+' lb';hint='1 kg = 2.20462 lb';}\nelse if(kind.value==='temp'){outTxt=(v*9/5+32).toFixed(1)+' °F';hint='°F = °C × 9/5 + 32';}\nelse if(kind.value==='km'){outTxt=(v*0.621371).toFixed(2)+' miles';hint='1 km = 0.621371 miles';}\nelse{outTxt=(v*3.28084).toFixed(2)+' ft';hint='1 m = 3.28084 ft';}\ndocument.getElementById('out').textContent=outTxt;document.getElementById('hint').textContent=hint;}\n['val','kind'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});calc();"
+   }
+  ],
+  "howto": "Add pairs by extending the calc() branches — conversion factors stay explicit and testable.",
+  "featured": false
+ },
+ {
+  "id": "tip-calculator",
+  "title": "Tip & Bill Splitter",
+  "category": "Finance & Math Tools",
+  "desc": "Split any bill with tip percentage and per-person shares.",
+  "icon": "🧾",
+  "difficulty": "Beginner",
+  "tags": [
+   "tip",
+   "bill",
+   "split",
+   "calculator"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#fff7ed;color:#431407;padding:30px 20px}main{max-width:560px;margin:auto}.card{background:white;border:1px solid #fed7aa;border-radius:24px;padding:28px;box-shadow:0 20px 55px rgba(234,88,12,.13)}label{display:block;font-weight:800;font-size:.82rem;margin:16px 0 8px}input{width:100%;padding:14px;border:1.5px solid #fed7aa;border-radius:13px;font-size:1.05rem}.tips{display:flex;gap:8px;flex-wrap:wrap}.tips button{flex:1;border:1.5px solid #fed7aa;background:#fff7ed;border-radius:12px;padding:12px;font-weight:900;cursor:pointer}.tips button.active{background:#ea580c;color:white;border-color:#ea580c}.people{display:flex;gap:14px;align-items:center;font-size:1.3rem}.people button{width:44px;height:44px;border-radius:50%;border:0;background:#431407;color:#fed7aa;font-size:1.3rem;font-weight:900;cursor:pointer}.out{margin-top:22px;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:18px;line-height:2}.out .big{font-size:1.25rem}.out b{color:#9a3412}</style></head><body><main><h1>🧾 Split the bill</h1><div class=\"card\"><label>Bill amount (₹)</label><input id=\"bill\" type=\"number\" value=\"1200\"><label>Tip</label><div class=\"tips\" id=\"tips\"></div><label>People</label><div class=\"people\"><button id=\"minus\">−</button><b id=\"count\">2</b><button id=\"plus\">+</button></div><div class=\"out\"><div>Tip total <b id=\"tipOut\">—</b></div><div>Grand total <b id=\"grand\">—</b></div><div class=\"big\">Each pays <b id=\"each\">—</b></div></div></div></main><script>var tipPct=10,people=2;\n[0,5,10,15,20].forEach(function(p){var b=document.createElement('button');b.textContent=p+'%';if(p===10)b.className='active';b.onclick=function(){tipPct=p;document.querySelectorAll('.tips button').forEach(function(x){x.classList.toggle('active',x===b)});calc();};tips.appendChild(b);});\nfunction calc(){var amt=Number(bill.value)||0,tip=amt*tipPct/100,total=amt+tip;tipOut.textContent='₹'+tip.toFixed(2);grand.textContent='₹'+total.toFixed(2);each.textContent='₹'+(total/people).toFixed(2);count.textContent=people;}\nbill.addEventListener('input',calc);\ndocument.getElementById('plus').onclick=function(){people=Math.min(20,people+1);calc();};\ndocument.getElementById('minus').onclick=function(){people=Math.max(1,people-1);calc();};\ncalc();</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>🧾 Split the bill</h1><div class=\"card\"><label>Bill amount (₹)</label><input id=\"bill\" type=\"number\" value=\"1200\"><label>Tip</label><div class=\"tips\" id=\"tips\"></div><label>People</label><div class=\"people\"><button id=\"minus\">−</button><b id=\"count\">2</b><button id=\"plus\">+</button></div><div class=\"out\"><div>Tip total <b id=\"tipOut\">—</b></div><div>Grand total <b id=\"grand\">—</b></div><div class=\"big\">Each pays <b id=\"each\">—</b></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#fff7ed;color:#431407;padding:30px 20px}main{max-width:560px;margin:auto}.card{background:white;border:1px solid #fed7aa;border-radius:24px;padding:28px;box-shadow:0 20px 55px rgba(234,88,12,.13)}label{display:block;font-weight:800;font-size:.82rem;margin:16px 0 8px}input{width:100%;padding:14px;border:1.5px solid #fed7aa;border-radius:13px;font-size:1.05rem}.tips{display:flex;gap:8px;flex-wrap:wrap}.tips button{flex:1;border:1.5px solid #fed7aa;background:#fff7ed;border-radius:12px;padding:12px;font-weight:900;cursor:pointer}.tips button.active{background:#ea580c;color:white;border-color:#ea580c}.people{display:flex;gap:14px;align-items:center;font-size:1.3rem}.people button{width:44px;height:44px;border-radius:50%;border:0;background:#431407;color:#fed7aa;font-size:1.3rem;font-weight:900;cursor:pointer}.out{margin-top:22px;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:18px;line-height:2}.out .big{font-size:1.25rem}.out b{color:#9a3412}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var tipPct=10,people=2;\n[0,5,10,15,20].forEach(function(p){var b=document.createElement('button');b.textContent=p+'%';if(p===10)b.className='active';b.onclick=function(){tipPct=p;document.querySelectorAll('.tips button').forEach(function(x){x.classList.toggle('active',x===b)});calc();};tips.appendChild(b);});\nfunction calc(){var amt=Number(bill.value)||0,tip=amt*tipPct/100,total=amt+tip;tipOut.textContent='₹'+tip.toFixed(2);grand.textContent='₹'+total.toFixed(2);each.textContent='₹'+(total/people).toFixed(2);count.textContent=people;}\nbill.addEventListener('input',calc);\ndocument.getElementById('plus').onclick=function(){people=Math.min(20,people+1);calc();};\ndocument.getElementById('minus').onclick=function(){people=Math.max(1,people-1);calc();};\ncalc();"
+   }
+  ],
+  "howto": "Round each share up for cash splitting: Math.ceil(total/people).",
+  "featured": false
+ },
+ {
+  "id": "age-calculator",
+  "title": "Age Calculator",
+  "category": "Finance & Math Tools",
+  "desc": "Exact age in years/months/days from a birth date, plus days lived.",
+  "icon": "🎂",
+  "difficulty": "Beginner",
+  "tags": [
+   "age",
+   "calculator",
+   "date"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:linear-gradient(135deg,#fdf4ff,#eff6ff);color:#3b0764;padding:30px 20px}main{max-width:560px;margin:auto}.card{background:white;border:1px solid #e9d5ff;border-radius:24px;padding:30px;text-align:center;box-shadow:0 20px 55px rgba(124,58,237,.13)}input{width:100%;padding:15px;border:1.5px solid #ddd6fe;border-radius:13px;font-size:1.05rem;margin:12px 0 20px}.out{background:#faf5ff;border:1px solid #ede9fe;border-radius:18px;padding:22px;line-height:1.9}.out b{font-size:1.5rem;color:#6d28d9}</style></head><body><main><div class=\"card\"><h1>🎂 Age Calculator</h1><label>Date of birth</label><input type=\"date\" id=\"dob\" value=\"2004-08-15\"><div class=\"out\" id=\"out\"></div></div></main><script>function calc(){var d=new Date(dob.value);if(!dob.value||isNaN(d)){out.innerHTML='Pick a valid birth date.';return;}\nvar now=new Date(),y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();\nif(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}\nif(m<0){y--;m+=12;}\nvar days=Math.floor((now-d)/86400000);\nout.innerHTML='You are <b>'+y+' years</b>, '+m+' months, '+day+' days old<br><small>'+days.toLocaleString('en-IN')+' days lived · Next birthday in '+daysUntilBirthday(d,now)+' day(s)</small>';}\nfunction daysUntilBirthday(birth,now){var next=new Date(now.getFullYear(),birth.getMonth(),birth.getDate());if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate()))next.setFullYear(next.getFullYear()+1);return Math.ceil((next-now)/86400000);}\ndob.addEventListener('change',calc);calc();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"card\"><h1>🎂 Age Calculator</h1><label>Date of birth</label><input type=\"date\" id=\"dob\" value=\"2004-08-15\"><div class=\"out\" id=\"out\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:linear-gradient(135deg,#fdf4ff,#eff6ff);color:#3b0764;padding:30px 20px}main{max-width:560px;margin:auto}.card{background:white;border:1px solid #e9d5ff;border-radius:24px;padding:30px;text-align:center;box-shadow:0 20px 55px rgba(124,58,237,.13)}input{width:100%;padding:15px;border:1.5px solid #ddd6fe;border-radius:13px;font-size:1.05rem;margin:12px 0 20px}.out{background:#faf5ff;border:1px solid #ede9fe;border-radius:18px;padding:22px;line-height:1.9}.out b{font-size:1.5rem;color:#6d28d9}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function calc(){var d=new Date(dob.value);if(!dob.value||isNaN(d)){out.innerHTML='Pick a valid birth date.';return;}\nvar now=new Date(),y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();\nif(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}\nif(m<0){y--;m+=12;}\nvar days=Math.floor((now-d)/86400000);\nout.innerHTML='You are <b>'+y+' years</b>, '+m+' months, '+day+' days old<br><small>'+days.toLocaleString('en-IN')+' days lived · Next birthday in '+daysUntilBirthday(d,now)+' day(s)</small>';}\nfunction daysUntilBirthday(birth,now){var next=new Date(now.getFullYear(),birth.getMonth(),birth.getDate());if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate()))next.setFullYear(next.getFullYear()+1);return Math.ceil((next-now)/86400000);}\ndob.addEventListener('change',calc);calc();"
+   }
+  ],
+  "howto": "Borrow-from-previous-month logic is the classic correct age algorithm — reuse it anywhere.",
+  "featured": false
+ },
+ {
+  "id": "word-counter-pro",
+  "title": "Word Counter Pro",
+  "category": "Developer Tools",
+  "desc": "Words, characters, sentences, reading time, top words and speaking time — live.",
+  "icon": "✍️",
+  "difficulty": "Beginner",
+  "tags": [
+   "words",
+   "text",
+   "counter",
+   "utility"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:28px}main{max-width:820px;margin:auto}textarea{width:100%;min-height:180px;border:1.5px solid #cbd5e1;border-radius:16px;padding:16px;font-size:1rem;font-family:inherit}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px;margin:18px 0}.stat{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:16px;text-align:center}.stat b{display:block;font-size:1.5rem}.stat span{color:#64748b;font-size:.78rem;font-weight:800;letter-spacing:.06em}.row{display:flex;gap:9px;flex-wrap:wrap}button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;background:#0f172a;color:white;cursor:pointer}button.danger{background:#fee2e2;color:#991b1b}#top{color:#475569;font-weight:700}</style></head><body><main><h1>✍️ Word Counter Pro</h1><textarea id=\"text\" placeholder=\"Paste or type your text…\"></textarea><div class=\"stats\" id=\"stats\"></div><div class=\"row\"><button id=\"sampleBtn\" type=\"button\">Load sample</button><button id=\"copyBtn\" type=\"button\">Copy text</button><button id=\"clearBtn\" type=\"button\" class=\"danger\">Clear</button></div><p id=\"top\"></p></main><script>var topEl=document.getElementById('top');\nfunction update(){var t=text.value,words=t.trim()?t.trim().split(/\\s+/).filter(Boolean):[];\nvar sentences=t.trim()?t.split(/[.!?]+/).map(function(s){return s.trim()}).filter(Boolean).length:0;\nvar chars=t.length,charsNS=t.replace(/\\s/g,'').length,reading=Math.max(1,Math.round(words.length/200*60));\nvar freq={};words.forEach(function(w){var k=w.toLowerCase().replace(/[^a-z0-9']/g,'');if(k)freq[k]=(freq[k]||0)+1;});\nvar top=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a]}).slice(0,5).map(function(k){return k+' ('+freq[k]+')'}).join(', ');\nstats.innerHTML=[['Words',words.length],['Characters',chars],['No spaces',charsNS],['Sentences',sentences],['Reading',reading+'s']].map(function(x){return '<div class=\"stat\"><b>'+x[1]+'</b><span>'+x[0].toUpperCase()+'</span></div>'}).join('');\ntopEl.textContent=top?('Most used: '+top):'';}\ntext.addEventListener('input',update);\ndocument.getElementById('sampleBtn').onclick=function(){text.value='Spaced repetition is a learning technique where you review material at increasing intervals. Each successful recall stretches the next review further apart, so a few minutes a day beats weekend marathons for long-term memory.';update();};\ndocument.getElementById('copyBtn').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(text.value);};\ndocument.getElementById('clearBtn').onclick=function(){text.value='';update();};\nupdate();</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>✍️ Word Counter Pro</h1><textarea id=\"text\" placeholder=\"Paste or type your text…\"></textarea><div class=\"stats\" id=\"stats\"></div><div class=\"row\"><button id=\"sampleBtn\" type=\"button\">Load sample</button><button id=\"copyBtn\" type=\"button\">Copy text</button><button id=\"clearBtn\" type=\"button\" class=\"danger\">Clear</button></div><p id=\"top\"></p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:28px}main{max-width:820px;margin:auto}textarea{width:100%;min-height:180px;border:1.5px solid #cbd5e1;border-radius:16px;padding:16px;font-size:1rem;font-family:inherit}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px;margin:18px 0}.stat{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:16px;text-align:center}.stat b{display:block;font-size:1.5rem}.stat span{color:#64748b;font-size:.78rem;font-weight:800;letter-spacing:.06em}.row{display:flex;gap:9px;flex-wrap:wrap}button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;background:#0f172a;color:white;cursor:pointer}button.danger{background:#fee2e2;color:#991b1b}#top{color:#475569;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var topEl=document.getElementById('top');\nfunction update(){var t=text.value,words=t.trim()?t.trim().split(/\\s+/).filter(Boolean):[];\nvar sentences=t.trim()?t.split(/[.!?]+/).map(function(s){return s.trim()}).filter(Boolean).length:0;\nvar chars=t.length,charsNS=t.replace(/\\s/g,'').length,reading=Math.max(1,Math.round(words.length/200*60));\nvar freq={};words.forEach(function(w){var k=w.toLowerCase().replace(/[^a-z0-9']/g,'');if(k)freq[k]=(freq[k]||0)+1;});\nvar top=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a]}).slice(0,5).map(function(k){return k+' ('+freq[k]+')'}).join(', ');\nstats.innerHTML=[['Words',words.length],['Characters',chars],['No spaces',charsNS],['Sentences',sentences],['Reading',reading+'s']].map(function(x){return '<div class=\"stat\"><b>'+x[1]+'</b><span>'+x[0].toUpperCase()+'</span></div>'}).join('');\ntopEl.textContent=top?('Most used: '+top):'';}\ntext.addEventListener('input',update);\ndocument.getElementById('sampleBtn').onclick=function(){text.value='Spaced repetition is a learning technique where you review material at increasing intervals. Each successful recall stretches the next review further apart, so a few minutes a day beats weekend marathons for long-term memory.';update();};\ndocument.getElementById('copyBtn').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(text.value);};\ndocument.getElementById('clearBtn').onclick=function(){text.value='';update();};\nupdate();"
+   }
+  ],
+  "howto": "Reading time assumes 200 wpm. Top-words uses a frequency map — extend with stop-word filtering.",
+  "featured": false
+ },
+ {
+  "id": "markdown-cheatsheet",
+  "title": "HTML Cheat Sheet Page",
+  "category": "Developer Tools",
+  "desc": "A searchable reference card grid for the HTML tags beginners actually need.",
+  "icon": "🧾",
+  "difficulty": "Beginner",
+  "tags": [
+   "html",
+   "cheatsheet",
+   "reference",
+   "tags"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#0f172a;color:#e2e8f0;padding:26px}main{max-width:960px;margin:auto}input{width:100%;padding:15px;border-radius:14px;border:1px solid #334155;background:#1e293b;color:white;font-size:1rem;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px}.card code{color:#7dd3fc;font-weight:800}.card p{color:#94a3b8;margin:7px 0 0;line-height:1.5;font-size:.92rem}</style></head><body><main><input id=\"q\" placeholder=\"Search tags — try div, form, table…\"><div class=\"grid\" id=\"grid\"></div></main><script>var items=[['<div>','Block container for layout grouping.'],['<span>','Inline container for small text pieces.'],['<a href>','Link to pages, anchors or downloads.'],['<img>','Embeds images (always add alt text).'],['<input>','Text fields, checkboxes, dates and more.'],['<button>','Clickable button; type=submit inside forms.'],['<form>','Groups inputs for submission.'],['<table>','Rows/columns of data with tr, th, td.'],['<ul> / <li>','Unordered (bulleted) lists.'],['<ol> / <li>','Ordered (numbered) lists.'],['<header> / <footer>','Page/section intro and closing areas.'],['<nav>','Navigation links block.'],['<section>','Thematic grouping of content.'],['<h1>–<h6>','Headings, largest to smallest.'],['<label>','Caption for form controls (click focuses input).'],['<select>','Dropdown list of options.'],['<textarea>','Multi-line text input.'],['<video> / <audio>','Media players with native controls.']];\nfunction render(){var v=q.value.trim().toLowerCase();grid.innerHTML='';items.filter(function(it){return (it[0]+' '+it[1]).toLowerCase().indexOf(v)>=0}).forEach(function(it){var d=document.createElement('div');d.className='card';d.innerHTML='<code></code><p></p>';d.querySelector('code').textContent=it[0];d.querySelector('p').textContent=it[1];grid.appendChild(d);});}\nq.addEventListener('input',render);render();</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><input id=\"q\" placeholder=\"Search tags — try div, form, table…\"><div class=\"grid\" id=\"grid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#0f172a;color:#e2e8f0;padding:26px}main{max-width:960px;margin:auto}input{width:100%;padding:15px;border-radius:14px;border:1px solid #334155;background:#1e293b;color:white;font-size:1rem;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px}.card code{color:#7dd3fc;font-weight:800}.card p{color:#94a3b8;margin:7px 0 0;line-height:1.5;font-size:.92rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var items=[['<div>','Block container for layout grouping.'],['<span>','Inline container for small text pieces.'],['<a href>','Link to pages, anchors or downloads.'],['<img>','Embeds images (always add alt text).'],['<input>','Text fields, checkboxes, dates and more.'],['<button>','Clickable button; type=submit inside forms.'],['<form>','Groups inputs for submission.'],['<table>','Rows/columns of data with tr, th, td.'],['<ul> / <li>','Unordered (bulleted) lists.'],['<ol> / <li>','Ordered (numbered) lists.'],['<header> / <footer>','Page/section intro and closing areas.'],['<nav>','Navigation links block.'],['<section>','Thematic grouping of content.'],['<h1>–<h6>','Headings, largest to smallest.'],['<label>','Caption for form controls (click focuses input).'],['<select>','Dropdown list of options.'],['<textarea>','Multi-line text input.'],['<video> / <audio>','Media players with native controls.']];\nfunction render(){var v=q.value.trim().toLowerCase();grid.innerHTML='';items.filter(function(it){return (it[0]+' '+it[1]).toLowerCase().indexOf(v)>=0}).forEach(function(it){var d=document.createElement('div');d.className='card';d.innerHTML='<code></code><p></p>';d.querySelector('code').textContent=it[0];d.querySelector('p').textContent=it[1];grid.appendChild(d);});}\nq.addEventListener('input',render);render();"
+   }
+  ],
+  "howto": "Data-array driven like the others — swap in CSS/JS terms to build sibling cheat sheets.",
+  "featured": false
+ },
+ {
+  "id": "rock-paper-scissors",
+  "title": "Rock Paper Scissors",
+  "category": "Games & Fun",
+  "desc": "Animated hand-choice game against the computer with score tracking.",
+  "icon": "✊",
+  "difficulty": "Beginner",
+  "tags": [
+   "game",
+   "rps",
+   "interactive"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:40px 20px;text-align:center;min-height:100vh}.arena{display:flex;gap:26px;justify-content:center;align-items:center;margin:26px}.hand{font-size:5rem;transition:.2s}.hand.shake{animation:shake .45s ease}@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}.vs{font-size:1.6rem;font-weight:900;opacity:.8}.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.choices button{border:0;background:white;color:#4c1d95;border-radius:999px;padding:14px 22px;font-weight:900;cursor:pointer;font-size:1rem}.choices button:hover{transform:translateY(-3px)}.score{font-weight:800}#msg{font-size:1.2rem;font-weight:900;min-height:28px}</style></head><body><main><h1>✊ Rock · Paper · Scissors ✂️</h1><div class=\"arena\"><div class=\"side\"><div class=\"hand\" id=\"you\">✊</div><p>You</p></div><div class=\"vs\">VS</div><div class=\"side\"><div class=\"hand\" id=\"cpu\">✊</div><p>Computer</p></div></div><p id=\"msg\">Pick a move below!</p><div class=\"choices\"><button data-m=\"rock\">✊ Rock</button><button data-m=\"paper\">✋ Paper</button><button data-m=\"scissors\">✂️ Scissors</button></div><p class=\"score\">You <b id=\"ws\">0</b> · CPU <b id=\"cs\">0</b> · Draws <b id=\"ds\">0</b></p></main><script>var moves={rock:'✊',paper:'✋',scissors:'✂️'},wins={rock:'scissors',paper:'rock',scissors:'paper'},names={rock:'Rock',paper:'Paper',scissors:'Scissors'},w=0,l=0,d=0;\nfunction play(player){var keys=Object.keys(moves),cpu=keys[Math.floor(Math.random()*3)];\n document.getElementById('you').className='hand shake';document.getElementById('cpu').className='hand shake';\n setTimeout(function(){document.getElementById('you').textContent=moves[player];document.getElementById('cpu').textContent=moves[cpu];\n  var result=player===cpu?'draw':(wins[player]===cpu?'win':'lose');\n  if(result==='win'){w++;msg.textContent='🎉 You win! '+names[player]+' beats '+names[cpu]+'.';}\n  else if(result==='lose'){l++;msg.textContent='😞 CPU wins. '+names[cpu]+' beats '+names[player]+'.';}\n  else{d++;msg.textContent='🤝 Draw — both chose '+names[player]+'.';}\n  ws.textContent=w;cs.textContent=l;ds.textContent=d;\n  document.getElementById('you').classList.remove('shake');document.getElementById('cpu').classList.remove('shake');\n },480);}\ndocument.querySelectorAll('.choices button').forEach(function(b){b.onclick=function(){play(b.dataset.m)}});</script></body></html>",
+  "previewHeight": 580,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>✊ Rock · Paper · Scissors ✂️</h1><div class=\"arena\"><div class=\"side\"><div class=\"hand\" id=\"you\">✊</div><p>You</p></div><div class=\"vs\">VS</div><div class=\"side\"><div class=\"hand\" id=\"cpu\">✊</div><p>Computer</p></div></div><p id=\"msg\">Pick a move below!</p><div class=\"choices\"><button data-m=\"rock\">✊ Rock</button><button data-m=\"paper\">✋ Paper</button><button data-m=\"scissors\">✂️ Scissors</button></div><p class=\"score\">You <b id=\"ws\">0</b> · CPU <b id=\"cs\">0</b> · Draws <b id=\"ds\">0</b></p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:40px 20px;text-align:center;min-height:100vh}.arena{display:flex;gap:26px;justify-content:center;align-items:center;margin:26px}.hand{font-size:5rem;transition:.2s}.hand.shake{animation:shake .45s ease}@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}.vs{font-size:1.6rem;font-weight:900;opacity:.8}.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.choices button{border:0;background:white;color:#4c1d95;border-radius:999px;padding:14px 22px;font-weight:900;cursor:pointer;font-size:1rem}.choices button:hover{transform:translateY(-3px)}.score{font-weight:800}#msg{font-size:1.2rem;font-weight:900;min-height:28px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var moves={rock:'✊',paper:'✋',scissors:'✂️'},wins={rock:'scissors',paper:'rock',scissors:'paper'},names={rock:'Rock',paper:'Paper',scissors:'Scissors'},w=0,l=0,d=0;\nfunction play(player){var keys=Object.keys(moves),cpu=keys[Math.floor(Math.random()*3)];\n document.getElementById('you').className='hand shake';document.getElementById('cpu').className='hand shake';\n setTimeout(function(){document.getElementById('you').textContent=moves[player];document.getElementById('cpu').textContent=moves[cpu];\n  var result=player===cpu?'draw':(wins[player]===cpu?'win':'lose');\n  if(result==='win'){w++;msg.textContent='🎉 You win! '+names[player]+' beats '+names[cpu]+'.';}\n  else if(result==='lose'){l++;msg.textContent='😞 CPU wins. '+names[cpu]+' beats '+names[player]+'.';}\n  else{d++;msg.textContent='🤝 Draw — both chose '+names[player]+'.';}\n  ws.textContent=w;cs.textContent=l;ds.textContent=d;\n  document.getElementById('you').classList.remove('shake');document.getElementById('cpu').classList.remove('shake');\n },480);}\ndocument.querySelectorAll('.choices button').forEach(function(b){b.onclick=function(){play(b.dataset.m)}});"
+   }
+  ],
+  "howto": "Win table is one lookup object — extend to Rock-Paper-Scissors-Lizard-Spock with two more entries.",
+  "featured": false
+ },
+ {
+  "id": "guess-number",
+  "title": "Guess the Number Game",
+  "category": "Games & Fun",
+  "desc": "Higher/lower guessing with attempts, hints and a win state.",
+  "icon": "🎯",
+  "difficulty": "Beginner",
+  "tags": [
+   "game",
+   "guessing",
+   "numbers"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:linear-gradient(135deg,#0ea5e9,#22c55e);color:white;padding:44px 20px;text-align:center;min-height:100vh}.row{display:flex;gap:9px;justify-content:center;max-width:440px;margin:22px auto}input{flex:1;padding:14px;border:0;border-radius:999px;font-size:1.1rem;text-align:center;min-width:0}button{border:0;border-radius:999px;padding:14px 24px;font-weight:900;cursor:pointer;background:#14532d;color:white}.bar{height:12px;background:rgba(255,255,255,.35);border-radius:99px;max-width:440px;margin:16px auto;overflow:hidden}.bar i{display:block;height:100%;background:#fde047;transition:.3s}#msg{font-size:1.3rem;font-weight:900;min-height:32px}#hint{font-weight:700;opacity:.9}button.alt{background:white;color:#14532d}</style></head><body><main><h1>🎯 Guess the Number</h1><p>I picked a number between 1 and 100. You have 7 tries.</p><div class=\"row\"><input id=\"guess\" type=\"number\" min=\"1\" max=\"100\" placeholder=\"1–100\"><button id=\"go\">Guess</button></div><p id=\"msg\"></p><div class=\"bar\"><i id=\"fill\"></i></div><p id=\"hint\"></p><button id=\"again\" class=\"alt\" hidden>Play again</button></main><script>var secret,tries,over=false;\nfunction resetGame(){secret=1+Math.floor(Math.random()*100);tries=7;over=false;document.getElementById('guess').value='';msg.textContent='Make your first guess!';hint.textContent='7 tries left';fill.style.width='0%';again.hidden=true;}\ndocument.getElementById('go').onclick=function(){if(over)return;var v=Number(guess.value);if(!v||v<1||v>100){msg.textContent='Enter a number between 1 and 100.';return;}tries--;fill.style.width=((7-tries)/7*100)+'%';\nif(v===secret){over=true;msg.textContent='🎉 Correct! It was '+secret+'.';hint.textContent='You won with '+tries+' try(ies) to spare.';again.hidden=false;}\nelse if(tries<=0){over=true;msg.textContent='😞 Out of tries — it was '+secret+'.';again.hidden=false;}\nelse{msg.textContent=v<secret?'📈 Too low — aim higher!':'📉 Too high — aim lower!';hint.textContent=tries+' tries left';}};\ndocument.getElementById('again').onclick=resetGame;resetGame();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>🎯 Guess the Number</h1><p>I picked a number between 1 and 100. You have 7 tries.</p><div class=\"row\"><input id=\"guess\" type=\"number\" min=\"1\" max=\"100\" placeholder=\"1–100\"><button id=\"go\">Guess</button></div><p id=\"msg\"></p><div class=\"bar\"><i id=\"fill\"></i></div><p id=\"hint\"></p><button id=\"again\" class=\"alt\" hidden>Play again</button></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:linear-gradient(135deg,#0ea5e9,#22c55e);color:white;padding:44px 20px;text-align:center;min-height:100vh}.row{display:flex;gap:9px;justify-content:center;max-width:440px;margin:22px auto}input{flex:1;padding:14px;border:0;border-radius:999px;font-size:1.1rem;text-align:center;min-width:0}button{border:0;border-radius:999px;padding:14px 24px;font-weight:900;cursor:pointer;background:#14532d;color:white}.bar{height:12px;background:rgba(255,255,255,.35);border-radius:99px;max-width:440px;margin:16px auto;overflow:hidden}.bar i{display:block;height:100%;background:#fde047;transition:.3s}#msg{font-size:1.3rem;font-weight:900;min-height:32px}#hint{font-weight:700;opacity:.9}button.alt{background:white;color:#14532d}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var secret,tries,over=false;\nfunction resetGame(){secret=1+Math.floor(Math.random()*100);tries=7;over=false;document.getElementById('guess').value='';msg.textContent='Make your first guess!';hint.textContent='7 tries left';fill.style.width='0%';again.hidden=true;}\ndocument.getElementById('go').onclick=function(){if(over)return;var v=Number(guess.value);if(!v||v<1||v>100){msg.textContent='Enter a number between 1 and 100.';return;}tries--;fill.style.width=((7-tries)/7*100)+'%';\nif(v===secret){over=true;msg.textContent='🎉 Correct! It was '+secret+'.';hint.textContent='You won with '+tries+' try(ies) to spare.';again.hidden=false;}\nelse if(tries<=0){over=true;msg.textContent='😞 Out of tries — it was '+secret+'.';again.hidden=false;}\nelse{msg.textContent=v<secret?'📈 Too low — aim higher!':'📉 Too high — aim lower!';hint.textContent=tries+' tries left';}};\ndocument.getElementById('again').onclick=resetGame;resetGame();"
+   }
+  ],
+  "howto": "Difficulty = range + tries. Add easy/medium/hard buttons that reset with different ranges.",
+  "featured": false
+ },
+ {
+  "id": "calculator-app",
+  "title": "Calculator App",
+  "category": "Finance & Math Tools",
+  "desc": "A clean working calculator with keyboard support — the classic first JS project, done right.",
+  "icon": "🧮",
+  "difficulty": "Beginner",
+  "tags": [
+   "calculator",
+   "math",
+   "keyboard"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#1e293b,#0f172a);font-family:Inter,system-ui;padding:22px}.calc{background:#111827;border:1px solid #334155;border-radius:26px;padding:22px;width:min(360px,100%);box-shadow:0 28px 70px rgba(0,0,0,.5)}.display{background:#020617;color:#4ade80;text-align:right;font-family:Consolas,monospace;font-size:2rem;padding:20px 16px;border-radius:16px;min-height:74px;overflow:hidden}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.keys button{height:58px;border-radius:16px;border:0;font-size:1.15rem;font-weight:900;background:#1f2937;color:white;cursor:pointer}.keys button.op{background:#374151;color:#fbbf24}.keys button.eq{background:#f59e0b;color:#111827}.keys button:active{transform:scale(.96)}</style></head><body><main><div class=\"calc\"><div class=\"display\" id=\"display\">0</div><div class=\"keys\" id=\"keys\"></div></div></main><script>var expr='';\nvar keys=['C','⌫','(',')','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+'];\nkeys.forEach(function(k){var b=document.createElement('button');b.textContent=k;if('÷×−+='.indexOf(k)>=0)b.className=k==='='?'eq':'op';b.onclick=function(){press(k)};document.getElementById('keys').appendChild(b);});\nfunction press(k){if(k==='C'){expr='';}\n else if(k==='⌫'){expr=expr.slice(0,-1);}\n else if(k==='='){try{var js=expr.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-');var v=Function('return ('+js+')')();expr=String(Math.round(v*1e10)/1e10);}catch(e){expr='Error';}}\n else expr+=k;\n display.textContent=expr||'0';}\ndocument.addEventListener('keydown',function(e){if(/^[0-9.+-*/()]$/.test(e.key))press(e.key==='*'?'×':e.key==='/'?'÷':e.key==='-'?'−':e.key);else if(e.key==='Enter'||e.key==='=')press('=');else if(e.key==='Backspace')press('⌫');else if(e.key.toLowerCase()==='c')press('C');});</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"calc\"><div class=\"display\" id=\"display\">0</div><div class=\"keys\" id=\"keys\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#1e293b,#0f172a);font-family:Inter,system-ui;padding:22px}.calc{background:#111827;border:1px solid #334155;border-radius:26px;padding:22px;width:min(360px,100%);box-shadow:0 28px 70px rgba(0,0,0,.5)}.display{background:#020617;color:#4ade80;text-align:right;font-family:Consolas,monospace;font-size:2rem;padding:20px 16px;border-radius:16px;min-height:74px;overflow:hidden}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.keys button{height:58px;border-radius:16px;border:0;font-size:1.15rem;font-weight:900;background:#1f2937;color:white;cursor:pointer}.keys button.op{background:#374151;color:#fbbf24}.keys button.eq{background:#f59e0b;color:#111827}.keys button:active{transform:scale(.96)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var expr='';\nvar keys=['C','⌫','(',')','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+'];\nkeys.forEach(function(k){var b=document.createElement('button');b.textContent=k;if('÷×−+='.indexOf(k)>=0)b.className=k==='='?'eq':'op';b.onclick=function(){press(k)};document.getElementById('keys').appendChild(b);});\nfunction press(k){if(k==='C'){expr='';}\n else if(k==='⌫'){expr=expr.slice(0,-1);}\n else if(k==='='){try{var js=expr.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-');var v=Function('return ('+js+')')();expr=String(Math.round(v*1e10)/1e10);}catch(e){expr='Error';}}\n else expr+=k;\n display.textContent=expr||'0';}\ndocument.addEventListener('keydown',function(e){if(/^[0-9.+-*/()]$/.test(e.key))press(e.key==='*'?'×':e.key==='/'?'÷':e.key==='-'?'−':e.key);else if(e.key==='Enter'||e.key==='=')press('=');else if(e.key==='Backspace')press('⌫');else if(e.key.toLowerCase()==='c')press('C');});"
+   }
+  ],
+  "howto": "Buttons avoid eval (Function on sanitized button input). For free-form input, use the Scientific Calculator parser snippet.",
+  "featured": false
+ },
+ {
+  "id": "clock-widgets",
+  "title": "Analog + Digital Clock",
+  "category": "Developer Tools",
+  "desc": "Live analog clock with smooth sweep hand beside a digital readout and date.",
+  "icon": "🕐",
+  "difficulty": "Beginner",
+  "tags": [
+   "clock",
+   "time",
+   "analog",
+   "date"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(600px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;font-family:Inter,system-ui;color:white;padding:24px}main{display:flex;gap:44px;align-items:center;flex-wrap:wrap;justify-content:center}.analog{width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#1e1b3a,#14102a);border:6px solid #3b2a63;position:relative;box-shadow:0 26px 70px rgba(0,0,0,.5)}.analog:before{content:\"12\";position:absolute;top:12px;left:50%;transform:translateX(-50%);font-weight:900;color:#c4b5fd}.analog:after{content:\"6\";position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-weight:900;color:#c4b5fd}.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px}.hour{width:7px;height:62px;margin-left:-3.5px;background:#f5f5f4}.min{width:5px;height:92px;margin-left:-2.5px;background:#a5b4fc}.sec{width:3px;height:104px;margin-left:-1.5px;background:#fb7185}.pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#f59e0b;border:3px solid #0b0812}.digital{text-align:center}#time{font-size:3.2rem;font-weight:900;font-family:Consolas,monospace}#date{color:#a79fc0;font-weight:700;margin-top:6px}</style></head><body><main><div class=\"analog\" id=\"face\"><i class=\"hand hour\" id=\"hh\"></i><i class=\"hand min\" id=\"mm\"></i><i class=\"hand sec\" id=\"ss\"></i><i class=\"pin\"></i></div><div class=\"digital\"><div id=\"time\"></div><div id=\"date\"></div></div></main><script>function tick(){var n=new Date(),s=n.getSeconds()+n.getMilliseconds()/1000,m=n.getMinutes()+s/60,h=(n.getHours()%12)+m/60;\nss.style.transform='rotate('+(s*6)+'deg)';mm.style.transform='rotate('+(m*6)+'deg)';hh.style.transform='rotate('+(h*30)+'deg)';\ntime.textContent=n.toLocaleTimeString('en-IN');date.textContent=n.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}\nsetInterval(tick,31);tick();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"analog\" id=\"face\"><i class=\"hand hour\" id=\"hh\"></i><i class=\"hand min\" id=\"mm\"></i><i class=\"hand sec\" id=\"ss\"></i><i class=\"pin\"></i></div><div class=\"digital\"><div id=\"time\"></div><div id=\"date\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(600px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;font-family:Inter,system-ui;color:white;padding:24px}main{display:flex;gap:44px;align-items:center;flex-wrap:wrap;justify-content:center}.analog{width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#1e1b3a,#14102a);border:6px solid #3b2a63;position:relative;box-shadow:0 26px 70px rgba(0,0,0,.5)}.analog:before{content:\"12\";position:absolute;top:12px;left:50%;transform:translateX(-50%);font-weight:900;color:#c4b5fd}.analog:after{content:\"6\";position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-weight:900;color:#c4b5fd}.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px}.hour{width:7px;height:62px;margin-left:-3.5px;background:#f5f5f4}.min{width:5px;height:92px;margin-left:-2.5px;background:#a5b4fc}.sec{width:3px;height:104px;margin-left:-1.5px;background:#fb7185}.pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#f59e0b;border:3px solid #0b0812}.digital{text-align:center}#time{font-size:3.2rem;font-weight:900;font-family:Consolas,monospace}#date{color:#a79fc0;font-weight:700;margin-top:6px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function tick(){var n=new Date(),s=n.getSeconds()+n.getMilliseconds()/1000,m=n.getMinutes()+s/60,h=(n.getHours()%12)+m/60;\nss.style.transform='rotate('+(s*6)+'deg)';mm.style.transform='rotate('+(m*6)+'deg)';hh.style.transform='rotate('+(h*30)+'deg)';\ntime.textContent=n.toLocaleTimeString('en-IN');date.textContent=n.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}\nsetInterval(tick,31);tick();"
+   }
+  ],
+  "howto": "Hands rotate from bottom-center origin — the smooth second hand uses milliseconds.",
+  "featured": false
+ },
+ {
+  "id": "markdown-editor",
+  "title": "Markdown Editor (Live)",
+  "category": "Developer Tools",
+  "desc": "Split-view editor: write Markdown left, see rendered HTML right, copy the HTML.",
+  "icon": "📝",
+  "difficulty": "Intermediate",
+  "tags": [
+   "markdown",
+   "editor",
+   "html",
+   "preview"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:24px}header{max-width:1020px;margin:auto;display:flex;justify-content:space-between;align-items:center}header button{border:0;background:#2563eb;color:white;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}main{max-width:1020px;margin:18px auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){main{grid-template-columns:1fr}}textarea{min-height:460px;border:1px solid #cbd5e1;border-radius:18px;padding:18px;font-family:Consolas,monospace;background:white}.preview{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:22px;line-height:1.65;min-height:460px}.preview h1,.preview h2{margin-top:0}.preview code{background:#f1f5f9;padding:2px 6px;border-radius:6px}.preview pre{background:#0f172a;color:#e2e8f0;padding:15px;border-radius:13px;overflow:auto}.preview blockquote{border-left:4px solid #2563eb;margin-left:0;padding-left:14px;color:#475569}</style></head><body><header><h1>📝 Markdown Editor</h1><button id=\"copy\">Copy HTML</button></header><main><textarea id=\"src\"></textarea><div class=\"preview\" id=\"out\"></div></main><script>src.value='# My Notes\\n\\nWrite **Markdown** on the left.\\n\\n- Lists work\\n- `code` too\\n\\n> Quotes look nice\\n\\n```\\nconsole.log(\"hello\");\\n```';\nfunction esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}\nfunction inline(s){return s.replace(/\\*\\*([^*]+)\\*\\*/g,'<strong>$1</strong>').replace(/\\*([^*]+)\\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g,'<a href=\"$2\">$1</a>');}\nfunction render(){var lines=src.value.split('\\n'),html='',inCode=false,codeBuf=[],inList=false,inNum=false;\nfunction closeLists(){if(inList){html+='</ul>';inList=false;}if(inNum){html+='</ol>';inNum=false;}}\nlines.forEach(function(raw){var line=esc(raw);\n if(line.trim().indexOf('```')===0){if(inCode){html+='<pre>'+codeBuf.join('\\n')+'</pre>';codeBuf=[];inCode=false;}else{closeLists();inCode=true;}return;}\n if(inCode){codeBuf.push(line);return;}\n if(/^### /.test(line)){closeLists();html+='<h3>'+inline(line.slice(4))+'</h3>';}\n else if(/^## /.test(line)){closeLists();html+='<h2>'+inline(line.slice(3))+'</h2>';}\n else if(/^# /.test(line)){closeLists();html+='<h1>'+inline(line.slice(2))+'</h1>';}\n else if(/^> /.test(line)){closeLists();html+='<blockquote>'+inline(line.slice(2))+'</blockquote>';}\n else if(/^- /.test(line)){if(!inList){closeLists();html+='<ul>';inList=true;}html+='<li>'+inline(line.slice(2))+'</li>';}\n else if(/^\\d+\\. /.test(line)){if(!inNum){closeLists();html+='<ol>';inNum=true;}html+='<li>'+inline(line.replace(/^\\d+\\. /,''))+'</li>';}\n else if(line.trim()===''){closeLists();}\n else{closeLists();html+='<p>'+inline(line)+'</p>';}\n});\ncloseLists();out.innerHTML=html;}\nsrc.addEventListener('input',render);render();\ndocument.getElementById('copy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(out.innerHTML);};</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><header><h1>📝 Markdown Editor</h1><button id=\"copy\">Copy HTML</button></header><main><textarea id=\"src\"></textarea><div class=\"preview\" id=\"out\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:24px}header{max-width:1020px;margin:auto;display:flex;justify-content:space-between;align-items:center}header button{border:0;background:#2563eb;color:white;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}main{max-width:1020px;margin:18px auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){main{grid-template-columns:1fr}}textarea{min-height:460px;border:1px solid #cbd5e1;border-radius:18px;padding:18px;font-family:Consolas,monospace;background:white}.preview{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:22px;line-height:1.65;min-height:460px}.preview h1,.preview h2{margin-top:0}.preview code{background:#f1f5f9;padding:2px 6px;border-radius:6px}.preview pre{background:#0f172a;color:#e2e8f0;padding:15px;border-radius:13px;overflow:auto}.preview blockquote{border-left:4px solid #2563eb;margin-left:0;padding-left:14px;color:#475569}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "src.value='# My Notes\\n\\nWrite **Markdown** on the left.\\n\\n- Lists work\\n- `code` too\\n\\n> Quotes look nice\\n\\n```\\nconsole.log(\"hello\");\\n```';\nfunction esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}\nfunction inline(s){return s.replace(/\\*\\*([^*]+)\\*\\*/g,'<strong>$1</strong>').replace(/\\*([^*]+)\\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g,'<a href=\"$2\">$1</a>');}\nfunction render(){var lines=src.value.split('\\n'),html='',inCode=false,codeBuf=[],inList=false,inNum=false;\nfunction closeLists(){if(inList){html+='</ul>';inList=false;}if(inNum){html+='</ol>';inNum=false;}}\nlines.forEach(function(raw){var line=esc(raw);\n if(line.trim().indexOf('```')===0){if(inCode){html+='<pre>'+codeBuf.join('\\n')+'</pre>';codeBuf=[];inCode=false;}else{closeLists();inCode=true;}return;}\n if(inCode){codeBuf.push(line);return;}\n if(/^### /.test(line)){closeLists();html+='<h3>'+inline(line.slice(4))+'</h3>';}\n else if(/^## /.test(line)){closeLists();html+='<h2>'+inline(line.slice(3))+'</h2>';}\n else if(/^# /.test(line)){closeLists();html+='<h1>'+inline(line.slice(2))+'</h1>';}\n else if(/^> /.test(line)){closeLists();html+='<blockquote>'+inline(line.slice(2))+'</blockquote>';}\n else if(/^- /.test(line)){if(!inList){closeLists();html+='<ul>';inList=true;}html+='<li>'+inline(line.slice(2))+'</li>';}\n else if(/^\\d+\\. /.test(line)){if(!inNum){closeLists();html+='<ol>';inNum=true;}html+='<li>'+inline(line.replace(/^\\d+\\. /,''))+'</li>';}\n else if(line.trim()===''){closeLists();}\n else{closeLists();html+='<p>'+inline(line)+'</p>';}\n});\ncloseLists();out.innerHTML=html;}\nsrc.addEventListener('input',render);render();\ndocument.getElementById('copy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(out.innerHTML);};"
+   }
+  ],
+  "howto": "Escapes HTML first, then applies emphasis — safe demo renderer. Use marked + DOMPurify for production.",
+  "featured": false
+ },
+ {
+  "id": "kanban-board",
+  "title": "Kanban Board (Drag & Drop)",
+  "category": "Full Mini Apps",
+  "desc": "Three-column board with native drag-and-drop and localStorage persistence.",
+  "icon": "📌",
+  "difficulty": "Intermediate",
+  "tags": [
+   "kanban",
+   "drag-drop",
+   "todo",
+   "board"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f1f5f9;color:#0f172a;padding:26px}main{max-width:1060px;margin:auto}h1{margin-top:0}#form{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}#form input{flex:1;min-width:200px;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px}#form select{padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;background:white}#form button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.board{grid-template-columns:1fr}}.col{background:#e2e8f0;border-radius:18px;padding:14px;min-height:320px}.col h3{margin:2px 0 12px}.task{background:white;border:1px solid #cbd5e1;border-radius:14px;padding:14px;margin-bottom:10px;cursor:grab;box-shadow:0 8px 20px rgba(15,23,42,.06)}.task:active{cursor:grabbing}.col.over{outline:3px dashed #2563eb;outline-offset:-6px}</style></head><body><main><h1>📌 Project Board</h1><form id=\"form\"><input id=\"title\" placeholder=\"New task title…\"><select id=\"colSel\"><option value=\"todo\">To do</option><option value=\"doing\">Doing</option><option value=\"done\">Done</option></select><button>Add task</button></form><div class=\"board\" id=\"board\"></div></main><script>var cols=[['todo','📋 To do'],['doing','🏃 Doing'],['done','✅ Done']];\nvar tasks=JSON.parse(localStorage.getItem('kanbanDemo')||'null')||[{t:'Design homepage hero',c:'todo'},{t:'Wire login API',c:'doing'},{t:'Write README',c:'done'}];\nfunction save(){localStorage.setItem('kanbanDemo',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.dataset.col=c[0];col.innerHTML='<h3>'+c[1]+'</h3>';\n col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over')});\n col.addEventListener('dragleave',function(){col.classList.remove('over')});\n col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');var idx=Number(e.dataTransfer.getData('text/plain'));tasks[idx].c=c[0];save();render();});\n tasks.forEach(function(task,i){if(task.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=task.t;d.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',i)});col.appendChild(d);});\n board.appendChild(col);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:colSel.value});title.value='';save();render();};\nrender();</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>📌 Project Board</h1><form id=\"form\"><input id=\"title\" placeholder=\"New task title…\"><select id=\"colSel\"><option value=\"todo\">To do</option><option value=\"doing\">Doing</option><option value=\"done\">Done</option></select><button>Add task</button></form><div class=\"board\" id=\"board\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f1f5f9;color:#0f172a;padding:26px}main{max-width:1060px;margin:auto}h1{margin-top:0}#form{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}#form input{flex:1;min-width:200px;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px}#form select{padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;background:white}#form button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.board{grid-template-columns:1fr}}.col{background:#e2e8f0;border-radius:18px;padding:14px;min-height:320px}.col h3{margin:2px 0 12px}.task{background:white;border:1px solid #cbd5e1;border-radius:14px;padding:14px;margin-bottom:10px;cursor:grab;box-shadow:0 8px 20px rgba(15,23,42,.06)}.task:active{cursor:grabbing}.col.over{outline:3px dashed #2563eb;outline-offset:-6px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cols=[['todo','📋 To do'],['doing','🏃 Doing'],['done','✅ Done']];\nvar tasks=JSON.parse(localStorage.getItem('kanbanDemo')||'null')||[{t:'Design homepage hero',c:'todo'},{t:'Wire login API',c:'doing'},{t:'Write README',c:'done'}];\nfunction save(){localStorage.setItem('kanbanDemo',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.dataset.col=c[0];col.innerHTML='<h3>'+c[1]+'</h3>';\n col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over')});\n col.addEventListener('dragleave',function(){col.classList.remove('over')});\n col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');var idx=Number(e.dataTransfer.getData('text/plain'));tasks[idx].c=c[0];save();render();});\n tasks.forEach(function(task,i){if(task.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=task.t;d.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',i)});col.appendChild(d);});\n board.appendChild(col);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:colSel.value});title.value='';save();render();};\nrender();"
+   }
+  ],
+  "howto": "HTML5 drag-and-drop with dataTransfer index. For touch, add tap-to-move buttons per card.",
+  "featured": true
+ },
+ {
+  "id": "music-player-ui",
+  "title": "Music Player UI",
+  "category": "UI Components",
+  "desc": "Beautiful player shell: play/pause, progress bar, next/prev, volume and spinning disc.",
+  "icon": "🎵",
+  "difficulty": "Intermediate",
+  "tags": [
+   "music",
+   "player",
+   "audio",
+   "ui"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#111827,#0f172a);font-family:Inter,system-ui;color:white;padding:22px;text-align:center}.disc{width:190px;height:190px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;font-size:4.6rem;background:radial-gradient(circle,#1f2937 58%,#374151 59%,#111827 72%);border:5px solid #374151;box-shadow:0 26px 60px rgba(0,0,0,.5)}.disc.spinning{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}h1{margin:0}p{color:#94a3b8}.bar{height:8px;background:#374151;border-radius:99px;max-width:380px;margin:24px auto 8px;overflow:hidden;cursor:pointer}.bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,#f59e0b,#ec4899)}.times{display:flex;justify-content:space-between;max-width:380px;margin:0 auto;color:#94a3b8;font-size:.85rem}.controls{display:flex;gap:16px;justify-content:center;align-items:center;margin:20px}.controls button{border:0;background:none;color:white;font-size:1.5rem;cursor:pointer}.controls .play{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);font-size:1.4rem;box-shadow:0 14px 34px rgba(236,72,153,.4)}input[type=range]{width:min(260px,80%);accent-color:#ec4899}</style></head><body><main><div class=\"disc\" id=\"disc\">🎧</div><h1 id=\"title\">Midnight Drive</h1><p id=\"artist\">VibeLab Ensemble</p><div class=\"bar\" id=\"bar\"><i id=\"fill\"></i></div><div class=\"times\"><span id=\"cur\">0:42</span><span>3:24</span></div><div class=\"controls\"><button id=\"prev\">⏮</button><button id=\"playBtn\" class=\"play\">▶</button><button id=\"nextBtn\">⏭</button></div><input type=\"range\" id=\"vol\" min=\"0\" max=\"100\" value=\"70\" aria-label=\"Volume\"></main><script>var tracks=[['Midnight Drive','VibeLab Ensemble','🎧'],['Golden Hour','Sunset Loops','🌅'],['Lo-Fi Rain','Study Beats','🌧️']];\nvar ti=0,playing=false,pos=42;\nfunction show(){title.textContent=tracks[ti][0];artist.textContent=tracks[ti][1];disc.textContent=tracks[ti][2];}\nfunction fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}\nsetInterval(function(){if(!playing)return;pos++;if(pos>=204)pos=0;fill.style.width=(pos/204*100)+'%';cur.textContent=fmt(pos);},1000);\nplayBtn.onclick=function(){playing=!playing;playBtn.textContent=playing?'❚❚':'▶';disc.classList.toggle('spinning',playing);};\ndocument.getElementById('nextBtn').onclick=function(){ti=(ti+1)%tracks.length;show();pos=0;};\ndocument.getElementById('prevBtn').onclick=function(){ti=(ti-1+tracks.length)%tracks.length;show();pos=0;};\nbar.onclick=function(e){var r=bar.getBoundingClientRect();pos=Math.round((e.clientX-r.left)/r.width*204);fill.style.width=(pos/204*100)+'%';cur.textContent=fmt(pos);};\nshow();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"disc\" id=\"disc\">🎧</div><h1 id=\"title\">Midnight Drive</h1><p id=\"artist\">VibeLab Ensemble</p><div class=\"bar\" id=\"bar\"><i id=\"fill\"></i></div><div class=\"times\"><span id=\"cur\">0:42</span><span>3:24</span></div><div class=\"controls\"><button id=\"prev\">⏮</button><button id=\"playBtn\" class=\"play\">▶</button><button id=\"nextBtn\">⏭</button></div><input type=\"range\" id=\"vol\" min=\"0\" max=\"100\" value=\"70\" aria-label=\"Volume\"></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#111827,#0f172a);font-family:Inter,system-ui;color:white;padding:22px;text-align:center}.disc{width:190px;height:190px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;font-size:4.6rem;background:radial-gradient(circle,#1f2937 58%,#374151 59%,#111827 72%);border:5px solid #374151;box-shadow:0 26px 60px rgba(0,0,0,.5)}.disc.spinning{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}h1{margin:0}p{color:#94a3b8}.bar{height:8px;background:#374151;border-radius:99px;max-width:380px;margin:24px auto 8px;overflow:hidden;cursor:pointer}.bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,#f59e0b,#ec4899)}.times{display:flex;justify-content:space-between;max-width:380px;margin:0 auto;color:#94a3b8;font-size:.85rem}.controls{display:flex;gap:16px;justify-content:center;align-items:center;margin:20px}.controls button{border:0;background:none;color:white;font-size:1.5rem;cursor:pointer}.controls .play{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);font-size:1.4rem;box-shadow:0 14px 34px rgba(236,72,153,.4)}input[type=range]{width:min(260px,80%);accent-color:#ec4899}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var tracks=[['Midnight Drive','VibeLab Ensemble','🎧'],['Golden Hour','Sunset Loops','🌅'],['Lo-Fi Rain','Study Beats','🌧️']];\nvar ti=0,playing=false,pos=42;\nfunction show(){title.textContent=tracks[ti][0];artist.textContent=tracks[ti][1];disc.textContent=tracks[ti][2];}\nfunction fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}\nsetInterval(function(){if(!playing)return;pos++;if(pos>=204)pos=0;fill.style.width=(pos/204*100)+'%';cur.textContent=fmt(pos);},1000);\nplayBtn.onclick=function(){playing=!playing;playBtn.textContent=playing?'❚❚':'▶';disc.classList.toggle('spinning',playing);};\ndocument.getElementById('nextBtn').onclick=function(){ti=(ti+1)%tracks.length;show();pos=0;};\ndocument.getElementById('prevBtn').onclick=function(){ti=(ti-1+tracks.length)%tracks.length;show();pos=0;};\nbar.onclick=function(e){var r=bar.getBoundingClientRect();pos=Math.round((e.clientX-r.left)/r.width*204);fill.style.width=(pos/204*100)+'%';cur.textContent=fmt(pos);};\nshow();"
+   }
+  ],
+  "howto": "UI-only player shell — connect play() to your audio files or reuse the VibeLab synth engine for real sound.",
+  "featured": false
+ },
+ {
+  "id": "login-social",
+  "title": "Social Login Buttons",
+  "category": "Login & Auth",
+  "desc": "Google/GitHub/Apple divider buttons with brand SVGs — the auth pattern users expect.",
+  "icon": "🔗",
+  "difficulty": "Beginner",
+  "tags": [
+   "social-login",
+   "oauth",
+   "buttons"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;font-family:Inter,system-ui;padding:22px;color:#0f172a}.card{width:min(420px,100%);background:white;border:1px solid #e2e8f0;border-radius:24px;padding:32px;box-shadow:0 22px 60px rgba(15,23,42,.1)}h1{margin:0 0 6px}.sub{color:#64748b;margin:0 0 20px}.social{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;border:1.5px solid #e2e8f0;background:white;border-radius:13px;padding:13px;font-weight:800;cursor:pointer;margin-bottom:10px;font-size:.98rem}.social:hover{border-color:#94a3b8}.social svg{width:20px;height:20px}.google{color:#334155}.github{background:#111827;color:white;border-color:#111827}.apple{background:#000;color:white;border-color:#000}.or{display:flex;align-items:center;gap:12px;color:#94a3b8;font-size:.82rem;margin:16px 0}.or:before,.or:after{content:\"\";flex:1;border-top:1px solid #e2e8f0}input{width:100%;padding:14px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:1rem}button.main{width:100%;margin-top:12px;border:0;border-radius:999px;padding:14px;background:#2563eb;color:white;font-weight:900;cursor:pointer}#msg{text-align:center;font-weight:800;min-height:22px;color:#059669}</style></head><body><form class=\"card\" id=\"f\"><h1>Welcome 👋</h1><p class=\"sub\">Continue with your favourite account.</p><button type=\"button\" class=\"social google\" data-p=\"Google\"><svg viewBox=\"0 0 24 24\"><path fill=\"#4285F4\" d=\"M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z\"/><path fill=\"#34A853\" d=\"M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24z\"/><path fill=\"#FBBC05\" d=\"M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z\"/><path fill=\"#EA4335\" d=\"M12 4.7c1.8 0 3 .8 3.7 1.4L19.4 2.5C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z\"/></svg>Continue with Google</button><button type=\"button\" class=\"social github\" data-p=\"GitHub\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z\"/></svg>Continue with GitHub</button><button type=\"button\" class=\"social apple\" data-p=\"Apple\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.95 3.6 2.89 1.45-.06 2-.93 3.74-.93s2.24.93 3.76.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.56-3.17 1.58-3.25-.03-.01-3.04-1.17-3.06-4.61ZM14.15 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.73-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z\"/></svg>Continue with Apple</button><div class=\"or\"><span>or with email</span></div><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><button class=\"main\" type=\"submit\">Continue with email →</button><p id=\"msg\"></p></form><script>document.querySelectorAll('.social').forEach(function(b){b.onclick=function(){msg.textContent='Redirecting to '+b.dataset.p+'… (demo)';msg.style.color='#2563eb';};});\ndocument.getElementById('f').addEventListener('submit',function(e){e.preventDefault();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim())){msg.style.color='#dc2626';msg.textContent='Enter a valid email.';return;}msg.style.color='#059669';msg.textContent='✓ Magic link sent to '+email.value.trim()+' (demo)';});</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\"><h1>Welcome 👋</h1><p class=\"sub\">Continue with your favourite account.</p><button type=\"button\" class=\"social google\" data-p=\"Google\"><svg viewBox=\"0 0 24 24\"><path fill=\"#4285F4\" d=\"M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z\"/><path fill=\"#34A853\" d=\"M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24z\"/><path fill=\"#FBBC05\" d=\"M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z\"/><path fill=\"#EA4335\" d=\"M12 4.7c1.8 0 3 .8 3.7 1.4L19.4 2.5C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z\"/></svg>Continue with Google</button><button type=\"button\" class=\"social github\" data-p=\"GitHub\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z\"/></svg>Continue with GitHub</button><button type=\"button\" class=\"social apple\" data-p=\"Apple\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.95 3.6 2.89 1.45-.06 2-.93 3.74-.93s2.24.93 3.76.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.56-3.17 1.58-3.25-.03-.01-3.04-1.17-3.06-4.61ZM14.15 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.73-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z\"/></svg>Continue with Apple</button><div class=\"or\"><span>or with email</span></div><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><button class=\"main\" type=\"submit\">Continue with email →</button><p id=\"msg\"></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;font-family:Inter,system-ui;padding:22px;color:#0f172a}.card{width:min(420px,100%);background:white;border:1px solid #e2e8f0;border-radius:24px;padding:32px;box-shadow:0 22px 60px rgba(15,23,42,.1)}h1{margin:0 0 6px}.sub{color:#64748b;margin:0 0 20px}.social{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;border:1.5px solid #e2e8f0;background:white;border-radius:13px;padding:13px;font-weight:800;cursor:pointer;margin-bottom:10px;font-size:.98rem}.social:hover{border-color:#94a3b8}.social svg{width:20px;height:20px}.google{color:#334155}.github{background:#111827;color:white;border-color:#111827}.apple{background:#000;color:white;border-color:#000}.or{display:flex;align-items:center;gap:12px;color:#94a3b8;font-size:.82rem;margin:16px 0}.or:before,.or:after{content:\"\";flex:1;border-top:1px solid #e2e8f0}input{width:100%;padding:14px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:1rem}button.main{width:100%;margin-top:12px;border:0;border-radius:999px;padding:14px;background:#2563eb;color:white;font-weight:900;cursor:pointer}#msg{text-align:center;font-weight:800;min-height:22px;color:#059669}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.querySelectorAll('.social').forEach(function(b){b.onclick=function(){msg.textContent='Redirecting to '+b.dataset.p+'… (demo)';msg.style.color='#2563eb';};});\ndocument.getElementById('f').addEventListener('submit',function(e){e.preventDefault();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim())){msg.style.color='#dc2626';msg.textContent='Enter a valid email.';return;}msg.style.color='#059669';msg.textContent='✓ Magic link sent to '+email.value.trim()+' (demo)';});"
+   }
+  ],
+  "howto": "Brand SVG paths are official simple-icons style marks for identification. Wire buttons to your OAuth endpoints.",
+  "featured": true
+ },
+ {
+  "id": "landing-pricing-hero",
+  "title": "SaaS Landing Hero + Pricing",
+  "category": "Landing Sections",
+  "desc": "Full top-of-page combo: nav, hero copy, logos row and pricing anchor in one file.",
+  "icon": "🚀",
+  "difficulty": "Intermediate",
+  "tags": [
+   "landing",
+   "saas",
+   "hero",
+   "pricing"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#fbf9ff;color:#1e1b3a}nav{display:flex;gap:26px;align-items:center;padding:18px 28px;background:white;border-bottom:1px solid #ede9fe}nav b{font-size:1.15rem}nav span a{margin:0 10px;color:#64748b;font-weight:700;text-decoration:none}nav button{margin-left:auto;border:0;background:#7c3aed;color:white;border-radius:999px;padding:11px 19px;font-weight:900;cursor:pointer}.hero{text-align:center;padding:74px 22px 40px;background:radial-gradient(620px 340px at 50% 0%,#ddd6fe,transparent 65%)}.pill{background:white;border:1px solid #ddd6fe;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.82rem;color:#6d28d9}.hero h1{font-size:clamp(2.2rem,6vw,4rem);margin:20px auto 14px;max-width:760px}.hero p{color:#64748b;max-width:560px;margin:0 auto 26px;line-height:1.65}.row{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.cta{background:#7c3aed;color:white;text-decoration:none;font-weight:900;border-radius:999px;padding:15px 28px}.ghost{border:1.5px solid #ddd6fe;color:#4c1d95;text-decoration:none;font-weight:900;border-radius:999px;padding:15px 28px;background:white}.logos{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:38px;color:#94a3b8;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.pricing{padding:56px 22px 80px;text-align:center}.pricing h2{font-size:2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:920px;margin:26px auto 0}.card{background:white;border:1px solid #ede9fe;border-radius:22px;padding:28px}.card.hot{border:2px solid #7c3aed;transform:scale(1.03)}.card b{font-size:1.8rem;display:block;margin:8px 0}.card button{width:100%;margin-top:14px;border:1.5px solid #7c3aed;background:white;color:#7c3aed;border-radius:999px;padding:12px;font-weight:900;cursor:pointer}.card.hot button{background:#7c3aed;color:white}</style></head><body><nav><b>◆ Flowbase</b><span><a href=\"#pricing\">Pricing</a><a href=\"#\">Docs</a><a href=\"#\">Blog</a></span><button>Start free</button></nav><section class=\"hero\"><span class=\"pill\">✨ v2 is here</span><h1>Ship products at lightning speed</h1><p>The starter kit for modern SaaS — auth, billing and dashboards included.</p><div class=\"row\"><a class=\"cta\" href=\"#pricing\">Start free →</a><a class=\"ghost\" href=\"#\">Live demo</a></div><div class=\"logos\"><span>acme</span><span>globex</span><span>initech</span><span>umbrella</span></div></section><section class=\"pricing\" id=\"pricing\"><h2>Pricing</h2><div class=\"grid\"><div class=\"card\"><h3>Starter</h3><b>₹0</b><p>For side projects</p><button>Start free</button></div><div class=\"card hot\"><h3>Pro</h3><b>₹799/mo</b><p>For growing teams</p><button>Go Pro</button></div><div class=\"card\"><h3>Enterprise</h3><b>Custom</b><p>SLA & SSO</p><button>Talk to sales</button></div></div></section></body></html>",
+  "previewHeight": 720,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav><b>◆ Flowbase</b><span><a href=\"#pricing\">Pricing</a><a href=\"#\">Docs</a><a href=\"#\">Blog</a></span><button>Start free</button></nav><section class=\"hero\"><span class=\"pill\">✨ v2 is here</span><h1>Ship products at lightning speed</h1><p>The starter kit for modern SaaS — auth, billing and dashboards included.</p><div class=\"row\"><a class=\"cta\" href=\"#pricing\">Start free →</a><a class=\"ghost\" href=\"#\">Live demo</a></div><div class=\"logos\"><span>acme</span><span>globex</span><span>initech</span><span>umbrella</span></div></section><section class=\"pricing\" id=\"pricing\"><h2>Pricing</h2><div class=\"grid\"><div class=\"card\"><h3>Starter</h3><b>₹0</b><p>For side projects</p><button>Start free</button></div><div class=\"card hot\"><h3>Pro</h3><b>₹799/mo</b><p>For growing teams</p><button>Go Pro</button></div><div class=\"card\"><h3>Enterprise</h3><b>Custom</b><p>SLA & SSO</p><button>Talk to sales</button></div></div></section>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#fbf9ff;color:#1e1b3a}nav{display:flex;gap:26px;align-items:center;padding:18px 28px;background:white;border-bottom:1px solid #ede9fe}nav b{font-size:1.15rem}nav span a{margin:0 10px;color:#64748b;font-weight:700;text-decoration:none}nav button{margin-left:auto;border:0;background:#7c3aed;color:white;border-radius:999px;padding:11px 19px;font-weight:900;cursor:pointer}.hero{text-align:center;padding:74px 22px 40px;background:radial-gradient(620px 340px at 50% 0%,#ddd6fe,transparent 65%)}.pill{background:white;border:1px solid #ddd6fe;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.82rem;color:#6d28d9}.hero h1{font-size:clamp(2.2rem,6vw,4rem);margin:20px auto 14px;max-width:760px}.hero p{color:#64748b;max-width:560px;margin:0 auto 26px;line-height:1.65}.row{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.cta{background:#7c3aed;color:white;text-decoration:none;font-weight:900;border-radius:999px;padding:15px 28px}.ghost{border:1.5px solid #ddd6fe;color:#4c1d95;text-decoration:none;font-weight:900;border-radius:999px;padding:15px 28px;background:white}.logos{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:38px;color:#94a3b8;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.pricing{padding:56px 22px 80px;text-align:center}.pricing h2{font-size:2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:920px;margin:26px auto 0}.card{background:white;border:1px solid #ede9fe;border-radius:22px;padding:28px}.card.hot{border:2px solid #7c3aed;transform:scale(1.03)}.card b{font-size:1.8rem;display:block;margin:8px 0}.card button{width:100%;margin-top:14px;border:1.5px solid #7c3aed;background:white;color:#7c3aed;border-radius:999px;padding:12px;font-weight:900;cursor:pointer}.card.hot button{background:#7c3aed;color:white}"
+   }
+  ],
+  "howto": "Complete above-the-fold SaaS pattern in one file — nav, hero, social proof, pricing anchor.",
+  "featured": true
+ },
+ {
+  "id": "blog-cards",
+  "title": "Blog Cards Grid",
+  "category": "Landing Sections",
+  "desc": "Article cards with category pills, read time and hover lift.",
+  "icon": "📰",
+  "difficulty": "Beginner",
+  "tags": [
+   "blog",
+   "cards",
+   "content"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#fffbeb;color:#451a03;padding:40px 20px}main{max-width:1020px;margin:auto}h1{text-align:center;margin-bottom:28px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}.card{background:white;border:1px solid #fde68a;border-radius:22px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(245,158,11,.16)}.art{height:150px;display:grid;place-items:center;font-size:3.2rem}.body{padding:20px}.tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:5px 11px;font-size:.74rem;font-weight:900}.body h3{margin:12px 0 7px}.body p{color:#78716c;line-height:1.6;margin:0 0 14px}.meta{display:flex;justify-content:space-between;color:#a8a29e;font-size:.82rem;font-weight:800}</style></head><body><main><h1>From the blog</h1><div class=\"grid\" id=\"grid\"></div></main><script>var posts=[['🚀','JavaScript','10 tips to write cleaner JS functions','Small habits that compound into readable, bug-free code.','5 min read','#ffedd5'],['🎨','CSS','Gradients without the headache','Stop eyes, gradients and blend modes explained with visuals.','4 min read','#fae8ff'],['🗄️','Backend','JWT auth from scratch','Passwords, tokens and protected routes — step by step.','8 min read','#dbeafe'],['⚡','Career','Your first portfolio that gets interviews','What recruiters actually scan in the first 6 seconds.','6 min read','#dcfce7']];\nposts.forEach(function(p){var d=document.createElement('article');d.className='card';d.innerHTML='<div class=\"art\" style=\"background:'+p[5]+'\">'+p[0]+'</div><div class=\"body\"><span class=\"tag\">'+p[1]+'</span><h3>'+p[2]+'</h3><p>'+p[3]+'</p><div class=\"meta\"><span>Atharva</span><span>'+p[4]+'</span></div></div>';grid.appendChild(d);});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>From the blog</h1><div class=\"grid\" id=\"grid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#fffbeb;color:#451a03;padding:40px 20px}main{max-width:1020px;margin:auto}h1{text-align:center;margin-bottom:28px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}.card{background:white;border:1px solid #fde68a;border-radius:22px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(245,158,11,.16)}.art{height:150px;display:grid;place-items:center;font-size:3.2rem}.body{padding:20px}.tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:5px 11px;font-size:.74rem;font-weight:900}.body h3{margin:12px 0 7px}.body p{color:#78716c;line-height:1.6;margin:0 0 14px}.meta{display:flex;justify-content:space-between;color:#a8a29e;font-size:.82rem;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var posts=[['🚀','JavaScript','10 tips to write cleaner JS functions','Small habits that compound into readable, bug-free code.','5 min read','#ffedd5'],['🎨','CSS','Gradients without the headache','Stop eyes, gradients and blend modes explained with visuals.','4 min read','#fae8ff'],['🗄️','Backend','JWT auth from scratch','Passwords, tokens and protected routes — step by step.','8 min read','#dbeafe'],['⚡','Career','Your first portfolio that gets interviews','What recruiters actually scan in the first 6 seconds.','6 min read','#dcfce7']];\nposts.forEach(function(p){var d=document.createElement('article');d.className='card';d.innerHTML='<div class=\"art\" style=\"background:'+p[5]+'\">'+p[0]+'</div><div class=\"body\"><span class=\"tag\">'+p[1]+'</span><h3>'+p[2]+'</h3><p>'+p[3]+'</p><div class=\"meta\"><span>Atharva</span><span>'+p[4]+'</span></div></div>';grid.appendChild(d);});"
+   }
+  ],
+  "howto": "Swap emoji art for cover images; keep tag + title + excerpt + meta rhythm.",
+  "featured": false
+ },
+ {
+  "id": "timeline-section",
+  "title": "Vertical Timeline",
+  "category": "Landing Sections",
+  "desc": "Work-history timeline with alternating cards and connecting line.",
+  "icon": "🗓️",
+  "difficulty": "Beginner",
+  "tags": [
+   "timeline",
+   "about",
+   "history",
+   "portfolio"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:44px 20px}main{max-width:820px;margin:auto}h1{text-align:center;margin-bottom:36px}.tl{position:relative}.tl:before{content:\"\";position:absolute;left:50%;top:0;bottom:0;width:3px;background:linear-gradient(#38bdf8,#a855f7);transform:translateX(-50%)}.item{position:relative;width:46%;background:white;border:1px solid #e2e8f0;border-radius:18px;padding:20px;margin-bottom:22px}.item:nth-child(odd){margin-right:auto}.item:nth-child(even){margin-left:auto}.item:before{content:\"\";position:absolute;top:22px;width:16px;height:16px;border-radius:50%;background:#f59e0b;border:3px solid white;box-shadow:0 0 0 2px #f59e0b}.item:nth-child(odd):before{right:-9px}.item:nth-child(even):before{left:-9px}.item .when{color:#0284c7;font-weight:900;font-size:.8rem;letter-spacing:.08em}.item h3{margin:6px 0}.item p{color:#64748b;line-height:1.6;margin:0}@media(max-width:640px){.tl:before{left:12px}.item{width:calc(100% - 40px);margin-left:40px!important}.item:before{left:-33px!important;right:auto!important}}</style></head><body><main><h1>My journey</h1><div class=\"tl\" id=\"tl\"></div></main><script>var events=[['2026','🚀 Launched CodeKhazana','Built a free snippet vault used by student developers.'],['2025','🎓 BCA + first internship-style projects','Shipped full-stack apps with React, Node and MongoDB.'],['2024','💻 Fell in love with the web','First HTML page → first JavaScript game in a weekend.'],['2023','🌱 Started coding','C programming in college labs — loops forever, literally.']];\nevents.forEach(function(e){var d=document.createElement('div');d.className='item';d.innerHTML='<div class=\"when\">'+e[0]+'</div><h3>'+e[1]+'</h3><p>'+e[2]+'</p>';tl.appendChild(d);});</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>My journey</h1><div class=\"tl\" id=\"tl\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:44px 20px}main{max-width:820px;margin:auto}h1{text-align:center;margin-bottom:36px}.tl{position:relative}.tl:before{content:\"\";position:absolute;left:50%;top:0;bottom:0;width:3px;background:linear-gradient(#38bdf8,#a855f7);transform:translateX(-50%)}.item{position:relative;width:46%;background:white;border:1px solid #e2e8f0;border-radius:18px;padding:20px;margin-bottom:22px}.item:nth-child(odd){margin-right:auto}.item:nth-child(even){margin-left:auto}.item:before{content:\"\";position:absolute;top:22px;width:16px;height:16px;border-radius:50%;background:#f59e0b;border:3px solid white;box-shadow:0 0 0 2px #f59e0b}.item:nth-child(odd):before{right:-9px}.item:nth-child(even):before{left:-9px}.item .when{color:#0284c7;font-weight:900;font-size:.8rem;letter-spacing:.08em}.item h3{margin:6px 0}.item p{color:#64748b;line-height:1.6;margin:0}@media(max-width:640px){.tl:before{left:12px}.item{width:calc(100% - 40px);margin-left:40px!important}.item:before{left:-33px!important;right:auto!important}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var events=[['2026','🚀 Launched CodeKhazana','Built a free snippet vault used by student developers.'],['2025','🎓 BCA + first internship-style projects','Shipped full-stack apps with React, Node and MongoDB.'],['2024','💻 Fell in love with the web','First HTML page → first JavaScript game in a weekend.'],['2023','🌱 Started coding','C programming in college labs — loops forever, literally.']];\nevents.forEach(function(e){var d=document.createElement('div');d.className='item';d.innerHTML='<div class=\"when\">'+e[0]+'</div><h3>'+e[1]+'</h3><p>'+e[2]+'</p>';tl.appendChild(d);});"
+   }
+  ],
+  "howto": "Alternating via nth-child; mobile collapses to a left rail. Feed real milestones from data.",
+  "featured": false
+ },
+ {
+  "id": "countdown-timer",
+  "title": "Countdown Timer",
+  "category": "Productivity Tools",
+  "desc": "Event countdown with days/hours/minutes/seconds and a celebration state.",
+  "icon": "⏳",
+  "difficulty": "Beginner",
+  "tags": [
+   "countdown",
+   "timer",
+   "event",
+   "date"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#111827,#1e1b4b);font-family:Inter,system-ui;color:white;text-align:center;padding:24px}h1{font-size:clamp(2rem,6vw,3.4rem)}.grid{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px 0}.grid div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:22px 26px;min-width:104px;backdrop-filter:blur(8px)}.grid b{display:block;font-size:2.6rem;font-family:Consolas,monospace;color:#fbbf24}#msg{color:#c4b5fd;font-weight:700}</style></head><body><main><h1>🚀 Product launch in…</h1><div class=\"grid\"><div><b id=\"d\">0</b><span>DAYS</span></div><div><b id=\"h\">0</b><span>HOURS</span></div><div><b id=\"m\">0</b><span>MINUTES</span></div><div><b id=\"s\">0</b><span>SECONDS</span></div></div><p id=\"msg\">Counting down to Dec 25, 2026 — edit the target in script.js.</p></main><script>var target=new Date('2026-12-25T09:00:00');\nfunction pad(n){return String(n).padStart(2,'0')}\nfunction tick(){var diff=target-Date.now();if(diff<=0){d.textContent=h.textContent=m.textContent=s.textContent='0';msg.textContent='🎉 It is launch time!';return;}\nd.textContent=Math.floor(diff/86400000);h.textContent=pad(Math.floor(diff/3600000)%24);m.textContent=pad(Math.floor(diff/60000)%60);s.textContent=pad(Math.floor(diff/1000)%60);}\nsetInterval(tick,1000);tick();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>🚀 Product launch in…</h1><div class=\"grid\"><div><b id=\"d\">0</b><span>DAYS</span></div><div><b id=\"h\">0</b><span>HOURS</span></div><div><b id=\"m\">0</b><span>MINUTES</span></div><div><b id=\"s\">0</b><span>SECONDS</span></div></div><p id=\"msg\">Counting down to Dec 25, 2026 — edit the target in script.js.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#111827,#1e1b4b);font-family:Inter,system-ui;color:white;text-align:center;padding:24px}h1{font-size:clamp(2rem,6vw,3.4rem)}.grid{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px 0}.grid div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:22px 26px;min-width:104px;backdrop-filter:blur(8px)}.grid b{display:block;font-size:2.6rem;font-family:Consolas,monospace;color:#fbbf24}#msg{color:#c4b5fd;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var target=new Date('2026-12-25T09:00:00');\nfunction pad(n){return String(n).padStart(2,'0')}\nfunction tick(){var diff=target-Date.now();if(diff<=0){d.textContent=h.textContent=m.textContent=s.textContent='0';msg.textContent='🎉 It is launch time!';return;}\nd.textContent=Math.floor(diff/86400000);h.textContent=pad(Math.floor(diff/3600000)%24);m.textContent=pad(Math.floor(diff/60000)%60);s.textContent=pad(Math.floor(diff/1000)%60);}\nsetInterval(tick,1000);tick();"
+   }
+  ],
+  "howto": "Set target to your event date (ISO string). Pauses visually at zero with a celebration message.",
+  "featured": false
+ },
+ {
+  "id": "kanban-lite",
+  "title": "Mini Kanban (3 Columns)",
+  "category": "Productivity Tools",
+  "desc": "Lightweight drag board — structured sibling of the full Kanban app above.",
+  "icon": "📌",
+  "difficulty": "Beginner",
+  "tags": [
+   "kanban",
+   "drag",
+   "board",
+   "tasks"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f1f5f9;color:#0f172a;padding:26px}main{max-width:980px;margin:auto}#f{display:flex;gap:9px;margin-bottom:18px}#f input{flex:1;min-width:200px;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px}#f button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}@media(max-width:720px){.board{grid-template-columns:1fr}}.col{background:#e2e8f0;border-radius:18px;padding:14px;min-height:280px}.col h3{margin:2px 0 12px}.task{background:white;border:1px solid #cbd5e1;border-radius:13px;padding:13px;margin-bottom:9px;cursor:grab;font-weight:700}.col.over{outline:3px dashed #2563eb;outline-offset:-6px}</style></head><body><main><h1>📌 Sprint Board</h1><form id=\"f\"><input id=\"title\" placeholder=\"Task title…\"><button>Add</button></form><div class=\"board\" id=\"board\"></div></main><script>var cols=[['todo','To do'],['doing','Doing'],['done','Done']];\nvar tasks=JSON.parse(localStorage.getItem('kanbanLite')||'null')||[{t:'Mockups',c:'todo'},{t:'Build API',c:'doing'},{t:'Setup repo',c:'done'}];\nfunction save(){localStorage.setItem('kanbanLite',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.innerHTML='<h3>'+c[1]+'</h3>';\ncol.ondragover=function(e){e.preventDefault();col.classList.add('over')};\ncol.ondragleave=function(){col.classList.remove('over')};\ncol.ondrop=function(e){e.preventDefault();col.classList.remove('over');tasks[Number(e.dataTransfer.getData('text/plain'))].c=c[0];save();render();};\ntasks.forEach(function(t,i){if(t.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=t.t;d.ondragstart=function(e){e.dataTransfer.setData('text/plain',i)};col.appendChild(d);});\nboard.appendChild(col);});}\ndocument.getElementById('f').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:'todo'});title.value='';save();render();};\nrender();</script></body></html>",
+  "previewHeight": 580,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>📌 Sprint Board</h1><form id=\"f\"><input id=\"title\" placeholder=\"Task title…\"><button>Add</button></form><div class=\"board\" id=\"board\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f1f5f9;color:#0f172a;padding:26px}main{max-width:980px;margin:auto}#f{display:flex;gap:9px;margin-bottom:18px}#f input{flex:1;min-width:200px;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px}#f button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}@media(max-width:720px){.board{grid-template-columns:1fr}}.col{background:#e2e8f0;border-radius:18px;padding:14px;min-height:280px}.col h3{margin:2px 0 12px}.task{background:white;border:1px solid #cbd5e1;border-radius:13px;padding:13px;margin-bottom:9px;cursor:grab;font-weight:700}.col.over{outline:3px dashed #2563eb;outline-offset:-6px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cols=[['todo','To do'],['doing','Doing'],['done','Done']];\nvar tasks=JSON.parse(localStorage.getItem('kanbanLite')||'null')||[{t:'Mockups',c:'todo'},{t:'Build API',c:'doing'},{t:'Setup repo',c:'done'}];\nfunction save(){localStorage.setItem('kanbanLite',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.innerHTML='<h3>'+c[1]+'</h3>';\ncol.ondragover=function(e){e.preventDefault();col.classList.add('over')};\ncol.ondragleave=function(){col.classList.remove('over')};\ncol.ondrop=function(e){e.preventDefault();col.classList.remove('over');tasks[Number(e.dataTransfer.getData('text/plain'))].c=c[0];save();render();};\ntasks.forEach(function(t,i){if(t.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=t.t;d.ondragstart=function(e){e.dataTransfer.setData('text/plain',i)};col.appendChild(d);});\nboard.appendChild(col);});}\ndocument.getElementById('f').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:'todo'});title.value='';save();render();};\nrender();"
+   }
+  ],
+  "howto": "Compact sibling of the full Kanban app — same HTML5 drag pattern, fewer frills.",
+  "featured": false
+ },
+ {
+  "id": "expense-chart",
+  "title": "Expense Doughnut + Breakdown",
+  "category": "Finance & Math Tools",
+  "desc": "SVG doughnut from expense data with legend percentages and totals.",
+  "icon": "🍩",
+  "difficulty": "Intermediate",
+  "tags": [
+   "chart",
+   "expenses",
+   "svg",
+   "finance"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:30px}main{max-width:780px;margin:auto;text-align:center}.card{background:white;border:1px solid #e2e8f0;border-radius:24px;padding:28px;display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center}@media(max-width:640px){.card{grid-template-columns:1fr}}svg{width:230px;height:230px}#legend{display:grid;gap:11px;text-align:left}.legend-row{display:flex;justify-content:space-between;font-weight:800}.dotc{width:14px;height:14px;border-radius:4px;display:inline-block;margin-right:9px}</style></head><body><main><h1>Where did it go? 🍩</h1><div class=\"card\"><svg id=\"pie\" viewBox=\"0 0 42 42\"></svg><div><div id=\"legend\"></div><p id=\"total\"></p></div></div></main><script>var data=[['Food',4200,'#ef4444'],['Travel',2600,'#3b82f6'],['Shopping',3400,'#22c55e'],['Bills',1800,'#f59e0b']];\nvar total=data.reduce(function(s,d){return s+d[1]},0),off=25,svg='';\ndata.forEach(function(d){var frac=d[1]/total;svg+='<circle cx=\"21\" cy=\"21\" r=\"15.9\" fill=\"none\" stroke=\"'+d[2]+'\" stroke-width=\"7\" stroke-dasharray=\"'+(frac*100)+' '+((1-frac)*100)+'\" stroke-dashoffset=\"'+off+'\"/>';off-=frac*100;});\npie.innerHTML=svg;\nlegend.innerHTML=data.map(function(d){return '<div class=\"legend-row\"><span><span class=\"dotc\" style=\"background:'+d[2]+'\"></span>'+d[0]+'</span><span>₹'+d[1].toLocaleString('en-IN')+' · '+Math.round(d[1]/total*100)+'%</span></div>'}).join('');\ndocument.getElementById('total').textContent='Total: ₹'+total.toLocaleString('en-IN');</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Where did it go? 🍩</h1><div class=\"card\"><svg id=\"pie\" viewBox=\"0 0 42 42\"></svg><div><div id=\"legend\"></div><p id=\"total\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:30px}main{max-width:780px;margin:auto;text-align:center}.card{background:white;border:1px solid #e2e8f0;border-radius:24px;padding:28px;display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center}@media(max-width:640px){.card{grid-template-columns:1fr}}svg{width:230px;height:230px}#legend{display:grid;gap:11px;text-align:left}.legend-row{display:flex;justify-content:space-between;font-weight:800}.dotc{width:14px;height:14px;border-radius:4px;display:inline-block;margin-right:9px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var data=[['Food',4200,'#ef4444'],['Travel',2600,'#3b82f6'],['Shopping',3400,'#22c55e'],['Bills',1800,'#f59e0b']];\nvar total=data.reduce(function(s,d){return s+d[1]},0),off=25,svg='';\ndata.forEach(function(d){var frac=d[1]/total;svg+='<circle cx=\"21\" cy=\"21\" r=\"15.9\" fill=\"none\" stroke=\"'+d[2]+'\" stroke-width=\"7\" stroke-dasharray=\"'+(frac*100)+' '+((1-frac)*100)+'\" stroke-dashoffset=\"'+off+'\"/>';off-=frac*100;});\npie.innerHTML=svg;\nlegend.innerHTML=data.map(function(d){return '<div class=\"legend-row\"><span><span class=\"dotc\" style=\"background:'+d[2]+'\"></span>'+d[0]+'</span><span>₹'+d[1].toLocaleString('en-IN')+' · '+Math.round(d[1]/total*100)+'%</span></div>'}).join('');\ndocument.getElementById('total').textContent='Total: ₹'+total.toLocaleString('en-IN');"
+   }
+  ],
+  "howto": "stroke-dasharray trick on circles — the cleanest no-library doughnut there is.",
+  "featured": false
+ },
+ {
+  "id": "login-otp-split",
+  "title": "Split Login with OTP Option",
+  "category": "Login & Auth",
+  "desc": "Split brand panel + tabs for Password vs OTP login in one card.",
+  "icon": "🔐",
+  "difficulty": "Intermediate",
+  "tags": [
+   "login",
+   "otp",
+   "split",
+   "tabs"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;font-family:Inter,system-ui;padding:20px}main{display:grid;grid-template-columns:1fr 1fr;width:min(900px,100%);background:white;border-radius:28px;overflow:hidden;box-shadow:0 28px 70px rgba(37,99,235,.16)}@media(max-width:760px){main{grid-template-columns:1fr}.brand{display:none}}.brand{background:linear-gradient(160deg,#2563eb,#7c3aed);color:white;padding:44px}.brand .logo{font-size:2.4rem}.brand h1{font-size:2.3rem;line-height:1.15}.brand p{color:#dbeafe;line-height:1.65}.points{display:grid;gap:10px;margin-top:26px;font-weight:800}.form{padding:36px}.tabs{display:flex;background:#eff6ff;border-radius:999px;padding:5px;margin-bottom:22px}.tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:11px;font-weight:900;cursor:pointer;color:#2563eb}.tabs button.active{background:#2563eb;color:white}label{display:block;font-weight:800;font-size:.8rem;margin:15px 0 6px}input{width:100%;padding:13px;border:1.5px solid #bfdbfe;border-radius:12px;font-size:1rem}.otp{display:flex;gap:8px;margin-top:12px}.otp input{flex:1;text-align:center;font-weight:900;padding:13px 0}.err{color:#be123c;min-height:20px;font-weight:700}button.main{width:100%;border:0;border-radius:999px;padding:15px;background:#2563eb;color:white;font-weight:900;cursor:pointer;margin-top:8px}.foot{text-align:center;color:#64748b;margin-top:16px}.foot a{color:#2563eb;font-weight:800}</style></head><body><main><div class=\"brand\"><div class=\"logo\">◆</div><h1>Welcome to<br>Nova</h1><p>Build faster with tools developers love.</p><div class=\"points\"><span>✓ Free forever</span><span>✓ No credit card</span><span>✓ 2-minute setup</span></div></div><form class=\"form\" id=\"f\"><div class=\"tabs\"><button type=\"button\" class=\"active\" data-tab=\"pw\">Password</button><button type=\"button\" data-tab=\"otp\">OTP</button></div><div id=\"pwPane\"><label>Email</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>Password</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"></div><div id=\"otpPane\" hidden><label>Mobile number</label><input id=\"mobile\" placeholder=\"+91 98765 43210\"><div class=\"otp\" id=\"otpInputs\"></div></div><p class=\"err\" id=\"err\"></p><button class=\"main\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form></main><script>var mode='pw';\ndocument.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){mode=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('active',x===b)});pwPane.hidden=mode!=='pw';otpPane.hidden=mode!=='otp';mainBtn.textContent=mode==='pw'?'Sign in →':'Send OTP →';err.textContent='';};});\nvar otp=document.getElementById('otpInputs'),boxes=[];\nfor(var i=0;i<4;i++){var inp=document.createElement('input');inp.maxLength=1;inp.inputMode='numeric';inp.oninput=function(){this.value=this.value.replace(/[^0-9]/g,'');var idx=boxes.indexOf(this);if(this.value&&idx<3)boxes[idx+1].focus();};otp.appendChild(inp);boxes.push(inp);}\ndocument.getElementById('f').addEventListener('submit',function(e){e.preventDefault();err.textContent='';\n if(mode==='pw'){if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim())){err.textContent='Enter a valid email.';return;}if(password.value.length<8){err.textContent='Password needs 8+ characters.';return;}mainBtn.textContent='✓ Signed in (demo)';}\n else{if(mobile.value.trim().length<10){err.textContent='Enter a valid mobile number.';return;}var code=boxes.map(function(b){return b.value}).join('');mainBtn.textContent='✓ OTP sent (demo code 1234)';}});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"brand\"><div class=\"logo\">◆</div><h1>Welcome to<br>Nova</h1><p>Build faster with tools developers love.</p><div class=\"points\"><span>✓ Free forever</span><span>✓ No credit card</span><span>✓ 2-minute setup</span></div></div><form class=\"form\" id=\"f\"><div class=\"tabs\"><button type=\"button\" class=\"active\" data-tab=\"pw\">Password</button><button type=\"button\" data-tab=\"otp\">OTP</button></div><div id=\"pwPane\"><label>Email</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>Password</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"></div><div id=\"otpPane\" hidden><label>Mobile number</label><input id=\"mobile\" placeholder=\"+91 98765 43210\"><div class=\"otp\" id=\"otpInputs\"></div></div><p class=\"err\" id=\"err\"></p><button class=\"main\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;font-family:Inter,system-ui;padding:20px}main{display:grid;grid-template-columns:1fr 1fr;width:min(900px,100%);background:white;border-radius:28px;overflow:hidden;box-shadow:0 28px 70px rgba(37,99,235,.16)}@media(max-width:760px){main{grid-template-columns:1fr}.brand{display:none}}.brand{background:linear-gradient(160deg,#2563eb,#7c3aed);color:white;padding:44px}.brand .logo{font-size:2.4rem}.brand h1{font-size:2.3rem;line-height:1.15}.brand p{color:#dbeafe;line-height:1.65}.points{display:grid;gap:10px;margin-top:26px;font-weight:800}.form{padding:36px}.tabs{display:flex;background:#eff6ff;border-radius:999px;padding:5px;margin-bottom:22px}.tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:11px;font-weight:900;cursor:pointer;color:#2563eb}.tabs button.active{background:#2563eb;color:white}label{display:block;font-weight:800;font-size:.8rem;margin:15px 0 6px}input{width:100%;padding:13px;border:1.5px solid #bfdbfe;border-radius:12px;font-size:1rem}.otp{display:flex;gap:8px;margin-top:12px}.otp input{flex:1;text-align:center;font-weight:900;padding:13px 0}.err{color:#be123c;min-height:20px;font-weight:700}button.main{width:100%;border:0;border-radius:999px;padding:15px;background:#2563eb;color:white;font-weight:900;cursor:pointer;margin-top:8px}.foot{text-align:center;color:#64748b;margin-top:16px}.foot a{color:#2563eb;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var mode='pw';\ndocument.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){mode=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('active',x===b)});pwPane.hidden=mode!=='pw';otpPane.hidden=mode!=='otp';mainBtn.textContent=mode==='pw'?'Sign in →':'Send OTP →';err.textContent='';};});\nvar otp=document.getElementById('otpInputs'),boxes=[];\nfor(var i=0;i<4;i++){var inp=document.createElement('input');inp.maxLength=1;inp.inputMode='numeric';inp.oninput=function(){this.value=this.value.replace(/[^0-9]/g,'');var idx=boxes.indexOf(this);if(this.value&&idx<3)boxes[idx+1].focus();};otp.appendChild(inp);boxes.push(inp);}\ndocument.getElementById('f').addEventListener('submit',function(e){e.preventDefault();err.textContent='';\n if(mode==='pw'){if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim())){err.textContent='Enter a valid email.';return;}if(password.value.length<8){err.textContent='Password needs 8+ characters.';return;}mainBtn.textContent='✓ Signed in (demo)';}\n else{if(mobile.value.trim().length<10){err.textContent='Enter a valid mobile number.';return;}var code=boxes.map(function(b){return b.value}).join('');mainBtn.textContent='✓ OTP sent (demo code 1234)';}});"
+   }
+  ],
+  "howto": "Two auth methods, one card. Demo OTP is 1234 — replace with your SMS provider call.",
+  "featured": true
+ },
+ {
+  "id": "pricing-dark",
+  "title": "Dark Pricing (Gold)",
+  "category": "Commerce UI",
+  "desc": "Premium dark pricing tiers with gold highlights — matches the original Khazana vibe.",
+  "icon": "👑",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "dark",
+   "gold",
+   "premium"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:radial-gradient(640px 380px at 50% 0%,#3b2a10,transparent 65%),#14100a;color:#f5ead9;padding:52px 20px;text-align:center}.kick{color:#f59e0b;font-weight:900;letter-spacing:.2em;font-size:.78rem}h1{color:white;margin:8px 0 32px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px;max-width:940px;margin:auto}.card{background:#1e1a14;border:1px solid #3f3423;border-radius:22px;padding:28px;text-align:left}.card.hot{border:2px solid #f59e0b;transform:scale(1.03);background:#241a0d}.name{color:#fbbf24;font-weight:900;letter-spacing:.08em}.price{font-size:2.2rem;font-weight:900;color:white;margin:10px 0}.card ul{list-style:none;padding:0;color:#d6d3d1;line-height:2}.card ul li:before{content:\"✓ \";color:#f59e0b;font-weight:900}.card button{width:100%;margin-top:16px;border:1.5px solid #f59e0b;background:transparent;color:#fbd38d;border-radius:999px;padding:13px;font-weight:900;cursor:pointer}.card.hot button{background:#f59e0b;color:#1c1206}</style></head><body><main><p class=\"kick\">PRICING</p><h1>Invest in your speed</h1><div class=\"grid\" id=\"grid\"></div></main><script>var plans=[['STARTER',0,['3 projects','Community support']],['PRO',499,['Unlimited projects','Priority support','Custom domain']],['TEAM',1499,['Everything in Pro','10 seats','SSO']]];\nplans.forEach(function(p,i){var d=document.createElement('div');d.className='card'+(i===1?' hot':'');d.innerHTML='<div class=\"name\">'+p[0]+(i===1?' ★':'')+'</div><div class=\"price\">₹'+p[1]+'<small style=\"font-size:.9rem;color:#a8a29e\">/mo</small></div><ul>'+p[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button>Choose '+p[0].charAt(0)+p[0].slice(1).toLowerCase()+'</button>';grid.appendChild(d);});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"kick\">PRICING</p><h1>Invest in your speed</h1><div class=\"grid\" id=\"grid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:radial-gradient(640px 380px at 50% 0%,#3b2a10,transparent 65%),#14100a;color:#f5ead9;padding:52px 20px;text-align:center}.kick{color:#f59e0b;font-weight:900;letter-spacing:.2em;font-size:.78rem}h1{color:white;margin:8px 0 32px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px;max-width:940px;margin:auto}.card{background:#1e1a14;border:1px solid #3f3423;border-radius:22px;padding:28px;text-align:left}.card.hot{border:2px solid #f59e0b;transform:scale(1.03);background:#241a0d}.name{color:#fbbf24;font-weight:900;letter-spacing:.08em}.price{font-size:2.2rem;font-weight:900;color:white;margin:10px 0}.card ul{list-style:none;padding:0;color:#d6d3d1;line-height:2}.card ul li:before{content:\"✓ \";color:#f59e0b;font-weight:900}.card button{width:100%;margin-top:16px;border:1.5px solid #f59e0b;background:transparent;color:#fbd38d;border-radius:999px;padding:13px;font-weight:900;cursor:pointer}.card.hot button{background:#f59e0b;color:#1c1206}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['STARTER',0,['3 projects','Community support']],['PRO',499,['Unlimited projects','Priority support','Custom domain']],['TEAM',1499,['Everything in Pro','10 seats','SSO']]];\nplans.forEach(function(p,i){var d=document.createElement('div');d.className='card'+(i===1?' hot':'');d.innerHTML='<div class=\"name\">'+p[0]+(i===1?' ★':'')+'</div><div class=\"price\">₹'+p[1]+'<small style=\"font-size:.9rem;color:#a8a29e\">/mo</small></div><ul>'+p[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button>Choose '+p[0].charAt(0)+p[0].slice(1).toLowerCase()+'</button>';grid.appendChild(d);});"
+   }
+  ],
+  "howto": "Dark sibling of the light pricing snippet — same structure, premium palette.",
+  "featured": false
+ },
+ {
+  "id": "ecommerce-product-page",
+  "title": "Product Detail Page",
+  "category": "Commerce UI",
+  "desc": "Image panel, size/color selectors, quantity and price summary — a mini product page.",
+  "icon": "👟",
+  "difficulty": "Intermediate",
+  "tags": [
+   "ecommerce",
+   "product",
+   "detail",
+   "shop"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:30px}main{max-width:920px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:760px){main{grid-template-columns:1fr}}.media{height:420px;border-radius:26px;display:grid;place-items:center;font-size:8rem;background:linear-gradient(140deg,#dbeafe,#fae8ff);transition:.2s}.tag{background:#111827;color:#fde68a;border-radius:999px;padding:6px 12px;font-size:.72rem;font-weight:900;letter-spacing:.1em}h1{margin:14px 0 6px}.stars{color:#f59e0b;font-weight:800}.stars span{color:#64748b;font-weight:600}.desc{color:#475569;line-height:1.65}label{display:block;font-weight:800;font-size:.82rem;margin:18px 0 8px}.swatches,.sizes{display:flex;gap:9px;flex-wrap:wrap}.swatches button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}.swatches button.active{border-color:#0f172a}.sizes button{border:1.5px solid #cbd5e1;background:white;border-radius:11px;padding:11px 16px;font-weight:900;cursor:pointer}.sizes button.active{background:#0f172a;color:white}.row{display:flex;justify-content:space-between;align-items:center;margin:22px 0}.price{font-size:1.8rem;font-weight:900}.qty{display:flex;gap:12px;align-items:center}.qty button{width:40px;height:40px;border-radius:50%;border:0;background:#e2e8f0;font-size:1.2rem;font-weight:900;cursor:pointer}.buy{width:100%;border:0;border-radius:999px;padding:17px;background:#0f172a;color:white;font-weight:900;font-size:1.05rem;cursor:pointer}#msg{color:#059669;font-weight:800;text-align:center;min-height:22px}</style></head><body><main><div class=\"media\" id=\"media\">👟</div><section><span class=\"tag\">BESTSELLER</span><h1>Velocity Runner X2</h1><p class=\"stars\">★★★★★ <span>4.8 (2,340 reviews)</span></p><p class=\"desc\">Feather-light knit upper, responsive foam midsole, all-day comfort.</p><label>Color</label><div class=\"swatches\" id=\"colors\"></div><label>Size (UK)</label><div class=\"sizes\" id=\"sizes\"></div><div class=\"row\"><span class=\"price\" id=\"price\">₹4,999</span><div class=\"qty\"><button id=\"minus\">−</button><b id=\"qty\">1</b><button id=\"plus\">+</button></div></div><button class=\"buy\" id=\"buy\">Add to cart · <span id=\"total\">₹4,999</span></button><p id=\"msg\"></p></section></main><script>var priceNow=4999,qtyN=1;\n[['#2563eb','Blue'],['#dc2626','Red'],['#111827','Black'],['#f59e0b','Gold']].forEach(function(c,i){var b=document.createElement('button');b.style.background=c[0];b.title=c[1];if(i===0)b.className='active';b.onclick=function(){document.querySelectorAll('.swatches button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');media.style.background='linear-gradient(140deg,'+c[0]+'55,#fae8ff)';};colors.appendChild(b);});\n[7,8,9,10,11].forEach(function(s,i){var b=document.createElement('button');b.textContent=s;if(s===9)b.className='active';b.onclick=function(){document.querySelectorAll('.sizes button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');};sizes.appendChild(b);});\nfunction paint(){qty.textContent=qtyN;total.textContent='₹'+(priceNow*qtyN).toLocaleString('en-IN');}\ndocument.getElementById('plus').onclick=function(){qtyN=Math.min(9,qtyN+1);paint();};\ndocument.getElementById('minus').onclick=function(){qtyN=Math.max(1,qtyN-1);paint();};\nbuy.onclick=function(){msg.textContent='✓ Added '+qtyN+' shoe(s) to cart';};\npaint();</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"media\" id=\"media\">👟</div><section><span class=\"tag\">BESTSELLER</span><h1>Velocity Runner X2</h1><p class=\"stars\">★★★★★ <span>4.8 (2,340 reviews)</span></p><p class=\"desc\">Feather-light knit upper, responsive foam midsole, all-day comfort.</p><label>Color</label><div class=\"swatches\" id=\"colors\"></div><label>Size (UK)</label><div class=\"sizes\" id=\"sizes\"></div><div class=\"row\"><span class=\"price\" id=\"price\">₹4,999</span><div class=\"qty\"><button id=\"minus\">−</button><b id=\"qty\">1</b><button id=\"plus\">+</button></div></div><button class=\"buy\" id=\"buy\">Add to cart · <span id=\"total\">₹4,999</span></button><p id=\"msg\"></p></section></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:30px}main{max-width:920px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:760px){main{grid-template-columns:1fr}}.media{height:420px;border-radius:26px;display:grid;place-items:center;font-size:8rem;background:linear-gradient(140deg,#dbeafe,#fae8ff);transition:.2s}.tag{background:#111827;color:#fde68a;border-radius:999px;padding:6px 12px;font-size:.72rem;font-weight:900;letter-spacing:.1em}h1{margin:14px 0 6px}.stars{color:#f59e0b;font-weight:800}.stars span{color:#64748b;font-weight:600}.desc{color:#475569;line-height:1.65}label{display:block;font-weight:800;font-size:.82rem;margin:18px 0 8px}.swatches,.sizes{display:flex;gap:9px;flex-wrap:wrap}.swatches button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}.swatches button.active{border-color:#0f172a}.sizes button{border:1.5px solid #cbd5e1;background:white;border-radius:11px;padding:11px 16px;font-weight:900;cursor:pointer}.sizes button.active{background:#0f172a;color:white}.row{display:flex;justify-content:space-between;align-items:center;margin:22px 0}.price{font-size:1.8rem;font-weight:900}.qty{display:flex;gap:12px;align-items:center}.qty button{width:40px;height:40px;border-radius:50%;border:0;background:#e2e8f0;font-size:1.2rem;font-weight:900;cursor:pointer}.buy{width:100%;border:0;border-radius:999px;padding:17px;background:#0f172a;color:white;font-weight:900;font-size:1.05rem;cursor:pointer}#msg{color:#059669;font-weight:800;text-align:center;min-height:22px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var priceNow=4999,qtyN=1;\n[['#2563eb','Blue'],['#dc2626','Red'],['#111827','Black'],['#f59e0b','Gold']].forEach(function(c,i){var b=document.createElement('button');b.style.background=c[0];b.title=c[1];if(i===0)b.className='active';b.onclick=function(){document.querySelectorAll('.swatches button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');media.style.background='linear-gradient(140deg,'+c[0]+'55,#fae8ff)';};colors.appendChild(b);});\n[7,8,9,10,11].forEach(function(s,i){var b=document.createElement('button');b.textContent=s;if(s===9)b.className='active';b.onclick=function(){document.querySelectorAll('.sizes button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');};sizes.appendChild(b);});\nfunction paint(){qty.textContent=qtyN;total.textContent='₹'+(priceNow*qtyN).toLocaleString('en-IN');}\ndocument.getElementById('plus').onclick=function(){qtyN=Math.min(9,qtyN+1);paint();};\ndocument.getElementById('minus').onclick=function(){qtyN=Math.max(1,qtyN-1);paint();};\nbuy.onclick=function(){msg.textContent='✓ Added '+qtyN+' shoe(s) to cart';};\npaint();"
+   }
+  ],
+  "howto": "Variant state (color/size/qty) drives the total — wire Add-to-cart to your cart API/context.",
+  "featured": true
+ },
+ {
+  "id": "file-upload-progress",
+  "title": "Upload with Progress Bar",
+  "category": "Forms & Inputs",
+  "desc": "Simulated chunked upload with per-file progress, pause-free simplicity and status pills.",
+  "icon": "📤",
+  "difficulty": "Intermediate",
+  "tags": [
+   "upload",
+   "progress",
+   "files",
+   "ui"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f0fdf4;color:#14532d;padding:32px}main{max-width:760px;margin:auto;text-align:center}.zone{display:block;border:3px dashed #86efac;background:white;border-radius:22px;padding:44px;cursor:pointer;font-weight:900}.zone:hover{background:#f0fdf4}.item{background:white;border:1px solid #bbf7d0;border-radius:16px;padding:15px;margin-top:12px;text-align:left}.item .top{display:flex;justify-content:space-between;font-weight:800}.bar{height:9px;background:#dcfce7;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;width:0;background:#16a34a;transition:width .12s}.item small{color:#64748b}</style></head><body><main><h1>Upload files</h1><label class=\"zone\" id=\"zone\">⬆ Drop files or click<input type=\"file\" id=\"file\" multiple hidden></label><div id=\"list\"></div></main><script>function addFiles(list){Array.from(list).forEach(function(f){var d=document.createElement('div');d.className='item';d.innerHTML='<div class=\"top\"><span></span><span class=\"pct\">0%</span></div><div class=\"bar\"><i></i></div><small></small>';d.querySelector('.top span').textContent=f.name;d.querySelector('small').textContent=Math.max(1,Math.round(f.size/1024))+' KB';listEl.appendChild(d);\nvar fillEl=d.querySelector('.bar i'),pct=d.querySelector('.pct'),p=0;\nvar timer=setInterval(function(){p=Math.min(100,p+Math.random()*16);fillEl.style.width=p+'%';pct.textContent=Math.round(p)+'%';if(p>=100){clearInterval(timer);pct.textContent='Done ✓';}},160);});}\nvar listEl=document.getElementById('list');\nzone.addEventListener('dragover',function(e){e.preventDefault();zone.style.borderColor='#16a34a';});\nzone.addEventListener('dragleave',function(){zone.style.borderColor='';});\nzone.addEventListener('drop',function(e){e.preventDefault();zone.style.borderColor='';addFiles(e.dataTransfer.files);});\nfile.addEventListener('change',function(){addFiles(file.files);});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Upload files</h1><label class=\"zone\" id=\"zone\">⬆ Drop files or click<input type=\"file\" id=\"file\" multiple hidden></label><div id=\"list\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f0fdf4;color:#14532d;padding:32px}main{max-width:760px;margin:auto;text-align:center}.zone{display:block;border:3px dashed #86efac;background:white;border-radius:22px;padding:44px;cursor:pointer;font-weight:900}.zone:hover{background:#f0fdf4}.item{background:white;border:1px solid #bbf7d0;border-radius:16px;padding:15px;margin-top:12px;text-align:left}.item .top{display:flex;justify-content:space-between;font-weight:800}.bar{height:9px;background:#dcfce7;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;width:0;background:#16a34a;transition:width .12s}.item small{color:#64748b}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function addFiles(list){Array.from(list).forEach(function(f){var d=document.createElement('div');d.className='item';d.innerHTML='<div class=\"top\"><span></span><span class=\"pct\">0%</span></div><div class=\"bar\"><i></i></div><small></small>';d.querySelector('.top span').textContent=f.name;d.querySelector('small').textContent=Math.max(1,Math.round(f.size/1024))+' KB';listEl.appendChild(d);\nvar fillEl=d.querySelector('.bar i'),pct=d.querySelector('.pct'),p=0;\nvar timer=setInterval(function(){p=Math.min(100,p+Math.random()*16);fillEl.style.width=p+'%';pct.textContent=Math.round(p)+'%';if(p>=100){clearInterval(timer);pct.textContent='Done ✓';}},160);});}\nvar listEl=document.getElementById('list');\nzone.addEventListener('dragover',function(e){e.preventDefault();zone.style.borderColor='#16a34a';});\nzone.addEventListener('dragleave',function(){zone.style.borderColor='';});\nzone.addEventListener('drop',function(e){e.preventDefault();zone.style.borderColor='';addFiles(e.dataTransfer.files);});\nfile.addEventListener('change',function(){addFiles(file.files);});"
+   }
+  ],
+  "howto": "Demo simulates progress — swap the timer for XMLHttpRequest upload.onprogress in production.",
+  "featured": false
+ },
+ {
+  "id": "todo-advanced",
+  "title": "Todo with Priority & Due Dates",
+  "category": "Full Mini Apps",
+  "desc": "Priority badges, due-date chips, filters and completion stats on a persistent todo list.",
+  "icon": "✅",
+  "difficulty": "Intermediate",
+  "tags": [
+   "todo",
+   "priority",
+   "productivity",
+   "localstorage"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:28px}main{max-width:800px;margin:auto}#form{display:flex;gap:9px;flex-wrap:wrap}#form input,#form select{padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;background:white}#form input[type=text]{flex:1;min-width:180px}#form button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.filters{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.filters button{border:1px solid #cbd5e1;background:white;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.filters button.active{background:#0f172a;color:white}ul{list-style:none;padding:0;display:grid;gap:10px}.task{display:flex;gap:11px;align-items:center;background:white;border:1px solid #e2e8f0;border-radius:15px;padding:14px 16px}.task .grow{flex:1}.task.done .grow{text-decoration:line-through;color:#94a3b8}.badge{border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:900}.High{background:#fee2e2;color:#991b1b}.Medium{background:#fef3c7;color:#92400e}.Low{background:#dcfce7;color:#166534}.due{color:#64748b;font-size:.83rem;font-weight:700}.task button{border:0;background:#fee2e2;color:#991b1b;border-radius:10px;padding:8px 11px;font-weight:900;cursor:pointer}#stats{font-weight:800;color:#475569}</style></head><body><main><h1>🎯 Priority Tasks</h1><form id=\"form\"><input id=\"title\" placeholder=\"Task title…\"><select id=\"priority\"><option>High</option><option selected>Medium</option><option>Low</option></select><input type=\"date\" id=\"due\"><button>Add</button></form><div class=\"filters\" id=\"filters\"></div><ul id=\"list\"></ul><p id=\"stats\"></p></main><script>var tasks=JSON.parse(localStorage.getItem('todoAdv')||'null')||[{t:'Finish project README',p:'High',due:'Today',done:false},{t:'Revise DSA patterns',p:'Medium',due:'Tomorrow',done:false},{t:'Water plants',p:'Low',due:'',done:true}];\nvar filter='all';\nfunction save(){localStorage.setItem('todoAdv',JSON.stringify(tasks))}\nfunction render(){list.innerHTML='';var shown=tasks.filter(function(t){return filter==='all'||(filter==='done'?t.done:!t.done)});\nshown.forEach(function(t){var li=document.createElement('li');li.className='task'+(t.done?' done':'');var cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=function(){t.done=cb.checked;save();render();};\nvar grow=document.createElement('span');grow.className='grow';grow.textContent=t.t;\nvar badge=document.createElement('span');badge.className='badge '+t.p;badge.textContent=t.p;\nvar due=document.createElement('span');due.className='due';due.textContent=t.due||'';\nvar del=document.createElement('button');del.textContent='✕';del.onclick=function(){tasks=tasks.filter(function(x){return x!==t});save();render();};\nli.append(cb,grow,badge,due,del);list.appendChild(li);});\nvar doneCount=tasks.filter(function(t){return t.done}).length;\nstats.textContent=tasks.length?('Done '+doneCount+' / '+tasks.length+' · '+Math.round(doneCount/tasks.length*100)+'% complete'):'No tasks yet.';}\n['all','active','done'].forEach(function(f){var b=document.createElement('button');b.textContent=f;b.className=f===filter?'active':'';b.onclick=function(){filter=f;document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b)});render();};filters.appendChild(b);});\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;var dueTxt=due.value?new Date(due.value+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';tasks.unshift({t:v,p:priority.value,due:dueTxt,done:false});title.value='';due.value='';save();render();};\nrender();</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>🎯 Priority Tasks</h1><form id=\"form\"><input id=\"title\" placeholder=\"Task title…\"><select id=\"priority\"><option>High</option><option selected>Medium</option><option>Low</option></select><input type=\"date\" id=\"due\"><button>Add</button></form><div class=\"filters\" id=\"filters\"></div><ul id=\"list\"></ul><p id=\"stats\"></p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:28px}main{max-width:800px;margin:auto}#form{display:flex;gap:9px;flex-wrap:wrap}#form input,#form select{padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;background:white}#form input[type=text]{flex:1;min-width:180px}#form button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.filters{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.filters button{border:1px solid #cbd5e1;background:white;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.filters button.active{background:#0f172a;color:white}ul{list-style:none;padding:0;display:grid;gap:10px}.task{display:flex;gap:11px;align-items:center;background:white;border:1px solid #e2e8f0;border-radius:15px;padding:14px 16px}.task .grow{flex:1}.task.done .grow{text-decoration:line-through;color:#94a3b8}.badge{border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:900}.High{background:#fee2e2;color:#991b1b}.Medium{background:#fef3c7;color:#92400e}.Low{background:#dcfce7;color:#166534}.due{color:#64748b;font-size:.83rem;font-weight:700}.task button{border:0;background:#fee2e2;color:#991b1b;border-radius:10px;padding:8px 11px;font-weight:900;cursor:pointer}#stats{font-weight:800;color:#475569}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var tasks=JSON.parse(localStorage.getItem('todoAdv')||'null')||[{t:'Finish project README',p:'High',due:'Today',done:false},{t:'Revise DSA patterns',p:'Medium',due:'Tomorrow',done:false},{t:'Water plants',p:'Low',due:'',done:true}];\nvar filter='all';\nfunction save(){localStorage.setItem('todoAdv',JSON.stringify(tasks))}\nfunction render(){list.innerHTML='';var shown=tasks.filter(function(t){return filter==='all'||(filter==='done'?t.done:!t.done)});\nshown.forEach(function(t){var li=document.createElement('li');li.className='task'+(t.done?' done':'');var cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=function(){t.done=cb.checked;save();render();};\nvar grow=document.createElement('span');grow.className='grow';grow.textContent=t.t;\nvar badge=document.createElement('span');badge.className='badge '+t.p;badge.textContent=t.p;\nvar due=document.createElement('span');due.className='due';due.textContent=t.due||'';\nvar del=document.createElement('button');del.textContent='✕';del.onclick=function(){tasks=tasks.filter(function(x){return x!==t});save();render();};\nli.append(cb,grow,badge,due,del);list.appendChild(li);});\nvar doneCount=tasks.filter(function(t){return t.done}).length;\nstats.textContent=tasks.length?('Done '+doneCount+' / '+tasks.length+' · '+Math.round(doneCount/tasks.length*100)+'% complete'):'No tasks yet.';}\n['all','active','done'].forEach(function(f){var b=document.createElement('button');b.textContent=f;b.className=f===filter?'active':'';b.onclick=function(){filter=f;document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b)});render();};filters.appendChild(b);});\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;var dueTxt=due.value?new Date(due.value+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';tasks.unshift({t:v,p:priority.value,due:dueTxt,done:false});title.value='';due.value='';save();render();};\nrender();"
+   }
+  ],
+  "howto": "Priority sorts visually via badges — add sort-by-priority for a real planner feel.",
+  "featured": false
+ },
+ {
+  "id": "expense-budget",
+  "title": "Budget Tracker with Limits",
+  "category": "Finance & Math Tools",
+  "desc": "Category budgets with progress bars that warn as you approach the limit.",
+  "icon": "💰",
+  "difficulty": "Intermediate",
+  "tags": [
+   "budget",
+   "expenses",
+   "finance",
+   "progress"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#fffbeb;color:#451a03;padding:28px}main{max-width:820px;margin:auto}h1{margin-top:0}#form{display:flex;gap:9px;flex-wrap:wrap}#form input,#form select{padding:13px;border:1.5px solid #fde68a;border-radius:12px;font-size:1rem;background:white}#form input:first-child{flex:1;min-width:180px}#form button{border:0;border-radius:12px;background:#451a03;color:#fde68a;font-weight:900;padding:0 22px;cursor:pointer}.brow{background:white;border:1px solid #fde68a;border-radius:16px;padding:15px;margin-top:12px}.brow .top{display:flex;justify-content:space-between;font-weight:900}.bar{height:11px;background:#fef3c7;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;transition:.3s}ul{list-style:none;padding:0}.item{display:flex;justify-content:space-between;background:white;border:1px solid #fde68a;border-radius:13px;padding:12px 15px;margin-top:9px}.item button{border:0;background:#fee2e2;color:#991b1b;border-radius:9px;padding:6px 10px;font-weight:900;cursor:pointer}#total{font-size:1.15rem;font-weight:900}</style></head><body><main><h1>💰 Monthly Budget</h1><form id=\"form\"><input id=\"title\" placeholder=\"Expense name…\"><input id=\"amount\" type=\"number\" min=\"1\" placeholder=\"₹ Amount\"><select id=\"cat\"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option></select><button>Add</button></form><div id=\"bars\"></div><p id=\"total\"></p><ul id=\"list\"></ul></main><script>var limits={Food:6000,Travel:3000,Shopping:4000,Bills:5000},colors={Food:'#ef4444',Travel:'#3b82f6',Shopping:'#ec4899',Bills:'#f59e0b'};\nvar items=JSON.parse(localStorage.getItem('budgetDemo')||'null')||[{t:'Groceries',a:1450,c:'Food'},{t:'Metro card',a:600,c:'Travel'},{t:'Headphones',a:2999,c:'Shopping'}];\nfunction save(){localStorage.setItem('budgetDemo',JSON.stringify(items))}\nfunction render(){var spent={};Object.keys(limits).forEach(function(k){spent[k]=0});items.forEach(function(i){spent[i.c]=(spent[i.c]||0)+i.a;});\nbars.innerHTML=Object.keys(limits).map(function(k){var pct=Math.min(100,Math.round(spent[k]/limits[k]*100));var col=pct>=100?'#dc2626':pct>=80?'#f59e0b':colors[k];return '<div class=\"brow\"><div class=\"top\"><span>'+k+'</span><span>₹'+spent[k].toLocaleString('en-IN')+' / ₹'+limits[k].toLocaleString('en-IN')+' · '+pct+'%</span></div><div class=\"bar\"><i style=\"width:'+pct+'%;background:'+col+'\"></i></div></div>'}).join('');\nvar tot=items.reduce(function(s,i){return s+i.a},0);var limTotal=Object.values(limits).reduce(function(a,b){return a+b},0);\ntotal.textContent='Total spent ₹'+tot.toLocaleString('en-IN')+' of ₹'+limTotal.toLocaleString('en-IN')+' budget';\nlist.innerHTML='';items.forEach(function(it){var d=document.createElement('li');d.className='item';d.innerHTML='<span><b></b> · '+it.c+'</span><span>₹'+it.a.toLocaleString('en-IN')+' <button>✕</button></span>';d.querySelector('b').textContent=it.t;d.querySelector('button').onclick=function(){items=items.filter(function(x){return x!==it});save();render();};list.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim(),amt=Number(amount.value);if(!v||!amt)return;items.unshift({t:v,a:amt,c:cat.value});title.value='';amount.value='';save();render();};\nrender();</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>💰 Monthly Budget</h1><form id=\"form\"><input id=\"title\" placeholder=\"Expense name…\"><input id=\"amount\" type=\"number\" min=\"1\" placeholder=\"₹ Amount\"><select id=\"cat\"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option></select><button>Add</button></form><div id=\"bars\"></div><p id=\"total\"></p><ul id=\"list\"></ul></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui;background:#fffbeb;color:#451a03;padding:28px}main{max-width:820px;margin:auto}h1{margin-top:0}#form{display:flex;gap:9px;flex-wrap:wrap}#form input,#form select{padding:13px;border:1.5px solid #fde68a;border-radius:12px;font-size:1rem;background:white}#form input:first-child{flex:1;min-width:180px}#form button{border:0;border-radius:12px;background:#451a03;color:#fde68a;font-weight:900;padding:0 22px;cursor:pointer}.brow{background:white;border:1px solid #fde68a;border-radius:16px;padding:15px;margin-top:12px}.brow .top{display:flex;justify-content:space-between;font-weight:900}.bar{height:11px;background:#fef3c7;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;transition:.3s}ul{list-style:none;padding:0}.item{display:flex;justify-content:space-between;background:white;border:1px solid #fde68a;border-radius:13px;padding:12px 15px;margin-top:9px}.item button{border:0;background:#fee2e2;color:#991b1b;border-radius:9px;padding:6px 10px;font-weight:900;cursor:pointer}#total{font-size:1.15rem;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var limits={Food:6000,Travel:3000,Shopping:4000,Bills:5000},colors={Food:'#ef4444',Travel:'#3b82f6',Shopping:'#ec4899',Bills:'#f59e0b'};\nvar items=JSON.parse(localStorage.getItem('budgetDemo')||'null')||[{t:'Groceries',a:1450,c:'Food'},{t:'Metro card',a:600,c:'Travel'},{t:'Headphones',a:2999,c:'Shopping'}];\nfunction save(){localStorage.setItem('budgetDemo',JSON.stringify(items))}\nfunction render(){var spent={};Object.keys(limits).forEach(function(k){spent[k]=0});items.forEach(function(i){spent[i.c]=(spent[i.c]||0)+i.a;});\nbars.innerHTML=Object.keys(limits).map(function(k){var pct=Math.min(100,Math.round(spent[k]/limits[k]*100));var col=pct>=100?'#dc2626':pct>=80?'#f59e0b':colors[k];return '<div class=\"brow\"><div class=\"top\"><span>'+k+'</span><span>₹'+spent[k].toLocaleString('en-IN')+' / ₹'+limits[k].toLocaleString('en-IN')+' · '+pct+'%</span></div><div class=\"bar\"><i style=\"width:'+pct+'%;background:'+col+'\"></i></div></div>'}).join('');\nvar tot=items.reduce(function(s,i){return s+i.a},0);var limTotal=Object.values(limits).reduce(function(a,b){return a+b},0);\ntotal.textContent='Total spent ₹'+tot.toLocaleString('en-IN')+' of ₹'+limTotal.toLocaleString('en-IN')+' budget';\nlist.innerHTML='';items.forEach(function(it){var d=document.createElement('li');d.className='item';d.innerHTML='<span><b></b> · '+it.c+'</span><span>₹'+it.a.toLocaleString('en-IN')+' <button>✕</button></span>';d.querySelector('b').textContent=it.t;d.querySelector('button').onclick=function(){items=items.filter(function(x){return x!==it});save();render();};list.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim(),amt=Number(amount.value);if(!v||!amt)return;items.unshift({t:v,a:amt,c:cat.value});title.value='';amount.value='';save();render();};\nrender();"
+   }
+  ],
+  "howto": "Limits object drives bars + warnings (amber ≥80%, red ≥100%). Persist items in localStorage.",
+  "featured": false
+ },
+ {
+  "id": "stopwatch-pro",
+  "title": "Stopwatch Pro with Splits",
+  "category": "Productivity Tools",
+  "desc": "Lap table with fastest/slowest highlighting — built for runners and lab timing.",
+  "icon": "🏁",
+  "difficulty": "Intermediate",
+  "tags": [
+   "stopwatch",
+   "laps",
+   "timer",
+   "sports"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c1220;font-family:Inter,system-ui;color:#e2e8f0;padding:22px;text-align:center}.card{width:min(560px,100%);background:#141c2e;border:1px solid #26314d;border-radius:26px;padding:30px}.time{font-size:3.6rem;font-family:Consolas,monospace;font-weight:900;color:#38bdf8;margin:14px}.row{display:flex;gap:9px;justify-content:center}button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}.go{background:#38bdf8;color:#082f49}.ghost{background:#26314d;color:white}table{width:100%;border-collapse:collapse;margin-top:22px;text-align:left}th,td{padding:11px 10px;border-bottom:1px solid #26314d}tr.fastest td{color:#4ade80;font-weight:900}tr.slowest td{color:#f87171;font-weight:900}#best{color:#94a3b8;font-weight:700}</style></head><body><main><div class=\"card\"><h1>🏁 Lap Timer</h1><div class=\"time\" id=\"time\">00:00.00</div><div class=\"row\"><button id=\"toggle\" class=\"go\">Start</button><button id=\"lapBtn\" class=\"ghost\">Lap</button><button id=\"resetBtn\" class=\"ghost\">Reset</button></div><table><thead><tr><th>Lap</th><th>Split</th><th>Total</th></tr></thead><tbody id=\"laps\"></tbody></table><p id=\"best\"></p></div></main><script>var startAt=null,elapsed=0,timer=null,lapsData=[],last=0;\nfunction fmt(ms){var m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,c=Math.floor(ms/10)%100;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s+'.'+(c<10?'0':'')+c;}\nfunction now(){return elapsed+(startAt?Date.now()-startAt:0)}\nfunction paint(){time.textContent=fmt(now())}\ntoggle.onclick=function(){if(timer){clearInterval(timer);timer=null;elapsed=now();startAt=null;toggle.textContent='Start';}else{startAt=Date.now();timer=setInterval(paint,31);toggle.textContent='Pause';}};\nlapBtn.onclick=function(){if(!startAt&&!elapsed)return;var t=now(),split=t-last;last=t;lapsData.push(split);renderLaps();};\nfunction renderLaps(){var min=Math.min.apply(null,lapsData),max=Math.max.apply(null,lapsData);laps.innerHTML=lapsData.map(function(sp,i){var run=lapsData.slice(0,i+1).reduce(function(a,b){return a+b},0);var cls=lapsData.length>1?(sp===min?'fastest':sp===max?'slowest':''):'';return '<tr class=\"'+cls+'\"><td>Lap '+(i+1)+'</td><td>'+fmt(sp)+'</td><td>'+fmt(run)+'</td></tr>'}).join('');best.textContent=lapsData.length>1?('Fastest: '+fmt(min)+' · Slowest: '+fmt(max)):(lapsData.length?'One lap recorded — keep going!':'');}\ndocument.getElementById('resetBtn').onclick=function(){clearInterval(timer);timer=null;elapsed=0;startAt=null;last=0;lapsData=[];laps.innerHTML='';best.textContent='';toggle.textContent='Start';paint();};\npaint();</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"card\"><h1>🏁 Lap Timer</h1><div class=\"time\" id=\"time\">00:00.00</div><div class=\"row\"><button id=\"toggle\" class=\"go\">Start</button><button id=\"lapBtn\" class=\"ghost\">Lap</button><button id=\"resetBtn\" class=\"ghost\">Reset</button></div><table><thead><tr><th>Lap</th><th>Split</th><th>Total</th></tr></thead><tbody id=\"laps\"></tbody></table><p id=\"best\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c1220;font-family:Inter,system-ui;color:#e2e8f0;padding:22px;text-align:center}.card{width:min(560px,100%);background:#141c2e;border:1px solid #26314d;border-radius:26px;padding:30px}.time{font-size:3.6rem;font-family:Consolas,monospace;font-weight:900;color:#38bdf8;margin:14px}.row{display:flex;gap:9px;justify-content:center}button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}.go{background:#38bdf8;color:#082f49}.ghost{background:#26314d;color:white}table{width:100%;border-collapse:collapse;margin-top:22px;text-align:left}th,td{padding:11px 10px;border-bottom:1px solid #26314d}tr.fastest td{color:#4ade80;font-weight:900}tr.slowest td{color:#f87171;font-weight:900}#best{color:#94a3b8;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var startAt=null,elapsed=0,timer=null,lapsData=[],last=0;\nfunction fmt(ms){var m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,c=Math.floor(ms/10)%100;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s+'.'+(c<10?'0':'')+c;}\nfunction now(){return elapsed+(startAt?Date.now()-startAt:0)}\nfunction paint(){time.textContent=fmt(now())}\ntoggle.onclick=function(){if(timer){clearInterval(timer);timer=null;elapsed=now();startAt=null;toggle.textContent='Start';}else{startAt=Date.now();timer=setInterval(paint,31);toggle.textContent='Pause';}};\nlapBtn.onclick=function(){if(!startAt&&!elapsed)return;var t=now(),split=t-last;last=t;lapsData.push(split);renderLaps();};\nfunction renderLaps(){var min=Math.min.apply(null,lapsData),max=Math.max.apply(null,lapsData);laps.innerHTML=lapsData.map(function(sp,i){var run=lapsData.slice(0,i+1).reduce(function(a,b){return a+b},0);var cls=lapsData.length>1?(sp===min?'fastest':sp===max?'slowest':''):'';return '<tr class=\"'+cls+'\"><td>Lap '+(i+1)+'</td><td>'+fmt(sp)+'</td><td>'+fmt(run)+'</td></tr>'}).join('');best.textContent=lapsData.length>1?('Fastest: '+fmt(min)+' · Slowest: '+fmt(max)):(lapsData.length?'One lap recorded — keep going!':'');}\ndocument.getElementById('resetBtn').onclick=function(){clearInterval(timer);timer=null;elapsed=0;startAt=null;last=0;lapsData=[];laps.innerHTML='';best.textContent='';toggle.textContent='Start';paint();};\npaint();"
+   }
+  ],
+  "howto": "Fastest/slowest auto-highlight once 2+ laps exist. Timestamps keep splits honest under tab throttling.",
+  "featured": false
+ },
+ {
+  "id": "calculator-scientific",
+  "title": "Scientific Calculator",
+  "category": "Finance & Math Tools",
+  "desc": "Trig, roots, powers and constants with a safe tokenizer (no eval).",
+  "icon": "🔬",
+  "difficulty": "Advanced",
+  "tags": [
+   "calculator",
+   "scientific",
+   "math",
+   "parser"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fdf4ff,#eff6ff);font-family:Inter,system-ui;padding:22px}.calc{background:white;border:1px solid #e9d5ff;border-radius:26px;padding:22px;width:min(430px,100%);box-shadow:0 24px 65px rgba(124,58,237,.16)}.display{background:#17102b;color:#c4b5fd;text-align:right;font-family:Consolas,monospace;font-size:1.7rem;padding:22px 16px;border-radius:16px;min-height:78px;overflow:hidden}.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:15px}.keys button{height:54px;border-radius:14px;border:1px solid #ede9fe;background:#faf5ff;font-weight:900;cursor:pointer;font-size:.95rem}.keys button.op{background:#ede9fe;color:#6d28d9}.keys button.eq{background:linear-gradient(120deg,#8b5cf6,#ec4899);color:white}.keys button:active{transform:scale(.95)}</style></head><body><main><div class=\"calc\"><div class=\"display\" id=\"display\">0</div><div class=\"keys\" id=\"keys\"></div></div></main><script>var expr='';\nfunction tokenize(s){var tokens=[],i=0;while(i<s.length){var c=s[i];if(c===' '){i++;continue;}\n if(/[0-9.]/.test(c)){var num='';while(i<s.length&&/[0-9.]/.test(s[i]))num+=s[i++];tokens.push({t:'num',v:parseFloat(num)});continue;}\n if(/[a-zA-Z]/.test(c)){var name='';while(i<s.length&&/[a-zA-Z]/.test(s[i]))name+=s[i++];tokens.push({t:'fn',v:name});continue;}\n tokens.push({t:'op',v:c});i++;}\n return tokens;}\nfunction evaluate(s){var tokens=tokenize(s),pos=0;\n function peek(){return tokens[pos];} function next(){return tokens[pos++];}\n function parseExpr(){var v=parseTerm();while(peek()&&peek().t==='op'&&(peek().v==='+'||peek().v==='-')){var op=next().v;var r=parseTerm();v=op==='+'?v+r:v-r;}return v;}\n function parseTerm(){var v=parseUnary();while(peek()&&peek().t==='op'&&(peek().v==='*'||peek().v==='/')){var op=next().v;var r=parseUnary();if(op==='*')v*=r;else{if(r===0)throw new Error('div0');v/=r;}}return v;}\n function parseUnary(){if(peek()&&peek().t==='op'&&peek().v==='-'){next();return -parseUnary();}if(peek()&&peek().t==='op'&&peek().v==='+'){next();return parseUnary();}return parsePower();}\n function parsePower(){var v=parseAtom();if(peek()&&peek().t==='op'&&peek().v==='^'){next();v=Math.pow(v,parseUnary());}return v;}\n function parseAtom(){var tk=next();if(!tk)throw new Error('empty');\n  if(tk.t==='num')return tk.v;\n  if(tk.t==='fn'){if(tk.v==='pi')return Math.PI;var open=next();if(!open||open.v!=='(')throw new Error('(');var arg=parseExpr();var close=next();if(!close||close.v!==')')throw new Error(')');var fns={sin:Math.sin,cos:Math.cos,tan:Math.tan,log:Math.log10,ln:Math.log,sqrt:Math.sqrt};if(fns[tk.v])return fns[tk.v](arg);throw new Error(tk.v);}\n  if(tk.t==='op'&&tk.v==='('){var v2=parseExpr();var cl=next();if(!cl||cl.v!==')')throw new Error(')');return v2;}\n  throw new Error('syntax');}\n var result=parseExpr();if(pos!==tokens.length)throw new Error('syntax');return result;}\nvar keys=['C','(',')','⌫','÷','sin','cos','tan','7','8','9','×','log','sqrt','4','5','6','−','π','1','2','3','+','^','0','.','=','e'];\nkeys.forEach(function(k){var b=document.createElement('button');b.textContent=k;if('÷×−+=^()'.indexOf(k)>=0||['sin','cos','tan','log','sqrt'].indexOf(k)>=0)b.className=k==='='?'eq':'op';b.onclick=function(){press(k)};document.getElementById('keys').appendChild(b);});\nfunction press(k){if(k==='C')expr='';else if(k==='⌫')expr=expr.slice(0,-1);else if(k==='='){try{expr=String(Math.round(evaluate(expr)*1e10)/1e10);}catch(e){expr='Error';}}else expr+=k==='π'?'pi':k==='×'?'*':k==='÷'?'/':k==='−'?'-':k; display.textContent=expr||'0';}\ndocument.addEventListener('keydown',function(e){if(/^[0-9.+\\-*/()^]$/.test(e.key))press(e.key);else if(e.key==='Enter'||e.key==='=')press('=');else if(e.key==='Backspace')press('⌫');});</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"calc\"><div class=\"display\" id=\"display\">0</div><div class=\"keys\" id=\"keys\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fdf4ff,#eff6ff);font-family:Inter,system-ui;padding:22px}.calc{background:white;border:1px solid #e9d5ff;border-radius:26px;padding:22px;width:min(430px,100%);box-shadow:0 24px 65px rgba(124,58,237,.16)}.display{background:#17102b;color:#c4b5fd;text-align:right;font-family:Consolas,monospace;font-size:1.7rem;padding:22px 16px;border-radius:16px;min-height:78px;overflow:hidden}.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:15px}.keys button{height:54px;border-radius:14px;border:1px solid #ede9fe;background:#faf5ff;font-weight:900;cursor:pointer;font-size:.95rem}.keys button.op{background:#ede9fe;color:#6d28d9}.keys button.eq{background:linear-gradient(120deg,#8b5cf6,#ec4899);color:white}.keys button:active{transform:scale(.95)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var expr='';\nfunction tokenize(s){var tokens=[],i=0;while(i<s.length){var c=s[i];if(c===' '){i++;continue;}\n if(/[0-9.]/.test(c)){var num='';while(i<s.length&&/[0-9.]/.test(s[i]))num+=s[i++];tokens.push({t:'num',v:parseFloat(num)});continue;}\n if(/[a-zA-Z]/.test(c)){var name='';while(i<s.length&&/[a-zA-Z]/.test(s[i]))name+=s[i++];tokens.push({t:'fn',v:name});continue;}\n tokens.push({t:'op',v:c});i++;}\n return tokens;}\nfunction evaluate(s){var tokens=tokenize(s),pos=0;\n function peek(){return tokens[pos];} function next(){return tokens[pos++];}\n function parseExpr(){var v=parseTerm();while(peek()&&peek().t==='op'&&(peek().v==='+'||peek().v==='-')){var op=next().v;var r=parseTerm();v=op==='+'?v+r:v-r;}return v;}\n function parseTerm(){var v=parseUnary();while(peek()&&peek().t==='op'&&(peek().v==='*'||peek().v==='/')){var op=next().v;var r=parseUnary();if(op==='*')v*=r;else{if(r===0)throw new Error('div0');v/=r;}}return v;}\n function parseUnary(){if(peek()&&peek().t==='op'&&peek().v==='-'){next();return -parseUnary();}if(peek()&&peek().t==='op'&&peek().v==='+'){next();return parseUnary();}return parsePower();}\n function parsePower(){var v=parseAtom();if(peek()&&peek().t==='op'&&peek().v==='^'){next();v=Math.pow(v,parseUnary());}return v;}\n function parseAtom(){var tk=next();if(!tk)throw new Error('empty');\n  if(tk.t==='num')return tk.v;\n  if(tk.t==='fn'){if(tk.v==='pi')return Math.PI;var open=next();if(!open||open.v!=='(')throw new Error('(');var arg=parseExpr();var close=next();if(!close||close.v!==')')throw new Error(')');var fns={sin:Math.sin,cos:Math.cos,tan:Math.tan,log:Math.log10,ln:Math.log,sqrt:Math.sqrt};if(fns[tk.v])return fns[tk.v](arg);throw new Error(tk.v);}\n  if(tk.t==='op'&&tk.v==='('){var v2=parseExpr();var cl=next();if(!cl||cl.v!==')')throw new Error(')');return v2;}\n  throw new Error('syntax');}\n var result=parseExpr();if(pos!==tokens.length)throw new Error('syntax');return result;}\nvar keys=['C','(',')','⌫','÷','sin','cos','tan','7','8','9','×','log','sqrt','4','5','6','−','π','1','2','3','+','^','0','.','=','e'];\nkeys.forEach(function(k){var b=document.createElement('button');b.textContent=k;if('÷×−+=^()'.indexOf(k)>=0||['sin','cos','tan','log','sqrt'].indexOf(k)>=0)b.className=k==='='?'eq':'op';b.onclick=function(){press(k)};document.getElementById('keys').appendChild(b);});\nfunction press(k){if(k==='C')expr='';else if(k==='⌫')expr=expr.slice(0,-1);else if(k==='='){try{expr=String(Math.round(evaluate(expr)*1e10)/1e10);}catch(e){expr='Error';}}else expr+=k==='π'?'pi':k==='×'?'*':k==='÷'?'/':k==='−'?'-':k; display.textContent=expr||'0';}\ndocument.addEventListener('keydown',function(e){if(/^[0-9.+\\-*/()^]$/.test(e.key))press(e.key);else if(e.key==='Enter'||e.key==='=')press('=');else if(e.key==='Backspace')press('⌫');});"
+   }
+  ],
+  "howto": "Tokenizer + recursive descent: safe (no eval), trig/log/sqrt/power/pi supported. Extend the fns table for more.",
+  "featured": false
+ },
+ {
+  "id": "auth-cookies",
+  "title": "Cookie Auth API (Sessions)",
+  "category": "Backend Starters",
+  "desc": "HttpOnly cookie sessions with register/login/logout — no localStorage tokens.",
+  "icon": "🍪",
+  "difficulty": "Advanced",
+  "tags": [
+   "cookies",
+   "auth",
+   "session",
+   "express"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "server.js",
+    "lang": "js",
+    "code": "// Cookie-session auth: register -> login sets HttpOnly cookie -> logout\n// npm i express bcrypt cookie-parser cors dotenv\nconst express = require('express');\nconst bcrypt = require('bcrypt');\nconst cookieParser = require('cookie-parser');\nrequire('dotenv').config();\n\nconst app = express();\napp.use(express.json());\napp.use(cookieParser());\nconst users = []; // replace with MongoDB in production\n\napp.post('/api/register', async (req, res) => {\n  const { name, email, password } = req.body;\n  if (!name || !email || !password || password.length < 8)\n    return res.status(400).json({ message: 'details + 8-char password required' });\n  if (users.some((u) => u.email === email)) return res.status(409).json({ message: 'Email exists' });\n  users.push({ id: users.length + 1, name, email, password: await bcrypt.hash(password, 10) });\n  res.status(201).json({ message: 'Registered' });\n});\n\napp.post('/api/login', async (req, res) => {\n  const { email, password } = req.body;\n  const user = users.find((u) => u.email === email);\n  if (!user || !(await bcrypt.compare(password || '', user.password)))\n    return res.status(401).json({ message: 'Invalid credentials' });\n  res.cookie('sessionUserId', String(user.id), {\n    httpOnly: true, sameSite: 'lax', maxAge: 7 * 24 * 3600 * 1000,\n    secure: process.env.NODE_ENV === 'production',\n  });\n  res.json({ message: 'Logged in', user: { id: user.id, name: user.name, email: user.email } });\n});\n\nfunction requireLogin(req, res, next) {\n  const id = Number(req.cookies.sessionUserId);\n  const user = users.find((u) => u.id === id);\n  if (!user) return res.status(401).json({ message: 'Login required' });\n  req.user = user; next();\n}\n\napp.get('/api/me', requireLogin, (req, res) => res.json({ user: { id: req.user.id, name: req.user.name, email: req.user.email } }));\napp.post('/api/logout', (req, res) => { res.clearCookie('sessionUserId'); res.json({ message: 'Logged out' }); });\napp.listen(process.env.PORT || 5000, () => console.log('cookie auth running'));"
+   },
+   {
+    "name": "package.json (deps)",
+    "lang": "json",
+    "code": "{\n  \"dependencies\": {\n    \"express\": \"^4.19.2\",\n    \"bcrypt\": \"^5.1.1\",\n    \"cookie-parser\": \"^1.4.6\",\n    \"dotenv\": \"^16.4.5\"\n  }\n}"
+   }
+  ],
+  "howto": "HttpOnly cookies cannot be read by JS — safer than localStorage tokens. Set secure:true only behind HTTPS.",
+  "featured": false
+ },
+ {
+  "id": "rate-limit",
+  "title": "Rate Limit Middleware",
+  "category": "Backend Starters",
+  "desc": "Tiny in-memory rate limiter: block brute-force logins and API abuse.",
+  "icon": "🚦",
+  "difficulty": "Intermediate",
+  "tags": [
+   "rate-limit",
+   "security",
+   "middleware",
+   "express"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "rateLimit.js",
+    "lang": "js",
+    "code": "// Usage: app.use('/api', rateLimit({ windowMs: 15*60*1000, max: 100 }))\n// Put the strict limiter only on auth routes.\nfunction rateLimit({ windowMs = 60000, max = 60, message = 'Too many requests' } = {}) {\n  const hits = new Map(); // ip -> {count, resetAt}\n  return function (req, res, next) {\n    const ip = req.ip || 'unknown';\n    const now = Date.now();\n    let rec = hits.get(ip);\n    if (!rec || rec.resetAt <= now) {\n      rec = { count: 0, resetAt: now + windowMs };\n      hits.set(ip, rec);\n    }\n    rec.count++;\n    res.setHeader('X-RateLimit-Limit', String(max));\n    res.setHeader('X-RateLimit-Remaining', String(Math.max(0, max - rec.count)));\n    if (rec.count > max) {\n      res.setHeader('Retry-After', String(Math.ceil((rec.resetAt - now) / 1000)));\n      return res.status(429).json({ message });\n    }\n    next();\n  };\n}\nmodule.exports = rateLimit;\n\n// Example wiring:\n// const rateLimit = require('./rateLimit');\n// app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, max: 10 })); // strict on login\n// app.use('/api', rateLimit({ windowMs: 60000, max: 100 }));              // general"
+   }
+  ],
+  "howto": "In-memory Map resets on restart — for multi-instance deploys use Redis (rate-limiter-flexible).",
+  "featured": false
+ },
+ {
+  "id": "pagination-api",
+  "title": "Paginated List API",
+  "category": "Backend Starters",
+  "desc": "?page=&limit= with total/pages metadata — the list endpoint every app needs.",
+  "icon": "📄",
+  "difficulty": "Beginner",
+  "tags": [
+   "pagination",
+   "api",
+   "express",
+   "list"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "paginated.js",
+    "lang": "js",
+    "code": "// GET /api/products?page=2&limit=10&q=shoe\n// Response: { data, page, limit, total, totalPages }\nfunction paginate(items, query) {\n  const page = Math.max(1, parseInt(query.page, 10) || 1);\n  const limit = Math.min(100, Math.max(1, parseInt(query.limit, 10) || 10));\n  const q = String(query.q || '').toLowerCase();\n  const filtered = q\n    ? items.filter((i) => JSON.stringify(i).toLowerCase().includes(q))\n    : items;\n  const total = filtered.length;\n  const totalPages = Math.max(1, Math.ceil(total / limit));\n  const safePage = Math.min(page, totalPages);\n  const start = (safePage - 1) * limit;\n  return { data: filtered.slice(start, start + limit), page: safePage, limit, total, totalPages };\n}\n\n// Example wiring with Express:\nconst express = require('express');\nconst app = express();\nconst products = Array.from({ length: 57 }, (_, i) => ({ id: i + 1, name: 'Product ' + (i + 1) }));\napp.get('/api/products', (req, res) => res.json(paginate(products, req.query)));\napp.listen(5000, () => console.log('paginated API on :5000'));"
+   }
+  ],
+  "howto": "Clamp page/limit to sane bounds (done above) so clients cannot request limit=1000000.",
+  "featured": false
+ },
+ {
+  "id": "validation-zod",
+  "title": "Request Validation with Zod",
+  "category": "Backend Starters",
+  "desc": "Schema-validate every request body before it reaches your handlers.",
+  "icon": "✅",
+  "difficulty": "Intermediate",
+  "tags": [
+   "validation",
+   "zod",
+   "express",
+   "api"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "validate.js",
+    "lang": "js",
+    "code": "// npm i zod\nconst { z } = require('zod');\n\nconst registerSchema = z.object({\n  name: z.string().trim().min(2, 'Name is too short'),\n  email: z.string().email('Invalid email'),\n  password: z.string().min(8, 'Password needs 8+ characters'),\n  age: z.number().int().positive().optional(),\n});\n\nfunction validate(schema) {\n  return function (req, res, next) {\n    const result = schema.safeParse(req.body);\n    if (!result.success) {\n      return res.status(400).json({\n        message: 'Validation failed',\n        errors: result.error.issues.map((i) => ({ field: i.path.join('.'), message: i.message })),\n      });\n    }\n    req.body = result.data; // cleaned + typed values only\n    next();\n  };\n}\n\n// Example wiring:\n// app.post('/api/register', validate(registerSchema), (req, res) => { /* req.body is trusted */ });"
+   },
+   {
+    "name": "package.json (deps)",
+    "lang": "json",
+    "code": "{\n  \"dependencies\": {\n    \"zod\": \"^3.23.8\"\n  }\n}"
+   }
+  ],
+  "howto": "safeParse never throws — you control the error shape. Unknown fields are stripped by default in Zod objects.",
+  "featured": false
+ },
+ {
+  "id": "password-reset",
+  "title": "Forgot Password API (Tokens)",
+  "category": "Backend Starters",
+  "desc": "Secure reset flow: hashed single-use tokens, expiry, and enumeration-safe responses.",
+  "icon": "🔑",
+  "difficulty": "Advanced",
+  "tags": [
+   "password-reset",
+   "auth",
+   "security",
+   "tokens"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "reset.js",
+    "lang": "js",
+    "code": "// Forgot/reset password — token is hashed at rest, single-use, expiring.\n// Integrates with any user store exposing findByEmail/saveReset(user, hashed, expires).\nconst crypto = require('crypto');\n\nfunction sha256(value) { return crypto.createHash('sha256').update(value).digest('hex'); }\n\nasync function requestReset(email, { findByEmail, saveReset, sendMail }) {\n  const user = await findByEmail(String(email || '').toLowerCase());\n  // Always respond the same way — do not reveal whether the email exists.\n  if (user) {\n    const rawToken = crypto.randomBytes(32).toString('hex');\n    const hashed = sha256(rawToken);\n    const expires = new Date(Date.now() + 30 * 60 * 1000); // 30 minutes\n    await saveReset(user.id, hashed, expires);\n    const link = `https://your-app.example/reset?token=${rawToken}`;\n    await sendMail({ to: user.email, subject: 'Reset your password', text: 'Reset link (30 min): ' + link });\n  }\n  return { message: 'If an account exists for that email, a reset link is on its way.' };\n}\n\nasync function consumeReset(rawToken, newPassword, { findByToken, setPassword, clearReset }) {\n  const user = await findByToken(sha256(rawToken || ''));\n  if (!user || !user.resetExpires || user.resetExpires < new Date()) {\n    throw new Error('This reset link is invalid or expired.');\n  }\n  const bcrypt = require('bcrypt');\n  await setPassword(user.id, await bcrypt.hash(newPassword, 10));\n  await clearReset(user.id); // single-use\n  return { message: 'Password updated. You can now log in.' };\n}\n\nmodule.exports = { requestReset, consumeReset, sha256 };"
+   }
+  ],
+  "howto": "Only the SHA-256 hash is stored — a DB leak cannot be used to reset accounts. Always return the same message.",
+  "featured": false
+ },
+ {
+  "id": "react-counter",
+  "title": "React Counter + Todo",
+  "category": "Commerce UI",
+  "desc": "Stateful React counter and todo in one file — the hooks pattern beginners must master.",
+  "icon": "⚛️",
+  "difficulty": "Beginner",
+  "tags": [
+   "react",
+   "hooks",
+   "state",
+   "todo"
+  ],
+  "stacks": [
+   "react"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "CounterTodo.jsx",
+    "lang": "jsx",
+    "code": "import { useState } from 'react';\n\nexport function Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <div style={{ textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif' }}>\n      <h2>Count: {count}</h2>\n      <button onClick={() => setCount(count - 1)}>-</button>{' '}\n      <button onClick={() => setCount(0)}>Reset</button>{' '}\n      <button onClick={() => setCount(count + 1)}>+</button>\n    </div>\n  );\n}\n\nexport function TodoList() {\n  const [items, setItems] = useState([]);\n  const [draft, setDraft] = useState('');\n  function add(e) {\n    e.preventDefault();\n    const text = draft.trim();\n    if (!text) return;\n    setItems([...items, { id: Date.now(), text, done: false }]);\n    setDraft('');\n  }\n  function toggle(id) {\n    setItems(items.map((i) => (i.id === id ? { ...i, done: !i.done } : i)));\n  }\n  function remove(id) {\n    setItems(items.filter((i) => i.id !== id));\n  }\n  return (\n    <div style={{ maxWidth: 480, margin: '0 auto', fontFamily: 'Inter, system-ui, sans-serif' }}>\n      <form onSubmit={add} style={{ display: 'flex', gap: 8 }}>\n        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder=\"New task…\" style={{ flex: 1, padding: 12, borderRadius: 10, border: '1px solid #cbd5e1' }} />\n        <button type=\"submit\">Add</button>\n      </form>\n      <ul style={{ listStyle: 'none', padding: 0 }}>\n        {items.map((i) => (\n          <li key={i.id} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #e2e8f0' }}>\n            <input type=\"checkbox\" checked={i.done} onChange={() => toggle(i.id)} />\n            <span style={{ flex: 1, textDecoration: i.done ? 'line-through' : 'none' }}>{i.text}</span>\n            <button onClick={() => remove(i.id)}>✕</button>\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}"
+   }
+  ],
+  "howto": "useState + controlled inputs + map/filter — the complete beginner React toolkit in one file.",
+  "featured": false
+ },
+ {
+  "id": "react-fetch",
+  "title": "React Data Fetching (useEffect)",
+  "category": "Developer Tools",
+  "desc": "Fetch with loading/error states, AbortController cleanup and a refetch button.",
+  "icon": "📡",
+  "difficulty": "Intermediate",
+  "tags": [
+   "react",
+   "fetch",
+   "useeffect",
+   "api"
+  ],
+  "stacks": [
+   "react"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "UserList.jsx",
+    "lang": "jsx",
+    "code": "import { useEffect, useState } from 'react';\n\nexport default function UserList() {\n  const [users, setUsers] = useState([]);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState('');\n  const [reloadKey, setReloadKey] = useState(0);\n\n  useEffect(() => {\n    const controller = new AbortController();\n    setLoading(true);\n    setError('');\n\n    fetch('https://jsonplaceholder.typicode.com/users', { signal: controller.signal })\n      .then((r) => {\n        if (!r.ok) throw new Error('HTTP ' + r.status);\n        return r.json();\n      })\n      .then((data) => setUsers(Array.isArray(data) ? data : []))\n      .catch((e) => { if (e.name !== 'AbortError') setError(e.message); })\n      .finally(() => setLoading(false));\n\n    return () => controller.abort(); // cleanup on unmount / refetch\n  }, [reloadKey]);\n\n  if (loading) return <p>Loading users…</p>;\n  if (error) return <p role=\"alert\">Failed: {error} <button onClick={() => setReloadKey(reloadKey + 1)}>Retry</button></p>;\n\n  return (\n    <div>\n      <button onClick={() => setReloadKey(reloadKey + 1)}>↻ Refetch</button>\n      <ul>\n        {users.map((u) => (\n          <li key={u.id}><b>{u.name}</b> — {u.email}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}"
+   }
+  ],
+  "howto": "AbortController prevents setState-on-unmounted warnings. Point the URL at your API.",
+  "featured": false
+ },
+ {
+  "id": "tailwind-dashboard",
+  "title": "Tailwind Dashboard",
+  "category": "Dashboards & Layouts",
+  "desc": "Utility-class dashboard: sidebar, stats and table — sibling of the vanilla version.",
+  "icon": "🌊",
+  "difficulty": "Intermediate",
+  "tags": [
+   "tailwind",
+   "dashboard",
+   "admin"
+  ],
+  "stacks": [
+   "tailwind"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "dashboard.html",
+    "lang": "html",
+    "code": "<script src=\"https://cdn.tailwindcss.com\"></script>\n<div class=\"min-h-screen bg-slate-50 flex text-slate-800\">\n  <aside class=\"w-60 bg-slate-900 text-slate-300 p-5 hidden md:flex flex-col gap-1\">\n    <div class=\"text-white font-black text-lg px-2 py-3\">◆ Nova<span class=\"text-sky-400\">Dash</span></div>\n    <a href=\"#\" class=\"rounded-lg bg-slate-800 text-white px-3 py-2.5 font-semibold\">🏠 Overview</a>\n    <a href=\"#\" class=\"rounded-lg px-3 py-2.5 font-semibold hover:bg-slate-800\">🛍️ Orders</a>\n    <a href=\"#\" class=\"rounded-lg px-3 py-2.5 font-semibold hover:bg-slate-800\">👥 Customers</a>\n    <a href=\"#\" class=\"rounded-lg px-3 py-2.5 font-semibold hover:bg-slate-800\">⚙️ Settings</a>\n    <div class=\"mt-auto text-xs text-slate-500 px-2\">demo data</div>\n  </aside>\n  <main class=\"flex-1 p-6\">\n    <h1 class=\"text-2xl font-extrabold text-slate-900\">Good morning 👋</h1>\n    <p class=\"text-slate-500 mb-6\">Here's what's happening today.</p>\n    <div class=\"grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6\">\n      <div class=\"rounded-2xl border bg-white p-5\"><div class=\"text-xs font-bold tracking-widest text-slate-400\">REVENUE</div><div class=\"text-2xl font-black mt-1\">₹84,200</div></div>\n      <div class=\"rounded-2xl border bg-white p-5\"><div class=\"text-xs font-bold tracking-widest text-slate-400\">ORDERS</div><div class=\"text-2xl font-black mt-1\">342</div></div>\n      <div class=\"rounded-2xl border bg-white p-5\"><div class=\"text-xs font-bold tracking-widest text-slate-400\">VISITORS</div><div class=\"text-2xl font-black mt-1\">12,408</div></div>\n      <div class=\"rounded-2xl border bg-white p-5\"><div class=\"text-xs font-bold tracking-widest text-slate-400\">CONVERSION</div><div class=\"text-2xl font-black mt-1\">2.8%</div></div>\n    </div>\n    <div class=\"rounded-2xl border bg-white p-5 overflow-x-auto\">\n      <table class=\"w-full text-left text-sm\">\n        <thead><tr class=\"text-slate-400 text-xs tracking-widest\"><th class=\"py-2\">ORDER</th><th>CUSTOMER</th><th>AMOUNT</th><th>STATUS</th></tr></thead>\n        <tbody>\n          <tr class=\"border-t\"><td class=\"py-3\">#1042</td><td>Priya Sharma</td><td>₹2,499</td><td><span class=\"rounded-full bg-emerald-100 text-emerald-700 px-3 py-1 text-xs font-bold\">Delivered</span></td></tr>\n          <tr class=\"border-t\"><td class=\"py-3\">#1043</td><td>Rahul Verma</td><td>₹899</td><td><span class=\"rounded-full bg-sky-100 text-sky-700 px-3 py-1 text-xs font-bold\">Shipped</span></td></tr>\n        </tbody>\n      </table>\n    </div>\n  </main>\n</div>"
+   }
+  ],
+  "howto": "Same layout as the vanilla dashboard — compare both to learn when utilities help.",
+  "featured": false
+ },
+ {
+  "id": "tailwind-hero",
+  "title": "Tailwind Hero Section",
+  "category": "Landing Sections",
+  "desc": "Gradient hero with badge, dual CTA and stat row — utilities only.",
+  "icon": "🌊",
+  "difficulty": "Beginner",
+  "tags": [
+   "tailwind",
+   "hero",
+   "landing"
+  ],
+  "stacks": [
+   "tailwind"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "hero.html",
+    "lang": "html",
+    "code": "<script src=\"https://cdn.tailwindcss.com\"></script>\n<section class=\"min-h-screen bg-gradient-to-b from-indigo-950 via-slate-950 to-slate-950 text-white flex flex-col items-center justify-center text-center px-6 py-20\">\n  <span class=\"rounded-full border border-indigo-400/40 bg-indigo-400/10 px-4 py-1.5 text-sm font-bold text-indigo-200\">🚀 New: v2.0 is live</span>\n  <h1 class=\"mt-6 max-w-3xl text-5xl md:text-7xl font-black leading-tight\">Build products people <span class=\"bg-gradient-to-r from-amber-400 via-pink-500 to-violet-400 bg-clip-text text-transparent\">actually love</span></h1>\n  <p class=\"mt-5 max-w-xl text-slate-400 leading-relaxed\">The all-in-one platform that helps small teams plan, ship and grow — without the enterprise bloat.</p>\n  <div class=\"mt-8 flex flex-wrap justify-center gap-3\">\n    <a href=\"#\" class=\"rounded-full bg-gradient-to-r from-amber-500 to-pink-500 px-8 py-3.5 font-black text-white shadow-lg shadow-pink-500/30\">Start free →</a>\n    <a href=\"#\" class=\"rounded-full border border-slate-600 px-8 py-3.5 font-black text-slate-200\">Watch demo ▶</a>\n  </div>\n  <div class=\"mt-12 flex gap-10 text-center\">\n    <div><div class=\"text-2xl font-black\">12k+</div><div class=\"text-xs tracking-widest text-slate-500\">USERS</div></div>\n    <div><div class=\"text-2xl font-black\">99%</div><div class=\"text-xs tracking-widest text-slate-500\">UPTIME</div></div>\n    <div><div class=\"text-2xl font-black\">4.9★</div><div class=\"text-xs tracking-widest text-slate-500\">RATING</div></div>\n  </div>\n</section>"
+   }
+  ],
+  "howto": "bg-clip-text gradient headline is the Tailwind hero signature move.",
+  "featured": false
+ },
+ {
+  "id": "python-calculator",
+  "title": "Python Calculator (CLI)",
+  "category": "Python & C Basics",
+  "desc": "Menu-driven calculator with functions, input validation and a loop — exam-ready structure.",
+  "icon": "🐍",
+  "difficulty": "Beginner",
+  "tags": [
+   "python",
+   "cli",
+   "calculator",
+   "functions"
+  ],
+  "stacks": [
+   "python"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "calculator.py",
+    "lang": "python",
+    "code": "# Simple menu-driven calculator (Python 3, no libraries)\ndef add(a, b): return a + b\ndef subtract(a, b): return a - b\ndef multiply(a, b): return a * b\ndef divide(a, b):\n    if b == 0:\n        raise ValueError('Cannot divide by zero')\n    return a / b\n\ndef read_number(prompt):\n    while True:\n        try:\n            return float(input(prompt))\n        except ValueError:\n            print('  Please enter a valid number.')\n\ndef main():\n    operations = {'1': ('Add', add), '2': ('Subtract', subtract),\n                  '3': ('Multiply', multiply), '4': ('Divide', divide)}\n    while True:\n        print('\\n--- Calculator ---')\n        for key, (label, _) in operations.items():\n            print(f'{key}. {label}')\n        print('5. Exit')\n        choice = input('Choose (1-5): ').strip()\n        if choice == '5':\n            print('Bye!')\n            break\n        if choice not in operations:\n            print('Invalid choice.')\n            continue\n        label, fn = operations[choice]\n        a = read_number('Enter first number: ')\n        b = read_number('Enter second number: ')\n        try:\n            print(f'Result: {a} {label.lower()} {b} = {fn(a, b)}')\n        except ValueError as e:\n            print('Error:', e)\n\nif __name__ == '__main__':\n    main()"
+   }
+  ],
+  "howto": "Run: python calculator.py. The operations dict makes extending trivial — add power() in one line.",
+  "featured": false
+ },
+ {
+  "id": "c-array-programs",
+  "title": "C Array Programs (Beginner Set)",
+  "category": "Python & C Basics",
+  "desc": "Search, reverse, sum and second-largest in arrays — the lab-exam classics in one file each.",
+  "icon": "🧑‍💻",
+  "difficulty": "Beginner",
+  "tags": [
+   "c",
+   "arrays",
+   "lab",
+   "beginner"
+  ],
+  "stacks": [
+   "c"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "array_search.c",
+    "lang": "c",
+    "code": "#include <stdio.h>\n\n/* Linear search: find the position of a value (1-based), -1 if absent. */\nint linear_search(const int *a, int n, int key) {\n    for (int i = 0; i < n; i++)\n        if (a[i] == key) return i + 1;\n    return -1;\n}\n\nint main(void) {\n    int a[100], n, key;\n    printf(\"Enter n: \");\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 100) return 1;\n    printf(\"Enter %d integers: \", n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    printf(\"Enter key: \");\n    scanf(\"%d\", &key);\n\n    int pos = linear_search(a, n, key);\n    if (pos == -1) printf(\"Not found\\n\");\n    else printf(\"Found at position %d\\n\", pos);\n    return 0;\n}"
+   },
+   {
+    "name": "reverse_array.c",
+    "lang": "c",
+    "code": "#include <stdio.h>\n\n/* Reverse an array in place with two pointers. */\nint main(void) {\n    int a[100], n;\n    printf(\"Enter n: \");\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 100) return 1;\n    printf(\"Enter %d integers: \", n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n\n    for (int i = 0, j = n - 1; i < j; i++, j--) {\n        int t = a[i]; a[i] = a[j]; a[j] = t;\n    }\n    printf(\"Reversed: \");\n    for (int i = 0; i < n; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"
+   },
+   {
+    "name": "second_largest.c",
+    "lang": "c",
+    "code": "#include <stdio.h>\n\n/* Second largest in one pass (handles duplicates by value). */\nint main(void) {\n    int a[100], n;\n    printf(\"Enter n (at least 2): \");\n    if (scanf(\"%d\", &n) != 1 || n < 2 || n > 100) return 1;\n    printf(\"Enter %d integers: \", n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n\n    int largest = a[0], second = a[0];\n    for (int i = 1; i < n; i++) {\n        if (a[i] > largest) { second = largest; largest = a[i]; }\n        else if (a[i] > second && a[i] != largest) second = a[i];\n    }\n    printf(\"Largest = %d, Second largest = %d\\n\", largest, second);\n    return 0;\n}"
+   }
+  ],
+  "howto": "Compile each file separately: gcc array_search.c -o search && ./search. All validate scanf return values.",
+  "featured": false
+ },
+ {
+  "id": "python-file-tools",
+  "title": "Python File Tools (Word Count)",
+  "category": "Python & C Basics",
+  "desc": "Count words/lines/chars and find the most frequent word in any text file.",
+  "icon": "🐍",
+  "difficulty": "Beginner",
+  "tags": [
+   "python",
+   "files",
+   "text",
+   "cli"
+  ],
+  "stacks": [
+   "python"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "wordcount.py",
+    "lang": "python",
+    "code": "#!/usr/bin/env python3\n\"\"\"wordcount.py — like Unix wc, plus most-frequent words.\n\nUsage: python wordcount.py notes.txt\n\"\"\"\nimport sys\nfrom collections import Counter\n\ndef analyze(path):\n    with open(path, encoding='utf-8', errors='ignore') as f:\n        text = f.read()\n    words = text.split()\n    freq = Counter(w.strip('.,!?;:\"()').lower() for w in words if w.strip('.,!?;:\"()'))\n    top = freq.most_common(5)\n    print(f'File: {path}')\n    print(f'Lines: {text.count(chr(10)) + (1 if text else 0)}')\n    print(f'Words: {len(words)}')\n    print(f'Characters: {len(text)}')\n    print('Top words:', ', '.join(f'{w} ({c})' for w, c in top) or '(none)')\n\nif __name__ == '__main__':\n    if len(sys.argv) != 2:\n        print(__doc__)\n        sys.exit(1)\n    analyze(sys.argv[1])"
+   }
+  ],
+  "howto": "Run: python wordcount.py yourfile.txt. Uses only the standard library — exam-friendly.",
+  "featured": false
+ },
+ {
+  "id": "c-string-programs",
+  "title": "C String Programs",
+  "category": "Python & C Basics",
+  "desc": "Length, reverse, palindrome check using pointers — lab classics.",
+  "icon": "🧵",
+  "difficulty": "Beginner",
+  "tags": [
+   "c",
+   "strings",
+   "pointers",
+   "lab"
+  ],
+  "stacks": [
+   "c"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "string_tools.c",
+    "lang": "c",
+    "code": "#include <stdio.h>\n#include <string.h>\n\n/* 1) Length without strlen (pointer walk) */\nstatic int my_len(const char *s) {\n    const char *p = s;\n    while (*p) p++;\n    return (int)(p - s);\n}\n\n/* 2) Reverse in place with two pointers */\nstatic void reverse_str(char *s) {\n    int n = my_len(s);\n    for (int i = 0, j = n - 1; i < j; i++, j--) {\n        char t = s[i]; s[i] = s[j]; s[j] = t;\n    }\n}\n\n/* 3) Palindrome check ignoring case */\nstatic int is_palindrome(const char *s) {\n    int n = my_len(s);\n    for (int i = 0; i < n / 2; i++) {\n        char a = s[i], b = s[n - 1 - i];\n        if (a >= 'A' && a <= 'Z') a += 32;\n        if (b >= 'A' && b <= 'Z') b += 32;\n        if (a != b) return 0;\n    }\n    return 1;\n}\n\nint main(void) {\n    char s[256];\n    printf(\"Enter a word: \");\n    if (scanf(\"%255s\", s) != 1) return 1;\n    printf(\"Length: %d\\n\", my_len(s));\n    printf(\"Palindrome: %s\\n\", is_palindrome(s) ? \"YES\" : \"NO\");\n    reverse_str(s);\n    printf(\"Reversed: %s\\n\", s);\n    return 0;\n}"
+   }
+  ],
+  "howto": "Compile: gcc string_tools.c -o strings && ./strings. Try: racecar → length 7, palindrome YES.",
+  "featured": false
+ },
+ {
+  "id": "blog-api",
+  "title": "Blog REST API",
+  "category": "Backend Starters",
+  "desc": "Posts CRUD with search, pagination and input validation — a mini CMS backend.",
+  "icon": "📝",
+  "difficulty": "Intermediate",
+  "tags": [
+   "blog",
+   "rest-api",
+   "express",
+   "crud"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "server.js",
+    "lang": "js",
+    "code": "// Blog API: posts CRUD + search + pagination (in-memory store demo)\n// Swap the array for MongoDB/Postgres in production.\nconst express = require('express');\nconst app = express();\napp.use(express.json());\n\nlet posts = [\n  { id: 1, title: 'Hello CodeKhazana', body: 'First post', tags: ['intro'] },\n  { id: 2, title: 'JS tips I wish I knew', body: 'Debounce everything', tags: ['javascript'] },\n];\nlet nextId = 3;\n\nfunction validatePost(body) {\n  if (!body || typeof body.title !== 'string' || body.title.trim().length < 3)\n    return 'title needs at least 3 characters';\n  if (typeof body.body !== 'string' || body.body.trim().length < 10)\n    return 'body needs at least 10 characters';\n  return null;\n}\n\napp.get('/api/posts', (req, res) => {\n  const q = String(req.query.q || '').toLowerCase();\n  const page = Math.max(1, parseInt(req.query.page, 10) || 1);\n  const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 10));\n  const filtered = q\n    ? posts.filter((p) => (p.title + ' ' + p.body).toLowerCase().includes(q))\n    : posts;\n  const total = filtered.length;\n  const totalPages = Math.max(1, Math.ceil(total / limit));\n  const safePage = Math.min(page, totalPages);\n  res.json({ data: filtered.slice((safePage - 1) * limit, safePage * limit), page: safePage, limit, total, totalPages });\n});\n\napp.get('/api/posts/:id', (req, res) => {\n  const post = posts.find((p) => p.id === Number(req.params.id));\n  if (!post) return res.status(404).json({ message: 'Post not found' });\n  res.json(post);\n});\n\napp.post('/api/posts', (req, res) => {\n  const error = validatePost(req.body);\n  if (error) return res.status(400).json({ message: error });\n  const post = { id: nextId++, title: req.body.title.trim(), body: req.body.body.trim(), tags: Array.isArray(req.body.tags) ? req.body.tags : [] };\n  posts.unshift(post);\n  res.status(201).json(post);\n});\n\napp.put('/api/posts/:id', (req, res) => {\n  const post = posts.find((p) => p.id === Number(req.params.id));\n  if (!post) return res.status(404).json({ message: 'Post not found' });\n  const error = validatePost(req.body);\n  if (error) return res.status(400).json({ message: error });\n  post.title = req.body.title.trim();\n  post.body = req.body.body.trim();\n  if (Array.isArray(req.body.tags)) post.tags = req.body.tags;\n  res.json(post);\n});\n\napp.delete('/api/posts/:id', (req, res) => {\n  const before = posts.length;\n  posts = posts.filter((p) => p.id !== Number(req.params.id));\n  if (posts.length === before) return res.status(404).json({ message: 'Post not found' });\n  res.json({ message: 'Deleted' });\n});\n\napp.listen(process.env.PORT || 5000, () => console.log('blog API on :' + (process.env.PORT || 5000)));"
+   }
+  ],
+  "howto": "Try: curl \"localhost:5000/api/posts?q=hello&page=1&limit=5\". Validation returns plain messages — swap for Zod anytime.",
+  "featured": false
+ },
+ {
+  "id": "chat-socket",
+  "title": "Realtime Chat (Socket.io)",
+  "category": "Backend Starters",
+  "desc": "Room-based chat server with join events, broadcasts and typing indicators.",
+  "icon": "💬",
+  "difficulty": "Advanced",
+  "tags": [
+   "socketio",
+   "realtime",
+   "chat",
+   "websocket"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "server.js",
+    "lang": "js",
+    "code": "// Realtime chat: rooms, join/leave broadcasts, typing indicators.\n// npm i express socket.io cors\nconst http = require('http');\nconst express = require('express');\nconst cors = require('cors');\nconst { Server } = require('socket.io');\n\nconst app = express();\napp.use(cors());\nconst server = http.createServer(app);\nconst io = new Server(server, { cors: { origin: '*' } });\n\nconst rooms = new Map(); // room -> Set of {id, name}\n\nfunction roomList(room) {\n  return Array.from(rooms.get(room) || []).map((u) => u.name);\n}\n\nio.on('connection', (socket) => {\n  let room = null;\n  let name = null;\n\n  socket.on('join', ({ room: r, name: n }, ack) => {\n    room = String(r || 'general').slice(0, 40);\n    name = String(n || 'Guest').slice(0, 30);\n    if (!rooms.has(room)) rooms.set(room, new Set());\n    rooms.get(room).add({ id: socket.id, name });\n    socket.join(room);\n    socket.to(room).emit('system', name + ' joined #' + room);\n    io.to(room).emit('users', roomList(room));\n    if (typeof ack === 'function') ack({ ok: true, room, users: roomList(room) });\n  });\n\n  socket.on('message', (text) => {\n    if (!room || !name) return;\n    const clean = String(text || '').slice(0, 500);\n    if (!clean) return;\n    io.to(room).emit('message', { from: name, text: clean, at: Date.now() });\n  });\n\n  socket.on('typing', () => {\n    if (room && name) socket.to(room).emit('typing', name);\n  });\n\n  socket.on('disconnect', () => {\n    if (room && rooms.has(room)) {\n      rooms.get(room).forEach((u) => { if (u.id === socket.id) rooms.get(room).delete(u); });\n      io.to(room).emit('users', roomList(room));\n      socket.to(room).emit('system', (name || 'Someone') + ' left #' + room);\n    }\n  });\n});\n\nserver.listen(process.env.PORT || 5000, () => console.log('chat server on :' + (process.env.PORT || 5000)));"
+   },
+   {
+    "name": "package.json (deps)",
+    "lang": "json",
+    "code": "{\n  \"dependencies\": {\n    \"express\": \"^4.19.2\",\n    \"socket.io\": \"^4.7.5\",\n    \"cors\": \"^2.8.5\"\n  }\n}"
+   }
+  ],
+  "howto": "Client: socket.emit(\"join\", {room, name}); socket.on(\"message\", render). Add auth + persistence (Mongo) for production.",
+  "featured": false
+ },
+ {
+  "id": "rest-best-practices",
+  "title": "REST API Best Practices",
+  "category": "Backend Starters",
+  "desc": "Cheat-sheet server: consistent errors, status codes, versioning and request ids.",
+  "icon": "📐",
+  "difficulty": "Intermediate",
+  "tags": [
+   "rest",
+   "api-design",
+   "best-practices",
+   "express"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "preview": null,
+  "previewHeight": 0,
+  "files": [
+   {
+    "name": "api-patterns.js",
+    "lang": "js",
+    "code": "// REST conventions baked into a tiny Express app.\n// - Versioned routes: /api/v1/...\n// - req.id on every request (X-Request-Id header out)\n// - Consistent error shape: { message, code }\n// - Correct statuses: 201 create, 400 validation, 401 auth, 403 forbidden, 404 missing, 409 conflict\nconst express = require('express');\nconst crypto = require('crypto');\nconst app = express();\napp.use(express.json());\n\napp.use((req, res, next) => {\n  req.id = crypto.randomUUID();\n  res.setHeader('X-Request-Id', req.id);\n  const done = res.json.bind(res);\n  res.json = (body) => (console.log(req.id, req.method, req.originalUrl, res.statusCode), done(body));\n  next();\n});\n\nfunction ApiError(status, code, message) {\n  this.status = status; this.code = code; this.message = message;\n}\n\nconst items = [];\napp.post('/api/v1/items', (req, res, next) => {\n  try {\n    const name = String(req.body.name || '').trim();\n    if (!name) throw new ApiError(400, 'VALIDATION', 'name is required');\n    if (items.some((i) => i.name.toLowerCase() === name.toLowerCase()))\n      throw new ApiError(409, 'CONFLICT', 'An item with that name exists');\n    const item = { id: items.length + 1, name };\n    items.push(item);\n    res.status(201).json({ data: item, requestId: req.id });\n  } catch (e) { next(e); }\n});\n\napp.get('/api/v1/items/:id', (req, res, next) => {\n  const item = items.find((i) => i.id === Number(req.params.id));\n  if (!item) return next(new ApiError(404, 'NOT_FOUND', 'Item not found'));\n  res.json({ data: item, requestId: req.id });\n});\n\napp.use((err, req, res, next) => {\n  const status = err.status || 500;\n  res.status(status).json({\n    message: status === 500 ? 'Internal server error' : err.message,\n    code: err.code || 'INTERNAL',\n    requestId: req.id,\n  });\n});\n\napp.listen(process.env.PORT || 5000, () => console.log('REST patterns on :' + (process.env.PORT || 5000)));"
+   }
+  ],
+  "howto": "Copy the error helper + request-id middleware into any API. Clients get one predictable error shape forever.",
   "featured": false
  }
 ];

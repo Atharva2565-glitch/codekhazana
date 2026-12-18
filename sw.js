@@ -1,6 +1,6 @@
 /* CodeKhazana service worker — offline app shell.
    Bump CACHE_VERSION whenever index.html/style.css/script.js/snippets.js change. */
-var CACHE_VERSION = 'codekhazana-v2';
+var CACHE_VERSION = 'codekhazana-v3';
 var CORE = [
   './',
   './index.html',

@@ -62,7 +62,10 @@
   };
 
   function copiesOf(s) {
-    return (BASE_COPIES[s.id] || 0) + (Number(store.myCopies[s.id]) || 0);
+    var base = Object.prototype.hasOwnProperty.call(BASE_COPIES, s.id)
+      ? BASE_COPIES[s.id]
+      : 240 + (FNV_SEED(s.id) % 1800);
+    return base + (Number(store.myCopies[s.id]) || 0);
   }
 
   /* ---------------- toast + clipboard ---------------- */
@@ -102,6 +105,11 @@
   var activeCategory = 'All';
   var query = '';
   var viewMode = 'all';
+  var FNV_SEED = function (s) {
+    var h = 2166136261;
+    for (var i = 0; i < String(s).length; i++) { h ^= String(s).charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0) % 100000;
+  };
 
   function categories() {
     var seen = {}, out = ['All'];
@@ -142,6 +150,7 @@
       if (activeCategory !== 'All' && s.category !== activeCategory) return false;
       if (!matchesTech(s, tech)) return false;
       if (viewMode === 'favorites' && !isFav(s.id)) return false;
+      if (viewMode === 'beginner' && String(s.difficulty || '').toLowerCase() !== 'beginner') return false;
       if (viewMode === 'previewable' && !s.preview) return false;
       if (query && queryText(s).indexOf(query) < 0) return false;
       return true;
@@ -199,6 +208,7 @@
     grid.innerHTML = '';
     $('emptyState').hidden = list.length > 0;
     var modeLabel = viewMode === 'trending' ? ' · Trending top 12' :
+      viewMode === 'beginner' ? ' · Beginner Picks' :
       viewMode === 'favorites' ? ' · Your favorites' :
       viewMode === 'previewable' ? ' · With live preview' : '';
     $('resultNote').textContent = list.length
@@ -271,7 +281,7 @@
       quick.className = 'btn ghost quick-copy';
       quick.textContent = '📋 Copy';
       quick.setAttribute('aria-label', 'Quick copy all files for ' + s.title);
-      quick.addEventListener('click', function () { quickCopySnippet(s); });
+      quick.addEventListener('click', function () { quickCopySnippet(s, quick); });
 
       var open = document.createElement('button');
       open.type = 'button';
@@ -313,13 +323,26 @@
     cards.forEach(function (c) { cardObserver.observe(c); });
   }
 
-  function quickCopySnippet(s) {
+  function quickCopySnippet(s, btn) {
     var all = s.files.map(function (f) {
       return '===== ' + f.name + ' =====\n' + f.code;
     }).join('\n\n');
     copyText(all, '📋 Copied all files for “' + s.title + '”.');
     bumpCopies(s.id, 1);
-    renderGrid();
+    // Update just this card's count in place (re-rendering the whole
+    // grid would destroy the button we want to flash feedback on).
+    if (btn) {
+      var card = btn.closest ? btn.closest('.snip-card') : null;
+      var countEl = card ? card.querySelector('.snip-copies b') : null;
+      if (countEl) countEl.textContent = copiesOf(s).toLocaleString('en-IN');
+      btn.classList.add('copied');
+      var old = btn.textContent;
+      btn.textContent = '✓ Copied';
+      setTimeout(function () {
+        btn.classList.remove('copied');
+        btn.textContent = old;
+      }, 1400);
+    }
     renderStats();
   }
 
@@ -569,11 +592,19 @@
   }
 
   $('copyFileBtn').addEventListener('click', function () {
+    var btn = $('copyFileBtn');
     if (!currentSnippet) return;
     var f = currentSnippet.files[currentFileIdx];
     copyText(f.code, 'Copied ' + f.name + ' — paste it into your project.');
     bumpCopies(currentSnippet.id, 1);
     renderGrid();
+    if (btn) {
+      btn.classList.add('copied');
+      var old = btn.textContent;
+      btn.textContent = '✓ Copied!';
+      setTimeout(function () { btn.classList.remove('copied'); btn.textContent = old; }, 1400);
+    }
+    launchConfetti();
   });
 
   $('copyAllBtn').addEventListener('click', function () {
@@ -584,6 +615,7 @@
     copyText(all, 'Copied all ' + currentSnippet.files.length + ' files.');
     bumpCopies(currentSnippet.id, 1);
     renderGrid();
+    launchConfetti();
   });
 
   /* ---------------- download (files + ZIP via JSZip CDN) ---------------- */
@@ -802,6 +834,71 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  /* ---------------- interactive layer: glow + confetti ---------------- */
+
+  (function initCursorGlow() {
+    var glow = $('cursorGlow');
+    if (!glow) return;
+    var gx = window.innerWidth / 2, gy = window.innerHeight * 0.4;
+    var tx = gx, ty = gy;
+    document.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+    }, { passive: true });
+    (function loop() {
+      gx += (tx - gx) * 0.1;
+      gy += (ty - gy) * 0.1;
+      glow.style.left = gx + 'px';
+      glow.style.top = gy + 'px';
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+  var confettiParts = [];
+  var confettiRunning = false;
+  function launchConfetti() {
+    var canvas = $('confettiCanvas');
+    if (!canvas) return;
+    var ctxC = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    var cols = ['#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4', '#22c55e', '#3b82f6'];
+    for (var i = 0; i < 90; i++) {
+      confettiParts.push({
+        x: window.innerWidth / 2 + (Math.random() - 0.5) * 320,
+        y: window.innerHeight * 0.55,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -Math.random() * 10 - 4,
+        g: 0.26,
+        w: 5 + Math.random() * 7,
+        h: 6 + Math.random() * 8,
+        r: Math.random() * 7,
+        vr: (Math.random() - 0.5) * 0.3,
+        c: cols[i % cols.length]
+      });
+    }
+    if (confettiRunning) return;
+    confettiRunning = true;
+    (function loop() {
+      ctxC.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParts = confettiParts.filter(function (p) { return p.y < canvas.height + 30; });
+      confettiParts.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy; p.vy += p.g; p.r += p.vr;
+        ctxC.save();
+        ctxC.translate(p.x, p.y);
+        ctxC.rotate(p.r);
+        ctxC.fillStyle = p.c;
+        ctxC.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctxC.restore();
+      });
+      if (confettiParts.length) {
+        requestAnimationFrame(loop);
+      } else {
+        confettiRunning = false;
+        ctxC.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    })();
+  }
+
   /* ---------------- offline (PWA) ---------------- */
 
   if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
@@ -837,6 +934,8 @@
         currentView: currentView,
         currentDevice: currentDevice,
         viewMode: viewMode,
+        categories: categories().length - 1,
+        previewable: SNIPPETS.filter(function (s) { return !!s.preview; }).length,
         dailySnippetId: (function () { var s = dailySnippet(); return s ? s.id : null; })(),
         gridCards: document.querySelectorAll('.snip-card').length
       };
