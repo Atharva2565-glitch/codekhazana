@@ -10194,5 +10194,4165 @@ window.CODEKHAZANA_SNIPPETS = [
   ],
   "howto": "Dashed border + oversized emoji = the universal empty-state recipe.",
   "featured": false
+ },
+ {
+  "id": "full-portfolio",
+  "title": "Full Portfolio Website",
+  "category": "Landing Sections",
+  "desc": "Complete personal site: nav, hero, projects, skills and contact CTA.",
+  "icon": "🌐",
+  "difficulty": "Intermediate",
+  "tags": [
+   "portfolio",
+   "full-page",
+   "website"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#9333ea);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#2563eb;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}</style></head><body><nav class=\"topnav\"><b>◆ Atharva</b><a href=\"#\">Features</a><a href=\"#\">Work</a><a href=\"#\">Pricing</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"hero\"><span class=\"kick\">FULL-STACK DEVELOPER</span><h1>I build web apps people actually use</h1><p>Projects shipped with React, Node and clean UI — from dashboards to games.</p><a class=\"btn\" href=\"#work\">See my work ↓</a> <a class=\"btn2\" href=\"#\">Download resume</a></section><section class=\"wrap\" id=\"work\"><div class=\"grid3\"><div class=\"card\"><span class=\"ic\">💬</span><h3>Realtime Chat</h3><p>Socket.io rooms with typing indicators and online users.</p></div><div class=\"card\"><span class=\"ic\">🎬</span><h3>MovieFlix</h3><p>Movie discovery with watchlists and free classics streaming.</p></div><div class=\"card\"><span class=\"ic\">🍕</span><h3>Fruit Ninja Clone</h3><p>Canvas slicing game with combos, bombs and synthesized sound.</p></div></div></section><section class=\"sec\"><h2>Skills</h2><p>Tools I reach for daily:</p><div style=\"display:flex;gap:9px;flex-wrap:wrap;justify-content:center\"><span class=\"chip\">JavaScript</span><span class=\"chip\">React</span><span class=\"chip\">Node.js</span><span class=\"chip\">MongoDB</span><span class=\"chip\">Python</span><span class=\"chip\">Three.js</span></div></section><section class=\"sec\" style=\"background:#fff\"><h2>Let us build something</h2><p>One message is enough to start.</p><a class=\"btn\" href=\"#\">Contact me</a></section><footer class=\"foot\"><b>◆ Atharva Suryawanshi</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer></body></html>",
+  "previewHeight": 1100,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav class=\"topnav\"><b>◆ Atharva</b><a href=\"#\">Features</a><a href=\"#\">Work</a><a href=\"#\">Pricing</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"hero\"><span class=\"kick\">FULL-STACK DEVELOPER</span><h1>I build web apps people actually use</h1><p>Projects shipped with React, Node and clean UI — from dashboards to games.</p><a class=\"btn\" href=\"#work\">See my work ↓</a> <a class=\"btn2\" href=\"#\">Download resume</a></section><section class=\"wrap\" id=\"work\"><div class=\"grid3\"><div class=\"card\"><span class=\"ic\">💬</span><h3>Realtime Chat</h3><p>Socket.io rooms with typing indicators and online users.</p></div><div class=\"card\"><span class=\"ic\">🎬</span><h3>MovieFlix</h3><p>Movie discovery with watchlists and free classics streaming.</p></div><div class=\"card\"><span class=\"ic\">🍕</span><h3>Fruit Ninja Clone</h3><p>Canvas slicing game with combos, bombs and synthesized sound.</p></div></div></section><section class=\"sec\"><h2>Skills</h2><p>Tools I reach for daily:</p><div style=\"display:flex;gap:9px;flex-wrap:wrap;justify-content:center\"><span class=\"chip\">JavaScript</span><span class=\"chip\">React</span><span class=\"chip\">Node.js</span><span class=\"chip\">MongoDB</span><span class=\"chip\">Python</span><span class=\"chip\">Three.js</span></div></section><section class=\"sec\" style=\"background:#fff\"><h2>Let us build something</h2><p>One message is enough to start.</p><a class=\"btn\" href=\"#\">Contact me</a></section><footer class=\"foot\"><b>◆ Atharva Suryawanshi</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#9333ea);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#2563eb;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}"
+   }
+  ],
+  "howto": "One file, whole presence. Swap project cards and skills chips from the arrays in spirit — structure stays.",
+  "featured": true
+ },
+ {
+  "id": "full-ecommerce",
+  "title": "Full E-commerce Storefront",
+  "category": "Landing Sections",
+  "desc": "Store homepage: promo bar, sale hero, product grid and newsletter.",
+  "icon": "🛍️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "ecommerce",
+   "store",
+   "full-page",
+   "shop"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fffaf5;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#dc2626,#f59e0b);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#dc2626;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}</style></head><body><div style=\"background:#0f172a;color:#fff;text-align:center;padding:9px;font-weight:800;font-size:.88rem\">🎉 Festive Sale — up to 50% off + free delivery</div><nav class=\"topnav\"><b>◆ ShopKart</b><a href=\"#\">Features</a><a href=\"#\">Work</a><a href=\"#\">Pricing</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Cart (0)</a></nav><section class=\"hero\"><span class=\"kick\">NEW SEASON DROP</span><h1>Everyday essentials, honest prices</h1><p>Free shipping over ₹999 · 7-day returns · COD available.</p><a class=\"btn\" href=\"#shop\">Shop the sale ↓</a></section><section class=\"wrap\" id=\"shop\"><div class=\"grid3\"><div class=\"card\"><span class=\"ic\">🎧</span><h3>Headphones</h3><p><b>₹2,799</b> <s style=\"color:#94a3b8\">₹3,999</s></p></div><div class=\"card\"><span class=\"ic\">⌚</span><h3>Smartwatch</h3><p><b>₹4,999</b> <s style=\"color:#94a3b8\">₹7,999</s></p></div><div class=\"card\"><span class=\"ic\">👟</span><h3>Sneakers</h3><p><b>₹3,499</b> <s style=\"color:#94a3b8\">₹4,999</s></p></div></div></section><section class=\"sec\"><h2>Get ₹200 off your first order</h2><p>Join the list for early access to drops.</p><form onsubmit=\"return false\" style=\"display:flex;gap:9px;justify-content:center;flex-wrap:wrap\"><input class=\"inp\" placeholder=\"you@example.com\"><button class=\"btn\">Subscribe</button></form></section><footer class=\"foot\"><b>◆ ShopKart</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer></body></html>",
+  "previewHeight": 1100,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div style=\"background:#0f172a;color:#fff;text-align:center;padding:9px;font-weight:800;font-size:.88rem\">🎉 Festive Sale — up to 50% off + free delivery</div><nav class=\"topnav\"><b>◆ ShopKart</b><a href=\"#\">Features</a><a href=\"#\">Work</a><a href=\"#\">Pricing</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Cart (0)</a></nav><section class=\"hero\"><span class=\"kick\">NEW SEASON DROP</span><h1>Everyday essentials, honest prices</h1><p>Free shipping over ₹999 · 7-day returns · COD available.</p><a class=\"btn\" href=\"#shop\">Shop the sale ↓</a></section><section class=\"wrap\" id=\"shop\"><div class=\"grid3\"><div class=\"card\"><span class=\"ic\">🎧</span><h3>Headphones</h3><p><b>₹2,799</b> <s style=\"color:#94a3b8\">₹3,999</s></p></div><div class=\"card\"><span class=\"ic\">⌚</span><h3>Smartwatch</h3><p><b>₹4,999</b> <s style=\"color:#94a3b8\">₹7,999</s></p></div><div class=\"card\"><span class=\"ic\">👟</span><h3>Sneakers</h3><p><b>₹3,499</b> <s style=\"color:#94a3b8\">₹4,999</s></p></div></div></section><section class=\"sec\"><h2>Get ₹200 off your first order</h2><p>Join the list for early access to drops.</p><form onsubmit=\"return false\" style=\"display:flex;gap:9px;justify-content:center;flex-wrap:wrap\"><input class=\"inp\" placeholder=\"you@example.com\"><button class=\"btn\">Subscribe</button></form></section><footer class=\"foot\"><b>◆ ShopKart</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fffaf5;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#dc2626,#f59e0b);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#dc2626;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}"
+   }
+  ],
+  "howto": "Promo bar + sale hero + grid + capture = a store in one scroll.",
+  "featured": true
+ },
+ {
+  "id": "full-restaurant",
+  "title": "Restaurant Landing Page",
+  "category": "Landing Sections",
+  "desc": "Menu prices, hero dish panel and a reservation mini-form.",
+  "icon": "🍽️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "restaurant",
+   "food",
+   "full-page",
+   "menu"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fffaf0;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#b45309,#dc2626);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#b45309;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}</style></head><body><nav class=\"topnav\"><b>◆ Swaad</b><a href=\"#\">Menu</a><a href=\"#\">About</a><a href=\"#\">Reserve</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"wrap\"><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:48px 20px\" class=\"rhero\"><div><span class=\"kick\">SINCE 2012 · PUNE</span><h1 style=\"font-size:clamp(2rem,5vw,3.2rem);margin:12px 0\">Food worth gathering for</h1><p style=\"color:#78716c;line-height:1.65\">Slow-cooked, spice-forward and served hot — book a table in under a minute.</p><a class=\"btn\" href=\"#reserve\">Reserve a table</a></div><div style=\"height:300px;border-radius:26px;display:grid;place-items:center;font-size:6rem;background:linear-gradient(140deg,#f59e0b,#dc2626)\">🍛</div></div></section><section class=\"sec\" id=\"menu\"><h2>Today at Swaad</h2><p>Chef specials, priced honestly.</p><div style=\"max-width:560px;margin:auto;text-align:left;display:grid;gap:12px\"><div class=\"card\" style=\"display:flex;justify-content:space-between\"><span><b>Butter Chicken</b><br><small style=\"color:#78716c\">Creamy tomato makhani, charcoal chicken</small></span><b>₹349</b></div><div class=\"card\" style=\"display:flex;justify-content:space-between\"><span><b>Masala Dosa</b><br><small style=\"color:#78716c\">Crisp rice crepe, spiced potato, chutneys</small></span><b>₹179</b></div><div class=\"card\" style=\"display:flex;justify-content:space-between\"><span><b>Filter Coffee</b><br><small style=\"color:#78716c\">Strong, frothy, unapologetic</small></span><b>₹79</b></div></div></section><section class=\"sec\" id=\"reserve\" style=\"background:#fff\"><h2>Reserve</h2><p>We hold tables for 15 minutes.</p><form onsubmit=\"return false\" style=\"display:flex;gap:9px;justify-content:center;flex-wrap:wrap\"><input class=\"inp\" type=\"date\"><input class=\"inp\" placeholder=\"Guests\" style=\"width:110px\"><button class=\"btn\">Book table</button></form></section><footer class=\"foot\"><b>◆ Swaad Kitchen</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer></body></html>",
+  "previewHeight": 1100,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav class=\"topnav\"><b>◆ Swaad</b><a href=\"#\">Menu</a><a href=\"#\">About</a><a href=\"#\">Reserve</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"wrap\"><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:48px 20px\" class=\"rhero\"><div><span class=\"kick\">SINCE 2012 · PUNE</span><h1 style=\"font-size:clamp(2rem,5vw,3.2rem);margin:12px 0\">Food worth gathering for</h1><p style=\"color:#78716c;line-height:1.65\">Slow-cooked, spice-forward and served hot — book a table in under a minute.</p><a class=\"btn\" href=\"#reserve\">Reserve a table</a></div><div style=\"height:300px;border-radius:26px;display:grid;place-items:center;font-size:6rem;background:linear-gradient(140deg,#f59e0b,#dc2626)\">🍛</div></div></section><section class=\"sec\" id=\"menu\"><h2>Today at Swaad</h2><p>Chef specials, priced honestly.</p><div style=\"max-width:560px;margin:auto;text-align:left;display:grid;gap:12px\"><div class=\"card\" style=\"display:flex;justify-content:space-between\"><span><b>Butter Chicken</b><br><small style=\"color:#78716c\">Creamy tomato makhani, charcoal chicken</small></span><b>₹349</b></div><div class=\"card\" style=\"display:flex;justify-content:space-between\"><span><b>Masala Dosa</b><br><small style=\"color:#78716c\">Crisp rice crepe, spiced potato, chutneys</small></span><b>₹179</b></div><div class=\"card\" style=\"display:flex;justify-content:space-between\"><span><b>Filter Coffee</b><br><small style=\"color:#78716c\">Strong, frothy, unapologetic</small></span><b>₹79</b></div></div></section><section class=\"sec\" id=\"reserve\" style=\"background:#fff\"><h2>Reserve</h2><p>We hold tables for 15 minutes.</p><form onsubmit=\"return false\" style=\"display:flex;gap:9px;justify-content:center;flex-wrap:wrap\"><input class=\"inp\" type=\"date\"><input class=\"inp\" placeholder=\"Guests\" style=\"width:110px\"><button class=\"btn\">Book table</button></form></section><footer class=\"foot\"><b>◆ Swaad Kitchen</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fffaf0;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#b45309,#dc2626);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#b45309;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}"
+   }
+  ],
+  "howto": "Menu rows are price-flexed cards; reservation is a one-row form.",
+  "featured": false
+ },
+ {
+  "id": "full-agency",
+  "title": "Creative Agency Landing",
+  "category": "Landing Sections",
+  "desc": "Bold agency page: services, work grid, numbers and CTA.",
+  "icon": "🎨",
+  "difficulty": "Intermediate",
+  "tags": [
+   "agency",
+   "creative",
+   "full-page",
+   "studio"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbf9ff;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#17102b,#ec4899);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#17102b;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}</style></head><body><nav class=\"topnav\"><b>◆ StudioK</b><a href=\"#\">Features</a><a href=\"#\">Work</a><a href=\"#\">Pricing</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Start a project</a></nav><section class=\"hero\"><span class=\"kick\">DESIGN × CODE × MOTION</span><h1>We make brands impossible to scroll past</h1><p>A small team shipping memorable websites for startups and creators.</p><a class=\"btn\" href=\"#work\">See the work</a></section><section class=\"wrap\" id=\"work\"><div class=\"grid3\"><div class=\"card\"><span class=\"ic\">🌐</span><h3>Websites</h3><p>Landing pages that convert curiosity into customers.</p></div><div class=\"card\"><span class=\"ic\">📱</span><h3>Product UI</h3><p>Dashboards and apps people enjoy opening daily.</p></div><div class=\"card\"><span class=\"ic\">🎬</span><h3>Motion</h3><p>Micro-interactions and scroll stories with restraint.</p></div></div></section><section class=\"sec\"><div style=\"display:flex;gap:34px;justify-content:center;flex-wrap:wrap\"><div><b style=\"font-size:2rem\">120+</b><br><small>Projects shipped</small></div><div><b style=\"font-size:2rem\">14</b><br><small>Countries served</small></div><div><b style=\"font-size:2rem\">98%</b><br><small>Happy clients</small></div></div></section><footer class=\"foot\"><b>◆ StudioK</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer></body></html>",
+  "previewHeight": 1000,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav class=\"topnav\"><b>◆ StudioK</b><a href=\"#\">Features</a><a href=\"#\">Work</a><a href=\"#\">Pricing</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Start a project</a></nav><section class=\"hero\"><span class=\"kick\">DESIGN × CODE × MOTION</span><h1>We make brands impossible to scroll past</h1><p>A small team shipping memorable websites for startups and creators.</p><a class=\"btn\" href=\"#work\">See the work</a></section><section class=\"wrap\" id=\"work\"><div class=\"grid3\"><div class=\"card\"><span class=\"ic\">🌐</span><h3>Websites</h3><p>Landing pages that convert curiosity into customers.</p></div><div class=\"card\"><span class=\"ic\">📱</span><h3>Product UI</h3><p>Dashboards and apps people enjoy opening daily.</p></div><div class=\"card\"><span class=\"ic\">🎬</span><h3>Motion</h3><p>Micro-interactions and scroll stories with restraint.</p></div></div></section><section class=\"sec\"><div style=\"display:flex;gap:34px;justify-content:center;flex-wrap:wrap\"><div><b style=\"font-size:2rem\">120+</b><br><small>Projects shipped</small></div><div><b style=\"font-size:2rem\">14</b><br><small>Countries served</small></div><div><b style=\"font-size:2rem\">98%</b><br><small>Happy clients</small></div></div></section><footer class=\"foot\"><b>◆ StudioK</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbf9ff;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#17102b,#ec4899);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#17102b;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}"
+   }
+  ],
+  "howto": "The agency formula: claim, services, proof numbers, CTA.",
+  "featured": false
+ },
+ {
+  "id": "full-blog-home",
+  "title": "Blog Homepage Template",
+  "category": "Landing Sections",
+  "desc": "Header, featured story, post grid, sidebar tags and newsletter.",
+  "icon": "📰",
+  "difficulty": "Intermediate",
+  "tags": [
+   "blog",
+   "homepage",
+   "full-page",
+   "content"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#0369a1,#db2777);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#0369a1;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}</style></head><body><nav class=\"topnav\"><b>◆ The Daily Commit</b><a href=\"#\">Latest</a><a href=\"#\">Topics</a><a href=\"#\">Subscribe</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"wrap\" style=\"padding-top:34px\"><article class=\"card\" style=\"display:grid;grid-template-columns:1fr 1.3fr;gap:0;padding:0;overflow:hidden\"><div style=\"display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(140deg,#0284c7,#7c3aed);min-height:220px\">🚀</div><div style=\"padding:26px\"><span class=\"chip\">Featured</span><h2 style=\"margin:12px 0 8px\">Ship small, ship often: a beginner field guide</h2><p style=\"color:#64748b;line-height:1.65\">Why tiny daily releases beat giant monthly launches — with a checklist you can run tonight.</p><small style=\"color:#94a3b8;font-weight:800\">Atharva · 6 min read</small></div></article></section><section class=\"wrap\"><div class=\"grid3\" style=\"padding:26px 0\"><div class=\"card\"><span class=\"ic\">⚡</span><h3>Debounce everything</h3><p>Search inputs, resize handlers and sliders, calmed down.</p></div><div class=\"card\"><span class=\"ic\">🔐</span><h3>JWT without tears</h3><p>Tokens, refresh flows and protected routes explained simply.</p></div><div class=\"card\"><span class=\"ic\">🎨</span><h3>CSS grid in 10 minutes</h3><p>Tracks, gaps and auto-fit — layouts that stop fighting you.</p></div></div></section><section class=\"sec\"><h2>Never miss a Sunday post</h2><p>One practical tip, five minutes, every week.</p><a class=\"btn\" href=\"#\">Subscribe free</a></section><footer class=\"foot\"><b>◆ The Daily Commit</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer></body></html>",
+  "previewHeight": 1100,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav class=\"topnav\"><b>◆ The Daily Commit</b><a href=\"#\">Latest</a><a href=\"#\">Topics</a><a href=\"#\">Subscribe</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"wrap\" style=\"padding-top:34px\"><article class=\"card\" style=\"display:grid;grid-template-columns:1fr 1.3fr;gap:0;padding:0;overflow:hidden\"><div style=\"display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(140deg,#0284c7,#7c3aed);min-height:220px\">🚀</div><div style=\"padding:26px\"><span class=\"chip\">Featured</span><h2 style=\"margin:12px 0 8px\">Ship small, ship often: a beginner field guide</h2><p style=\"color:#64748b;line-height:1.65\">Why tiny daily releases beat giant monthly launches — with a checklist you can run tonight.</p><small style=\"color:#94a3b8;font-weight:800\">Atharva · 6 min read</small></div></article></section><section class=\"wrap\"><div class=\"grid3\" style=\"padding:26px 0\"><div class=\"card\"><span class=\"ic\">⚡</span><h3>Debounce everything</h3><p>Search inputs, resize handlers and sliders, calmed down.</p></div><div class=\"card\"><span class=\"ic\">🔐</span><h3>JWT without tears</h3><p>Tokens, refresh flows and protected routes explained simply.</p></div><div class=\"card\"><span class=\"ic\">🎨</span><h3>CSS grid in 10 minutes</h3><p>Tracks, gaps and auto-fit — layouts that stop fighting you.</p></div></div></section><section class=\"sec\"><h2>Never miss a Sunday post</h2><p>One practical tip, five minutes, every week.</p><a class=\"btn\" href=\"#\">Subscribe free</a></section><footer class=\"foot\"><b>◆ The Daily Commit</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#0369a1,#db2777);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#0369a1;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}"
+   }
+  ],
+  "howto": "Featured story on top, uniform cards below — the blog rhythm.",
+  "featured": false
+ },
+ {
+  "id": "full-fitness",
+  "title": "Fitness Coach Landing",
+  "category": "Landing Sections",
+  "desc": "Dark-energy coach page: plans, weekly schedule table and join form.",
+  "icon": "💪",
+  "difficulty": "Intermediate",
+  "tags": [
+   "fitness",
+   "gym",
+   "full-page",
+   "dark"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b120c;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#65a30d,#059669);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#65a30d;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}</style></head><body><nav class=\"topnav\" style=\"background:#0f1a10;border-color:#1e3320;color:#ecfdf5\"><b>◆ FORGE</b><a href=\"#\" style=\"color:#a7f3d0\">Plans</a><a href=\"#\" style=\"color:#a7f3d0\">Schedule</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Join now</a></nav><section class=\"hero\" style=\"color:#ecfdf5\"><span class=\"kick\" style=\"color:#84cc16\">NO EXCUSES · 12-WEEK PROGRAM</span><h1 style=\"color:#fff\">Strong looks good on you</h1><p style=\"color:#bbf7d0\">Coached plans, honest tracking and a community that shows up.</p><a class=\"btn\" href=\"#plans\">See plans ↓</a></section><section class=\"wrap\" id=\"plans\"><div class=\"grid3\"><div class=\"card\" style=\"background:#122016;border-color:#1e3320;color:#ecfdf5\"><span class=\"ic\">🌱</span><h3>Starter</h3><p style=\"color:#a7f3d0\">₹999/mo · Home workouts · Habit tracking</p></div><div class=\"card\" style=\"background:#122016;border-color:#65a30d;color:#ecfdf5\"><span class=\"ic\">🔥</span><h3>Forge Pro</h3><p style=\"color:#a7f3d0\">₹1,999/mo · Gym plans · Nutrition chat</p></div><div class=\"card\" style=\"background:#122016;border-color:#1e3320;color:#ecfdf5\"><span class=\"ic\">🏆</span><h3>Elite</h3><p style=\"color:#a7f3d0\">₹3,999/mo · 1:1 coach · Weekly check-ins</p></div></div></section><section class=\"sec\" style=\"color:#ecfdf5\"><h2>Your week</h2><div style=\"max-width:520px;margin:auto;display:grid;gap:10px;text-align:left\"><div class=\"card\" style=\"background:#122016;border-color:#1e3320;color:#ecfdf5;display:flex;justify-content:space-between\"><span>Mon · Push</span><b>60 min</b></div><div class=\"card\" style=\"background:#122016;border-color:#1e3320;color:#ecfdf5;display:flex;justify-content:space-between\"><span>Wed · Pull + Core</span><b>75 min</b></div><div class=\"card\" style=\"background:#122016;border-color:#1e3320;color:#ecfdf5;display:flex;justify-content:space-between\"><span>Fri · Legs</span><b>70 min</b></div></div></section><footer class=\"foot\"><b>◆ FORGE Fitness</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer></body></html>",
+  "previewHeight": 1100,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav class=\"topnav\" style=\"background:#0f1a10;border-color:#1e3320;color:#ecfdf5\"><b>◆ FORGE</b><a href=\"#\" style=\"color:#a7f3d0\">Plans</a><a href=\"#\" style=\"color:#a7f3d0\">Schedule</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Join now</a></nav><section class=\"hero\" style=\"color:#ecfdf5\"><span class=\"kick\" style=\"color:#84cc16\">NO EXCUSES · 12-WEEK PROGRAM</span><h1 style=\"color:#fff\">Strong looks good on you</h1><p style=\"color:#bbf7d0\">Coached plans, honest tracking and a community that shows up.</p><a class=\"btn\" href=\"#plans\">See plans ↓</a></section><section class=\"wrap\" id=\"plans\"><div class=\"grid3\"><div class=\"card\" style=\"background:#122016;border-color:#1e3320;color:#ecfdf5\"><span class=\"ic\">🌱</span><h3>Starter</h3><p style=\"color:#a7f3d0\">₹999/mo · Home workouts · Habit tracking</p></div><div class=\"card\" style=\"background:#122016;border-color:#65a30d;color:#ecfdf5\"><span class=\"ic\">🔥</span><h3>Forge Pro</h3><p style=\"color:#a7f3d0\">₹1,999/mo · Gym plans · Nutrition chat</p></div><div class=\"card\" style=\"background:#122016;border-color:#1e3320;color:#ecfdf5\"><span class=\"ic\">🏆</span><h3>Elite</h3><p style=\"color:#a7f3d0\">₹3,999/mo · 1:1 coach · Weekly check-ins</p></div></div></section><section class=\"sec\" style=\"color:#ecfdf5\"><h2>Your week</h2><div style=\"max-width:520px;margin:auto;display:grid;gap:10px;text-align:left\"><div class=\"card\" style=\"background:#122016;border-color:#1e3320;color:#ecfdf5;display:flex;justify-content:space-between\"><span>Mon · Push</span><b>60 min</b></div><div class=\"card\" style=\"background:#122016;border-color:#1e3320;color:#ecfdf5;display:flex;justify-content:space-between\"><span>Wed · Pull + Core</span><b>75 min</b></div><div class=\"card\" style=\"background:#122016;border-color:#1e3320;color:#ecfdf5;display:flex;justify-content:space-between\"><span>Fri · Legs</span><b>70 min</b></div></div></section><footer class=\"foot\"><b>◆ FORGE Fitness</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b120c;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#65a30d,#059669);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#65a30d;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}"
+   }
+  ],
+  "howto": "Dark green energy palette; schedule rows reuse the card style.",
+  "featured": false
+ },
+ {
+  "id": "full-music-app",
+  "title": "Music Streaming Landing",
+  "category": "Landing Sections",
+  "desc": "Streaming-style landing: player mock, playlist cards and plan strip.",
+  "icon": "🎵",
+  "difficulty": "Intermediate",
+  "tags": [
+   "music",
+   "streaming",
+   "full-page",
+   "dark"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0d0a14;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#ec4899,#8b5cf6);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#ec4899;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}</style></head><body><nav class=\"topnav\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><b>◆ WaveRoom</b><a href=\"#\" style=\"color:#c4b5fd\">Playlists</a><a href=\"#\" style=\"color:#c4b5fd\">Charts</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Go Premium</a></nav><section class=\"wrap\" style=\"padding-top:40px\"><div style=\"background:linear-gradient(140deg,#2e1065,#500724);border-radius:28px;padding:36px;text-align:center;color:#fff\"><span style=\"font-size:3.4rem\">🎧</span><h1 style=\"margin:12px 0 8px;font-size:clamp(1.9rem,5vw,3rem)\">Your sound, everywhere</h1><p style=\"color:#e9d5ff\">60 million tracks, offline mode and student pricing.</p><a class=\"btn\" href=\"#\">Start free for 7 days</a></div></section><section class=\"wrap\"><div class=\"grid3\"><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><span class=\"ic\">🌙</span><h3>Midnight Drive</h3><p style=\"color:#c4b5fd\">Synthwave · 42 tracks</p></div><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><span class=\"ic\">🌧️</span><h3>Lo-Fi Rain</h3><p style=\"color:#c4b5fd\">Study beats · 35 tracks</p></div><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><span class=\"ic\">☀️</span><h3>Golden Hour</h3><p style=\"color:#c4b5fd\">Indie pop · 28 tracks</p></div></div></section><footer class=\"foot\"><b>◆ WaveRoom</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer></body></html>",
+  "previewHeight": 1000,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav class=\"topnav\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><b>◆ WaveRoom</b><a href=\"#\" style=\"color:#c4b5fd\">Playlists</a><a href=\"#\" style=\"color:#c4b5fd\">Charts</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Go Premium</a></nav><section class=\"wrap\" style=\"padding-top:40px\"><div style=\"background:linear-gradient(140deg,#2e1065,#500724);border-radius:28px;padding:36px;text-align:center;color:#fff\"><span style=\"font-size:3.4rem\">🎧</span><h1 style=\"margin:12px 0 8px;font-size:clamp(1.9rem,5vw,3rem)\">Your sound, everywhere</h1><p style=\"color:#e9d5ff\">60 million tracks, offline mode and student pricing.</p><a class=\"btn\" href=\"#\">Start free for 7 days</a></div></section><section class=\"wrap\"><div class=\"grid3\"><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><span class=\"ic\">🌙</span><h3>Midnight Drive</h3><p style=\"color:#c4b5fd\">Synthwave · 42 tracks</p></div><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><span class=\"ic\">🌧️</span><h3>Lo-Fi Rain</h3><p style=\"color:#c4b5fd\">Study beats · 35 tracks</p></div><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><span class=\"ic\">☀️</span><h3>Golden Hour</h3><p style=\"color:#c4b5fd\">Indie pop · 28 tracks</p></div></div></section><footer class=\"foot\"><b>◆ WaveRoom</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0d0a14;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#ec4899,#8b5cf6);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#ec4899;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}"
+   }
+  ],
+  "howto": "One gradient hero panel + dark playlist cards = streaming vibe.",
+  "featured": false
+ },
+ {
+  "id": "full-real-estate",
+  "title": "Real Estate Listing Page",
+  "category": "Landing Sections",
+  "desc": "Search hero plus property cards with beds, baths and prices.",
+  "icon": "🏠",
+  "difficulty": "Intermediate",
+  "tags": [
+   "real-estate",
+   "listings",
+   "full-page",
+   "search"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f4fbf9;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#0f766e,#2563eb);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#0f766e;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}</style></head><body><nav class=\"topnav\"><b>◆ NestFind</b><a href=\"#\">Buy</a><a href=\"#\">Rent</a><a href=\"#\">Sell</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"hero\"><span class=\"kick\">FIND HOME · PUNE</span><h1>Homes that feel like yours</h1><p>Verified listings with real photos, honest prices and zero broker spam.</p><form onsubmit=\"return false\" style=\"display:flex;gap:9px;justify-content:center;flex-wrap:wrap;max-width:620px;margin:auto\"><input class=\"inp\" placeholder=\"Locality — try Koregaon Park\" style=\"flex:1;min-width:210px\"><select class=\"inp\"><option>2 BHK</option><option>3 BHK</option><option>Studio</option></select><button class=\"btn\">Search</button></form></section><section class=\"wrap\"><div class=\"grid3\"><div class=\"card\"><span class=\"ic\">🏡</span><h3>Sunlit 2BHK · Koregaon Park</h3><p>🛏 2 bed · 🛁 2 bath · 1,050 sq.ft</p><p><b>₹1.35 Cr</b></p></div><div class=\"card\"><span class=\"ic\">🏢</span><h3>Skyline 3BHK · Baner</h3><p>🛏 3 bed · 🛁 3 bath · 1,620 sq.ft</p><p><b>₹1.90 Cr</b></p></div><div class=\"card\"><span class=\"ic\">🌿</span><h3>Garden Studio · Kothrud</h3><p>🛏 1 bed · 🛁 1 bath · 620 sq.ft</p><p><b>₹68 Lakh</b></p></div></div></section><footer class=\"foot\"><b>◆ NestFind</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer></body></html>",
+  "previewHeight": 1000,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav class=\"topnav\"><b>◆ NestFind</b><a href=\"#\">Buy</a><a href=\"#\">Rent</a><a href=\"#\">Sell</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"hero\"><span class=\"kick\">FIND HOME · PUNE</span><h1>Homes that feel like yours</h1><p>Verified listings with real photos, honest prices and zero broker spam.</p><form onsubmit=\"return false\" style=\"display:flex;gap:9px;justify-content:center;flex-wrap:wrap;max-width:620px;margin:auto\"><input class=\"inp\" placeholder=\"Locality — try Koregaon Park\" style=\"flex:1;min-width:210px\"><select class=\"inp\"><option>2 BHK</option><option>3 BHK</option><option>Studio</option></select><button class=\"btn\">Search</button></form></section><section class=\"wrap\"><div class=\"grid3\"><div class=\"card\"><span class=\"ic\">🏡</span><h3>Sunlit 2BHK · Koregaon Park</h3><p>🛏 2 bed · 🛁 2 bath · 1,050 sq.ft</p><p><b>₹1.35 Cr</b></p></div><div class=\"card\"><span class=\"ic\">🏢</span><h3>Skyline 3BHK · Baner</h3><p>🛏 3 bed · 🛁 3 bath · 1,620 sq.ft</p><p><b>₹1.90 Cr</b></p></div><div class=\"card\"><span class=\"ic\">🌿</span><h3>Garden Studio · Kothrud</h3><p>🛏 1 bed · 🛁 1 bath · 620 sq.ft</p><p><b>₹68 Lakh</b></p></div></div></section><footer class=\"foot\"><b>◆ NestFind</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f4fbf9;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#0f766e,#2563eb);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#0f766e;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}"
+   }
+  ],
+  "howto": "Search row filters by locality and config — wire to your listings API.",
+  "featured": false
+ },
+ {
+  "id": "full-course",
+  "title": "Online Course Landing Page",
+  "category": "Landing Sections",
+  "desc": "Course hero, JS curriculum accordion and enroll pricing card.",
+  "icon": "🎓",
+  "difficulty": "Intermediate",
+  "tags": [
+   "course",
+   "education",
+   "full-page",
+   "accordion"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbf9ff;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#7c3aed,#2563eb);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#7c3aed;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}.cgrid{grid-template-columns:1.2fr .8fr}@media(max-width:820px){.cgrid{grid-template-columns:1fr!important}}</style></head><body><nav class=\"topnav\"><b>◆ LearnStack</b><a href=\"#\">Courses</a><a href=\"#\">Mentors</a><a href=\"#\">Pricing</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"wrap\"><div style=\"display:grid;grid-template-columns:1.2fr .8fr;gap:26px;padding:44px 20px;align-items:start\" class=\"cgrid\"><div><span class=\"kick\">BESTSELLER · 48,200 STUDENTS</span><h1 style=\"font-size:clamp(2rem,5vw,3.2rem);margin:12px 0\">JavaScript From Zero to Shipped</h1><p style=\"color:#64748b;line-height:1.65\">Dom, fetch, APIs and three real projects. Certificate included.</p><div id=\"curr\"></div></div><aside class=\"card\" style=\"position:sticky;top:90px;text-align:center\"><span class=\"ic\" style=\"font-size:3rem\">🎬</span><h3>Full course</h3><p><b style=\"font-size:1.5rem\">₹1,499</b> <s style=\"color:#94a3b8\">₹3,999</s></p><p>38 hours · 212 lessons · Certificate</p><a class=\"btn\" href=\"#\" style=\"display:block\">Enroll now</a></aside></div></section><footer class=\"foot\"><b>◆ LearnStack</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer><script>var mods=[['01 · Foundations','Variables, functions and the DOM, hands-on from lesson one.'],['02 · Async JavaScript','Promises, async/await and fetch like a professional.'],['03 · Build Three Apps','Chat UI, dashboard and a game — deployed live.']];var curr=document.getElementById('curr');mods.forEach(function(m,i){var d=document.createElement('div');d.className='card';d.style.marginTop='12px';d.innerHTML='<b>'+m[0]+'</b><p style=\"margin-top:6px\">'+m[1]+'</p>';curr.appendChild(d);});</script></body></html>",
+  "previewHeight": 1000,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav class=\"topnav\"><b>◆ LearnStack</b><a href=\"#\">Courses</a><a href=\"#\">Mentors</a><a href=\"#\">Pricing</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"wrap\"><div style=\"display:grid;grid-template-columns:1.2fr .8fr;gap:26px;padding:44px 20px;align-items:start\" class=\"cgrid\"><div><span class=\"kick\">BESTSELLER · 48,200 STUDENTS</span><h1 style=\"font-size:clamp(2rem,5vw,3.2rem);margin:12px 0\">JavaScript From Zero to Shipped</h1><p style=\"color:#64748b;line-height:1.65\">Dom, fetch, APIs and three real projects. Certificate included.</p><div id=\"curr\"></div></div><aside class=\"card\" style=\"position:sticky;top:90px;text-align:center\"><span class=\"ic\" style=\"font-size:3rem\">🎬</span><h3>Full course</h3><p><b style=\"font-size:1.5rem\">₹1,499</b> <s style=\"color:#94a3b8\">₹3,999</s></p><p>38 hours · 212 lessons · Certificate</p><a class=\"btn\" href=\"#\" style=\"display:block\">Enroll now</a></aside></div></section><footer class=\"foot\"><b>◆ LearnStack</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbf9ff;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#7c3aed,#2563eb);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#7c3aed;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}.cgrid{grid-template-columns:1.2fr .8fr}@media(max-width:820px){.cgrid{grid-template-columns:1fr!important}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var mods=[['01 · Foundations','Variables, functions and the DOM, hands-on from lesson one.'],['02 · Async JavaScript','Promises, async/await and fetch like a professional.'],['03 · Build Three Apps','Chat UI, dashboard and a game — deployed live.']];var curr=document.getElementById('curr');mods.forEach(function(m,i){var d=document.createElement('div');d.className='card';d.style.marginTop='12px';d.innerHTML='<b>'+m[0]+'</b><p style=\"margin-top:6px\">'+m[1]+'</p>';curr.appendChild(d);});"
+   }
+  ],
+  "howto": "Sticky enroll card beside scrolling curriculum — classic course layout.",
+  "featured": false
+ },
+ {
+  "id": "full-saas-pricing",
+  "title": "SaaS Pricing Page (Full)",
+  "category": "Landing Sections",
+  "desc": "Complete pricing page: toggle, tiers, comparison and FAQ.",
+  "icon": "💸",
+  "difficulty": "Intermediate",
+  "tags": [
+   "saas",
+   "pricing",
+   "full-page",
+   "toggle"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#2563eb;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}.ptog{width:62px;height:32px;border-radius:999px;border:0;background:#cbd5e1;position:relative;cursor:pointer}#pgrid .card{text-align:left}#pgrid .price{font-size:2rem;font-weight:900;display:block;margin:8px 0}#pgrid .hot{border:2px solid #2563eb}</style></head><body><nav class=\"topnav\"><b>◆ Flowbase</b><a href=\"#\">Features</a><a href=\"#\">Work</a><a href=\"#\">Pricing</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"hero\"><span class=\"kick\">PRICING</span><h1>Start free. Upgrade when it hurts not to.</h1><p>No credit card. Cancel anytime.</p><div style=\"display:flex;gap:12px;align-items:center;justify-content:center;font-weight:900\"><span>Monthly</span><button id=\"ptog\" role=\"switch\" aria-checked=\"false\" aria-label=\"Toggle yearly billing\" style=\"width:62px;height:32px;border-radius:999px;border:0;background:#cbd5e1;position:relative;cursor:pointer\"><i id=\"ptogKnob\" style=\"position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s\"></i></button><span>Yearly <em style=\"background:#dcfce7;color:#166534;border-radius:999px;padding:3px 9px;font-style:normal;font-size:.78rem\">−20%</em></span></div></section><section class=\"wrap\"><div class=\"grid3\" id=\"pgrid\"></div></section><section class=\"sec\"><h2>Every plan includes</h2><div style=\"display:flex;gap:9px;flex-wrap:wrap;justify-content:center\"><span class=\"chip\">✓ SSL security</span><span class=\"chip\">✓ Daily backups</span><span class=\"chip\">✓ Email support</span><span class=\"chip\">✓ 99.9% uptime</span></div></section><footer class=\"foot\"><b>◆ Flowbase</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer><script>var yearly=false;var plans=[['Starter',0,0,'For trying things out'],['Pro',499,399,'For most builders'],['Team',1499,1199,'For teams that ship']];function renderP(){pgrid.innerHTML='';plans.forEach(function(p,i){var price=yearly?p[2]:p[1];var d=document.createElement('div');d.className='card'+(i===1?' hot':'');d.innerHTML='<h3>'+p[0]+'</h3><span class=\"price\">₹'+price+'<small style=\"font-size:.85rem;color:#64748b\">/mo'+(yearly&&price?' billed yearly':'')+'</small></span><p>'+p[3]+'</p><a class=\"btn\" href=\"#\" style=\"display:block;text-align:center;margin-top:14px\">'+(i===1?'Go Pro':'Choose '+p[0])+'</a>';pgrid.appendChild(d);});}ptog.onclick=function(){yearly=!yearly;ptog.setAttribute('aria-checked',yearly);ptog.style.background=yearly?'#2563eb':'#cbd5e1';ptogKnob.style.left=yearly?'34px':'4px';renderP();};renderP();</script></body></html>",
+  "previewHeight": 1100,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav class=\"topnav\"><b>◆ Flowbase</b><a href=\"#\">Features</a><a href=\"#\">Work</a><a href=\"#\">Pricing</a><span class=\"sp\"></span><a class=\"btn\" href=\"#\">Get started</a></nav><section class=\"hero\"><span class=\"kick\">PRICING</span><h1>Start free. Upgrade when it hurts not to.</h1><p>No credit card. Cancel anytime.</p><div style=\"display:flex;gap:12px;align-items:center;justify-content:center;font-weight:900\"><span>Monthly</span><button id=\"ptog\" role=\"switch\" aria-checked=\"false\" aria-label=\"Toggle yearly billing\" style=\"width:62px;height:32px;border-radius:999px;border:0;background:#cbd5e1;position:relative;cursor:pointer\"><i id=\"ptogKnob\" style=\"position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s\"></i></button><span>Yearly <em style=\"background:#dcfce7;color:#166534;border-radius:999px;padding:3px 9px;font-style:normal;font-size:.78rem\">−20%</em></span></div></section><section class=\"wrap\"><div class=\"grid3\" id=\"pgrid\"></div></section><section class=\"sec\"><h2>Every plan includes</h2><div style=\"display:flex;gap:9px;flex-wrap:wrap;justify-content:center\"><span class=\"chip\">✓ SSL security</span><span class=\"chip\">✓ Daily backups</span><span class=\"chip\">✓ Email support</span><span class=\"chip\">✓ 99.9% uptime</span></div></section><footer class=\"foot\"><b>◆ Flowbase</b><p>Built with clean, copy-ready code.</p><small>© 2026 · All rights reserved</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#17102b}img{max-width:100%}.topnav{display:flex;gap:20px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eceaf6;position:sticky;top:0;z-index:5}.topnav b{font-size:1.12rem}.topnav a{color:#64748b;text-decoration:none;font-weight:800}.topnav a:hover{color:#17102b}.topnav .sp{flex:1}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.25)}.btn2{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;background:#fff;border:1.5px solid #e2e0f0;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.hero{text-align:center;padding:62px 20px 40px}.kick{color:#2563eb;font-weight:900;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.12;margin:14px auto 14px;max-width:740px}.hero p{color:#64748b;max-width:580px;margin:0 auto 24px;line-height:1.65;font-size:1.05rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;padding:12px 20px 30px}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,16,43,.09)}.card .ic{font-size:2.2rem;display:block;margin-bottom:11px}.card h3{margin:0 0 7px}.card p{color:#64748b;line-height:1.6;margin:0}.sec{padding:38px 20px;text-align:center}.sec h2{font-size:1.9rem;margin:0 0 8px}.sec>p{color:#64748b;max-width:560px;margin:0 auto 24px;line-height:1.65}.foot{background:#0f0c1d;color:#a79fc0;text-align:center;padding:36px 20px;margin-top:48px}.foot b{color:#fff}.chip{display:inline-block;background:#fff;border:1px solid #eceaf6;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}.inp{padding:14px 16px;border:1.5px solid #e2e0f0;border-radius:13px;font-size:1rem;background:#fff}.ptog{width:62px;height:32px;border-radius:999px;border:0;background:#cbd5e1;position:relative;cursor:pointer}#pgrid .card{text-align:left}#pgrid .price{font-size:2rem;font-weight:900;display:block;margin:8px 0}#pgrid .hot{border:2px solid #2563eb}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var yearly=false;var plans=[['Starter',0,0,'For trying things out'],['Pro',499,399,'For most builders'],['Team',1499,1199,'For teams that ship']];function renderP(){pgrid.innerHTML='';plans.forEach(function(p,i){var price=yearly?p[2]:p[1];var d=document.createElement('div');d.className='card'+(i===1?' hot':'');d.innerHTML='<h3>'+p[0]+'</h3><span class=\"price\">₹'+price+'<small style=\"font-size:.85rem;color:#64748b\">/mo'+(yearly&&price?' billed yearly':'')+'</small></span><p>'+p[3]+'</p><a class=\"btn\" href=\"#\" style=\"display:block;text-align:center;margin-top:14px\">'+(i===1?'Go Pro':'Choose '+p[0])+'</a>';pgrid.appendChild(d);});}ptog.onclick=function(){yearly=!yearly;ptog.setAttribute('aria-checked',yearly);ptog.style.background=yearly?'#2563eb':'#cbd5e1';ptogKnob.style.left=yearly?'34px':'4px';renderP();};renderP();"
+   }
+  ],
+  "howto": "Toggle flips prices from the plans array — the SaaS pricing pattern.",
+  "featured": true
+ },
+ {
+  "id": "chart-line-svg",
+  "title": "Animated SVG Line Chart",
+  "category": "Dashboards & Layouts",
+  "desc": "Line draws itself with stroke-dash animation and dots pop in.",
+  "icon": "📈",
+  "difficulty": "Intermediate",
+  "tags": [
+   "chart",
+   "line",
+   "svg",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.lchart{width:min(600px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px}.lchead{display:flex;justify-content:space-between;margin-bottom:14px}.lchead span{color:#94a3b8;font-weight:700}.lsvg{width:100%}.lpath{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.8s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}.lxlabels{display:flex;justify-content:space-between;color:#94a3b8;font-weight:800;font-size:.8rem;padding:6px 2px 0}</style></head><body><main><h1>Line Chart</h1><p class=\"sub2\">The line draws on load — pathLength makes dash math trivial.</p><div class=\"stage\"><div class=\"lchart\"><div class=\"lchead\"><b>Revenue · 7 days</b><span>₹ thousands</span></div><svg viewBox=\"0 0 560 220\" class=\"lsvg\"><g stroke=\"#e2e8f0\"><line x1=\"0\" y1=\"55\" x2=\"560\" y2=\"55\"/><line x1=\"0\" y1=\"110\" x2=\"560\" y2=\"110\"/><line x1=\"0\" y1=\"165\" x2=\"560\" y2=\"165\"/></g><path class=\"lpath\" d=\"M10,170 L95,120 L180,145 L265,80 L350,105 L440,45 L550,65\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-linecap=\"round\" pathLength=\"100\"/><g fill=\"#2563eb\"><circle cx=\"10\" cy=\"170\" r=\"6\"/><circle cx=\"95\" cy=\"120\" r=\"6\"/><circle cx=\"180\" cy=\"145\" r=\"6\"/><circle cx=\"265\" cy=\"80\" r=\"6\"/><circle cx=\"350\" cy=\"105\" r=\"6\"/><circle cx=\"440\" cy=\"45\" r=\"6\"/><circle cx=\"550\" cy=\"65\" r=\"6\"/></g></svg><div class=\"lxlabels\"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Line Chart</h1><p class=\"sub2\">The line draws on load — pathLength makes dash math trivial.</p><div class=\"stage\"><div class=\"lchart\"><div class=\"lchead\"><b>Revenue · 7 days</b><span>₹ thousands</span></div><svg viewBox=\"0 0 560 220\" class=\"lsvg\"><g stroke=\"#e2e8f0\"><line x1=\"0\" y1=\"55\" x2=\"560\" y2=\"55\"/><line x1=\"0\" y1=\"110\" x2=\"560\" y2=\"110\"/><line x1=\"0\" y1=\"165\" x2=\"560\" y2=\"165\"/></g><path class=\"lpath\" d=\"M10,170 L95,120 L180,145 L265,80 L350,105 L440,45 L550,65\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-linecap=\"round\" pathLength=\"100\"/><g fill=\"#2563eb\"><circle cx=\"10\" cy=\"170\" r=\"6\"/><circle cx=\"95\" cy=\"120\" r=\"6\"/><circle cx=\"180\" cy=\"145\" r=\"6\"/><circle cx=\"265\" cy=\"80\" r=\"6\"/><circle cx=\"350\" cy=\"105\" r=\"6\"/><circle cx=\"440\" cy=\"45\" r=\"6\"/><circle cx=\"550\" cy=\"65\" r=\"6\"/></g></svg><div class=\"lxlabels\"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.lchart{width:min(600px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px}.lchead{display:flex;justify-content:space-between;margin-bottom:14px}.lchead span{color:#94a3b8;font-weight:700}.lsvg{width:100%}.lpath{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.8s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}.lxlabels{display:flex;justify-content:space-between;color:#94a3b8;font-weight:800;font-size:.8rem;padding:6px 2px 0}"
+   }
+  ],
+  "howto": "pathLength=100 normalizes dash math for any path size.",
+  "featured": false
+ },
+ {
+  "id": "chart-area-svg",
+  "title": "Gradient Area Chart",
+  "category": "Dashboards & Layouts",
+  "desc": "Filled area chart with gradient fade and a drawn edge line.",
+  "icon": "🌄",
+  "difficulty": "Intermediate",
+  "tags": [
+   "chart",
+   "area",
+   "gradient",
+   "svg"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.achart{width:min(600px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px}.asvg{width:100%}.aline{stroke-dasharray:100;stroke-dashoffset:100;animation:draw2 1.8s ease forwards}.afill{opacity:0;animation:fadein 1.2s ease .7s forwards}@keyframes draw2{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1}}.lxlabels{display:flex;justify-content:space-between;color:#94a3b8;font-weight:800;font-size:.8rem;padding:6px 2px 0}</style></head><body><main><h1>Area Chart</h1><p class=\"sub2\">Gradient fill under the same drawn line.</p><div class=\"stage\"><div class=\"achart\"><svg viewBox=\"0 0 560 220\" class=\"asvg\"><defs><linearGradient id=\"agrad2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#ec4899\" stop-opacity=\".45\"/><stop offset=\"100%\" stop-color=\"#ec4899\" stop-opacity=\"0\"/></linearGradient></defs><path class=\"afill\" d=\"M10,180 L95,110 L180,140 L265,70 L350,95 L440,40 L550,60 L550,220 L10,220 Z\" fill=\"url(#agrad2)\"/><path class=\"aline\" d=\"M10,180 L95,110 L180,140 L265,70 L350,95 L440,40 L550,60\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"4\" stroke-linecap=\"round\" pathLength=\"100\"/></svg><div class=\"lxlabels\"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div></main></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Area Chart</h1><p class=\"sub2\">Gradient fill under the same drawn line.</p><div class=\"stage\"><div class=\"achart\"><svg viewBox=\"0 0 560 220\" class=\"asvg\"><defs><linearGradient id=\"agrad2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#ec4899\" stop-opacity=\".45\"/><stop offset=\"100%\" stop-color=\"#ec4899\" stop-opacity=\"0\"/></linearGradient></defs><path class=\"afill\" d=\"M10,180 L95,110 L180,140 L265,70 L350,95 L440,40 L550,60 L550,220 L10,220 Z\" fill=\"url(#agrad2)\"/><path class=\"aline\" d=\"M10,180 L95,110 L180,140 L265,70 L350,95 L440,40 L550,60\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"4\" stroke-linecap=\"round\" pathLength=\"100\"/></svg><div class=\"lxlabels\"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.achart{width:min(600px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px}.asvg{width:100%}.aline{stroke-dasharray:100;stroke-dashoffset:100;animation:draw2 1.8s ease forwards}.afill{opacity:0;animation:fadein 1.2s ease .7s forwards}@keyframes draw2{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1}}.lxlabels{display:flex;justify-content:space-between;color:#94a3b8;font-weight:800;font-size:.8rem;padding:6px 2px 0}"
+   }
+  ],
+  "howto": "Area = same path closed to the baseline, filled with vertical gradient.",
+  "featured": false
+ },
+ {
+  "id": "chart-horizontal-bars",
+  "title": "Horizontal Bar Chart",
+  "category": "Dashboards & Layouts",
+  "desc": "Skill bars growing sideways with percentage labels.",
+  "icon": "📊",
+  "difficulty": "Beginner",
+  "tags": [
+   "chart",
+   "bars",
+   "horizontal",
+   "skills"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.hbars{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;display:grid;gap:16px;text-align:left}.hrow .hlab{display:flex;justify-content:space-between;font-weight:800;margin-bottom:7px}.hrow .hlab span{color:#94a3b8}.htrack{height:12px;background:#f1f5f9;border-radius:99px;overflow:hidden}.htrack i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#38bdf8,#2563eb);animation:grow3 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--dl)}@keyframes grow3{from{width:0}}</style></head><body><main><h1>Horizontal Bars</h1><p class=\"sub2\">Widths animate from zero with staggered delays.</p><div class=\"stage\"><div class=\"hbars\" id=\"hbars\"></div></div></main><script>var skills=[['HTML & CSS',92],['JavaScript',84],['React',71],['Node.js',66],['Python',58]];hbars.innerHTML=skills.map(function(s,i){return '<div class=\"hrow\"><div class=\"hlab\">'+s[0]+'<span>'+s[1]+'%</span></div><div class=\"htrack\"><i style=\"--w:'+s[1]+'%;--dl:'+(i*0.12)+'s\"></i></div></div>'}).join('');</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Horizontal Bars</h1><p class=\"sub2\">Widths animate from zero with staggered delays.</p><div class=\"stage\"><div class=\"hbars\" id=\"hbars\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.hbars{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;display:grid;gap:16px;text-align:left}.hrow .hlab{display:flex;justify-content:space-between;font-weight:800;margin-bottom:7px}.hrow .hlab span{color:#94a3b8}.htrack{height:12px;background:#f1f5f9;border-radius:99px;overflow:hidden}.htrack i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#38bdf8,#2563eb);animation:grow3 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--dl)}@keyframes grow3{from{width:0}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var skills=[['HTML & CSS',92],['JavaScript',84],['React',71],['Node.js',66],['Python',58]];hbars.innerHTML=skills.map(function(s,i){return '<div class=\"hrow\"><div class=\"hlab\">'+s[0]+'<span>'+s[1]+'%</span></div><div class=\"htrack\"><i style=\"--w:'+s[1]+'%;--dl:'+(i*0.12)+'s\"></i></div></div>'}).join('');"
+   }
+  ],
+  "howto": "--w per row + grow keyframes from width 0. Perfect for skill or score lists.",
+  "featured": false
+ },
+ {
+  "id": "chart-pie-conic",
+  "title": "Conic Pie Chart",
+  "category": "Dashboards & Layouts",
+  "desc": "Pie chart built from one conic-gradient with a legend.",
+  "icon": "🥧",
+  "difficulty": "Beginner",
+  "tags": [
+   "pie",
+   "conic",
+   "chart",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.piecard{display:flex;gap:26px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px;flex-wrap:wrap;justify-content:center}.piechart{width:190px;height:190px;border-radius:50%;background:conic-gradient(#2563eb 0 42%,#ec4899 42% 70%,#f59e0b 70% 88%,#22c55e 88% 100%);box-shadow:inset 0 0 0 6px #fff,0 16px 36px rgba(15,23,42,.12)}.pielegend{list-style:none;padding:0;margin:0;display:grid;gap:11px;font-weight:800}.pielegend i{display:inline-block;width:15px;height:15px;border-radius:5px;margin-right:9px}</style></head><body><main><h1>Pie Chart</h1><p class=\"sub2\">One conic-gradient, four honest slices.</p><div class=\"stage\"><div class=\"piecard\"><div class=\"piechart\"></div><ul class=\"pielegend\"><li><i style=\"background:#2563eb\"></i>Product · 42%</li><li><i style=\"background:#ec4899\"></i>Services · 28%</li><li><i style=\"background:#f59e0b\"></i>Licenses · 18%</li><li><i style=\"background:#22c55e\"></i>Other · 12%</li></ul></div></div></main></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Pie Chart</h1><p class=\"sub2\">One conic-gradient, four honest slices.</p><div class=\"stage\"><div class=\"piecard\"><div class=\"piechart\"></div><ul class=\"pielegend\"><li><i style=\"background:#2563eb\"></i>Product · 42%</li><li><i style=\"background:#ec4899\"></i>Services · 28%</li><li><i style=\"background:#f59e0b\"></i>Licenses · 18%</li><li><i style=\"background:#22c55e\"></i>Other · 12%</li></ul></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.piecard{display:flex;gap:26px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px;flex-wrap:wrap;justify-content:center}.piechart{width:190px;height:190px;border-radius:50%;background:conic-gradient(#2563eb 0 42%,#ec4899 42% 70%,#f59e0b 70% 88%,#22c55e 88% 100%);box-shadow:inset 0 0 0 6px #fff,0 16px 36px rgba(15,23,42,.12)}.pielegend{list-style:none;padding:0;margin:0;display:grid;gap:11px;font-weight:800}.pielegend i{display:inline-block;width:15px;height:15px;border-radius:5px;margin-right:9px}"
+   }
+  ],
+  "howto": "Percentages become conic stops directly: 42%, then 42+28=70%...",
+  "featured": false
+ },
+ {
+  "id": "chart-radar-svg",
+  "title": "Radar Chart (SVG)",
+  "category": "Dashboards & Layouts",
+  "desc": "Five-axis radar comparing current vs goal skill levels.",
+  "icon": "🕸️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "radar",
+   "chart",
+   "svg",
+   "skills"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.radarcard{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;width:min(430px,94vw)}.rsvg{width:230px}.rlabels{display:flex;justify-content:space-between;color:#64748b;font-weight:800;font-size:.8rem;flex-wrap:wrap;gap:6px}.radarcard p{font-weight:800;color:#475569}.dotv,.dotg{display:inline-block;width:12px;height:12px;border-radius:4px}.dotv{background:#7c3aed}.dotg{background:#cbd5e1}</style></head><body><main><h1>Radar Chart</h1><p class=\"sub2\">Two polygons: goal ring and your current shape.</p><div class=\"stage\"><div class=\"radarcard\"><svg viewBox=\"0 0 220 220\" class=\"rsvg\"><g fill=\"none\" stroke=\"#e2e8f0\"><polygon points=\"110,20 196,82 163,182 57,182 24,82\"/><polygon points=\"110,52 168,94 145,160 75,160 52,94\"/><polygon points=\"110,84 139,105 127,139 93,139 81,105\"/></g><polygon class=\"rgoal\" points=\"110,14 202,78 167,190 53,190 18,78\" fill=\"rgba(148,163,184,.14)\" stroke=\"#94a3b8\" stroke-dasharray=\"5 5\"/><polygon class=\"rnow\" points=\"110,32 178,92 150,168 62,164 36,90\" fill=\"rgba(124,58,237,.28)\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/></svg><div class=\"rlabels\"><span>Design</span><span>Code</span><span>Speed</span><span>Testing</span><span>Docs</span></div><p><i class=\"dotv\"></i> You &nbsp; <i class=\"dotg\"></i> Goal</p></div></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Radar Chart</h1><p class=\"sub2\">Two polygons: goal ring and your current shape.</p><div class=\"stage\"><div class=\"radarcard\"><svg viewBox=\"0 0 220 220\" class=\"rsvg\"><g fill=\"none\" stroke=\"#e2e8f0\"><polygon points=\"110,20 196,82 163,182 57,182 24,82\"/><polygon points=\"110,52 168,94 145,160 75,160 52,94\"/><polygon points=\"110,84 139,105 127,139 93,139 81,105\"/></g><polygon class=\"rgoal\" points=\"110,14 202,78 167,190 53,190 18,78\" fill=\"rgba(148,163,184,.14)\" stroke=\"#94a3b8\" stroke-dasharray=\"5 5\"/><polygon class=\"rnow\" points=\"110,32 178,92 150,168 62,164 36,90\" fill=\"rgba(124,58,237,.28)\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/></svg><div class=\"rlabels\"><span>Design</span><span>Code</span><span>Speed</span><span>Testing</span><span>Docs</span></div><p><i class=\"dotv\"></i> You &nbsp; <i class=\"dotg\"></i> Goal</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.radarcard{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;width:min(430px,94vw)}.rsvg{width:230px}.rlabels{display:flex;justify-content:space-between;color:#64748b;font-weight:800;font-size:.8rem;flex-wrap:wrap;gap:6px}.radarcard p{font-weight:800;color:#475569}.dotv,.dotg{display:inline-block;width:12px;height:12px;border-radius:4px}.dotv{background:#7c3aed}.dotg{background:#cbd5e1}"
+   }
+  ],
+  "howto": "Concentric polygons are the grid; two offset polygons compare layers.",
+  "featured": false
+ },
+ {
+  "id": "chart-funnel",
+  "title": "Sales Funnel Chart",
+  "category": "Dashboards & Layouts",
+  "desc": "CSS funnel showing drop-off from visit to purchase.",
+  "icon": "🔻",
+  "difficulty": "Beginner",
+  "tags": [
+   "funnel",
+   "conversion",
+   "chart",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.funnel{display:grid;gap:7px;width:min(480px,94vw)}.fstage{margin:auto;color:#fff;font-weight:900;border-radius:13px;padding:15px 10px;text-align:center;animation:fgrow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--dl)}@keyframes fgrow{from{transform:scaleX(.6);opacity:0}}.fconv{font-weight:800;color:#475569}</style></head><body><main><h1>Funnel Chart</h1><p class=\"sub2\">Each stage narrows — conversion math at a glance.</p><div class=\"stage\"><div class=\"funnel\" id=\"funnel\"></div><p class=\"fconv\">Visit → Purchase conversion: <b>3.4%</b></p></div></main><script>var stages=[['Visited site','12,400',100,'#2563eb'],['Signed up','4,180',74,'#0284c7'],['Started trial','1,240',52,'#059669'],['Added payment','612',34,'#d97706'],['Subscribed','418',24,'#db2777']];funnel.innerHTML=stages.map(function(s,i){return '<div class=\"fstage\" style=\"width:'+(38+s[2]*0.62)+'%;background:'+s[3]+';--dl:'+(i*0.12)+'s\">'+s[0]+' · '+s[1]+'</div>'}).join('');</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Funnel Chart</h1><p class=\"sub2\">Each stage narrows — conversion math at a glance.</p><div class=\"stage\"><div class=\"funnel\" id=\"funnel\"></div><p class=\"fconv\">Visit → Purchase conversion: <b>3.4%</b></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.funnel{display:grid;gap:7px;width:min(480px,94vw)}.fstage{margin:auto;color:#fff;font-weight:900;border-radius:13px;padding:15px 10px;text-align:center;animation:fgrow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--dl)}@keyframes fgrow{from{transform:scaleX(.6);opacity:0}}.fconv{font-weight:800;color:#475569}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var stages=[['Visited site','12,400',100,'#2563eb'],['Signed up','4,180',74,'#0284c7'],['Started trial','1,240',52,'#059669'],['Added payment','612',34,'#d97706'],['Subscribed','418',24,'#db2777']];funnel.innerHTML=stages.map(function(s,i){return '<div class=\"fstage\" style=\"width:'+(38+s[2]*0.62)+'%;background:'+s[3]+';--dl:'+(i*0.12)+'s\">'+s[0]+' · '+s[1]+'</div>'}).join('');"
+   }
+  ],
+  "howto": "Width % encodes volume; color warms as intent deepens.",
+  "featured": false
+ },
+ {
+  "id": "chart-gauge",
+  "title": "Gauge / Speedometer Chart",
+  "category": "Dashboards & Layouts",
+  "desc": "Semicircle gauge with animated arc and needle at 72%.",
+  "icon": "🎛️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "gauge",
+   "speedometer",
+   "svg",
+   "arc"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.gaugecard{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;width:min(380px,94vw)}.gsvg{width:250px}.garc{stroke-dasharray:100;stroke-dashoffset:100;animation:gfill 1.4s ease forwards}@keyframes gfill{to{stroke-dashoffset:28}}.needle{transform-origin:110px 115px;animation:needle 1.4s cubic-bezier(.2,.8,.2,1) forwards}@keyframes needle{from{transform:rotate(-90deg)}to{transform:rotate(39.6deg)}}.gval{font-size:2.4rem;font-weight:900}.gval span{font-size:1.2rem;color:#94a3b8}.gaugecard p{color:#64748b;font-weight:700;margin:4px 0 0}</style></head><body><main><h1>Gauge</h1><p class=\"sub2\">Arc fills to 72% while the needle sweeps with it.</p><div class=\"stage\"><div class=\"gaugecard\"><svg viewBox=\"0 0 220 130\" class=\"gsvg\"><path d=\"M20,115 A90,90 0 0 1 200,115\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"16\" stroke-linecap=\"round\"/><path class=\"garc\" d=\"M20,115 A90,90 0 0 1 200,115\" fill=\"none\" stroke=\"url(#ggrad)\" stroke-width=\"16\" stroke-linecap=\"round\" pathLength=\"100\"/><defs><linearGradient id=\"ggrad\" x1=\"0\" x2=\"1\"><stop offset=\"0%\" stop-color=\"#f59e0b\"/><stop offset=\"100%\" stop-color=\"#dc2626\"/></linearGradient></defs><g class=\"needle\"><line x1=\"110\" y1=\"115\" x2=\"110\" y2=\"52\" stroke=\"#0f172a\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><circle cx=\"110\" cy=\"115\" r=\"9\" fill=\"#0f172a\"/></svg><div class=\"gval\">72<span>%</span></div><p>Monthly goal · ₹60,480 of ₹84,000</p></div></div></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Gauge</h1><p class=\"sub2\">Arc fills to 72% while the needle sweeps with it.</p><div class=\"stage\"><div class=\"gaugecard\"><svg viewBox=\"0 0 220 130\" class=\"gsvg\"><path d=\"M20,115 A90,90 0 0 1 200,115\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"16\" stroke-linecap=\"round\"/><path class=\"garc\" d=\"M20,115 A90,90 0 0 1 200,115\" fill=\"none\" stroke=\"url(#ggrad)\" stroke-width=\"16\" stroke-linecap=\"round\" pathLength=\"100\"/><defs><linearGradient id=\"ggrad\" x1=\"0\" x2=\"1\"><stop offset=\"0%\" stop-color=\"#f59e0b\"/><stop offset=\"100%\" stop-color=\"#dc2626\"/></linearGradient></defs><g class=\"needle\"><line x1=\"110\" y1=\"115\" x2=\"110\" y2=\"52\" stroke=\"#0f172a\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><circle cx=\"110\" cy=\"115\" r=\"9\" fill=\"#0f172a\"/></svg><div class=\"gval\">72<span>%</span></div><p>Monthly goal · ₹60,480 of ₹84,000</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.gaugecard{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;width:min(380px,94vw)}.gsvg{width:250px}.garc{stroke-dasharray:100;stroke-dashoffset:100;animation:gfill 1.4s ease forwards}@keyframes gfill{to{stroke-dashoffset:28}}.needle{transform-origin:110px 115px;animation:needle 1.4s cubic-bezier(.2,.8,.2,1) forwards}@keyframes needle{from{transform:rotate(-90deg)}to{transform:rotate(39.6deg)}}.gval{font-size:2.4rem;font-weight:900}.gval span{font-size:1.2rem;color:#94a3b8}.gaugecard p{color:#64748b;font-weight:700;margin:4px 0 0}"
+   }
+  ],
+  "howto": "Needle angle = −90 + (percent × 1.8). Arc uses pathLength dash trick.",
+  "featured": false
+ },
+ {
+  "id": "chart-sparkline",
+  "title": "Sparkline in Stat Card",
+  "category": "Dashboards & Layouts",
+  "desc": "Tiny trend line generated from a data array inside a KPI card.",
+  "icon": "✨",
+  "difficulty": "Intermediate",
+  "tags": [
+   "sparkline",
+   "mini-chart",
+   "svg",
+   "kpi"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sparkcard{width:min(360px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left}.sptop{display:flex;justify-content:space-between;color:#94a3b8;font-weight:900;font-size:.76rem;letter-spacing:.08em}.sptop b{color:#059669}.spval{font-size:2rem;font-weight:900;margin:6px 0 10px}.spsvg{width:100%}.spdays{display:flex;justify-content:space-between;color:#94a3b8;font-size:.74rem;font-weight:800}</style></head><body><main><h1>Sparkline</h1><p class=\"sub2\">Change the numbers array — the line redraws itself.</p><div class=\"stage\"><div class=\"sparkcard\"><div class=\"sptop\"><span>SIGNUPS</span><b>↑ 24%</b></div><div class=\"spval\">8,412</div><svg id=\"sparkSvg\" viewBox=\"0 0 300 70\" class=\"spsvg\"><polyline id=\"sparkLine\" fill=\"none\" stroke=\"#059669\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline id=\"sparkFill\" fill=\"rgba(5,150,105,.14)\" stroke=\"none\"/></svg><div class=\"spdays\"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div></main><script>var data=[12,18,15,26,22,34,41];var max=Math.max.apply(null,data),min=Math.min.apply(null,data);var pts=data.map(function(v,i){return (i*48+8)+','+(62-((v-min)/(max-min))*52)});sparkLine.setAttribute('points',pts.join(' '));sparkFill.setAttribute('points',pts.join(' ')+' 296,70 8,70');</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Sparkline</h1><p class=\"sub2\">Change the numbers array — the line redraws itself.</p><div class=\"stage\"><div class=\"sparkcard\"><div class=\"sptop\"><span>SIGNUPS</span><b>↑ 24%</b></div><div class=\"spval\">8,412</div><svg id=\"sparkSvg\" viewBox=\"0 0 300 70\" class=\"spsvg\"><polyline id=\"sparkLine\" fill=\"none\" stroke=\"#059669\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline id=\"sparkFill\" fill=\"rgba(5,150,105,.14)\" stroke=\"none\"/></svg><div class=\"spdays\"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sparkcard{width:min(360px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left}.sptop{display:flex;justify-content:space-between;color:#94a3b8;font-weight:900;font-size:.76rem;letter-spacing:.08em}.sptop b{color:#059669}.spval{font-size:2rem;font-weight:900;margin:6px 0 10px}.spsvg{width:100%}.spdays{display:flex;justify-content:space-between;color:#94a3b8;font-size:.74rem;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var data=[12,18,15,26,22,34,41];var max=Math.max.apply(null,data),min=Math.min.apply(null,data);var pts=data.map(function(v,i){return (i*48+8)+','+(62-((v-min)/(max-min))*52)});sparkLine.setAttribute('points',pts.join(' '));sparkFill.setAttribute('points',pts.join(' ')+' 296,70 8,70');"
+   }
+  ],
+  "howto": "Normalize values to the 300×70 box; fill polyline closes to baseline.",
+  "featured": false
+ },
+ {
+  "id": "chart-heatmap",
+  "title": "Contribution Heatmap",
+  "category": "Dashboards & Layouts",
+  "desc": "GitHub-style year grid generated by JS with level colors.",
+  "icon": "🟩",
+  "difficulty": "Intermediate",
+  "tags": [
+   "heatmap",
+   "github",
+   "contributions",
+   "grid"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.heatmap{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;width:min(640px,97vw);text-align:left}.hmhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-weight:800}.hmhead span{color:#94a3b8;font-size:.8rem;display:flex;gap:4px;align-items:center}.hmgrid{display:flex;gap:3px;overflow-x:auto;padding-bottom:4px}.hmweek{display:grid;grid-template-rows:repeat(7,13px);gap:3px}.hmcell{width:13px;height:13px;border-radius:3.5px;display:inline-block}.l0{background:#ebedf0}.l1{background:#9be9a8}.l2{background:#40c463}.l3{background:#30a14e}.l4{background:#216e39}</style></head><body><main><h1>Heatmap</h1><p class=\"sub2\">20 weeks of activity — darker means busier days.</p><div class=\"stage\"><div class=\"heatmap\"><div class=\"hmhead\"><b>128 contributions in the last 20 weeks</b><span>Less <i class=\"hmcell l0\"></i><i class=\"hmcell l1\"></i><i class=\"hmcell l2\"></i><i class=\"hmcell l3\"></i><i class=\"hmcell l4\"></i> More</span></div><div class=\"hmgrid\" id=\"hmGrid\"></div></div></div></main><script>var grid=document.getElementById('hmGrid');for(var w=0;w<20;w++){var col=document.createElement('div');col.className='hmweek';for(var d2=0;d2<7;d2++){var seed=(w*7+d2*13+w*d2)%9;var lvl=seed<3?0:seed<5?1:seed<7?2:seed<8?3:4;var c=document.createElement('i');c.className='hmcell l'+lvl;c.title='Day '+(w*7+d2+1);col.appendChild(c);}grid.appendChild(col);}</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Heatmap</h1><p class=\"sub2\">20 weeks of activity — darker means busier days.</p><div class=\"stage\"><div class=\"heatmap\"><div class=\"hmhead\"><b>128 contributions in the last 20 weeks</b><span>Less <i class=\"hmcell l0\"></i><i class=\"hmcell l1\"></i><i class=\"hmcell l2\"></i><i class=\"hmcell l3\"></i><i class=\"hmcell l4\"></i> More</span></div><div class=\"hmgrid\" id=\"hmGrid\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.heatmap{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;width:min(640px,97vw);text-align:left}.hmhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-weight:800}.hmhead span{color:#94a3b8;font-size:.8rem;display:flex;gap:4px;align-items:center}.hmgrid{display:flex;gap:3px;overflow-x:auto;padding-bottom:4px}.hmweek{display:grid;grid-template-rows:repeat(7,13px);gap:3px}.hmcell{width:13px;height:13px;border-radius:3.5px;display:inline-block}.l0{background:#ebedf0}.l1{background:#9be9a8}.l2{background:#40c463}.l3{background:#30a14e}.l4{background:#216e39}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var grid=document.getElementById('hmGrid');for(var w=0;w<20;w++){var col=document.createElement('div');col.className='hmweek';for(var d2=0;d2<7;d2++){var seed=(w*7+d2*13+w*d2)%9;var lvl=seed<3?0:seed<5?1:seed<7?2:seed<8?3:4;var c=document.createElement('i');c.className='hmcell l'+lvl;c.title='Day '+(w*7+d2+1);col.appendChild(c);}grid.appendChild(col);}"
+   }
+  ],
+  "howto": "Seeded pattern stands in for real API data — swap in your commit dates.",
+  "featured": false
+ },
+ {
+  "id": "chart-donut-interactive",
+  "title": "Interactive Donut Chart",
+  "category": "Dashboards & Layouts",
+  "desc": "Click a legend item to isolate its segment. Click again to reset.",
+  "icon": "🍩",
+  "difficulty": "Intermediate",
+  "tags": [
+   "donut",
+   "chart",
+   "interactive",
+   "svg"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.idonut{display:flex;gap:26px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px;flex-wrap:wrap;justify-content:center}.isvg{width:200px;height:200px}.seg{transition:opacity .3s}.ilegend{display:grid;gap:9px}.ilegend button{display:flex;gap:9px;align-items:center;border:1.5px solid #e2e8f0;background:#fff;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;text-align:left}.ilegend button.on{border-color:#0f172a}.ilegend i{width:15px;height:15px;border-radius:5px}</style></head><body><main><h1>Donut Chart</h1><p class=\"sub2\">Click legend items — segments dim and highlight.</p><div class=\"stage\"><div class=\"idonut\"><svg viewBox=\"0 0 42 42\" class=\"isvg\"><circle cx=\"21\" cy=\"21\" r=\"15.915\" fill=\"none\" stroke=\"#eef2f7\" stroke-width=\"6\"/><circle class=\"seg\" data-k=\"0\" cx=\"21\" cy=\"21\" r=\"15.915\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"6\" stroke-dasharray=\"40 60\" stroke-dashoffset=\"25\"/><circle class=\"seg\" data-k=\"1\" cx=\"21\" cy=\"21\" r=\"15.915\" fill=\"none\" stroke=\"#ec4899\" stroke-width=\"6\" stroke-dasharray=\"30 70\" stroke-dashoffset=\"-15\"/><circle class=\"seg\" data-k=\"2\" cx=\"21\" cy=\"21\" r=\"15.915\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"6\" stroke-dasharray=\"30 70\" stroke-dashoffset=\"-45\"/></svg><div class=\"ilegend\" id=\"ilegend\"></div></div></div></main><script>var parts=[['Sales','40%','#2563eb'],['Services','30%','#ec4899'],['Licenses','30%','#f59e0b']];var active=-1;ilegend.innerHTML=parts.map(function(p,i){return '<button data-k=\"'+i+'\"><i style=\"background:'+p[2]+'\"></i>'+p[0]+' · '+p[1]+'</button>'}).join('');ilegend.querySelectorAll('button').forEach(function(b){b.onclick=function(){var k=Number(b.dataset.k);active=active===k?-1:k;document.querySelectorAll('.seg').forEach(function(s){s.style.opacity=(active===-1||Number(s.dataset.k)===active)?'1':'0.15';});ilegend.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',Number(x.dataset.k)===active);});};});</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Donut Chart</h1><p class=\"sub2\">Click legend items — segments dim and highlight.</p><div class=\"stage\"><div class=\"idonut\"><svg viewBox=\"0 0 42 42\" class=\"isvg\"><circle cx=\"21\" cy=\"21\" r=\"15.915\" fill=\"none\" stroke=\"#eef2f7\" stroke-width=\"6\"/><circle class=\"seg\" data-k=\"0\" cx=\"21\" cy=\"21\" r=\"15.915\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"6\" stroke-dasharray=\"40 60\" stroke-dashoffset=\"25\"/><circle class=\"seg\" data-k=\"1\" cx=\"21\" cy=\"21\" r=\"15.915\" fill=\"none\" stroke=\"#ec4899\" stroke-width=\"6\" stroke-dasharray=\"30 70\" stroke-dashoffset=\"-15\"/><circle class=\"seg\" data-k=\"2\" cx=\"21\" cy=\"21\" r=\"15.915\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"6\" stroke-dasharray=\"30 70\" stroke-dashoffset=\"-45\"/></svg><div class=\"ilegend\" id=\"ilegend\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.idonut{display:flex;gap:26px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px;flex-wrap:wrap;justify-content:center}.isvg{width:200px;height:200px}.seg{transition:opacity .3s}.ilegend{display:grid;gap:9px}.ilegend button{display:flex;gap:9px;align-items:center;border:1.5px solid #e2e8f0;background:#fff;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;text-align:left}.ilegend button.on{border-color:#0f172a}.ilegend i{width:15px;height:15px;border-radius:5px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var parts=[['Sales','40%','#2563eb'],['Services','30%','#ec4899'],['Licenses','30%','#f59e0b']];var active=-1;ilegend.innerHTML=parts.map(function(p,i){return '<button data-k=\"'+i+'\"><i style=\"background:'+p[2]+'\"></i>'+p[0]+' · '+p[1]+'</button>'}).join('');ilegend.querySelectorAll('button').forEach(function(b){b.onclick=function(){var k=Number(b.dataset.k);active=active===k?-1:k;document.querySelectorAll('.seg').forEach(function(s){s.style.opacity=(active===-1||Number(s.dataset.k)===active)?'1':'0.15';});ilegend.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',Number(x.dataset.k)===active);});};});"
+   }
+  ],
+  "howto": "Segments are dasharray circles; legend toggles opacity per segment.",
+  "featured": false
+ },
+ {
+  "id": "auth-2fa-setup",
+  "title": "Two-Factor Setup Screen",
+  "category": "Login & Auth",
+  "desc": "Authenticator QR step with a demo 6-digit verification code.",
+  "icon": "🔐",
+  "difficulty": "Intermediate",
+  "tags": [
+   "2fa",
+   "authenticator",
+   "qr",
+   "security"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.qrbox{display:grid;grid-template-columns:repeat(9,20px);gap:3px;justify-content:center;margin:16px auto}.qrbox i{width:20px;height:20px;border-radius:4px;background:#0f172a}.qrbox i.o{background:#fff;border:1.5px solid #e2e8f0}</style></head><body><main><h1>2FA Setup</h1><p class=\"sub2\">Scan the placeholder QR, then enter demo code 123456.</p><div class=\"stage\"><div class=\"acard\"><span style=\"font-size:2.4rem\">📱</span><h3>Set up authenticator app</h3><p style=\"color:#64748b;line-height:1.6\">Scan this code with your authenticator app, then enter the 6-digit code.</p><div class=\"qrbox\" id=\"qrBox\"></div><label class=\"fl2\">VERIFICATION CODE</label><input class=\"in2\" id=\"code2fa\" placeholder=\"123456\" maxlength=\"6\" style=\"text-align:center;letter-spacing:.3em;font-weight:900\"><button class=\"abtn\" id=\"verify2fa\">Verify & enable</button><p class=\"amsg\" id=\"msg2fa\"></p></div></div></main><script>var qb=document.getElementById('qrBox');for(var i=0;i<81;i++){var c=document.createElement('i');if(((i*7+Math.floor(i/9)*3)%5)<2)c.className='o';qb.appendChild(c);}verify2fa.onclick=function(){var ok=code2fa.value.trim()==='123456';msg2fa.style.color=ok?'#059669':'#dc2626';msg2fa.textContent=ok?'✓ Two-factor enabled (demo)':'✕ Wrong code — demo is 123456';};</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>2FA Setup</h1><p class=\"sub2\">Scan the placeholder QR, then enter demo code 123456.</p><div class=\"stage\"><div class=\"acard\"><span style=\"font-size:2.4rem\">📱</span><h3>Set up authenticator app</h3><p style=\"color:#64748b;line-height:1.6\">Scan this code with your authenticator app, then enter the 6-digit code.</p><div class=\"qrbox\" id=\"qrBox\"></div><label class=\"fl2\">VERIFICATION CODE</label><input class=\"in2\" id=\"code2fa\" placeholder=\"123456\" maxlength=\"6\" style=\"text-align:center;letter-spacing:.3em;font-weight:900\"><button class=\"abtn\" id=\"verify2fa\">Verify & enable</button><p class=\"amsg\" id=\"msg2fa\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.qrbox{display:grid;grid-template-columns:repeat(9,20px);gap:3px;justify-content:center;margin:16px auto}.qrbox i{width:20px;height:20px;border-radius:4px;background:#0f172a}.qrbox i.o{background:#fff;border:1.5px solid #e2e8f0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var qb=document.getElementById('qrBox');for(var i=0;i<81;i++){var c=document.createElement('i');if(((i*7+Math.floor(i/9)*3)%5)<2)c.className='o';qb.appendChild(c);}verify2fa.onclick=function(){var ok=code2fa.value.trim()==='123456';msg2fa.style.color=ok?'#059669':'#dc2626';msg2fa.textContent=ok?'✓ Two-factor enabled (demo)':'✕ Wrong code — demo is 123456';};"
+   }
+  ],
+  "howto": "QR grid is decorative — generate a real QR (qrcode library) from your otpauth:// secret.",
+  "featured": false
+ },
+ {
+  "id": "auth-biometric",
+  "title": "Biometric Login Prompt",
+  "category": "Login & Auth",
+  "desc": "Fingerprint scan animation that resolves to a success state.",
+  "icon": "👆",
+  "difficulty": "Intermediate",
+  "tags": [
+   "biometric",
+   "fingerprint",
+   "login",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070510;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.finger{position:relative;width:104px;height:104px;border-radius:50%;border:2px solid #7c3aed;background:#17102b;font-size:3rem;cursor:pointer;overflow:hidden;margin-top:10px}.finger .scanline{position:absolute;left:8px;right:8px;height:3px;background:#0ff;top:10px;opacity:0;box-shadow:0 0 12px #0ff}.finger.scanning .scanline{opacity:1;animation:scanmove 1.1s ease-in-out}@keyframes scanmove{0%{top:10px}50%{top:88px}100%{top:10px}}.finger.done{border-color:#22c55e;background:#052e16}</style></head><body><main><h1>Biometric Login</h1><p class=\"sub2\">Tap the fingerprint — watch the scan, then success.</p><div class=\"stage\"><div class=\"acard\" style=\"background:#0b0812;border-color:#2c2145;color:#fff\"><span style=\"font-size:2rem\">👋</span><h3>Welcome back, Atharva</h3><p style=\"color:#a79fc0\">Use fingerprint to sign in instantly.</p><button class=\"finger\" id=\"fingerBtn\" aria-label=\"Scan fingerprint\">🫆<i class=\"scanline\"></i></button><p class=\"amsg\" id=\"fingerMsg\" style=\"color:#c4b5fd\">Touch the sensor</p></div></div></main><script>fingerBtn.onclick=function(){if(fingerBtn.classList.contains('done'))return;fingerBtn.classList.add('scanning');fingerMsg.textContent='Scanning… keep your finger still';setTimeout(function(){fingerBtn.classList.remove('scanning');fingerBtn.classList.add('done');fingerMsg.style.color='#4ade80';fingerMsg.textContent='✓ Verified — welcome!';},1250);};</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Biometric Login</h1><p class=\"sub2\">Tap the fingerprint — watch the scan, then success.</p><div class=\"stage\"><div class=\"acard\" style=\"background:#0b0812;border-color:#2c2145;color:#fff\"><span style=\"font-size:2rem\">👋</span><h3>Welcome back, Atharva</h3><p style=\"color:#a79fc0\">Use fingerprint to sign in instantly.</p><button class=\"finger\" id=\"fingerBtn\" aria-label=\"Scan fingerprint\">🫆<i class=\"scanline\"></i></button><p class=\"amsg\" id=\"fingerMsg\" style=\"color:#c4b5fd\">Touch the sensor</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070510;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.finger{position:relative;width:104px;height:104px;border-radius:50%;border:2px solid #7c3aed;background:#17102b;font-size:3rem;cursor:pointer;overflow:hidden;margin-top:10px}.finger .scanline{position:absolute;left:8px;right:8px;height:3px;background:#0ff;top:10px;opacity:0;box-shadow:0 0 12px #0ff}.finger.scanning .scanline{opacity:1;animation:scanmove 1.1s ease-in-out}@keyframes scanmove{0%{top:10px}50%{top:88px}100%{top:10px}}.finger.done{border-color:#22c55e;background:#052e16}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "fingerBtn.onclick=function(){if(fingerBtn.classList.contains('done'))return;fingerBtn.classList.add('scanning');fingerMsg.textContent='Scanning… keep your finger still';setTimeout(function(){fingerBtn.classList.remove('scanning');fingerBtn.classList.add('done');fingerMsg.style.color='#4ade80';fingerMsg.textContent='✓ Verified — welcome!';},1250);};"
+   }
+  ],
+  "howto": "Demo only — real biometrics need WebAuthn / platform APIs.",
+  "featured": false
+ },
+ {
+  "id": "auth-passkey",
+  "title": "Passkey Sign-in Card",
+  "category": "Login & Auth",
+  "desc": "Modern passkey prompt with a verifying-to-verified flow.",
+  "icon": "🗝️",
+  "difficulty": "Beginner",
+  "tags": [
+   "passkey",
+   "webauthn",
+   "login",
+   "modern"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}</style></head><body><main><h1>Passkey Login</h1><p class=\"sub2\">One tap stands in for the whole WebAuthn ceremony.</p><div class=\"stage\"><div class=\"acard\"><span style=\"font-size:2.6rem\">🗝️</span><h3>Sign in with a passkey</h3><p style=\"color:#64748b;line-height:1.6\">No password to type or leak. Your device confirms it is really you.</p><button class=\"abtn\" id=\"passBtn\" style=\"background:#0f172a\">Use passkey</button><p class=\"amsg\" id=\"passMsg\"></p><small style=\"color:#94a3b8;font-weight:700\">Works with Face ID, fingerprint or PIN</small></div></div></main><script>passBtn.onclick=function(){passBtn.disabled=true;passBtn.textContent='Waiting for your device…';passMsg.style.color='#2563eb';passMsg.textContent='Check your device prompt';setTimeout(function(){passBtn.textContent='Verified ✓';passMsg.style.color='#059669';passMsg.textContent='Passkey verified (demo) — you are in';},1400);};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Passkey Login</h1><p class=\"sub2\">One tap stands in for the whole WebAuthn ceremony.</p><div class=\"stage\"><div class=\"acard\"><span style=\"font-size:2.6rem\">🗝️</span><h3>Sign in with a passkey</h3><p style=\"color:#64748b;line-height:1.6\">No password to type or leak. Your device confirms it is really you.</p><button class=\"abtn\" id=\"passBtn\" style=\"background:#0f172a\">Use passkey</button><p class=\"amsg\" id=\"passMsg\"></p><small style=\"color:#94a3b8;font-weight:700\">Works with Face ID, fingerprint or PIN</small></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "passBtn.onclick=function(){passBtn.disabled=true;passBtn.textContent='Waiting for your device…';passMsg.style.color='#2563eb';passMsg.textContent='Check your device prompt';setTimeout(function(){passBtn.textContent='Verified ✓';passMsg.style.color='#059669';passMsg.textContent='Passkey verified (demo) — you are in';},1400);};"
+   }
+  ],
+  "howto": "Production: navigator.credentials.get() with WebAuthn options from your server.",
+  "featured": false
+ },
+ {
+  "id": "auth-captcha",
+  "title": "I am not a robot Checkbox",
+  "category": "Login & Auth",
+  "desc": "Fake-but-feels-real captcha checkbox with a checking spinner state.",
+  "icon": "🤖",
+  "difficulty": "Beginner",
+  "tags": [
+   "captcha",
+   "checkbox",
+   "bot",
+   "verify"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.capbox{display:flex;gap:13px;align-items:center;border:1.5px solid #e2e8f0;border-radius:14px;padding:15px 17px;cursor:pointer;font-weight:800;background:#f8fafc}.capbox input{display:none}.capui{width:28px;height:28px;border:2px solid #94a3b8;border-radius:7px;display:grid;place-items:center;font-weight:900;color:transparent;flex:none;background:#fff}.capui.spin{border-color:#cbd5e1;border-top-color:#2563eb;border-radius:50%;animation:capspin .7s linear infinite}@keyframes capspin{to{transform:rotate(360deg)}}.capui.ok{background:#16a34a;border-color:#16a34a;color:#fff}.caplogo{margin-left:auto;text-align:center;color:#94a3b8;font-size:.68rem;font-weight:900}</style></head><body><main><h1>Captcha Checkbox</h1><p class=\"sub2\">Click the box — spinner, pause, green check.</p><div class=\"stage\"><div class=\"acard\" style=\"text-align:left\"><h3 style=\"text-align:center\">Verify you are human</h3><label class=\"capbox\" id=\"capLabel\"><input type=\"checkbox\" id=\"capCheck\"><span class=\"capui\" id=\"capUi\"></span><span>I am not a robot</span><span class=\"caplogo\">reCAPTCHA<br><small>demo</small></span></label><p class=\"amsg\" id=\"capMsg\" style=\"text-align:center\"></p></div></div></main><script>capLabel.onclick=function(e){e.preventDefault();if(capCheck.checked)return;capUi.className='capui spin';capMsg.style.color='#2563eb';capMsg.textContent='Verifying…';setTimeout(function(){capCheck.checked=true;capUi.className='capui ok';capUi.textContent='✓';capMsg.style.color='#059669';capMsg.textContent='Human verified (demo)';},950);};</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Captcha Checkbox</h1><p class=\"sub2\">Click the box — spinner, pause, green check.</p><div class=\"stage\"><div class=\"acard\" style=\"text-align:left\"><h3 style=\"text-align:center\">Verify you are human</h3><label class=\"capbox\" id=\"capLabel\"><input type=\"checkbox\" id=\"capCheck\"><span class=\"capui\" id=\"capUi\"></span><span>I am not a robot</span><span class=\"caplogo\">reCAPTCHA<br><small>demo</small></span></label><p class=\"amsg\" id=\"capMsg\" style=\"text-align:center\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.capbox{display:flex;gap:13px;align-items:center;border:1.5px solid #e2e8f0;border-radius:14px;padding:15px 17px;cursor:pointer;font-weight:800;background:#f8fafc}.capbox input{display:none}.capui{width:28px;height:28px;border:2px solid #94a3b8;border-radius:7px;display:grid;place-items:center;font-weight:900;color:transparent;flex:none;background:#fff}.capui.spin{border-color:#cbd5e1;border-top-color:#2563eb;border-radius:50%;animation:capspin .7s linear infinite}@keyframes capspin{to{transform:rotate(360deg)}}.capui.ok{background:#16a34a;border-color:#16a34a;color:#fff}.caplogo{margin-left:auto;text-align:center;color:#94a3b8;font-size:.68rem;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "capLabel.onclick=function(e){e.preventDefault();if(capCheck.checked)return;capUi.className='capui spin';capMsg.style.color='#2563eb';capMsg.textContent='Verifying…';setTimeout(function(){capCheck.checked=true;capUi.className='capui ok';capUi.textContent='✓';capMsg.style.color='#059669';capMsg.textContent='Human verified (demo)';},950);};"
+   }
+  ],
+  "howto": "Real bots need reCAPTCHA/Turnstile keys. This is the UI pattern only.",
+  "featured": false
+ },
+ {
+  "id": "auth-session-expired",
+  "title": "Session Expired Screen",
+  "category": "Login & Auth",
+  "desc": "Expired-session notice with a compact re-login form.",
+  "icon": "⏰",
+  "difficulty": "Beginner",
+  "tags": [
+   "session",
+   "expired",
+   "login",
+   "notice"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}</style></head><body><main><h1>Session Expired</h1><p class=\"sub2\">Notice on top, quick re-login below.</p><div class=\"stage\"><div class=\"acard\"><span style=\"font-size:2.4rem\">⏰</span><h3>Your session expired</h3><p style=\"color:#64748b;line-height:1.6\">For your security you were signed out after 30 minutes of inactivity. Your draft was saved.</p><form id=\"expForm\"><label class=\"fl2\">EMAIL</label><input class=\"in2\" id=\"expEmail\" value=\"you@example.com\"><label class=\"fl2\">PASSWORD</label><input class=\"in2\" id=\"expPw\" type=\"password\" placeholder=\"••••••••\"><button class=\"abtn\">Sign back in</button></form><p class=\"amsg\" id=\"expMsg\"></p></div></div></main><script>expForm.addEventListener('submit',function(e){e.preventDefault();if(expPw.value.length<8){expMsg.style.color='#dc2626';expMsg.textContent='Password needs 8+ characters.';return;}expMsg.style.color='#059669';expMsg.textContent='✓ Signed back in — draft restored';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Session Expired</h1><p class=\"sub2\">Notice on top, quick re-login below.</p><div class=\"stage\"><div class=\"acard\"><span style=\"font-size:2.4rem\">⏰</span><h3>Your session expired</h3><p style=\"color:#64748b;line-height:1.6\">For your security you were signed out after 30 minutes of inactivity. Your draft was saved.</p><form id=\"expForm\"><label class=\"fl2\">EMAIL</label><input class=\"in2\" id=\"expEmail\" value=\"you@example.com\"><label class=\"fl2\">PASSWORD</label><input class=\"in2\" id=\"expPw\" type=\"password\" placeholder=\"••••••••\"><button class=\"abtn\">Sign back in</button></form><p class=\"amsg\" id=\"expMsg\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "expForm.addEventListener('submit',function(e){e.preventDefault();if(expPw.value.length<8){expMsg.style.color='#dc2626';expMsg.textContent='Password needs 8+ characters.';return;}expMsg.style.color='#059669';expMsg.textContent='✓ Signed back in — draft restored';});"
+   }
+  ],
+  "howto": "Show this on 401 responses; restore user draft from localStorage after login.",
+  "featured": false
+ },
+ {
+  "id": "auth-magic-link",
+  "title": "Magic Link Sent Page",
+  "category": "Login & Auth",
+  "desc": "Confirmation screen with a 30-second resend countdown.",
+  "icon": "✉️",
+  "difficulty": "Beginner",
+  "tags": [
+   "magic-link",
+   "email",
+   "auth",
+   "countdown"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}</style></head><body><main><h1>Magic Link Sent</h1><p class=\"sub2\">Countdown disables resend for 30 seconds, then frees it.</p><div class=\"stage\"><div class=\"acard\"><span style=\"font-size:2.8rem\">📬</span><h3>Check your inbox</h3><p style=\"color:#64748b;line-height:1.6\">We sent a sign-in link to <b style=\"color:#0f172a\">you@example.com</b>. It expires in 15 minutes.</p><button class=\"abtn\" id=\"resendBtn\" disabled style=\"opacity:.55\">Resend in 30s</button><p class=\"amsg\" id=\"resendMsg\"></p></div></div></main><script>var left=30;var iv=setInterval(function(){left--;if(left<=0){clearInterval(iv);resendBtn.disabled=false;resendBtn.style.opacity='1';resendBtn.textContent='Resend email';}else{resendBtn.textContent='Resend in '+left+'s';}},1000);resendBtn.onclick=function(){resendMsg.style.color='#059669';resendMsg.textContent='✓ New link sent — check spam folder too';resendBtn.disabled=true;resendBtn.textContent='Sent ✓';};</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Magic Link Sent</h1><p class=\"sub2\">Countdown disables resend for 30 seconds, then frees it.</p><div class=\"stage\"><div class=\"acard\"><span style=\"font-size:2.8rem\">📬</span><h3>Check your inbox</h3><p style=\"color:#64748b;line-height:1.6\">We sent a sign-in link to <b style=\"color:#0f172a\">you@example.com</b>. It expires in 15 minutes.</p><button class=\"abtn\" id=\"resendBtn\" disabled style=\"opacity:.55\">Resend in 30s</button><p class=\"amsg\" id=\"resendMsg\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var left=30;var iv=setInterval(function(){left--;if(left<=0){clearInterval(iv);resendBtn.disabled=false;resendBtn.style.opacity='1';resendBtn.textContent='Resend email';}else{resendBtn.textContent='Resend in '+left+'s';}},1000);resendBtn.onclick=function(){resendMsg.style.color='#059669';resendMsg.textContent='✓ New link sent — check spam folder too';resendBtn.disabled=true;resendBtn.textContent='Sent ✓';};"
+   }
+  ],
+  "howto": "Countdown prevents mail-bombing; tokens must be single-use and expiring.",
+  "featured": false
+ },
+ {
+  "id": "auth-complete-profile",
+  "title": "Complete Your Profile",
+  "category": "Login & Auth",
+  "desc": "Post-social-login step: pick avatar, claim a username live.",
+  "icon": "👤",
+  "difficulty": "Intermediate",
+  "tags": [
+   "profile",
+   "username",
+   "onboarding",
+   "social"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.avatarpick{display:flex;gap:10px;justify-content:center;margin:16px 0}.avatarpick button{width:56px;height:56px;border-radius:50%;border:2.5px solid #e2e8f0;background:#f8fafc;font-size:1.5rem;cursor:pointer}.avatarpick button.on{border-color:#2563eb;background:#eff6ff;transform:scale(1.1)}</style></head><body><main><h1>Complete Profile</h1><p class=\"sub2\">Pick an avatar, then try username “admin” vs “atharva_dev”.</p><div class=\"stage\"><div class=\"acard\"><h3>Almost done 👋</h3><p style=\"color:#64748b\">Finish your profile to continue.</p><div class=\"avatarpick\" id=\"avatarPick\"><button class=\"on\">🧑‍💻</button><button>👩‍🎨</button><button>🧑‍🚀</button><button>👩‍🔬</button></div><label class=\"fl2\">DISPLAY NAME</label><input class=\"in2\" id=\"cpName\" value=\"Atharva Suryawanshi\"><label class=\"fl2\">USERNAME</label><input class=\"in2\" id=\"cpUser\" value=\"atharva\"><p id=\"userMsg\" style=\"font-weight:800;min-height:22px;margin:8px 0 0\"></p><button class=\"abtn\" id=\"cpBtn\">Continue to app</button></div></div></main><script>avatarPick.querySelectorAll('button').forEach(function(b){b.onclick=function(){avatarPick.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');};});function checkUser(){var v=cpUser.value.trim().toLowerCase();var taken=['admin','test','support'];if(v.length<4){userMsg.style.color='#d97706';userMsg.textContent='Username needs 4+ characters';}else if(taken.indexOf(v)>=0){userMsg.style.color='#dc2626';userMsg.textContent='✕ @'+v+' is already taken';}else{userMsg.style.color='#059669';userMsg.textContent='✓ @'+v+' is available';}}cpUser.addEventListener('input',checkUser);cpBtn.onclick=function(){checkUser();if(userMsg.textContent.indexOf('available')>=0)cpBtn.textContent='Welcome aboard ✓';};checkUser();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Complete Profile</h1><p class=\"sub2\">Pick an avatar, then try username “admin” vs “atharva_dev”.</p><div class=\"stage\"><div class=\"acard\"><h3>Almost done 👋</h3><p style=\"color:#64748b\">Finish your profile to continue.</p><div class=\"avatarpick\" id=\"avatarPick\"><button class=\"on\">🧑‍💻</button><button>👩‍🎨</button><button>🧑‍🚀</button><button>👩‍🔬</button></div><label class=\"fl2\">DISPLAY NAME</label><input class=\"in2\" id=\"cpName\" value=\"Atharva Suryawanshi\"><label class=\"fl2\">USERNAME</label><input class=\"in2\" id=\"cpUser\" value=\"atharva\"><p id=\"userMsg\" style=\"font-weight:800;min-height:22px;margin:8px 0 0\"></p><button class=\"abtn\" id=\"cpBtn\">Continue to app</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.avatarpick{display:flex;gap:10px;justify-content:center;margin:16px 0}.avatarpick button{width:56px;height:56px;border-radius:50%;border:2.5px solid #e2e8f0;background:#f8fafc;font-size:1.5rem;cursor:pointer}.avatarpick button.on{border-color:#2563eb;background:#eff6ff;transform:scale(1.1)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "avatarPick.querySelectorAll('button').forEach(function(b){b.onclick=function(){avatarPick.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');};});function checkUser(){var v=cpUser.value.trim().toLowerCase();var taken=['admin','test','support'];if(v.length<4){userMsg.style.color='#d97706';userMsg.textContent='Username needs 4+ characters';}else if(taken.indexOf(v)>=0){userMsg.style.color='#dc2626';userMsg.textContent='✕ @'+v+' is already taken';}else{userMsg.style.color='#059669';userMsg.textContent='✓ @'+v+' is available';}}cpUser.addEventListener('input',checkUser);cpBtn.onclick=function(){checkUser();if(userMsg.textContent.indexOf('available')>=0)cpBtn.textContent='Welcome aboard ✓';};checkUser();"
+   }
+  ],
+  "howto": "Availability must be checked server-side too (debounced API call).",
+  "featured": false
+ },
+ {
+  "id": "auth-role-select",
+  "title": "Choose Account Type",
+  "category": "Login & Auth",
+  "desc": "Role picker cards (Student / Teacher / Business) gating continue.",
+  "icon": "🎭",
+  "difficulty": "Beginner",
+  "tags": [
+   "roles",
+   "onboarding",
+   "select",
+   "account"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.roles{display:grid;gap:10px;margin-top:18px;text-align:left}.roles input{display:none}.roles span{display:flex;gap:13px;align-items:center;border:2px solid #e2e8f0;border-radius:16px;padding:15px;cursor:pointer;font-size:1.4rem}.roles small{display:block;color:#94a3b8;font-weight:700}.roles input:checked+span{border-color:#2563eb;background:#eff6ff}</style></head><body><main><h1>Account Type</h1><p class=\"sub2\">Select a role — Continue names your choice.</p><div class=\"stage\"><div class=\"acard\"><h3>What best describes you?</h3><p style=\"color:#64748b\">We tailor tutorials and billing to this.</p><div class=\"roles\" id=\"roles\"><label><input type=\"radio\" name=\"role\" value=\"Student\" checked><span>🎓<b>Student</b><small>Free forever</small></span></label><label><input type=\"radio\" name=\"role\" value=\"Teacher\"><span>🧑‍🏫<b>Teacher</b><small>Classrooms</small></span></label><label><input type=\"radio\" name=\"role\" value=\"Business\"><span>💼<b>Business</b><small>Teams & SSO</small></span></label></div><button class=\"abtn\" id=\"roleBtn\">Continue as Student</button></div></div></main><script>roles.querySelectorAll('input').forEach(function(r){r.addEventListener('change',function(){roleBtn.textContent='Continue as '+r.value;});});roleBtn.onclick=function(){var sel=document.querySelector('input[name=role]:checked');roleBtn.textContent='✓ Welcome, '+sel.value+'!';};</script></body></html>",
+  "previewHeight": 580,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Account Type</h1><p class=\"sub2\">Select a role — Continue names your choice.</p><div class=\"stage\"><div class=\"acard\"><h3>What best describes you?</h3><p style=\"color:#64748b\">We tailor tutorials and billing to this.</p><div class=\"roles\" id=\"roles\"><label><input type=\"radio\" name=\"role\" value=\"Student\" checked><span>🎓<b>Student</b><small>Free forever</small></span></label><label><input type=\"radio\" name=\"role\" value=\"Teacher\"><span>🧑‍🏫<b>Teacher</b><small>Classrooms</small></span></label><label><input type=\"radio\" name=\"role\" value=\"Business\"><span>💼<b>Business</b><small>Teams & SSO</small></span></label></div><button class=\"abtn\" id=\"roleBtn\">Continue as Student</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.roles{display:grid;gap:10px;margin-top:18px;text-align:left}.roles input{display:none}.roles span{display:flex;gap:13px;align-items:center;border:2px solid #e2e8f0;border-radius:16px;padding:15px;cursor:pointer;font-size:1.4rem}.roles small{display:block;color:#94a3b8;font-weight:700}.roles input:checked+span{border-color:#2563eb;background:#eff6ff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "roles.querySelectorAll('input').forEach(function(r){r.addEventListener('change',function(){roleBtn.textContent='Continue as '+r.value;});});roleBtn.onclick=function(){var sel=document.querySelector('input[name=role]:checked');roleBtn.textContent='✓ Welcome, '+sel.value+'!';};"
+   }
+  ],
+  "howto": "Radio cards: one choice enforced by name, styled by :checked+span.",
+  "featured": false
+ },
+ {
+  "id": "form-payment-card",
+  "title": "Payment Card Form",
+  "category": "Forms & Inputs",
+  "desc": "Card number auto-formats in groups of 4; expiry formats as MM/YY.",
+  "icon": "💳",
+  "difficulty": "Intermediate",
+  "tags": [
+   "payment",
+   "card",
+   "formatting",
+   "checkout"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0fdf4;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}</style></head><body><main><h1>Payment Form</h1><p class=\"sub2\">Type any digits — watch the formatting. Try paying, then fix errors.</p><div class=\"stage\"><form class=\"acard\" id=\"payForm\" style=\"text-align:left\"><h3 style=\"text-align:center;margin-top:0\">Pay ₹1,499</h3><label class=\"fl2\">CARD NUMBER</label><input class=\"in2\" id=\"ccNum\" placeholder=\"4242 4242 4242 4242\" maxlength=\"19\" inputmode=\"numeric\"><label class=\"fl2\">NAME ON CARD</label><input class=\"in2\" id=\"ccName\" placeholder=\"ATHARVA S\"><div style=\"display:flex;gap:11px\"><div style=\"flex:1\"><label class=\"fl2\">EXPIRY</label><input class=\"in2\" id=\"ccExp\" placeholder=\"MM/YY\" maxlength=\"5\"></div><div style=\"flex:1\"><label class=\"fl2\">CVV</label><input class=\"in2\" id=\"ccCvv\" type=\"password\" placeholder=\"•••\" maxlength=\"3\"></div></div><p class=\"amsg\" id=\"payMsg\"></p><button class=\"abtn\">Pay safely 🔒</button><small style=\"display:block;text-align:center;color:#94a3b8;margin-top:9px;font-weight:700\">Demo form — never enter real card details in samples</small></form></div></main><script>ccNum.addEventListener('input',function(){var v=ccNum.value.replace(/[^0-9]/g,'').slice(0,16);ccNum.value=v.replace(/(.{4})/g,'$1 ').trim();});ccExp.addEventListener('input',function(){var v=ccExp.value.replace(/[^0-9]/g,'').slice(0,4);ccExp.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v;});payForm.addEventListener('submit',function(e){e.preventDefault();if(ccNum.value.replace(/[^0-9]/g,'').length<16){payMsg.style.color='#dc2626';payMsg.textContent='Enter the full 16-digit card number.';return;}if(ccExp.value.length<5){payMsg.style.color='#dc2626';payMsg.textContent='Enter expiry as MM/YY.';return;}if(ccCvv.value.length<3){payMsg.style.color='#dc2626';payMsg.textContent='Enter the 3-digit CVV.';return;}payMsg.style.color='#059669';payMsg.textContent='✓ Payment simulation complete — order placed!';});</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Payment Form</h1><p class=\"sub2\">Type any digits — watch the formatting. Try paying, then fix errors.</p><div class=\"stage\"><form class=\"acard\" id=\"payForm\" style=\"text-align:left\"><h3 style=\"text-align:center;margin-top:0\">Pay ₹1,499</h3><label class=\"fl2\">CARD NUMBER</label><input class=\"in2\" id=\"ccNum\" placeholder=\"4242 4242 4242 4242\" maxlength=\"19\" inputmode=\"numeric\"><label class=\"fl2\">NAME ON CARD</label><input class=\"in2\" id=\"ccName\" placeholder=\"ATHARVA S\"><div style=\"display:flex;gap:11px\"><div style=\"flex:1\"><label class=\"fl2\">EXPIRY</label><input class=\"in2\" id=\"ccExp\" placeholder=\"MM/YY\" maxlength=\"5\"></div><div style=\"flex:1\"><label class=\"fl2\">CVV</label><input class=\"in2\" id=\"ccCvv\" type=\"password\" placeholder=\"•••\" maxlength=\"3\"></div></div><p class=\"amsg\" id=\"payMsg\"></p><button class=\"abtn\">Pay safely 🔒</button><small style=\"display:block;text-align:center;color:#94a3b8;margin-top:9px;font-weight:700\">Demo form — never enter real card details in samples</small></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0fdf4;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "ccNum.addEventListener('input',function(){var v=ccNum.value.replace(/[^0-9]/g,'').slice(0,16);ccNum.value=v.replace(/(.{4})/g,'$1 ').trim();});ccExp.addEventListener('input',function(){var v=ccExp.value.replace(/[^0-9]/g,'').slice(0,4);ccExp.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v;});payForm.addEventListener('submit',function(e){e.preventDefault();if(ccNum.value.replace(/[^0-9]/g,'').length<16){payMsg.style.color='#dc2626';payMsg.textContent='Enter the full 16-digit card number.';return;}if(ccExp.value.length<5){payMsg.style.color='#dc2626';payMsg.textContent='Enter expiry as MM/YY.';return;}if(ccCvv.value.length<3){payMsg.style.color='#dc2626';payMsg.textContent='Enter the 3-digit CVV.';return;}payMsg.style.color='#059669';payMsg.textContent='✓ Payment simulation complete — order placed!';});"
+   }
+  ],
+  "howto": "Formatting is cosmetic — real payments go through Razorpay/Stripe tokenization.",
+  "featured": false
+ },
+ {
+  "id": "form-address",
+  "title": "Delivery Address Form",
+  "category": "Forms & Inputs",
+  "desc": "Address form with country/state selects and PIN validation.",
+  "icon": "📍",
+  "difficulty": "Beginner",
+  "tags": [
+   "address",
+   "delivery",
+   "form",
+   "validation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}</style></head><body><main><h1>Address Form</h1><p class=\"sub2\">PIN needs exactly 6 digits.</p><div class=\"stage\"><form class=\"acard\" id=\"addrForm\" style=\"text-align:left\"><h3 style=\"margin-top:0\">Delivery address</h3><label class=\"fl2\">FULL NAME</label><input class=\"in2\" id=\"adName\" placeholder=\"Atharva Suryawanshi\"><label class=\"fl2\">ADDRESS</label><input class=\"in2\" id=\"adAddr\" placeholder=\"Flat, street, landmark\"><div style=\"display:flex;gap:10px\"><div style=\"flex:1\"><label class=\"fl2\">CITY</label><input class=\"in2\" id=\"adCity\" placeholder=\"Pune\"></div><div style=\"flex:1\"><label class=\"fl2\">PIN CODE</label><input class=\"in2\" id=\"adPin\" placeholder=\"411001\" maxlength=\"6\"></div></div><label class=\"fl2\">STATE</label><select class=\"in2\" id=\"adState\"><option>Maharashtra</option><option>Karnataka</option><option>Delhi</option><option>Tamil Nadu</option><option>Gujarat</option></select><p class=\"amsg\" id=\"addrMsg\"></p><button class=\"abtn\">Deliver here</button></form></div></main><script>addrForm.addEventListener('submit',function(e){e.preventDefault();if(adName.value.trim().length<2){addrMsg.style.color='#dc2626';addrMsg.textContent='Enter the receiver name.';return;}if(!/^[0-9]{6}$/.test(adPin.value.trim())){addrMsg.style.color='#dc2626';addrMsg.textContent='PIN must be exactly 6 digits.';return;}addrMsg.style.color='#059669';addrMsg.textContent='✓ Delivering to '+adCity.value+', '+adPin.value+' ('+adState.value+')';});</script></body></html>",
+  "previewHeight": 660,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Address Form</h1><p class=\"sub2\">PIN needs exactly 6 digits.</p><div class=\"stage\"><form class=\"acard\" id=\"addrForm\" style=\"text-align:left\"><h3 style=\"margin-top:0\">Delivery address</h3><label class=\"fl2\">FULL NAME</label><input class=\"in2\" id=\"adName\" placeholder=\"Atharva Suryawanshi\"><label class=\"fl2\">ADDRESS</label><input class=\"in2\" id=\"adAddr\" placeholder=\"Flat, street, landmark\"><div style=\"display:flex;gap:10px\"><div style=\"flex:1\"><label class=\"fl2\">CITY</label><input class=\"in2\" id=\"adCity\" placeholder=\"Pune\"></div><div style=\"flex:1\"><label class=\"fl2\">PIN CODE</label><input class=\"in2\" id=\"adPin\" placeholder=\"411001\" maxlength=\"6\"></div></div><label class=\"fl2\">STATE</label><select class=\"in2\" id=\"adState\"><option>Maharashtra</option><option>Karnataka</option><option>Delhi</option><option>Tamil Nadu</option><option>Gujarat</option></select><p class=\"amsg\" id=\"addrMsg\"></p><button class=\"abtn\">Deliver here</button></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "addrForm.addEventListener('submit',function(e){e.preventDefault();if(adName.value.trim().length<2){addrMsg.style.color='#dc2626';addrMsg.textContent='Enter the receiver name.';return;}if(!/^[0-9]{6}$/.test(adPin.value.trim())){addrMsg.style.color='#dc2626';addrMsg.textContent='PIN must be exactly 6 digits.';return;}addrMsg.style.color='#059669';addrMsg.textContent='✓ Delivering to '+adCity.value+', '+adPin.value+' ('+adState.value+')';});"
+   }
+  ],
+  "howto": "Validate PIN formats per country server-side before printing labels.",
+  "featured": false
+ },
+ {
+  "id": "form-booking-table",
+  "title": "Restaurant Booking Form",
+  "category": "Forms & Inputs",
+  "desc": "Time-slot pills plus a guests stepper that build a live summary.",
+  "icon": "🍽️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "booking",
+   "restaurant",
+   "reservation",
+   "slots"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.slots{display:flex;gap:8px;flex-wrap:wrap}.slots input{display:none}.slots span{display:inline-block;border:1.5px solid #fed7aa;background:#fff7ed;color:#92400e;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}.slots input:checked+span{background:#b45309;color:#fff;border-color:#b45309}.stepper{display:flex;gap:16px;align-items:center}.stepper button{width:42px;height:42px;border-radius:50%;border:0;background:#451a03;color:#fde68a;font-size:1.3rem;font-weight:900;cursor:pointer}</style></head><body><main><h1>Book a Table</h1><p class=\"sub2\">Pick a slot, change guests — the summary rewrites itself.</p><div class=\"stage\"><form class=\"acard\" id=\"bkForm\" style=\"text-align:left\"><h3 style=\"margin-top:0;text-align:center\">Reserve at Swaad</h3><label class=\"fl2\">DATE</label><input class=\"in2\" id=\"bkDate\" type=\"date\"><label class=\"fl2\">TIME SLOT</label><div class=\"slots\" id=\"slots\"><label><input type=\"radio\" name=\"slot\" value=\"12:30 PM\"><span>12:30 PM</span></label><label><input type=\"radio\" name=\"slot\" value=\"7:00 PM\" checked><span>7:00 PM</span></label><label><input type=\"radio\" name=\"slot\" value=\"8:30 PM\"><span>8:30 PM</span></label><label><input type=\"radio\" name=\"slot\" value=\"10:00 PM\"><span>10:00 PM</span></label></div><label class=\"fl2\">GUESTS</label><div class=\"stepper\"><button type=\"button\" id=\"bkMinus\">−</button><b id=\"bkCount\">2</b><button type=\"button\" id=\"bkPlus\">+</button></div><p class=\"amsg\" id=\"bkSummary\" style=\"background:#fff7ed;border-radius:12px;padding:11px\"></p><button class=\"abtn\" style=\"background:#b45309\">Confirm booking</button></form></div></main><script>var guests=2;function paintBk(){var sel=document.querySelector('input[name=slot]:checked');var d=bkDate.value?new Date(bkDate.value+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'pick a date';bkSummary.textContent='Table for '+guests+' · '+d+' · '+(sel?sel.value:'');bkCount.textContent=guests;}bkMinus.onclick=function(){guests=Math.max(1,guests-1);paintBk();};bkPlus.onclick=function(){guests=Math.min(12,guests+1);paintBk();};slots.querySelectorAll('input').forEach(function(r){r.addEventListener('change',paintBk);});bkDate.addEventListener('change',paintBk);bkForm.addEventListener('submit',function(e){e.preventDefault();bkSummary.textContent='✓ Booked! '+bkSummary.textContent+'. See you soon.';});paintBk();</script></body></html>",
+  "previewHeight": 680,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Book a Table</h1><p class=\"sub2\">Pick a slot, change guests — the summary rewrites itself.</p><div class=\"stage\"><form class=\"acard\" id=\"bkForm\" style=\"text-align:left\"><h3 style=\"margin-top:0;text-align:center\">Reserve at Swaad</h3><label class=\"fl2\">DATE</label><input class=\"in2\" id=\"bkDate\" type=\"date\"><label class=\"fl2\">TIME SLOT</label><div class=\"slots\" id=\"slots\"><label><input type=\"radio\" name=\"slot\" value=\"12:30 PM\"><span>12:30 PM</span></label><label><input type=\"radio\" name=\"slot\" value=\"7:00 PM\" checked><span>7:00 PM</span></label><label><input type=\"radio\" name=\"slot\" value=\"8:30 PM\"><span>8:30 PM</span></label><label><input type=\"radio\" name=\"slot\" value=\"10:00 PM\"><span>10:00 PM</span></label></div><label class=\"fl2\">GUESTS</label><div class=\"stepper\"><button type=\"button\" id=\"bkMinus\">−</button><b id=\"bkCount\">2</b><button type=\"button\" id=\"bkPlus\">+</button></div><p class=\"amsg\" id=\"bkSummary\" style=\"background:#fff7ed;border-radius:12px;padding:11px\"></p><button class=\"abtn\" style=\"background:#b45309\">Confirm booking</button></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.slots{display:flex;gap:8px;flex-wrap:wrap}.slots input{display:none}.slots span{display:inline-block;border:1.5px solid #fed7aa;background:#fff7ed;color:#92400e;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}.slots input:checked+span{background:#b45309;color:#fff;border-color:#b45309}.stepper{display:flex;gap:16px;align-items:center}.stepper button{width:42px;height:42px;border-radius:50%;border:0;background:#451a03;color:#fde68a;font-size:1.3rem;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var guests=2;function paintBk(){var sel=document.querySelector('input[name=slot]:checked');var d=bkDate.value?new Date(bkDate.value+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'pick a date';bkSummary.textContent='Table for '+guests+' · '+d+' · '+(sel?sel.value:'');bkCount.textContent=guests;}bkMinus.onclick=function(){guests=Math.max(1,guests-1);paintBk();};bkPlus.onclick=function(){guests=Math.min(12,guests+1);paintBk();};slots.querySelectorAll('input').forEach(function(r){r.addEventListener('change',paintBk);});bkDate.addEventListener('change',paintBk);bkForm.addEventListener('submit',function(e){e.preventDefault();bkSummary.textContent='✓ Booked! '+bkSummary.textContent+'. See you soon.';});paintBk();"
+   }
+  ],
+  "howto": "Summary is derived state — one paint() function keeps it truthful.",
+  "featured": false
+ },
+ {
+  "id": "form-survey",
+  "title": "Customer Survey Form",
+  "category": "Forms & Inputs",
+  "desc": "Mood emoji radios plus interest checkboxes with a thank-you summary.",
+  "icon": "📋",
+  "difficulty": "Beginner",
+  "tags": [
+   "survey",
+   "feedback",
+   "emoji",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.moods{display:flex;gap:9px}.moods input{display:none}.moods span{display:grid;place-items:center;width:58px;height:58px;font-size:1.8rem;border:2px solid #e2e8f0;border-radius:16px;cursor:pointer;background:#fff;transition:.15s}.moods input:checked+span{border-color:#f59e0b;background:#fffbeb;transform:scale(1.12)}.svchecks{display:grid;gap:9px;font-weight:700}.svchecks input{width:18px;height:18px;accent-color:#d97706;margin-right:7px}</style></head><body><main><h1>Survey</h1><p class=\"sub2\">Pick a mood and interests, then submit.</p><div class=\"stage\"><form class=\"acard\" id=\"svForm\" style=\"text-align:left\"><h3 style=\"margin-top:0\">How was your visit?</h3><label class=\"fl2\">OVERALL MOOD</label><div class=\"moods\" id=\"moods\"><label><input type=\"radio\" name=\"mood\" value=\"Rough\"><span>😞</span></label><label><input type=\"radio\" name=\"mood\" value=\"Okay\"><span>😐</span></label><label><input type=\"radio\" name=\"mood\" value=\"Good\" checked><span>😊</span></label><label><input type=\"radio\" name=\"mood\" value=\"Excellent\"><span>🤩</span></label></div><label class=\"fl2\">WHAT DID YOU ENJOY?</label><div class=\"svchecks\"><label><input type=\"checkbox\" checked> Food quality</label><label><input type=\"checkbox\"> Speed</label><label><input type=\"checkbox\" checked> Ambience</label><label><input type=\"checkbox\"> Staff</label></div><p class=\"amsg\" id=\"svMsg\"></p><button class=\"abtn\">Send feedback</button></form></div></main><script>svForm.addEventListener('submit',function(e){e.preventDefault();var mood=document.querySelector('input[name=mood]:checked');var liked=svForm.querySelectorAll('.svchecks input:checked');svMsg.style.color='#059669';svMsg.textContent='✓ Thanks! Mood: '+mood.value+' · Liked '+liked.length+' thing(s).';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Survey</h1><p class=\"sub2\">Pick a mood and interests, then submit.</p><div class=\"stage\"><form class=\"acard\" id=\"svForm\" style=\"text-align:left\"><h3 style=\"margin-top:0\">How was your visit?</h3><label class=\"fl2\">OVERALL MOOD</label><div class=\"moods\" id=\"moods\"><label><input type=\"radio\" name=\"mood\" value=\"Rough\"><span>😞</span></label><label><input type=\"radio\" name=\"mood\" value=\"Okay\"><span>😐</span></label><label><input type=\"radio\" name=\"mood\" value=\"Good\" checked><span>😊</span></label><label><input type=\"radio\" name=\"mood\" value=\"Excellent\"><span>🤩</span></label></div><label class=\"fl2\">WHAT DID YOU ENJOY?</label><div class=\"svchecks\"><label><input type=\"checkbox\" checked> Food quality</label><label><input type=\"checkbox\"> Speed</label><label><input type=\"checkbox\" checked> Ambience</label><label><input type=\"checkbox\"> Staff</label></div><p class=\"amsg\" id=\"svMsg\"></p><button class=\"abtn\">Send feedback</button></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.moods{display:flex;gap:9px}.moods input{display:none}.moods span{display:grid;place-items:center;width:58px;height:58px;font-size:1.8rem;border:2px solid #e2e8f0;border-radius:16px;cursor:pointer;background:#fff;transition:.15s}.moods input:checked+span{border-color:#f59e0b;background:#fffbeb;transform:scale(1.12)}.svchecks{display:grid;gap:9px;font-weight:700}.svchecks input{width:18px;height:18px;accent-color:#d97706;margin-right:7px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "svForm.addEventListener('submit',function(e){e.preventDefault();var mood=document.querySelector('input[name=mood]:checked');var liked=svForm.querySelectorAll('.svchecks input:checked');svMsg.style.color='#059669';svMsg.textContent='✓ Thanks! Mood: '+mood.value+' · Liked '+liked.length+' thing(s).';});"
+   }
+  ],
+  "howto": "Emoji radios read faster than star scales on mobile surveys.",
+  "featured": false
+ },
+ {
+  "id": "form-feedback",
+  "title": "Feedback of the Day",
+  "category": "Forms & Inputs",
+  "desc": "One-question daily feedback widget with selectable mood chips.",
+  "icon": "💬",
+  "difficulty": "Beginner",
+  "tags": [
+   "feedback",
+   "daily",
+   "mood",
+   "widget"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0fdf4;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.fchips{display:flex;gap:8px;flex-wrap:wrap}.fchips button{border:1.5px solid #e2e8f0;background:#fff;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}.fchips button.on{background:#0f172a;color:#fff;border-color:#0f172a}</style></head><body><main><h1>Daily Feedback</h1><p class=\"sub2\">Choose a chip, write a line, send it.</p><div class=\"stage\"><div class=\"acard\" style=\"text-align:left\"><h3 style=\"margin-top:0\">How is your day going?</h3><div class=\"fchips\" id=\"fchips\"><button data-m=\"Great\">🚀 Great</button><button class=\"on\" data-m=\"Good\">😊 Good</button><button data-m=\"Meh\">😐 Meh</button><button data-m=\"Rough\">🌧️ Rough</button></div><label class=\"fl2\">ONE LINE FOR US</label><textarea id=\"fbText\" rows=\"3\" placeholder=\"The best part of today was…\" style=\"width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-family:inherit;font-size:1rem\"></textarea><button class=\"abtn\" id=\"fbBtn\">Send feedback</button><p class=\"amsg\" id=\"fbMsg\"></p></div></div></main><script>var mood='Good';fchips.querySelectorAll('button').forEach(function(b){b.onclick=function(){mood=b.dataset.m;fchips.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');};});fbBtn.onclick=function(){fbMsg.style.color='#059669';fbMsg.textContent='✓ Logged: mood = '+mood+(fbText.value.trim()?' · “'+fbText.value.trim().slice(0,40)+'”':'');};</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Daily Feedback</h1><p class=\"sub2\">Choose a chip, write a line, send it.</p><div class=\"stage\"><div class=\"acard\" style=\"text-align:left\"><h3 style=\"margin-top:0\">How is your day going?</h3><div class=\"fchips\" id=\"fchips\"><button data-m=\"Great\">🚀 Great</button><button class=\"on\" data-m=\"Good\">😊 Good</button><button data-m=\"Meh\">😐 Meh</button><button data-m=\"Rough\">🌧️ Rough</button></div><label class=\"fl2\">ONE LINE FOR US</label><textarea id=\"fbText\" rows=\"3\" placeholder=\"The best part of today was…\" style=\"width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-family:inherit;font-size:1rem\"></textarea><button class=\"abtn\" id=\"fbBtn\">Send feedback</button><p class=\"amsg\" id=\"fbMsg\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0fdf4;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.fchips{display:flex;gap:8px;flex-wrap:wrap}.fchips button{border:1.5px solid #e2e8f0;background:#fff;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}.fchips button.on{background:#0f172a;color:#fff;border-color:#0f172a}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var mood='Good';fchips.querySelectorAll('button').forEach(function(b){b.onclick=function(){mood=b.dataset.m;fchips.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');};});fbBtn.onclick=function(){fbMsg.style.color='#059669';fbMsg.textContent='✓ Logged: mood = '+mood+(fbText.value.trim()?' · “'+fbText.value.trim().slice(0,40)+'”':'');};"
+   }
+  ],
+  "howto": "Single-question forms get 3× the answers of long ones.",
+  "featured": false
+ },
+ {
+  "id": "form-job-apply",
+  "title": "Job Application Form",
+  "category": "Forms & Inputs",
+  "desc": "Application form that echoes the chosen resume filename.",
+  "icon": "💼",
+  "difficulty": "Intermediate",
+  "tags": [
+   "job",
+   "application",
+   "resume",
+   "upload"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.drop2{display:block;border:2px dashed #93c5fd;background:#eff6ff;color:#1d4ed8;border-radius:14px;padding:16px;text-align:center;font-weight:800;cursor:pointer}</style></head><body><main><h1>Apply Now</h1><p class=\"sub2\">Pick any file — its name appears in the form.</p><div class=\"stage\"><form class=\"acard\" id=\"jobForm\" style=\"text-align:left\"><h3 style=\"margin-top:0\">Apply · Frontend Intern</h3><label class=\"fl2\">YOU</label><input class=\"in2\" id=\"jobName\" placeholder=\"Full name\"><label class=\"fl2\">EMAIL</label><input class=\"in2\" id=\"jobEmail\" type=\"email\" placeholder=\"you@example.com\"><label class=\"fl2\">RESUME</label><label class=\"drop2\">📄 <span id=\"fileName\">Choose PDF…</span><input type=\"file\" id=\"jobFile\" accept=\".pdf\" hidden></label><label class=\"fl2\">WHY YOU?</label><textarea id=\"jobWhy\" rows=\"3\" placeholder=\"Two honest lines beat a long paragraph.\" style=\"width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-family:inherit\"></textarea><p class=\"amsg\" id=\"jobMsg\"></p><button class=\"abtn\">Submit application</button></form></div></main><script>jobFile.addEventListener('change',function(){if(jobFile.files[0])fileName.textContent=jobFile.files[0].name;});jobForm.addEventListener('submit',function(e){e.preventDefault();if(jobName.value.trim().length<2){jobMsg.style.color='#dc2626';jobMsg.textContent='Enter your name.';return;}if(jobEmail.value.indexOf('@')<1){jobMsg.style.color='#dc2626';jobMsg.textContent='Enter a valid email.';return;}jobMsg.style.color='#059669';jobMsg.textContent='✓ Application sent for '+jobName.value.trim()+' — we reply in 3 days.';});</script></body></html>",
+  "previewHeight": 660,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Apply Now</h1><p class=\"sub2\">Pick any file — its name appears in the form.</p><div class=\"stage\"><form class=\"acard\" id=\"jobForm\" style=\"text-align:left\"><h3 style=\"margin-top:0\">Apply · Frontend Intern</h3><label class=\"fl2\">YOU</label><input class=\"in2\" id=\"jobName\" placeholder=\"Full name\"><label class=\"fl2\">EMAIL</label><input class=\"in2\" id=\"jobEmail\" type=\"email\" placeholder=\"you@example.com\"><label class=\"fl2\">RESUME</label><label class=\"drop2\">📄 <span id=\"fileName\">Choose PDF…</span><input type=\"file\" id=\"jobFile\" accept=\".pdf\" hidden></label><label class=\"fl2\">WHY YOU?</label><textarea id=\"jobWhy\" rows=\"3\" placeholder=\"Two honest lines beat a long paragraph.\" style=\"width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-family:inherit\"></textarea><p class=\"amsg\" id=\"jobMsg\"></p><button class=\"abtn\">Submit application</button></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.drop2{display:block;border:2px dashed #93c5fd;background:#eff6ff;color:#1d4ed8;border-radius:14px;padding:16px;text-align:center;font-weight:800;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "jobFile.addEventListener('change',function(){if(jobFile.files[0])fileName.textContent=jobFile.files[0].name;});jobForm.addEventListener('submit',function(e){e.preventDefault();if(jobName.value.trim().length<2){jobMsg.style.color='#dc2626';jobMsg.textContent='Enter your name.';return;}if(jobEmail.value.indexOf('@')<1){jobMsg.style.color='#dc2626';jobMsg.textContent='Enter a valid email.';return;}jobMsg.style.color='#059669';jobMsg.textContent='✓ Application sent for '+jobName.value.trim()+' — we reply in 3 days.';});"
+   }
+  ],
+  "howto": "Show the chosen filename instantly — users trust forms they can see into.",
+  "featured": false
+ },
+ {
+  "id": "form-rsvp",
+  "title": "Event RSVP Form",
+  "category": "Forms & Inputs",
+  "desc": "RSVP with attendance radios that build a personal summary sentence.",
+  "icon": "✉️",
+  "difficulty": "Beginner",
+  "tags": [
+   "rsvp",
+   "event",
+   "invite",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.slots{display:flex;gap:8px;flex-wrap:wrap}.slots input{display:none}.slots span{display:inline-block;border:1.5px solid #f5d0fe;background:#fdf4ff;color:#86198f;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}.slots input:checked+span{background:#a21caf;color:#fff;border-color:#a21caf}</style></head><body><main><h1>RSVP</h1><p class=\"sub2\">Answer, then watch your summary sentence build itself.</p><div class=\"stage\"><form class=\"acard\" id=\"rsvpForm\" style=\"text-align:left\"><h3 style=\"margin-top:0;text-align:center\">🎉 Annual Meetup · Nov 14</h3><label class=\"fl2\">WILL YOU ATTEND?</label><div class=\"slots\" id=\"rsvpAtt\"><label><input type=\"radio\" name=\"att\" value=\"Joyfully attending\" checked><span>✓ Yes, happily</span></label><label><input type=\"radio\" name=\"att\" value=\"Maybe, depends on trains\"><span>🤔 Maybe</span></label><label><input type=\"radio\" name=\"att\" value=\"Regretfully missing it\"><span>✕ Cannot</span></label></div><div style=\"display:flex;gap:10px\"><div style=\"flex:1\"><label class=\"fl2\">PLUS ONES</label><select class=\"in2\" id=\"rsvpPlus\"><option>0</option><option>1</option><option>2</option></select></div><div style=\"flex:1\"><label class=\"fl2\">MEAL</label><select class=\"in2\" id=\"rsvpMeal\"><option>Veg</option><option>Non-veg</option><option>Vegan</option></select></div></div><p class=\"amsg\" id=\"rsvpMsg\" style=\"background:#fdf4ff;border-radius:12px;padding:11px;color:#86198f\"></p><button class=\"abtn\" style=\"background:#a21caf\">Send RSVP</button></form></div></main><script>function paintR(){var att=document.querySelector('input[name=att]:checked').value;rsvpMsg.textContent='You are '+att+' · '+rsvpMeal.value+' meal'+(rsvpPlus.value>0?' for '+(Number(rsvpPlus.value)+1)+'':'')+'.';}rsvpAtt.querySelectorAll('input').forEach(function(r){r.addEventListener('change',paintR);});rsvpPlus.addEventListener('change',paintR);rsvpMeal.addEventListener('change',paintR);rsvpForm.addEventListener('submit',function(e){e.preventDefault();rsvpMsg.textContent='✓ RSVP locked in — see you Nov 14!';});paintR();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>RSVP</h1><p class=\"sub2\">Answer, then watch your summary sentence build itself.</p><div class=\"stage\"><form class=\"acard\" id=\"rsvpForm\" style=\"text-align:left\"><h3 style=\"margin-top:0;text-align:center\">🎉 Annual Meetup · Nov 14</h3><label class=\"fl2\">WILL YOU ATTEND?</label><div class=\"slots\" id=\"rsvpAtt\"><label><input type=\"radio\" name=\"att\" value=\"Joyfully attending\" checked><span>✓ Yes, happily</span></label><label><input type=\"radio\" name=\"att\" value=\"Maybe, depends on trains\"><span>🤔 Maybe</span></label><label><input type=\"radio\" name=\"att\" value=\"Regretfully missing it\"><span>✕ Cannot</span></label></div><div style=\"display:flex;gap:10px\"><div style=\"flex:1\"><label class=\"fl2\">PLUS ONES</label><select class=\"in2\" id=\"rsvpPlus\"><option>0</option><option>1</option><option>2</option></select></div><div style=\"flex:1\"><label class=\"fl2\">MEAL</label><select class=\"in2\" id=\"rsvpMeal\"><option>Veg</option><option>Non-veg</option><option>Vegan</option></select></div></div><p class=\"amsg\" id=\"rsvpMsg\" style=\"background:#fdf4ff;border-radius:12px;padding:11px;color:#86198f\"></p><button class=\"abtn\" style=\"background:#a21caf\">Send RSVP</button></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl2{display:block;text-align:left;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px;color:#475569}input.in2{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in2:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.abtn:hover{filter:brightness(1.1)}.amsg{min-height:22px;font-weight:800;margin:12px 0 0}.slots{display:flex;gap:8px;flex-wrap:wrap}.slots input{display:none}.slots span{display:inline-block;border:1.5px solid #f5d0fe;background:#fdf4ff;color:#86198f;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}.slots input:checked+span{background:#a21caf;color:#fff;border-color:#a21caf}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintR(){var att=document.querySelector('input[name=att]:checked').value;rsvpMsg.textContent='You are '+att+' · '+rsvpMeal.value+' meal'+(rsvpPlus.value>0?' for '+(Number(rsvpPlus.value)+1)+'':'')+'.';}rsvpAtt.querySelectorAll('input').forEach(function(r){r.addEventListener('change',paintR);});rsvpPlus.addEventListener('change',paintR);rsvpMeal.addEventListener('change',paintR);rsvpForm.addEventListener('submit',function(e){e.preventDefault();rsvpMsg.textContent='✓ RSVP locked in — see you Nov 14!';});paintR();"
+   }
+  ],
+  "howto": "Derived summary sentence = playful confirmation users actually read.",
+  "featured": false
+ },
+ {
+  "id": "form-contact-split",
+  "title": "Split Contact Page",
+  "category": "Forms & Inputs",
+  "desc": "Contact info cards beside the form — the support-page standard.",
+  "icon": "📞",
+  "difficulty": "Beginner",
+  "tags": [
+   "contact",
+   "split",
+   "support",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;font-family:Inter,system-ui,sans-serif;padding:28px;color:#0f172a}main{max-width:880px;width:100%}.csplit{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;background:#fff;border:1px solid #e2e8f0;border-radius:26px;padding:32px;box-shadow:0 22px 55px rgba(15,23,42,.08)}@media(max-width:760px){.csplit{grid-template-columns:1fr}}.csplit h1{margin:0 0 10px}.csplit section>p{color:#64748b;line-height:1.65}.cinfo{display:flex;gap:13px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:15px;padding:14px 16px;margin-top:12px}.cinfo span{font-size:1.4rem}.cinfo small{display:block;color:#64748b;font-weight:700}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input,textarea{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;font-family:inherit}button{width:100%;margin-top:16px;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:14px;font-weight:900;cursor:pointer}#csOut{min-height:22px;font-weight:800}</style></head><body><main><div class=\"csplit\"><section><h1>Talk to us</h1><p>Real humans, quick replies. Pick whichever channel fits.</p><div class=\"cinfo\"><span>✉️</span><div><b>Email</b><small>hello@codekhazana.dev</small></div></div><div class=\"cinfo\"><span>💬</span><div><b>Chat</b><small>Mon–Sat · 9am–7pm IST</small></div></div><div class=\"cinfo\"><span>📍</span><div><b>Office</b><small>Pune, Maharashtra, India</small></div></div></section><form id=\"csForm\"><label>NAME</label><input id=\"csName\" placeholder=\"Your name\"><label>EMAIL</label><input id=\"csEmail\" type=\"email\" placeholder=\"you@example.com\"><label>MESSAGE</label><textarea id=\"csMsg2\" rows=\"4\" placeholder=\"How can we help?\"></textarea><p id=\"csOut\"></p><button>Send message</button></form></div></main><script>csForm.addEventListener('submit',function(e){e.preventDefault();if(csName.value.trim().length<2||csEmail.value.indexOf('@')<1){csOut.style.color='#dc2626';csOut.textContent='Add your name and a valid email.';return;}csOut.style.color='#059669';csOut.textContent='✓ Message sent — expect a reply within a day.';});</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"csplit\"><section><h1>Talk to us</h1><p>Real humans, quick replies. Pick whichever channel fits.</p><div class=\"cinfo\"><span>✉️</span><div><b>Email</b><small>hello@codekhazana.dev</small></div></div><div class=\"cinfo\"><span>💬</span><div><b>Chat</b><small>Mon–Sat · 9am–7pm IST</small></div></div><div class=\"cinfo\"><span>📍</span><div><b>Office</b><small>Pune, Maharashtra, India</small></div></div></section><form id=\"csForm\"><label>NAME</label><input id=\"csName\" placeholder=\"Your name\"><label>EMAIL</label><input id=\"csEmail\" type=\"email\" placeholder=\"you@example.com\"><label>MESSAGE</label><textarea id=\"csMsg2\" rows=\"4\" placeholder=\"How can we help?\"></textarea><p id=\"csOut\"></p><button>Send message</button></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;font-family:Inter,system-ui,sans-serif;padding:28px;color:#0f172a}main{max-width:880px;width:100%}.csplit{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;background:#fff;border:1px solid #e2e8f0;border-radius:26px;padding:32px;box-shadow:0 22px 55px rgba(15,23,42,.08)}@media(max-width:760px){.csplit{grid-template-columns:1fr}}.csplit h1{margin:0 0 10px}.csplit section>p{color:#64748b;line-height:1.65}.cinfo{display:flex;gap:13px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:15px;padding:14px 16px;margin-top:12px}.cinfo span{font-size:1.4rem}.cinfo small{display:block;color:#64748b;font-weight:700}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input,textarea{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;font-family:inherit}button{width:100%;margin-top:16px;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:14px;font-weight:900;cursor:pointer}#csOut{min-height:22px;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "csForm.addEventListener('submit',function(e){e.preventDefault();if(csName.value.trim().length<2||csEmail.value.indexOf('@')<1){csOut.style.color='#dc2626';csOut.textContent='Add your name and a valid email.';return;}csOut.style.color='#059669';csOut.textContent='✓ Message sent — expect a reply within a day.';});"
+   }
+  ],
+  "howto": "Info-left / form-right split is the highest-trust contact layout.",
+  "featured": false
+ },
+ {
+  "id": "card-event-date",
+  "title": "Event Card with Date Badge",
+  "category": "UI Components",
+  "desc": "Date block, title, venue and an Interested counter toggle.",
+  "icon": "📅",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "event",
+   "date",
+   "rsvp"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.evcard{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px;width:min(520px,96vw);text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.07);flex-wrap:wrap}.evdate{background:linear-gradient(150deg,#ec4899,#8b5cf6);color:#fff;border-radius:15px;padding:11px 15px;text-align:center;flex:none}.evdate b{display:block;font-size:1.5rem;line-height:1}.evdate span{font-size:.66rem;font-weight:900;letter-spacing:.12em}.evinfo{flex:1;min-width:180px}.evinfo h3{margin:0 0 4px}.evinfo p{margin:0 0 3px;color:#64748b;font-weight:700}.evinfo small{color:#94a3b8;font-weight:800}.evcard button{border:1.5px solid #db2777;background:#fff;color:#db2777;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}.evcard button.on{background:#db2777;color:#fff}</style></head><body><main><h1>Event Card</h1><p class=\"sub2\">Tap Interested — attendee count follows.</p><div class=\"stage\"><div class=\"evcard\"><div class=\"evdate\"><b>14</b><span>NOV</span></div><div class=\"evinfo\"><h3>Student Hack Night</h3><p>📍 COEP Pune · 6 PM onwards</p><small id=\"evCount\">128 interested</small></div><button id=\"evBtn\">Interested</button></div></div></main><script>var n=128,on=false;evBtn.onclick=function(){on=!on;n+=on?1:-1;evBtn.classList.toggle('on',on);evBtn.textContent=on?'Interested ✓':'Interested';evCount.textContent=n+' interested';};</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Event Card</h1><p class=\"sub2\">Tap Interested — attendee count follows.</p><div class=\"stage\"><div class=\"evcard\"><div class=\"evdate\"><b>14</b><span>NOV</span></div><div class=\"evinfo\"><h3>Student Hack Night</h3><p>📍 COEP Pune · 6 PM onwards</p><small id=\"evCount\">128 interested</small></div><button id=\"evBtn\">Interested</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.evcard{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px;width:min(520px,96vw);text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.07);flex-wrap:wrap}.evdate{background:linear-gradient(150deg,#ec4899,#8b5cf6);color:#fff;border-radius:15px;padding:11px 15px;text-align:center;flex:none}.evdate b{display:block;font-size:1.5rem;line-height:1}.evdate span{font-size:.66rem;font-weight:900;letter-spacing:.12em}.evinfo{flex:1;min-width:180px}.evinfo h3{margin:0 0 4px}.evinfo p{margin:0 0 3px;color:#64748b;font-weight:700}.evinfo small{color:#94a3b8;font-weight:800}.evcard button{border:1.5px solid #db2777;background:#fff;color:#db2777;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}.evcard button.on{background:#db2777;color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var n=128,on=false;evBtn.onclick=function(){on=!on;n+=on?1:-1;evBtn.classList.toggle('on',on);evBtn.textContent=on?'Interested ✓':'Interested';evCount.textContent=n+' interested';};"
+   }
+  ],
+  "howto": "Date badge uses a gradient block — instantly scannable in lists.",
+  "featured": false
+ },
+ {
+  "id": "card-job-listing",
+  "title": "Job Listing Card",
+  "category": "UI Components",
+  "desc": "Role, company, tags and salary with an Apply toggle.",
+  "icon": "💼",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "job",
+   "career",
+   "listing"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.jobcard{display:flex;gap:15px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:17px;width:min(560px,96vw);text-align:left;flex-wrap:wrap}.jlogo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#dbeafe,#fae8ff);display:grid;place-items:center;font-size:1.7rem;flex:none}.jinfo{flex:1;min-width:200px}.jinfo h3{margin:0 0 3px}.jinfo p{margin:0 0 9px;color:#64748b;font-weight:700}.jtags{display:flex;gap:7px;flex-wrap:wrap}.jtags span{background:#f1f5f9;border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:900;color:#475569}.jside{text-align:right}.jside b{display:block;margin-bottom:9px}.jside button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:11px 20px;font-weight:900;cursor:pointer}.jside button.done{background:#dcfce7;color:#166534}</style></head><body><main><h1>Job Card</h1><p class=\"sub2\">Apply flips to Applied and locks.</p><div class=\"stage\"><div class=\"jobcard\"><span class=\"jlogo\">🚀</span><div class=\"jinfo\"><h3>Frontend Intern</h3><p>PixelWorks · Remote · Pune</p><div class=\"jtags\"><span>React</span><span>Tailwind</span><span>6 months</span></div></div><div class=\"jside\"><b>₹25k/mo</b><button id=\"applyBtn\">Apply</button></div></div></div></main><script>applyBtn.onclick=function(){if(applyBtn.classList.contains('done'))return;applyBtn.textContent='Applied ✓';applyBtn.classList.add('done');};</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Job Card</h1><p class=\"sub2\">Apply flips to Applied and locks.</p><div class=\"stage\"><div class=\"jobcard\"><span class=\"jlogo\">🚀</span><div class=\"jinfo\"><h3>Frontend Intern</h3><p>PixelWorks · Remote · Pune</p><div class=\"jtags\"><span>React</span><span>Tailwind</span><span>6 months</span></div></div><div class=\"jside\"><b>₹25k/mo</b><button id=\"applyBtn\">Apply</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.jobcard{display:flex;gap:15px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:17px;width:min(560px,96vw);text-align:left;flex-wrap:wrap}.jlogo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#dbeafe,#fae8ff);display:grid;place-items:center;font-size:1.7rem;flex:none}.jinfo{flex:1;min-width:200px}.jinfo h3{margin:0 0 3px}.jinfo p{margin:0 0 9px;color:#64748b;font-weight:700}.jtags{display:flex;gap:7px;flex-wrap:wrap}.jtags span{background:#f1f5f9;border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:900;color:#475569}.jside{text-align:right}.jside b{display:block;margin-bottom:9px}.jside button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:11px 20px;font-weight:900;cursor:pointer}.jside button.done{background:#dcfce7;color:#166534}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "applyBtn.onclick=function(){if(applyBtn.classList.contains('done'))return;applyBtn.textContent='Applied ✓';applyBtn.classList.add('done');};"
+   }
+  ],
+  "howto": "Tags row carries the details recruiters scan first.",
+  "featured": false
+ },
+ {
+  "id": "card-course-progress",
+  "title": "Course Progress Card",
+  "category": "UI Components",
+  "desc": "Lesson progress that advances on Continue clicks.",
+  "icon": "🎓",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "course",
+   "progress",
+   "learning"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ccard2{display:flex;gap:15px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:17px;width:min(540px,96vw);text-align:left;flex-wrap:wrap}.cthumb{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;font-size:1.9rem;background:linear-gradient(135deg,#dbeafe,#bfdbfe);flex:none}.cinfo2{flex:1;min-width:200px}.cinfo2 h3{margin:0 0 3px}.cinfo2 p{margin:0 0 9px;color:#64748b;font-weight:700}.ctrack{height:9px;background:#eff6ff;border-radius:99px;overflow:hidden}.ctrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);border-radius:99px;transition:width .5s}.cinfo2 small{color:#94a3b8;font-weight:800}.ccard2 button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Course Card</h1><p class=\"sub2\">Continue advances progress by 20% each tap.</p><div class=\"stage\"><div class=\"ccard2\"><span class=\"cthumb\">⚛️</span><div class=\"cinfo2\"><h3>React in Practice</h3><p>Module 4 · Hooks deep-dive</p><div class=\"ctrack\"><i id=\"cFill\"></i></div><small id=\"cPct\">0% complete</small></div><button id=\"cBtn\">Continue →</button></div></div></main><script>var p=0;cBtn.onclick=function(){p=Math.min(100,p+20);cFill.style.width=p+'%';cPct.textContent=p+'% complete'+(p===100?' · 🎉 Finished!':'');cBtn.textContent=p===100?'Review ✓':'Continue →';};</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Course Card</h1><p class=\"sub2\">Continue advances progress by 20% each tap.</p><div class=\"stage\"><div class=\"ccard2\"><span class=\"cthumb\">⚛️</span><div class=\"cinfo2\"><h3>React in Practice</h3><p>Module 4 · Hooks deep-dive</p><div class=\"ctrack\"><i id=\"cFill\"></i></div><small id=\"cPct\">0% complete</small></div><button id=\"cBtn\">Continue →</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ccard2{display:flex;gap:15px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:17px;width:min(540px,96vw);text-align:left;flex-wrap:wrap}.cthumb{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;font-size:1.9rem;background:linear-gradient(135deg,#dbeafe,#bfdbfe);flex:none}.cinfo2{flex:1;min-width:200px}.cinfo2 h3{margin:0 0 3px}.cinfo2 p{margin:0 0 9px;color:#64748b;font-weight:700}.ctrack{height:9px;background:#eff6ff;border-radius:99px;overflow:hidden}.ctrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);border-radius:99px;transition:width .5s}.cinfo2 small{color:#94a3b8;font-weight:800}.ccard2 button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var p=0;cBtn.onclick=function(){p=Math.min(100,p+20);cFill.style.width=p+'%';cPct.textContent=p+'% complete'+(p===100?' · 🎉 Finished!':'');cBtn.textContent=p===100?'Review ✓':'Continue →';};"
+   }
+  ],
+  "howto": "Progress bar + contextual button label is the learning-app loop.",
+  "featured": false
+ },
+ {
+  "id": "card-movie-poster",
+  "title": "Movie Poster Card",
+  "category": "UI Components",
+  "desc": "Poster-style card with rating, runtime and watchlist heart.",
+  "icon": "🎬",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "movie",
+   "poster",
+   "watchlist"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e0e7ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mcard2{width:min(270px,92vw);background:#0f172a;border-radius:22px;overflow:hidden;color:#fff;text-align:left;box-shadow:0 24px 55px rgba(15,23,42,.35)}.mposter{position:relative;height:300px;display:grid;place-items:center;font-size:5rem;background:radial-gradient(300px 200px at 50% 30%,#7c3aed,transparent 65%),linear-gradient(160deg,#1e1b4b,#082f49)}.mposter button{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.2rem;color:#475569;cursor:pointer}.mposter button.on{color:#e11d48}.mrate{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:900}.minfo2{padding:17px}.minfo2 h3{margin:0 0 4px}.minfo2 p{margin:0;color:#94a3b8;font-weight:700}</style></head><body><main><h1>Movie Card</h1><p class=\"sub2\">Tap the heart to save it to your watchlist.</p><div class=\"stage\"><div class=\"mcard2\"><div class=\"mposter\">🌌<button id=\"wlBtn\" aria-label=\"Add to watchlist\">♡</button><span class=\"mrate\">★ 8.7</span></div><div class=\"minfo2\"><h3>Interstellar Nights</h3><p>Sci-Fi · 2h 49m · 2014</p></div></div></div></main><script>wlBtn.onclick=function(){var on=wlBtn.classList.toggle('on');wlBtn.textContent=on?'♥':'♡';};</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Movie Card</h1><p class=\"sub2\">Tap the heart to save it to your watchlist.</p><div class=\"stage\"><div class=\"mcard2\"><div class=\"mposter\">🌌<button id=\"wlBtn\" aria-label=\"Add to watchlist\">♡</button><span class=\"mrate\">★ 8.7</span></div><div class=\"minfo2\"><h3>Interstellar Nights</h3><p>Sci-Fi · 2h 49m · 2014</p></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e0e7ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mcard2{width:min(270px,92vw);background:#0f172a;border-radius:22px;overflow:hidden;color:#fff;text-align:left;box-shadow:0 24px 55px rgba(15,23,42,.35)}.mposter{position:relative;height:300px;display:grid;place-items:center;font-size:5rem;background:radial-gradient(300px 200px at 50% 30%,#7c3aed,transparent 65%),linear-gradient(160deg,#1e1b4b,#082f49)}.mposter button{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.2rem;color:#475569;cursor:pointer}.mposter button.on{color:#e11d48}.mrate{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:900}.minfo2{padding:17px}.minfo2 h3{margin:0 0 4px}.minfo2 p{margin:0;color:#94a3b8;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "wlBtn.onclick=function(){var on=wlBtn.classList.toggle('on');wlBtn.textContent=on?'♥':'♡';};"
+   }
+  ],
+  "howto": "Poster art area + floating rating chip = instant cinema mood.",
+  "featured": false
+ },
+ {
+  "id": "card-recipe",
+  "title": "Recipe Card",
+  "category": "UI Components",
+  "desc": "Dish card with time/servings/difficulty meta and a Save toggle.",
+  "icon": "🍛",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "recipe",
+   "food",
+   "meta"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rcard{width:min(340px,94vw);background:#fff;border:1px solid #fed7aa;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 18px 45px rgba(234,88,12,.12)}.rimg{height:180px;display:grid;place-items:center;font-size:4.2rem;background:linear-gradient(140deg,#ffedd5,#fecdd3)}.rbody{padding:19px}.rbody h3{margin:0 0 11px}.rmeta{display:flex;gap:14px;flex-wrap:wrap;color:#78716c;font-weight:800;font-size:.86rem;margin-bottom:15px}.rbody button{width:100%;border:1.5px solid #ea580c;background:#fff;color:#ea580c;border-radius:999px;padding:12px;font-weight:900;cursor:pointer}.rbody button.saved{background:#ea580c;color:#fff}</style></head><body><main><h1>Recipe Card</h1><p class=\"sub2\">Save toggles with a color flip.</p><div class=\"stage\"><div class=\"rcard\"><div class=\"rimg\">🍛</div><div class=\"rbody\"><h3>Butter Chicken at Home</h3><div class=\"rmeta\"><span>⏱ 45 min</span><span>🍽 4 servings</span><span>🌶 Medium</span></div><button id=\"saveBtn\">♡ Save recipe</button></div></div></div></main><script>saveBtn.onclick=function(){var s=saveBtn.classList.toggle('saved');saveBtn.textContent=s?'♥ Saved':'♡ Save recipe';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Recipe Card</h1><p class=\"sub2\">Save toggles with a color flip.</p><div class=\"stage\"><div class=\"rcard\"><div class=\"rimg\">🍛</div><div class=\"rbody\"><h3>Butter Chicken at Home</h3><div class=\"rmeta\"><span>⏱ 45 min</span><span>🍽 4 servings</span><span>🌶 Medium</span></div><button id=\"saveBtn\">♡ Save recipe</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rcard{width:min(340px,94vw);background:#fff;border:1px solid #fed7aa;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 18px 45px rgba(234,88,12,.12)}.rimg{height:180px;display:grid;place-items:center;font-size:4.2rem;background:linear-gradient(140deg,#ffedd5,#fecdd3)}.rbody{padding:19px}.rbody h3{margin:0 0 11px}.rmeta{display:flex;gap:14px;flex-wrap:wrap;color:#78716c;font-weight:800;font-size:.86rem;margin-bottom:15px}.rbody button{width:100%;border:1.5px solid #ea580c;background:#fff;color:#ea580c;border-radius:999px;padding:12px;font-weight:900;cursor:pointer}.rbody button.saved{background:#ea580c;color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "saveBtn.onclick=function(){var s=saveBtn.classList.toggle('saved');saveBtn.textContent=s?'♥ Saved':'♡ Save recipe';};"
+   }
+  ],
+  "howto": "Meta row (time/servings/difficulty) is the recipe-card signature.",
+  "featured": false
+ },
+ {
+  "id": "card-podium",
+  "title": "Leaderboard Podium",
+  "category": "UI Components",
+  "desc": "Top-3 podium with heights, crowns and scores.",
+  "icon": "🏆",
+  "difficulty": "Beginner",
+  "tags": [
+   "podium",
+   "leaderboard",
+   "ranking",
+   "scores"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.podium{display:flex;gap:10px;align-items:flex-end;width:min(480px,96vw)}.pcol{flex:1;text-align:center;display:grid;justify-items:center;gap:3px}.pcol small{color:#94a3b8;font-weight:900}.pcrown{font-size:1.7rem}.pstand{display:block;width:100%;border-radius:14px 14px 0 0;color:#fff;font-style:normal;font-weight:900;font-size:1.4rem;padding-top:12px}.pstand.s1{height:130px;background:linear-gradient(180deg,#fbbf24,#d97706)}.pstand.s2{height:92px;background:linear-gradient(180deg,#cbd5e1,#94a3b8)}.pstand.s3{height:68px;background:linear-gradient(180deg,#fdba74,#ea580c)}</style></head><body><main><h1>Podium</h1><p class=\"sub2\">Gold center stage — heights do the ranking.</p><div class=\"stage\"><div class=\"podium\"><div class=\"pcol second\"><span class=\"pcrown\">🥈</span><b>Rahul</b><small>9,840</small><i class=\"pstand s2\">2</i></div><div class=\"pcol first\"><span class=\"pcrown\">🥇</span><b>Priya</b><small>10,240</small><i class=\"pstand s1\">1</i></div><div class=\"pcol third\"><span class=\"pcrown\">🥉</span><b>Arjun</b><small>9,410</small><i class=\"pstand s3\">3</i></div></div></div></main></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Podium</h1><p class=\"sub2\">Gold center stage — heights do the ranking.</p><div class=\"stage\"><div class=\"podium\"><div class=\"pcol second\"><span class=\"pcrown\">🥈</span><b>Rahul</b><small>9,840</small><i class=\"pstand s2\">2</i></div><div class=\"pcol first\"><span class=\"pcrown\">🥇</span><b>Priya</b><small>10,240</small><i class=\"pstand s1\">1</i></div><div class=\"pcol third\"><span class=\"pcrown\">🥉</span><b>Arjun</b><small>9,410</small><i class=\"pstand s3\">3</i></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.podium{display:flex;gap:10px;align-items:flex-end;width:min(480px,96vw)}.pcol{flex:1;text-align:center;display:grid;justify-items:center;gap:3px}.pcol small{color:#94a3b8;font-weight:900}.pcrown{font-size:1.7rem}.pstand{display:block;width:100%;border-radius:14px 14px 0 0;color:#fff;font-style:normal;font-weight:900;font-size:1.4rem;padding-top:12px}.pstand.s1{height:130px;background:linear-gradient(180deg,#fbbf24,#d97706)}.pstand.s2{height:92px;background:linear-gradient(180deg,#cbd5e1,#94a3b8)}.pstand.s3{height:68px;background:linear-gradient(180deg,#fdba74,#ea580c)}"
+   }
+  ],
+  "howto": "Heights 130/92/68 encode rank; order in DOM is 2-1-3.",
+  "featured": false
+ },
+ {
+  "id": "card-hotel-room",
+  "title": "Hotel Room Card",
+  "category": "UI Components",
+  "desc": "Room card with amenities chips, rating and a Book toggle.",
+  "icon": "🏨",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "hotel",
+   "booking",
+   "travel"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.hcard3{width:min(360px,94vw);background:#fff;border:1px solid #bae6fd;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 18px 45px rgba(2,132,199,.12)}.himg{position:relative;height:180px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(140deg,#7dd3fc,#38bdf8 60%,#a5f3fc)}.hrate{position:absolute;top:12px;left:12px;background:#082f49;color:#fff;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:900}.hbody{padding:19px}.hbody h3{margin:0 0 4px}.hbody p{margin:0 0 11px;color:#64748b;font-weight:700}.hchips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.hchips span{background:#f0f9ff;border:1px solid #e0f2fe;border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;color:#0369a1}.hrow2{display:flex;justify-content:space-between;align-items:center}.hrow2 b{font-size:1.35rem}.hrow2 small{color:#94a3b8;font-size:.8rem}.hrow2 button{border:0;background:#0284c7;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.hrow2 button.done{background:#059669}</style></head><body><main><h1>Hotel Card</h1><p class=\"sub2\">Book flips state and locks the price hold.</p><div class=\"stage\"><div class=\"hcard3\"><div class=\"himg\">🌴<span class=\"hrate\">★ 4.8</span></div><div class=\"hbody\"><h3>Sea Breeze Deluxe</h3><p>📍 Goa · Beachside · Free cancellation</p><div class=\"hchips\"><span>🛏 King bed</span><span>🍳 Breakfast</span><span>📶 Fast Wi-Fi</span></div><div class=\"hrow2\"><b>₹4,299<small>/night</small></b><button id=\"bookBtn\">Book</button></div></div></div></div></main><script>bookBtn.onclick=function(){if(bookBtn.classList.contains('done'))return;bookBtn.textContent='Booked ✓';bookBtn.classList.add('done');};</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Hotel Card</h1><p class=\"sub2\">Book flips state and locks the price hold.</p><div class=\"stage\"><div class=\"hcard3\"><div class=\"himg\">🌴<span class=\"hrate\">★ 4.8</span></div><div class=\"hbody\"><h3>Sea Breeze Deluxe</h3><p>📍 Goa · Beachside · Free cancellation</p><div class=\"hchips\"><span>🛏 King bed</span><span>🍳 Breakfast</span><span>📶 Fast Wi-Fi</span></div><div class=\"hrow2\"><b>₹4,299<small>/night</small></b><button id=\"bookBtn\">Book</button></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.hcard3{width:min(360px,94vw);background:#fff;border:1px solid #bae6fd;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 18px 45px rgba(2,132,199,.12)}.himg{position:relative;height:180px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(140deg,#7dd3fc,#38bdf8 60%,#a5f3fc)}.hrate{position:absolute;top:12px;left:12px;background:#082f49;color:#fff;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:900}.hbody{padding:19px}.hbody h3{margin:0 0 4px}.hbody p{margin:0 0 11px;color:#64748b;font-weight:700}.hchips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.hchips span{background:#f0f9ff;border:1px solid #e0f2fe;border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;color:#0369a1}.hrow2{display:flex;justify-content:space-between;align-items:center}.hrow2 b{font-size:1.35rem}.hrow2 small{color:#94a3b8;font-size:.8rem}.hrow2 button{border:0;background:#0284c7;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.hrow2 button.done{background:#059669}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "bookBtn.onclick=function(){if(bookBtn.classList.contains('done'))return;bookBtn.textContent='Booked ✓';bookBtn.classList.add('done');};"
+   }
+  ],
+  "howto": "Amenities as chips + price anchored bottom-right: travel card anatomy.",
+  "featured": false
+ },
+ {
+  "id": "card-doctor",
+  "title": "Doctor Appointment Card",
+  "category": "UI Components",
+  "desc": "Doctor profile with selectable time slots and confirm flow.",
+  "icon": "🩺",
+  "difficulty": "Intermediate",
+  "tags": [
+   "card",
+   "doctor",
+   "appointment",
+   "slots"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.dcard{width:min(420px,94vw);background:#fff;border:1px solid #bae6fd;border-radius:24px;padding:22px;text-align:left;box-shadow:0 18px 45px rgba(2,132,199,.1)}.dtop{display:flex;gap:14px;align-items:center}.dava{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#06b6d4);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}.dtop h3{margin:0 0 3px}.dtop p{margin:0;color:#64748b;font-weight:700}.dslots{display:flex;gap:8px;flex-wrap:wrap}.dslots button{flex:1;min-width:76px;border:1.5px solid #bae6fd;background:#f0f9ff;color:#0369a1;border-radius:12px;padding:11px 6px;font-weight:900;cursor:pointer}.dslots button.on{background:#0284c7;color:#fff;border-color:#0284c7}</style></head><body><main><h1>Doctor Card</h1><p class=\"sub2\">Pick a slot, then Confirm — the card confirms your choice.</p><div class=\"stage\"><div class=\"dcard\"><div class=\"dtop\"><span class=\"dava\">DR</span><div><h3>Dr. Meera Rao</h3><p>Cardiologist · 12 yrs · ★ 4.9</p></div></div><label class=\"fl2\">NEXT SLOTS · TODAY</label><div class=\"dslots\" id=\"dslots\"><button>10:30 AM</button><button class=\"on\">11:15 AM</button><button>12:00 PM</button><button>4:45 PM</button></div><button class=\"abtn\" id=\"dBook\" style=\"margin-top:14px\">Confirm 11:15 AM</button></div></div></main><script>dslots.querySelectorAll('button').forEach(function(b){b.onclick=function(){dslots.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');dBook.textContent='Confirm '+b.textContent;};});dBook.onclick=function(){dBook.textContent='✓ Appointment booked';dBook.style.background='#059669';};</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Doctor Card</h1><p class=\"sub2\">Pick a slot, then Confirm — the card confirms your choice.</p><div class=\"stage\"><div class=\"dcard\"><div class=\"dtop\"><span class=\"dava\">DR</span><div><h3>Dr. Meera Rao</h3><p>Cardiologist · 12 yrs · ★ 4.9</p></div></div><label class=\"fl2\">NEXT SLOTS · TODAY</label><div class=\"dslots\" id=\"dslots\"><button>10:30 AM</button><button class=\"on\">11:15 AM</button><button>12:00 PM</button><button>4:45 PM</button></div><button class=\"abtn\" id=\"dBook\" style=\"margin-top:14px\">Confirm 11:15 AM</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.dcard{width:min(420px,94vw);background:#fff;border:1px solid #bae6fd;border-radius:24px;padding:22px;text-align:left;box-shadow:0 18px 45px rgba(2,132,199,.1)}.dtop{display:flex;gap:14px;align-items:center}.dava{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#06b6d4);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}.dtop h3{margin:0 0 3px}.dtop p{margin:0;color:#64748b;font-weight:700}.dslots{display:flex;gap:8px;flex-wrap:wrap}.dslots button{flex:1;min-width:76px;border:1.5px solid #bae6fd;background:#f0f9ff;color:#0369a1;border-radius:12px;padding:11px 6px;font-weight:900;cursor:pointer}.dslots button.on{background:#0284c7;color:#fff;border-color:#0284c7}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "dslots.querySelectorAll('button').forEach(function(b){b.onclick=function(){dslots.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');dBook.textContent='Confirm '+b.textContent;};});dBook.onclick=function(){dBook.textContent='✓ Appointment booked';dBook.style.background='#059669';};"
+   }
+  ],
+  "howto": "Slot pills behave like radio buttons — one active at a time.",
+  "featured": false
+ },
+ {
+  "id": "card-transaction",
+  "title": "Bank Transaction Card",
+  "category": "UI Components",
+  "desc": "Balance header with color-coded in/out transaction rows.",
+  "icon": "🏦",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "bank",
+   "transactions",
+   "finance"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bcard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;text-align:left;box-shadow:0 18px 45px rgba(15,23,42,.08)}.bbal{background:linear-gradient(130deg,#0f172a,#1e293b);color:#fff;padding:22px}.bbal small{color:#94a3b8;font-weight:900;letter-spacing:.1em}.bbal b{display:block;font-size:2rem;margin:6px 0 3px}.bbal span{color:#4ade80;font-weight:800}.txrow{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #f1f5f9}.txrow:last-child{border-bottom:0}.txic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}.txrow b{display:block}.txrow small{color:#94a3b8;font-weight:700}.txamt{margin-left:auto;font-weight:900}.in2c{color:#059669}.out2c{color:#0f172a}</style></head><body><main><h1>Transactions</h1><p class=\"sub2\">Green money in, dark money out.</p><div class=\"stage\"><div class=\"bcard\"><div class=\"bbal\"><small>MAIN ACCOUNT</small><b>₹84,210</b><span>▲ ₹2,400 this week</span></div><div id=\"txList\"></div></div></div></main><script>var tx=[['💼','Salary credited','Today','#dcfce7','+₹85,000','in2c'],['🛒','DMart Groceries','Yesterday','#fef3c7','−₹1,240','out2c'],['🎬','MovieFlix Premium','Mon','#fae8ff','−₹299','out2c'],['↩️','Refund received','Sun','#dbeafe','+₹499','in2c']];txList.innerHTML=tx.map(function(t){return '<div class=\"txrow\"><span class=\"txic\" style=\"background:'+t[3]+'\">'+t[0]+'</span><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span><span class=\"txamt '+t[5]+'\">'+t[4]+'</span></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Transactions</h1><p class=\"sub2\">Green money in, dark money out.</p><div class=\"stage\"><div class=\"bcard\"><div class=\"bbal\"><small>MAIN ACCOUNT</small><b>₹84,210</b><span>▲ ₹2,400 this week</span></div><div id=\"txList\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bcard{width:min(430px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;text-align:left;box-shadow:0 18px 45px rgba(15,23,42,.08)}.bbal{background:linear-gradient(130deg,#0f172a,#1e293b);color:#fff;padding:22px}.bbal small{color:#94a3b8;font-weight:900;letter-spacing:.1em}.bbal b{display:block;font-size:2rem;margin:6px 0 3px}.bbal span{color:#4ade80;font-weight:800}.txrow{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #f1f5f9}.txrow:last-child{border-bottom:0}.txic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}.txrow b{display:block}.txrow small{color:#94a3b8;font-weight:700}.txamt{margin-left:auto;font-weight:900}.in2c{color:#059669}.out2c{color:#0f172a}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var tx=[['💼','Salary credited','Today','#dcfce7','+₹85,000','in2c'],['🛒','DMart Groceries','Yesterday','#fef3c7','−₹1,240','out2c'],['🎬','MovieFlix Premium','Mon','#fae8ff','−₹299','out2c'],['↩️','Refund received','Sun','#dbeafe','+₹499','in2c']];txList.innerHTML=tx.map(function(t){return '<div class=\"txrow\"><span class=\"txic\" style=\"background:'+t[3]+'\">'+t[0]+'</span><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span><span class=\"txamt '+t[5]+'\">'+t[4]+'</span></div>'}).join('');"
+   }
+  ],
+  "howto": "Signed amounts + directional color — finance UIs at a glance.",
+  "featured": false
+ },
+ {
+  "id": "card-book-cover",
+  "title": "Book Cover Card",
+  "category": "UI Components",
+  "desc": "Book cover design with spine, title, author and rating.",
+  "icon": "📖",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "book",
+   "cover",
+   "reading"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bookcard{display:flex;width:min(460px,96vw);background:#fff;border:1px solid #fde68a;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 20px 50px rgba(217,119,6,.14)}.bspine{width:104px;flex:none;background:linear-gradient(160deg,#f59e0b,#b45309);color:#fff7ed;display:grid;place-items:center;text-align:center;font-weight:900;font-size:1.05rem;line-height:1.4;box-shadow:inset -8px 0 14px rgba(0,0,0,.25);writing-mode:vertical-rl;padding:18px 0}.bbody{padding:21px}.bbody h3{margin:0 0 3px;font-size:1.35rem}.bauthor{color:#94a3b8;font-weight:800;margin:0 0 9px}.bstars{color:#f59e0b;font-weight:900;margin:0 0 9px}.bstars span{color:#94a3b8;font-size:.82rem}.bdesc{color:#57534e;line-height:1.6}.bbody button{border:0;background:#451a03;color:#fde68a;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Book Card</h1><p class=\"sub2\">Spine shadow sells the physical book illusion.</p><div class=\"stage\"><div class=\"bookcard\"><div class=\"bspine\"><span>Atomic<br>Habits</span></div><div class=\"bbody\"><h3>Atomic Habits</h3><p class=\"bauthor\">by James Clear</p><p class=\"bstars\">★★★★★ <span>4.8 · 12,400 ratings</span></p><p class=\"bdesc\">Tiny changes, remarkable results — the habits classic, beautifully.</p><button id=\"readBtn\">Read sample</button></div></div></div></main><script>readBtn.onclick=function(){readBtn.textContent='Sample opened ✓';};</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Book Card</h1><p class=\"sub2\">Spine shadow sells the physical book illusion.</p><div class=\"stage\"><div class=\"bookcard\"><div class=\"bspine\"><span>Atomic<br>Habits</span></div><div class=\"bbody\"><h3>Atomic Habits</h3><p class=\"bauthor\">by James Clear</p><p class=\"bstars\">★★★★★ <span>4.8 · 12,400 ratings</span></p><p class=\"bdesc\">Tiny changes, remarkable results — the habits classic, beautifully.</p><button id=\"readBtn\">Read sample</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bookcard{display:flex;width:min(460px,96vw);background:#fff;border:1px solid #fde68a;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 20px 50px rgba(217,119,6,.14)}.bspine{width:104px;flex:none;background:linear-gradient(160deg,#f59e0b,#b45309);color:#fff7ed;display:grid;place-items:center;text-align:center;font-weight:900;font-size:1.05rem;line-height:1.4;box-shadow:inset -8px 0 14px rgba(0,0,0,.25);writing-mode:vertical-rl;padding:18px 0}.bbody{padding:21px}.bbody h3{margin:0 0 3px;font-size:1.35rem}.bauthor{color:#94a3b8;font-weight:800;margin:0 0 9px}.bstars{color:#f59e0b;font-weight:900;margin:0 0 9px}.bstars span{color:#94a3b8;font-size:.82rem}.bdesc{color:#57534e;line-height:1.6}.bbody button{border:0;background:#451a03;color:#fde68a;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "readBtn.onclick=function(){readBtn.textContent='Sample opened ✓';};"
+   }
+  ],
+  "howto": "Vertical spine text + inner shadow completes the book illusion.",
+  "featured": false
+ },
+ {
+  "id": "nav-sticky-action",
+  "title": "Sticky Bottom Action Bar",
+  "category": "Navigation",
+  "desc": "Product-page sticky bar: price left, Buy button pinned while scrolling.",
+  "icon": "🛒",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "sticky",
+   "buy",
+   "mobile"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}main{max-width:700px;margin:auto;padding:36px 20px 30px;text-align:center}.pimg2{height:260px;border-radius:24px;display:grid;place-items:center;font-size:5rem;background:linear-gradient(140deg,#dbeafe,#fae8ff);margin:20px 0}.pimg2.alt{background:linear-gradient(140deg,#dcfce7,#fef3c7)}.pdesc{color:#64748b;line-height:1.7}.stickybar{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid #e2e8f0;padding:14px 22px;max-width:700px;margin:auto}.stickybar small{display:block;color:#94a3b8;font-weight:800}.stickybar b{font-size:1.4rem}.stickybar button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:14px 26px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Velocity Runner X2</h1><p>Scroll — the buy bar stays pinned to the bottom.</p><div class=\"pimg2\">👟</div><p class=\"pdesc\">Feather-light knit, responsive foam. Lorem details about comfort, grip and sizing go here so the page is tall enough to prove stickiness.</p><div class=\"pimg2 alt\">✨</div><p class=\"pdesc\">More copy. More scrolling. The bar never leaves.</p></main><div class=\"stickybar\"><div><small>Total</small><b>₹4,999</b></div><button id=\"buyBtn\">Add to cart</button></div></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Velocity Runner X2</h1><p>Scroll — the buy bar stays pinned to the bottom.</p><div class=\"pimg2\">👟</div><p class=\"pdesc\">Feather-light knit, responsive foam. Lorem details about comfort, grip and sizing go here so the page is tall enough to prove stickiness.</p><div class=\"pimg2 alt\">✨</div><p class=\"pdesc\">More copy. More scrolling. The bar never leaves.</p></main><div class=\"stickybar\"><div><small>Total</small><b>₹4,999</b></div><button id=\"buyBtn\">Add to cart</button></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}main{max-width:700px;margin:auto;padding:36px 20px 30px;text-align:center}.pimg2{height:260px;border-radius:24px;display:grid;place-items:center;font-size:5rem;background:linear-gradient(140deg,#dbeafe,#fae8ff);margin:20px 0}.pimg2.alt{background:linear-gradient(140deg,#dcfce7,#fef3c7)}.pdesc{color:#64748b;line-height:1.7}.stickybar{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid #e2e8f0;padding:14px 22px;max-width:700px;margin:auto}.stickybar small{display:block;color:#94a3b8;font-weight:800}.stickybar b{font-size:1.4rem}.stickybar button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:14px 26px;font-weight:900;cursor:pointer}"
+   }
+  ],
+  "howto": "buyBtn.onclick=function(){buyBtn.textContent='Added ✓';setTimeout(function(){buyBtn.textContent='Add to cart';},1300);};",
+  "featured": "Scroll down inside the preview to see it stick."
+ },
+ {
+  "id": "nav-search-expand",
+  "title": "Expanding Search Top Bar",
+  "category": "Navigation",
+  "desc": "Search icon expands into a full input field on click.",
+  "icon": "🔍",
+  "difficulty": "Intermediate",
+  "tags": [
+   "nav",
+   "search",
+   "expand",
+   "topbar"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.xbar{display:flex;gap:12px;align-items:center;width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:10px 12px;box-shadow:0 14px 36px rgba(15,23,42,.08)}.xsp{flex:1}#xInput{width:0;opacity:0;border:1.5px solid #e2e8f0;border-radius:11px;padding:10px 0;font-size:1rem;transition:.35s cubic-bezier(.2,.8,.2,1);border-width:0}#xInput.open{width:250px;opacity:1;padding:10px 13px;border-width:1.5px}#xBtn{border:0;background:#0f172a;color:#fff;width:44px;height:44px;border-radius:13px;font-size:1.1rem;cursor:pointer;flex:none}</style></head><body><main><h1>Expanding Search</h1><p class=\"sub2\">Click the magnifier — the field grows. Click it again to collapse.</p><div class=\"stage\"><div class=\"xbar\"><b>◆ Nova</b><span class=\"xsp\"></span><input id=\"xInput\" placeholder=\"Search docs, posts, people…\"><button id=\"xBtn\" aria-label=\"Toggle search\">🔍</button></div><p id=\"xOut\" style=\"font-weight:800;color:#475569\"></p></div></main><script>var open=false;xBtn.onclick=function(){open=!open;xInput.classList.toggle('open',open);if(open)xInput.focus();else xOut.textContent='';};xInput.addEventListener('input',function(){xOut.textContent=xInput.value?'Searching for “'+xInput.value+'” …':'';});</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Expanding Search</h1><p class=\"sub2\">Click the magnifier — the field grows. Click it again to collapse.</p><div class=\"stage\"><div class=\"xbar\"><b>◆ Nova</b><span class=\"xsp\"></span><input id=\"xInput\" placeholder=\"Search docs, posts, people…\"><button id=\"xBtn\" aria-label=\"Toggle search\">🔍</button></div><p id=\"xOut\" style=\"font-weight:800;color:#475569\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.xbar{display:flex;gap:12px;align-items:center;width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:10px 12px;box-shadow:0 14px 36px rgba(15,23,42,.08)}.xsp{flex:1}#xInput{width:0;opacity:0;border:1.5px solid #e2e8f0;border-radius:11px;padding:10px 0;font-size:1rem;transition:.35s cubic-bezier(.2,.8,.2,1);border-width:0}#xInput.open{width:250px;opacity:1;padding:10px 13px;border-width:1.5px}#xBtn{border:0;background:#0f172a;color:#fff;width:44px;height:44px;border-radius:13px;font-size:1.1rem;cursor:pointer;flex:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var open=false;xBtn.onclick=function(){open=!open;xInput.classList.toggle('open',open);if(open)xInput.focus();else xOut.textContent='';};xInput.addEventListener('input',function(){xOut.textContent=xInput.value?'Searching for “'+xInput.value+'” …':'';});"
+   }
+  ],
+  "howto": "Animate width + opacity together; focus the input on open.",
+  "featured": false
+ },
+ {
+  "id": "nav-scroll-chips",
+  "title": "Scrollable Category Chips",
+  "category": "Navigation",
+  "desc": "Horizontal chip rail that scrolls sideways on small screens.",
+  "icon": "🎚️",
+  "difficulty": "Beginner",
+  "tags": [
+   "chips",
+   "scroll",
+   "categories",
+   "nav"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.chiprail{display:flex;gap:9px;overflow-x:auto;width:min(560px,96vw);padding:6px 2px 12px;scrollbar-width:thin}.chiprail button{flex:none;border:1.5px solid #ddd6fe;background:#fff;color:#5b21b6;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}.chiprail button.on{background:#7c3aed;color:#fff;border-color:#7c3aed}</style></head><body><main><h1>Chip Rail</h1><p class=\"sub2\">Swipe/scroll the row sideways, tap to select.</p><div class=\"stage\"><div class=\"chiprail\" id=\"chipRail\"></div><p id=\"chipOut\" style=\"font-weight:900;color:#6d28d9\"></p></div></main><script>var cats=['All','Logins','Games','Dashboards','Animations','Loaders','Forms','Commerce','Backend','Python','React'];chipRail.innerHTML=cats.map(function(c,i){return '<button class=\"'+(i===0?'on':'')+'\">'+c+'</button>'}).join('');function paintC(){chipOut.textContent='Selected: '+chipRail.querySelector('.on').textContent;}chipRail.querySelectorAll('button').forEach(function(b){b.onclick=function(){chipRail.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});paintC();};});paintC();</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Chip Rail</h1><p class=\"sub2\">Swipe/scroll the row sideways, tap to select.</p><div class=\"stage\"><div class=\"chiprail\" id=\"chipRail\"></div><p id=\"chipOut\" style=\"font-weight:900;color:#6d28d9\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.chiprail{display:flex;gap:9px;overflow-x:auto;width:min(560px,96vw);padding:6px 2px 12px;scrollbar-width:thin}.chiprail button{flex:none;border:1.5px solid #ddd6fe;background:#fff;color:#5b21b6;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}.chiprail button.on{background:#7c3aed;color:#fff;border-color:#7c3aed}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cats=['All','Logins','Games','Dashboards','Animations','Loaders','Forms','Commerce','Backend','Python','React'];chipRail.innerHTML=cats.map(function(c,i){return '<button class=\"'+(i===0?'on':'')+'\">'+c+'</button>'}).join('');function paintC(){chipOut.textContent='Selected: '+chipRail.querySelector('.on').textContent;}chipRail.querySelectorAll('button').forEach(function(b){b.onclick=function(){chipRail.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});paintC();};});paintC();"
+   }
+  ],
+  "howto": "flex:none + overflow-x:auto; scrollIntoView keeps selection visible.",
+  "featured": false
+ },
+ {
+  "id": "nav-submenus",
+  "title": "Sidebar with Submenus",
+  "category": "Navigation",
+  "desc": "Collapsible submenu groups in a sidebar (accordion style).",
+  "icon": "🗂️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "sidebar",
+   "submenu",
+   "accordion",
+   "nav"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.snav{width:min(280px,92vw);background:#0f172a;color:#cbd5e1;border-radius:22px;padding:18px;text-align:left;display:grid;gap:4px}.snbrand{color:#fff;font-weight:900;font-size:1.12rem;padding:4px 10px 14px}.snav>a,.sngroup>button{display:flex;justify-content:space-between;align-items:center;width:100%;color:#cbd5e1;text-decoration:none;font-weight:800;padding:12px;border-radius:11px;background:none;border:0;font-size:1rem;cursor:pointer;font-family:inherit;text-align:left}.snav>a:hover,.sngroup>button:hover{background:#1e293b;color:#fff}.snsmenu{max-height:0;overflow:hidden;transition:max-height .32s ease}.snsmenu.open{max-height:170px}.snsmenu a{display:block;color:#94a3b8;text-decoration:none;font-weight:700;padding:9px 12px 9px 34px;border-radius:9px}.snsmenu a:hover{color:#fff;background:#1e293b}.sngroup>button span{transition:.3s}.sngroup>button.rot span{transform:rotate(180deg)}</style></head><body><main><h1>Sidebar Submenus</h1><p class=\"sub2\">Click Projects — its children unfold.</p><div class=\"stage\"><aside class=\"snav\"><div class=\"snbrand\">◆ NovaDash</div><a href=\"#\">🏠 Overview</a><div class=\"sngroup\"><button id=\"subBtn\">📁 Projects <span>⌄</span></button><div class=\"snsmenu\" id=\"snsmenu\"><a href=\"#\">🚀 Active sprint</a><a href=\"#\">📋 Backlog</a><a href=\"#\">🗄 Archive</a></div></div><a href=\"#\">👥 Team</a><a href=\"#\">⚙️ Settings</a></aside></div></main><script>subBtn.onclick=function(){var m=document.getElementById('snsmenu');m.classList.toggle('open');subBtn.classList.toggle('rot');};</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Sidebar Submenus</h1><p class=\"sub2\">Click Projects — its children unfold.</p><div class=\"stage\"><aside class=\"snav\"><div class=\"snbrand\">◆ NovaDash</div><a href=\"#\">🏠 Overview</a><div class=\"sngroup\"><button id=\"subBtn\">📁 Projects <span>⌄</span></button><div class=\"snsmenu\" id=\"snsmenu\"><a href=\"#\">🚀 Active sprint</a><a href=\"#\">📋 Backlog</a><a href=\"#\">🗄 Archive</a></div></div><a href=\"#\">👥 Team</a><a href=\"#\">⚙️ Settings</a></aside></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.snav{width:min(280px,92vw);background:#0f172a;color:#cbd5e1;border-radius:22px;padding:18px;text-align:left;display:grid;gap:4px}.snbrand{color:#fff;font-weight:900;font-size:1.12rem;padding:4px 10px 14px}.snav>a,.sngroup>button{display:flex;justify-content:space-between;align-items:center;width:100%;color:#cbd5e1;text-decoration:none;font-weight:800;padding:12px;border-radius:11px;background:none;border:0;font-size:1rem;cursor:pointer;font-family:inherit;text-align:left}.snav>a:hover,.sngroup>button:hover{background:#1e293b;color:#fff}.snsmenu{max-height:0;overflow:hidden;transition:max-height .32s ease}.snsmenu.open{max-height:170px}.snsmenu a{display:block;color:#94a3b8;text-decoration:none;font-weight:700;padding:9px 12px 9px 34px;border-radius:9px}.snsmenu a:hover{color:#fff;background:#1e293b}.sngroup>button span{transition:.3s}.sngroup>button.rot span{transform:rotate(180deg)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "subBtn.onclick=function(){var m=document.getElementById('snsmenu');m.classList.toggle('open');subBtn.classList.toggle('rot');};"
+   }
+  ],
+  "howto": "max-height transition + rotating chevron = sidebar accordion.",
+  "featured": false
+ },
+ {
+  "id": "nav-jump-links",
+  "title": "In-Page Jump Navigation",
+  "category": "Navigation",
+  "desc": "Sticky section links that smooth-scroll to page anchors.",
+  "icon": "⚓",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "anchors",
+   "smooth-scroll",
+   "sections"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}.jumpnav{position:sticky;top:0;display:flex;gap:8px;justify-content:center;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0;padding:13px;z-index:5;flex-wrap:wrap}.jumpnav a{color:#2563eb;font-weight:900;text-decoration:none;border-radius:999px;padding:9px 16px}.jumpnav a:hover{background:#eff6ff}main{max-width:720px;margin:auto;padding:10px 20px 50px}section{min-height:320px;display:grid;place-items:center;align-content:center;text-align:center;scroll-margin-top:76px}section h1{margin:0 0 8px}section p{color:#64748b;line-height:1.65}</style></head><body><nav class=\"jumpnav\"><a href=\"#s1\">Intro</a><a href=\"#s2\">Features</a><a href=\"#s3\">Pricing</a><a href=\"#s4\">FAQ</a></nav><main><section id=\"s1\"><h1>Intro</h1><p>Click a link above — you will glide here.</p></section><section id=\"s2\"><h1>Features</h1><p>Smooth scrolling sections with generous height, so the glide is obvious.</p></section><section id=\"s3\"><h1>Pricing</h1><p>Free tier, Pro tier, Team tier — anchors make long pages feel short.</p></section><section id=\"s4\"><h1>FAQ</h1><p>Questions live here. Works with sticky headers via scroll-margin-top.</p></section></main></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><nav class=\"jumpnav\"><a href=\"#s1\">Intro</a><a href=\"#s2\">Features</a><a href=\"#s3\">Pricing</a><a href=\"#s4\">FAQ</a></nav><main><section id=\"s1\"><h1>Intro</h1><p>Click a link above — you will glide here.</p></section><section id=\"s2\"><h1>Features</h1><p>Smooth scrolling sections with generous height, so the glide is obvious.</p></section><section id=\"s3\"><h1>Pricing</h1><p>Free tier, Pro tier, Team tier — anchors make long pages feel short.</p></section><section id=\"s4\"><h1>FAQ</h1><p>Questions live here. Works with sticky headers via scroll-margin-top.</p></section></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}.jumpnav{position:sticky;top:0;display:flex;gap:8px;justify-content:center;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0;padding:13px;z-index:5;flex-wrap:wrap}.jumpnav a{color:#2563eb;font-weight:900;text-decoration:none;border-radius:999px;padding:9px 16px}.jumpnav a:hover{background:#eff6ff}main{max-width:720px;margin:auto;padding:10px 20px 50px}section{min-height:320px;display:grid;place-items:center;align-content:center;text-align:center;scroll-margin-top:76px}section h1{margin:0 0 8px}section p{color:#64748b;line-height:1.65}"
+   }
+  ],
+  "howto": "Add scroll-margin-top equal to header height so titles never hide.",
+  "featured": false
+ },
+ {
+  "id": "nav-mobile-appbar",
+  "title": "Mobile App Top Bar",
+  "category": "Navigation",
+  "desc": "Phone-style app bar: back, title, actions — plus a feed list below.",
+  "icon": "📱",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "mobile",
+   "appbar",
+   "phone"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.phone3{width:min(360px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:26px;overflow:hidden;box-shadow:0 22px 55px rgba(15,23,42,.12);text-align:left}.appbar{display:flex;gap:11px;align-items:center;padding:14px 15px;border-bottom:1px solid #f1f5f9}.appbar button{border:0;background:#f1f5f9;width:40px;height:40px;border-radius:50%;font-size:1.05rem;font-weight:900;cursor:pointer}.asp{flex:1}.feed2{padding:8px 14px 16px}.frow9{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid #f8fafc}.frow9:last-child{border:0}.frow9 p{margin:0;line-height:1.45}.frow9 small{color:#94a3b8;font-weight:700}</style></head><body><main><h1>App Bar</h1><p class=\"sub2\">Back arrow and share live in the phone frame.</p><div class=\"stage\"><div class=\"phone3\"><div class=\"appbar\"><button id=\"backBtn\" aria-label=\"Back\">←</button><b id=\"appTitle\">Notifications</b><span class=\"asp\"></span><button id=\"shareBtn\" aria-label=\"Share\">↗</button></div><div class=\"feed2\" id=\"feed2\"></div></div></div></main><script>backBtn.onclick=function(){appTitle.textContent=appTitle.textContent==='Notifications'?'Home':'Notifications';};shareBtn.onclick=function(){shareBtn.textContent='✓';setTimeout(function(){shareBtn.textContent='↗';},1100);};var rows=[['💬','<b>Priya</b> replied to your comment','2m'],['⭐','New star on <b>JWT Auth API</b>','18m'],['🚀','Deploy finished for <b>movie-flix</b>','1h']];feed2.innerHTML=rows.map(function(r){return '<div class=\"frow9\"><span style=\"font-size:1.4rem\">'+r[0]+'</span><p>'+r[1]+'<br><small>'+r[2]+' ago</small></p></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>App Bar</h1><p class=\"sub2\">Back arrow and share live in the phone frame.</p><div class=\"stage\"><div class=\"phone3\"><div class=\"appbar\"><button id=\"backBtn\" aria-label=\"Back\">←</button><b id=\"appTitle\">Notifications</b><span class=\"asp\"></span><button id=\"shareBtn\" aria-label=\"Share\">↗</button></div><div class=\"feed2\" id=\"feed2\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.phone3{width:min(360px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:26px;overflow:hidden;box-shadow:0 22px 55px rgba(15,23,42,.12);text-align:left}.appbar{display:flex;gap:11px;align-items:center;padding:14px 15px;border-bottom:1px solid #f1f5f9}.appbar button{border:0;background:#f1f5f9;width:40px;height:40px;border-radius:50%;font-size:1.05rem;font-weight:900;cursor:pointer}.asp{flex:1}.feed2{padding:8px 14px 16px}.frow9{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid #f8fafc}.frow9:last-child{border:0}.frow9 p{margin:0;line-height:1.45}.frow9 small{color:#94a3b8;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "backBtn.onclick=function(){appTitle.textContent=appTitle.textContent==='Notifications'?'Home':'Notifications';};shareBtn.onclick=function(){shareBtn.textContent='✓';setTimeout(function(){shareBtn.textContent='↗';},1100);};var rows=[['💬','<b>Priya</b> replied to your comment','2m'],['⭐','New star on <b>JWT Auth API</b>','18m'],['🚀','Deploy finished for <b>movie-flix</b>','1h']];feed2.innerHTML=rows.map(function(r){return '<div class=\"frow9\"><span style=\"font-size:1.4rem\">'+r[0]+'</span><p>'+r[1]+'<br><small>'+r[2]+' ago</small></p></div>'}).join('');"
+   }
+  ],
+  "howto": "Circle icon buttons + bold title = the mobile app bar formula.",
+  "featured": false
+ },
+ {
+  "id": "btn-copy-link",
+  "title": "Copy Link Button",
+  "category": "UI Components",
+  "desc": "Readonly link field with a Copy button and success feedback.",
+  "icon": "🔗",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "copy",
+   "clipboard",
+   "share"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.copylink{display:flex;gap:8px;width:min(470px,96vw);background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:6px}.copylink input{flex:1;min-width:0;border:0;outline:0;padding:10px 12px;color:#334155;font-size:.95rem}.copylink button{border:0;background:#0f172a;color:#fff;border-radius:10px;padding:0 19px;font-weight:900;cursor:pointer}.copylink button.ok{background:#16a34a}</style></head><body><main><h1>Copy Link</h1><p class=\"sub2\">Click Copy — the button confirms, clipboard filled when allowed.</p><div class=\"stage\"><div class=\"copylink\"><input id=\"clInput\" readonly value=\"https://codekhazana.dev/s/jwt-auth\"><button id=\"clBtn\">Copy link</button></div></div></main><script>clBtn.onclick=function(){var done=function(){clBtn.textContent='Copied ✓';clBtn.classList.add('ok');setTimeout(function(){clBtn.textContent='Copy link';clBtn.classList.remove('ok');},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(clInput.value).then(done).catch(done);}else{clInput.select();try{document.execCommand('copy');}catch(e){}done();}};</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Copy Link</h1><p class=\"sub2\">Click Copy — the button confirms, clipboard filled when allowed.</p><div class=\"stage\"><div class=\"copylink\"><input id=\"clInput\" readonly value=\"https://codekhazana.dev/s/jwt-auth\"><button id=\"clBtn\">Copy link</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.copylink{display:flex;gap:8px;width:min(470px,96vw);background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:6px}.copylink input{flex:1;min-width:0;border:0;outline:0;padding:10px 12px;color:#334155;font-size:.95rem}.copylink button{border:0;background:#0f172a;color:#fff;border-radius:10px;padding:0 19px;font-weight:900;cursor:pointer}.copylink button.ok{background:#16a34a}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "clBtn.onclick=function(){var done=function(){clBtn.textContent='Copied ✓';clBtn.classList.add('ok');setTimeout(function(){clBtn.textContent='Copy link';clBtn.classList.remove('ok');},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(clInput.value).then(done).catch(done);}else{clInput.select();try{document.execCommand('copy');}catch(e){}done();}};"
+   }
+  ],
+  "howto": "Clipboard API in secure contexts, execCommand fallback otherwise.",
+  "featured": false
+ },
+ {
+  "id": "btn-split-dropdown",
+  "title": "Split Download Button",
+  "category": "UI Components",
+  "desc": "Main action plus a chevron menu for format choices.",
+  "icon": "⬇️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "button",
+   "dropdown",
+   "download",
+   "split"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.splitbtn{position:relative;display:inline-flex}.splitbtn>button{border:0;background:#2563eb;color:#fff;padding:14px 20px;font-weight:900;cursor:pointer}#splitMain{border-radius:13px 0 0 13px}#splitChev{border-radius:0 13px 13px 0;border-left:1.5px solid rgba(255,255,255,.4);padding:14px 15px}.splitmenu{position:absolute;top:calc(100% + 8px);right:0;width:210px;background:#fff;border:1px solid #e2e8f0;border-radius:15px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:6px;opacity:0;visibility:hidden;transform:translateY(-5px);transition:.18s;text-align:left;z-index:4}.splitmenu.show{opacity:1;visibility:visible;transform:none}.splitmenu button{display:block;width:100%;border:0;background:none;padding:11px 12px;border-radius:10px;font-weight:800;cursor:pointer;color:#334155;text-align:left}.splitmenu button:hover{background:#eff6ff}</style></head><body><main><h1>Split Button</h1><p class=\"sub2\">Pick PDF / PNG / ZIP from the chevron — the label follows.</p><div class=\"stage\"><div class=\"splitbtn\"><button id=\"splitMain\">⬇ Download PDF</button><button id=\"splitChev\" aria-label=\"Choose format\">▾</button><div class=\"splitmenu\" id=\"splitMenu\"><button data-f=\"PDF\">📄 PDF document</button><button data-f=\"PNG\">🖼️ PNG image</button><button data-f=\"ZIP\">🗜️ ZIP archive</button></div></div><p id=\"splitOut\" style=\"font-weight:800;color:#475569\"></p></div></main><script>splitChev.onclick=function(e){e.stopPropagation();splitMenu.classList.toggle('show');};document.addEventListener('click',function(e){if(!splitMenu.contains(e.target))splitMenu.classList.remove('show');});splitMenu.querySelectorAll('button').forEach(function(b){b.onclick=function(){splitMain.textContent='⬇ Download '+b.dataset.f;splitOut.textContent='Format set to '+b.dataset.f+' — download ready';splitMenu.classList.remove('show');};});splitMain.onclick=function(){splitOut.textContent=splitMain.textContent.trim()+' started (demo)';};</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Split Button</h1><p class=\"sub2\">Pick PDF / PNG / ZIP from the chevron — the label follows.</p><div class=\"stage\"><div class=\"splitbtn\"><button id=\"splitMain\">⬇ Download PDF</button><button id=\"splitChev\" aria-label=\"Choose format\">▾</button><div class=\"splitmenu\" id=\"splitMenu\"><button data-f=\"PDF\">📄 PDF document</button><button data-f=\"PNG\">🖼️ PNG image</button><button data-f=\"ZIP\">🗜️ ZIP archive</button></div></div><p id=\"splitOut\" style=\"font-weight:800;color:#475569\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.splitbtn{position:relative;display:inline-flex}.splitbtn>button{border:0;background:#2563eb;color:#fff;padding:14px 20px;font-weight:900;cursor:pointer}#splitMain{border-radius:13px 0 0 13px}#splitChev{border-radius:0 13px 13px 0;border-left:1.5px solid rgba(255,255,255,.4);padding:14px 15px}.splitmenu{position:absolute;top:calc(100% + 8px);right:0;width:210px;background:#fff;border:1px solid #e2e8f0;border-radius:15px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:6px;opacity:0;visibility:hidden;transform:translateY(-5px);transition:.18s;text-align:left;z-index:4}.splitmenu.show{opacity:1;visibility:visible;transform:none}.splitmenu button{display:block;width:100%;border:0;background:none;padding:11px 12px;border-radius:10px;font-weight:800;cursor:pointer;color:#334155;text-align:left}.splitmenu button:hover{background:#eff6ff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "splitChev.onclick=function(e){e.stopPropagation();splitMenu.classList.toggle('show');};document.addEventListener('click',function(e){if(!splitMenu.contains(e.target))splitMenu.classList.remove('show');});splitMenu.querySelectorAll('button').forEach(function(b){b.onclick=function(){splitMain.textContent='⬇ Download '+b.dataset.f;splitOut.textContent='Format set to '+b.dataset.f+' — download ready';splitMenu.classList.remove('show');};});splitMain.onclick=function(){splitOut.textContent=splitMain.textContent.trim()+' started (demo)';};"
+   }
+  ],
+  "howto": "stopPropagation keeps the document closer from instant-hiding the menu.",
+  "featured": false
+ },
+ {
+  "id": "btn-qty-stepper",
+  "title": "Quantity Stepper Input",
+  "category": "UI Components",
+  "desc": "Minus/plus stepper with min-max bounds and a live line total.",
+  "icon": "🔢",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "stepper",
+   "quantity",
+   "input"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.qstep{display:inline-flex;align-items:center;background:#fff;border:1.5px solid #cbd5e1;border-radius:999px;padding:5px}.qstep button{width:46px;height:46px;border-radius:50%;border:0;background:#0f172a;color:#fff;font-size:1.3rem;font-weight:900;cursor:pointer}.qstep button:disabled{background:#e2e8f0;color:#94a3b8;cursor:default}.qstep input{width:56px;border:0;outline:0;text-align:center;font-size:1.2rem;font-weight:900}</style></head><body><main><h1>Quantity Stepper</h1><p class=\"sub2\">Bounds 1–10; the line total follows the count.</p><div class=\"stage\"><div class=\"qstep\"><button id=\"qMinus\">−</button><input id=\"qVal\" value=\"2\" readonly aria-label=\"Quantity\"><button id=\"qPlus\">+</button></div><p id=\"qOut\" style=\"font-weight:900\"></p></div></main><script>var q=2;function paintQ(){qVal.value=q;qMinus.disabled=q<=1;qPlus.disabled=q>=10;qOut.textContent=q+' × ₹499 = ₹'+(q*499).toLocaleString('en-IN');}qMinus.onclick=function(){q=Math.max(1,q-1);paintQ();};qPlus.onclick=function(){q=Math.min(10,q+1);paintQ();};paintQ();</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Quantity Stepper</h1><p class=\"sub2\">Bounds 1–10; the line total follows the count.</p><div class=\"stage\"><div class=\"qstep\"><button id=\"qMinus\">−</button><input id=\"qVal\" value=\"2\" readonly aria-label=\"Quantity\"><button id=\"qPlus\">+</button></div><p id=\"qOut\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.qstep{display:inline-flex;align-items:center;background:#fff;border:1.5px solid #cbd5e1;border-radius:999px;padding:5px}.qstep button{width:46px;height:46px;border-radius:50%;border:0;background:#0f172a;color:#fff;font-size:1.3rem;font-weight:900;cursor:pointer}.qstep button:disabled{background:#e2e8f0;color:#94a3b8;cursor:default}.qstep input{width:56px;border:0;outline:0;text-align:center;font-size:1.2rem;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var q=2;function paintQ(){qVal.value=q;qMinus.disabled=q<=1;qPlus.disabled=q>=10;qOut.textContent=q+' × ₹499 = ₹'+(q*499).toLocaleString('en-IN');}qMinus.onclick=function(){q=Math.max(1,q-1);paintQ();};qPlus.onclick=function(){q=Math.min(10,q+1);paintQ();};paintQ();"
+   }
+  ],
+  "howto": "Disabled states at bounds teach the limits without errors.",
+  "featured": false
+ },
+ {
+  "id": "btn-clap-counter",
+  "title": "Clap Counter Button",
+  "category": "UI Components",
+  "desc": "Applause button with a pop animation and growing count.",
+  "icon": "👏",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "clap",
+   "like",
+   "counter"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.clapbtn{width:92px;height:92px;border-radius:50%;border:2px solid #fde68a;background:#fffbeb;font-size:2.6rem;cursor:pointer;transition:.15s}.clapbtn:active{transform:scale(.92)}.clapbtn.pop{animation:clappop .3s ease}@keyframes clappop{40%{transform:scale(1.18) rotate(-6deg)}}</style></head><body><main><h1>Clap Button</h1><p class=\"sub2\">Clap as many times as the snippet deserves.</p><div class=\"stage\"><button class=\"clapbtn\" id=\"clapBtn\">👏</button><p><b id=\"clapN\">0</b> claps</p></div></main><script>var cn=0;clapBtn.onclick=function(){cn++;clapN.textContent=cn;clapBtn.classList.remove('pop');void clapBtn.offsetWidth;clapBtn.classList.add('pop');};</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Clap Button</h1><p class=\"sub2\">Clap as many times as the snippet deserves.</p><div class=\"stage\"><button class=\"clapbtn\" id=\"clapBtn\">👏</button><p><b id=\"clapN\">0</b> claps</p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.clapbtn{width:92px;height:92px;border-radius:50%;border:2px solid #fde68a;background:#fffbeb;font-size:2.6rem;cursor:pointer;transition:.15s}.clapbtn:active{transform:scale(.92)}.clapbtn.pop{animation:clappop .3s ease}@keyframes clappop{40%{transform:scale(1.18) rotate(-6deg)}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cn=0;clapBtn.onclick=function(){cn++;clapN.textContent=cn;clapBtn.classList.remove('pop');void clapBtn.offsetWidth;clapBtn.classList.add('pop');};"
+   }
+  ],
+  "howto": "Restart animation via reflow (void offsetWidth) for repeat pops.",
+  "featured": false
+ },
+ {
+  "id": "btn-follow-user",
+  "title": "Follow Button with Count",
+  "category": "UI Components",
+  "desc": "Follow toggle that updates the follower count live.",
+  "icon": "➕",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "follow",
+   "social",
+   "counter"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fuser{display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:19px;padding:15px 17px;width:min(430px,94vw);text-align:left}.fava{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.2rem;flex:none}.fuser small{display:block;color:#94a3b8;font-weight:800}.fuser button{margin-left:auto;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.fuser button.on{background:#e2e8f0;color:#334155}</style></head><body><main><h1>Follow Button</h1><p class=\"sub2\">Follow — count ticks up, button flips state.</p><div class=\"stage\"><div class=\"fuser\"><span class=\"fava\">A</span><div><b>Atharva Suryawanshi</b><small id=\"fCount\">1,204 followers</small></div><button id=\"fBtn\">Follow</button></div></div></main><script>var fol=1204,on=false;fBtn.onclick=function(){on=!on;fol+=on?1:-1;fBtn.textContent=on?'Following ✓':'Follow';fBtn.classList.toggle('on',on);fCount.textContent=fol.toLocaleString('en-IN')+' followers';};</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Follow Button</h1><p class=\"sub2\">Follow — count ticks up, button flips state.</p><div class=\"stage\"><div class=\"fuser\"><span class=\"fava\">A</span><div><b>Atharva Suryawanshi</b><small id=\"fCount\">1,204 followers</small></div><button id=\"fBtn\">Follow</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fuser{display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:19px;padding:15px 17px;width:min(430px,94vw);text-align:left}.fava{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.2rem;flex:none}.fuser small{display:block;color:#94a3b8;font-weight:800}.fuser button{margin-left:auto;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.fuser button.on{background:#e2e8f0;color:#334155}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var fol=1204,on=false;fBtn.onclick=function(){on=!on;fol+=on?1:-1;fBtn.textContent=on?'Following ✓':'Follow';fBtn.classList.toggle('on',on);fCount.textContent=fol.toLocaleString('en-IN')+' followers';};"
+   }
+  ],
+  "howto": "Optimistic count update: flip UI first, sync with server after.",
+  "featured": false
+ },
+ {
+  "id": "btn-download-progress",
+  "title": "Download Progress Button",
+  "category": "UI Components",
+  "desc": "Button fills with download progress, then flips to Done.",
+  "icon": "📥",
+  "difficulty": "Intermediate",
+  "tags": [
+   "button",
+   "download",
+   "progress",
+   "fill"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#082f49;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.dlbtn{position:relative;overflow:hidden;border:0;border-radius:14px;padding:17px 32px;font-size:1.02rem;font-weight:900;background:#e2e8f0;color:#0f172a;cursor:pointer;min-width:230px}.dlbtn i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .12s}.dlbtn span{position:relative;color:#0f172a;mix-blend-mode:normal}.dlbtn.done i{background:#16a34a}.dlbtn.done span{color:#fff}</style></head><body><main><h1>Download Button</h1><p class=\"sub2\">Click — the fill bar tracks progress to 100%.</p><div class=\"stage\"><button class=\"dlbtn\" id=\"dlBtn\"><i id=\"dlFill\"></i><span id=\"dlTxt\">⬇ Download file</span></button><p id=\"dlPct\" style=\"font-weight:900;font-family:Consolas,monospace\"></p></div></main><script>dlBtn.onclick=function(){if(dlBtn.disabled)return;dlBtn.disabled=true;var p=0;dlTxt.textContent='Downloading…';var iv=setInterval(function(){p=Math.min(100,p+Math.random()*14);dlFill.style.width=p+'%';dlPct.textContent=Math.floor(p)+'%';if(p>=100){clearInterval(iv);dlBtn.classList.add('done');dlTxt.textContent='✓ Downloaded';dlPct.textContent='Complete';setTimeout(function(){dlBtn.disabled=false;dlBtn.classList.remove('done');dlFill.style.width='0';dlTxt.textContent='⬇ Download file';dlPct.textContent='';},1600);}},150);};</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Download Button</h1><p class=\"sub2\">Click — the fill bar tracks progress to 100%.</p><div class=\"stage\"><button class=\"dlbtn\" id=\"dlBtn\"><i id=\"dlFill\"></i><span id=\"dlTxt\">⬇ Download file</span></button><p id=\"dlPct\" style=\"font-weight:900;font-family:Consolas,monospace\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#082f49;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.dlbtn{position:relative;overflow:hidden;border:0;border-radius:14px;padding:17px 32px;font-size:1.02rem;font-weight:900;background:#e2e8f0;color:#0f172a;cursor:pointer;min-width:230px}.dlbtn i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .12s}.dlbtn span{position:relative;color:#0f172a;mix-blend-mode:normal}.dlbtn.done i{background:#16a34a}.dlbtn.done span{color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "dlBtn.onclick=function(){if(dlBtn.disabled)return;dlBtn.disabled=true;var p=0;dlTxt.textContent='Downloading…';var iv=setInterval(function(){p=Math.min(100,p+Math.random()*14);dlFill.style.width=p+'%';dlPct.textContent=Math.floor(p)+'%';if(p>=100){clearInterval(iv);dlBtn.classList.add('done');dlTxt.textContent='✓ Downloaded';dlPct.textContent='Complete';setTimeout(function(){dlBtn.disabled=false;dlBtn.classList.remove('done');dlFill.style.width='0';dlTxt.textContent='⬇ Download file';dlPct.textContent='';},1600);}},150);};"
+   }
+  ],
+  "howto": "Fill <i> under the label; swap timer for XHR progress in production.",
+  "featured": false
+ },
+ {
+  "id": "btn-ripple",
+  "title": "Material Ripple Button",
+  "category": "UI Components",
+  "desc": "Click ripple that radiates from the exact tap point.",
+  "icon": "💧",
+  "difficulty": "Intermediate",
+  "tags": [
+   "button",
+   "ripple",
+   "material",
+   "effect"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ripplebtn{position:relative;overflow:hidden;border:0;border-radius:14px;padding:18px 36px;font-size:1.05rem;font-weight:900;background:#7c3aed;color:#fff;cursor:pointer;box-shadow:0 14px 32px rgba(124,58,237,.35)}.ripplebtn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ripr .6s ease-out forwards;pointer-events:none}@keyframes ripr{to{transform:scale(3.2);opacity:0}}</style></head><body><main><h1>Ripple Button</h1><p class=\"sub2\">Click anywhere on the button — ripple follows your finger.</p><div class=\"stage\"><button class=\"ripplebtn\" id=\"rippleBtn\">Tap me<span class=\"rspark\"></span></button></div></main><script>rippleBtn.addEventListener('click',function(e){var r=rippleBtn.getBoundingClientRect();var s=document.createElement('span');s.className='rip';var size=Math.max(r.width,r.height);s.style.width=s.style.height=size+'px';s.style.left=(e.clientX-r.left-size/2)+'px';s.style.top=(e.clientY-r.top-size/2)+'px';rippleBtn.appendChild(s);setTimeout(function(){s.remove();},650);});</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Ripple Button</h1><p class=\"sub2\">Click anywhere on the button — ripple follows your finger.</p><div class=\"stage\"><button class=\"ripplebtn\" id=\"rippleBtn\">Tap me<span class=\"rspark\"></span></button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ripplebtn{position:relative;overflow:hidden;border:0;border-radius:14px;padding:18px 36px;font-size:1.05rem;font-weight:900;background:#7c3aed;color:#fff;cursor:pointer;box-shadow:0 14px 32px rgba(124,58,237,.35)}.ripplebtn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ripr .6s ease-out forwards;pointer-events:none}@keyframes ripr{to{transform:scale(3.2);opacity:0}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "rippleBtn.addEventListener('click',function(e){var r=rippleBtn.getBoundingClientRect();var s=document.createElement('span');s.className='rip';var size=Math.max(r.width,r.height);s.style.width=s.style.height=size+'px';s.style.left=(e.clientX-r.left-size/2)+'px';s.style.top=(e.clientY-r.top-size/2)+'px';rippleBtn.appendChild(s);setTimeout(function(){s.remove();},650);});"
+   }
+  ],
+  "howto": "Position from the click event relative to the button rect.",
+  "featured": false
+ },
+ {
+  "id": "btn-subscribe-bell",
+  "title": "Subscribe + Bell Button",
+  "category": "UI Components",
+  "desc": "Subscribe toggle that reveals a ringing notification bell.",
+  "icon": "🔔",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "subscribe",
+   "bell",
+   "youtube"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.subrow{display:flex;gap:10px;align-items:center}#subBtn2{border:0;background:#dc2626;color:#fff;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer}#subBtn2.on{background:#e2e8f0;color:#334155}#bellBtn2{width:48px;height:48px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;font-size:1.25rem;cursor:pointer;opacity:0;transform:scale(.6);pointer-events:none;transition:.25s}#bellBtn2.show{opacity:1;transform:none;pointer-events:auto}#bellBtn2.ring{animation:ringbell .6s ease}@keyframes ringbell{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}}</style></head><body><main><h1>Subscribe</h1><p class=\"sub2\">Subscribe, then ring the bell for every post.</p><div class=\"stage\"><div class=\"subrow\"><button id=\"subBtn2\">Subscribe</button><button id=\"bellBtn2\" class=\"hidden\" aria-label=\"Toggle notifications\">🔔</button></div><p id=\"subOut\" style=\"font-weight:800;color:#475569\"></p></div></main><script>var on=false;subBtn2.onclick=function(){on=!on;subBtn2.textContent=on?'Subscribed ✓':'Subscribe';subBtn2.classList.toggle('on',on);bellBtn2.classList.toggle('show',on);subOut.textContent=on?'You will see new posts in your feed. Tap the bell for every notification.':'';};bellBtn2.onclick=function(){var ring=bellBtn2.textContent==='🔔';bellBtn2.textContent=ring?'🔕':'🔔';bellBtn2.classList.remove('ring');void bellBtn2.offsetWidth;if(ring)bellBtn2.classList.add('ring');subOut.textContent=ring?'🔔 All notifications ON':'🔕 Notifications muted';};</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Subscribe</h1><p class=\"sub2\">Subscribe, then ring the bell for every post.</p><div class=\"stage\"><div class=\"subrow\"><button id=\"subBtn2\">Subscribe</button><button id=\"bellBtn2\" class=\"hidden\" aria-label=\"Toggle notifications\">🔔</button></div><p id=\"subOut\" style=\"font-weight:800;color:#475569\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.subrow{display:flex;gap:10px;align-items:center}#subBtn2{border:0;background:#dc2626;color:#fff;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer}#subBtn2.on{background:#e2e8f0;color:#334155}#bellBtn2{width:48px;height:48px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;font-size:1.25rem;cursor:pointer;opacity:0;transform:scale(.6);pointer-events:none;transition:.25s}#bellBtn2.show{opacity:1;transform:none;pointer-events:auto}#bellBtn2.ring{animation:ringbell .6s ease}@keyframes ringbell{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var on=false;subBtn2.onclick=function(){on=!on;subBtn2.textContent=on?'Subscribed ✓':'Subscribe';subBtn2.classList.toggle('on',on);bellBtn2.classList.toggle('show',on);subOut.textContent=on?'You will see new posts in your feed. Tap the bell for every notification.':'';};bellBtn2.onclick=function(){var ring=bellBtn2.textContent==='🔔';bellBtn2.textContent=ring?'🔕':'🔔';bellBtn2.classList.remove('ring');void bellBtn2.offsetWidth;if(ring)bellBtn2.classList.add('ring');subOut.textContent=ring?'🔔 All notifications ON':'🔕 Notifications muted';};"
+   }
+  ],
+  "howto": "Bell scales in only after subscribing — progressive disclosure.",
+  "featured": false
+ },
+ {
+  "id": "loader-conic-ring",
+  "title": "Conic Gradient Ring",
+  "category": "Loading Animations",
+  "desc": "Rotating conic ring masked into a donut — modern spinner.",
+  "icon": "🍩",
+  "difficulty": "Beginner",
+  "tags": [
+   "conic",
+   "ring",
+   "spinner",
+   "mask"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.conicring{width:86px;height:86px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,#f59e0b 120deg,#ec4899 240deg,transparent 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px));mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px));animation:conics 1.1s linear infinite}@keyframes conics{to{transform:rotate(360deg)}}</style></head><body><main><h1>Conic Ring</h1><p class=\"sub2\">A comet of color orbiting in a circle.</p><div class=\"stage\"><div class=\"conicring\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Conic Ring</h1><p class=\"sub2\">A comet of color orbiting in a circle.</p><div class=\"stage\"><div class=\"conicring\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.conicring{width:86px;height:86px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,#f59e0b 120deg,#ec4899 240deg,transparent 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px));mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px));animation:conics 1.1s linear infinite}@keyframes conics{to{transform:rotate(360deg)}}"
+   }
+  ],
+  "howto": "Mask punches the donut hole; conic sweep makes the comet tail.",
+  "featured": false
+ },
+ {
+  "id": "loader-jelly",
+  "title": "Jelly Blob Loader",
+  "category": "Loading Animations",
+  "desc": "Squash-and-stretch blob that wobbles like jelly.",
+  "icon": "🫠",
+  "difficulty": "Beginner",
+  "tags": [
+   "jelly",
+   "blob",
+   "squash",
+   "wobble"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.jelly{width:112px;height:66px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#2563eb);animation:jelly 1.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes jelly{0%,100%{transform:scale(1,1)}25%{transform:scale(1.18,.82)}50%{transform:scale(.88,1.14)}75%{transform:scale(1.06,.94)}}</style></head><body><main><h1>Jelly Loader</h1><p class=\"sub2\">Stretch, squash, repeat — physics cartooning in CSS.</p><div class=\"stage\"><div class=\"jelly\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Jelly Loader</h1><p class=\"sub2\">Stretch, squash, repeat — physics cartooning in CSS.</p><div class=\"stage\"><div class=\"jelly\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.jelly{width:112px;height:66px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#2563eb);animation:jelly 1.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes jelly{0%,100%{transform:scale(1,1)}25%{transform:scale(1.18,.82)}50%{transform:scale(.88,1.14)}75%{transform:scale(1.06,.94)}}"
+   }
+  ],
+  "howto": "transform-origin at the bottom + contradictory scales = jelly physics.",
+  "featured": false
+ },
+ {
+  "id": "loader-terminal-lines",
+  "title": "Terminal Boot Loader",
+  "category": "Loading Animations",
+  "desc": "Fake boot sequence typing lines into a terminal window.",
+  "icon": "💻",
+  "difficulty": "Intermediate",
+  "tags": [
+   "terminal",
+   "boot",
+   "lines",
+   "typing"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.termload{width:min(430px,94vw);background:#02120a;border:1px solid #166534;border-radius:16px;overflow:hidden;text-align:left;font-family:Consolas,monospace}.tbar{display:flex;gap:7px;align-items:center;background:#052e16;padding:10px 14px;color:#86efac;font-size:.82rem;font-weight:700}.tbar i{width:11px;height:11px;border-radius:50%}.tbar i:nth-child(1){background:#f87171}.tbar i:nth-child(2){background:#fbbf24}.tbar i:nth-child(3){background:#4ade80}.tbody2{padding:16px;color:#4ade80;font-size:.88rem;line-height:1.9;min-height:132px}.tbody2 .ok{color:#a7f3d0}.tbody2 .dim{color:#65a06f}</style></head><body><main><h1>Booting…</h1><p class=\"sub2\">Lines stream in, then the console restarts — forever ambient.</p><div class=\"stage\"><div class=\"termload\"><div class=\"tbar\"><i></i><i></i><i></i><span>dev@khazana ~</span></div><div class=\"tbody2\" id=\"termBody\"></div></div></div></main><script>var lines=[['$ npm run dev',0],['✓ Compiled 284 snippets',1],['✓ Server ready on :5173',1],['→ Watching for changes…',2]];var li=0;function nextLine(){if(li>=lines.length){termBody.innerHTML='';li=0;setTimeout(nextLine,900);return;}var d=document.createElement('div');if(lines[li][1]===1)d.className='ok';if(lines[li][1]===2)d.className='dim';d.textContent=lines[li][0];termBody.appendChild(d);li++;setTimeout(nextLine,li===1?500:780);}nextLine();</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Booting…</h1><p class=\"sub2\">Lines stream in, then the console restarts — forever ambient.</p><div class=\"stage\"><div class=\"termload\"><div class=\"tbar\"><i></i><i></i><i></i><span>dev@khazana ~</span></div><div class=\"tbody2\" id=\"termBody\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.termload{width:min(430px,94vw);background:#02120a;border:1px solid #166534;border-radius:16px;overflow:hidden;text-align:left;font-family:Consolas,monospace}.tbar{display:flex;gap:7px;align-items:center;background:#052e16;padding:10px 14px;color:#86efac;font-size:.82rem;font-weight:700}.tbar i{width:11px;height:11px;border-radius:50%}.tbar i:nth-child(1){background:#f87171}.tbar i:nth-child(2){background:#fbbf24}.tbar i:nth-child(3){background:#4ade80}.tbody2{padding:16px;color:#4ade80;font-size:.88rem;line-height:1.9;min-height:132px}.tbody2 .ok{color:#a7f3d0}.tbody2 .dim{color:#65a06f}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var lines=[['$ npm run dev',0],['✓ Compiled 284 snippets',1],['✓ Server ready on :5173',1],['→ Watching for changes…',2]];var li=0;function nextLine(){if(li>=lines.length){termBody.innerHTML='';li=0;setTimeout(nextLine,900);return;}var d=document.createElement('div');if(lines[li][1]===1)d.className='ok';if(lines[li][1]===2)d.className='dim';d.textContent=lines[li][0];termBody.appendChild(d);li++;setTimeout(nextLine,li===1?500:780);}nextLine();"
+   }
+  ],
+  "howto": "Sequential timeouts append lines; clear and loop for dev servers.",
+  "featured": false
+ },
+ {
+  "id": "loader-circular-percent",
+  "title": "Circular Percent Loader",
+  "category": "Loading Animations",
+  "desc": "SVG ring counting 0–100 with synced stroke progress.",
+  "icon": "🔵",
+  "difficulty": "Intermediate",
+  "tags": [
+   "svg",
+   "percent",
+   "circular",
+   "progress"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ringpct{position:relative;width:110px;height:110px}.ringpct svg{width:110px;height:110px}.ringpct b{position:absolute;inset:0;display:grid;place-items:center;font-family:Consolas,monospace;font-size:1.25rem}</style></head><body><main><h1>Ring Percent</h1><p class=\"sub2\">Stroke and number stay in perfect sync.</p><div class=\"stage\"><div class=\"ringpct\"><svg width=\"110\" height=\"110\" viewBox=\"0 0 110 110\"><circle cx=\"55\" cy=\"55\" r=\"46\" fill=\"none\" stroke=\"#2c2145\" stroke-width=\"10\"/><circle id=\"pctRing\" cx=\"55\" cy=\"55\" r=\"46\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"10\" stroke-linecap=\"round\" transform=\"rotate(-90 55 55)\"/></svg><b id=\"pctText\">0%</b></div></div></main><script>var CIRC=2*Math.PI*46,pctRing=document.getElementById('pctRing');pctRing.style.strokeDasharray=CIRC;pctRing.style.strokeDashoffset=CIRC;var p2=0;setInterval(function(){p2=(p2+2)%104;if(p2>100)p2=0;pctRing.style.strokeDashoffset=CIRC*(1-p2/100);pctText.textContent=p2+'%';},45);</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Ring Percent</h1><p class=\"sub2\">Stroke and number stay in perfect sync.</p><div class=\"stage\"><div class=\"ringpct\"><svg width=\"110\" height=\"110\" viewBox=\"0 0 110 110\"><circle cx=\"55\" cy=\"55\" r=\"46\" fill=\"none\" stroke=\"#2c2145\" stroke-width=\"10\"/><circle id=\"pctRing\" cx=\"55\" cy=\"55\" r=\"46\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"10\" stroke-linecap=\"round\" transform=\"rotate(-90 55 55)\"/></svg><b id=\"pctText\">0%</b></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ringpct{position:relative;width:110px;height:110px}.ringpct svg{width:110px;height:110px}.ringpct b{position:absolute;inset:0;display:grid;place-items:center;font-family:Consolas,monospace;font-size:1.25rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var CIRC=2*Math.PI*46,pctRing=document.getElementById('pctRing');pctRing.style.strokeDasharray=CIRC;pctRing.style.strokeDashoffset=CIRC;var p2=0;setInterval(function(){p2=(p2+2)%104;if(p2>100)p2=0;pctRing.style.strokeDashoffset=CIRC*(1-p2/100);pctText.textContent=p2+'%';},45);"
+   }
+  ],
+  "howto": "offset = C×(1−p/100) every tick — text and ring never disagree.",
+  "featured": false
+ },
+ {
+  "id": "loader-grid-flip",
+  "title": "3×3 Flip Tiles Loader",
+  "category": "Loading Animations",
+  "desc": "Nine tiles flipping in a diagonal wave pattern.",
+  "icon": "🧊",
+  "difficulty": "Intermediate",
+  "tags": [
+   "grid",
+   "flip",
+   "tiles",
+   "wave"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.flipgrid{display:grid;grid-template-columns:repeat(3,34px);gap:9px;perspective:400px}.flipgrid i{height:34px;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#ec4899);animation:tileflip 1.8s ease-in-out infinite}@keyframes tileflip{0%,100%{transform:rotateX(0)}50%{transform:rotateX(180deg)}}</style></head><body><main><h1>Flip Grid</h1><p class=\"sub2\">Tiles flip in diagonal sequence — order from chaos.</p><div class=\"stage\"><div class=\"flipgrid\" id=\"flipGrid\"></div></div></main><script>var fg=document.getElementById('flipGrid');for(var r=0;r<3;r++)for(var c=0;c<3;c++){var t=document.createElement('i');t.style.animationDelay=((r+c)*0.18)+'s';fg.appendChild(t);}</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Flip Grid</h1><p class=\"sub2\">Tiles flip in diagonal sequence — order from chaos.</p><div class=\"stage\"><div class=\"flipgrid\" id=\"flipGrid\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.flipgrid{display:grid;grid-template-columns:repeat(3,34px);gap:9px;perspective:400px}.flipgrid i{height:34px;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#ec4899);animation:tileflip 1.8s ease-in-out infinite}@keyframes tileflip{0%,100%{transform:rotateX(0)}50%{transform:rotateX(180deg)}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var fg=document.getElementById('flipGrid');for(var r=0;r<3;r++)for(var c=0;c<3;c++){var t=document.createElement('i');t.style.animationDelay=((r+c)*0.18)+'s';fg.appendChild(t);}"
+   }
+  ],
+  "howto": "Delay by (row+col) again — diagonal waves everywhere.",
+  "featured": false
+ },
+ {
+  "id": "loader-wave-word",
+  "title": "Waving Loading Word",
+  "category": "Loading Animations",
+  "desc": "The word Loading with letters bouncing in sequence.",
+  "icon": "👋",
+  "difficulty": "Beginner",
+  "tags": [
+   "loading",
+   "word",
+   "wave",
+   "letters"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.waveword{font-size:clamp(2rem,7vw,3.2rem);font-weight:900;letter-spacing:.04em;margin:0}.waveword span{display:inline-block;animation:waveb 1.3s ease-in-out infinite}@keyframes waveb{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}</style></head><body><main><h1>Loading…</h1><p class=\"sub2\">Each letter bounces a beat after the previous.</p><div class=\"stage\"><h2 class=\"waveword\" id=\"waveWord\"></h2></div></main><script>var w='Loading';waveWord.innerHTML=w.split('').map(function(ch,i){return '<span style=\"animation-delay:'+(i*0.11)+'s\">'+ch+'</span>'}).join('')+'<span style=\"animation-delay:.85s\">.</span><span style=\"animation-delay:.97s\">.</span><span style=\"animation-delay:1.09s\">.</span>';</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Loading…</h1><p class=\"sub2\">Each letter bounces a beat after the previous.</p><div class=\"stage\"><h2 class=\"waveword\" id=\"waveWord\"></h2></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.waveword{font-size:clamp(2rem,7vw,3.2rem);font-weight:900;letter-spacing:.04em;margin:0}.waveword span{display:inline-block;animation:waveb 1.3s ease-in-out infinite}@keyframes waveb{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var w='Loading';waveWord.innerHTML=w.split('').map(function(ch,i){return '<span style=\"animation-delay:'+(i*0.11)+'s\">'+ch+'</span>'}).join('')+'<span style=\"animation-delay:.85s\">.</span><span style=\"animation-delay:.97s\">.</span><span style=\"animation-delay:1.09s\">.</span>';"
+   }
+  ],
+  "howto": "Split into spans (JS or manual) and stagger negative/positive delays.",
+  "featured": false
+ },
+ {
+  "id": "anim-css-art-sunset",
+  "title": "CSS Art: Sunset Scene",
+  "category": "Animations & Effects",
+  "desc": "Sun, mountains and sea built from pure divs and gradients.",
+  "icon": "🌅",
+  "difficulty": "Intermediate",
+  "tags": [
+   "css-art",
+   "scene",
+   "sunset",
+   "pure-css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#831843;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sunset{position:relative;width:min(520px,94vw);height:320px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#fde68a,#f9a8d4 45%,#c4b5fd);box-shadow:0 24px 55px rgba(219,39,119,.22)}.sun{position:absolute;left:50%;top:44%;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:radial-gradient(circle,#fff7ed,#fb923c);box-shadow:0 0 50px 14px rgba(251,146,60,.55);animation:sunbob 5s ease-in-out infinite}@keyframes sunbob{50%{transform:translateY(10px)}}.cloud{position:absolute;width:110px;height:30px;border-radius:99px;background:rgba(255,255,255,.85)}.c1{top:44px;left:12%;animation:driftc 13s linear infinite}.c2{top:84px;left:58%;animation:driftc 19s linear infinite}@keyframes driftc{to{transform:translateX(150px)}}.sea{position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,#38bdf8,#0369a1)}.sea:before{content:\"\";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 14px,rgba(255,255,255,.14) 14px 16px)}.mtn{position:absolute;bottom:78px;width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent}.m1{left:2%;border-bottom:130px solid #6d28d9}.m2{right:0;border-bottom:170px solid #4c1d95}.boat{position:absolute;bottom:44px;left:58%;font-size:1.8rem;animation:boatbob 3.4s ease-in-out infinite}@keyframes boatbob{50%{transform:translateY(-5px) rotate(-3deg)}}</style></head><body><main><h1>CSS Sunset</h1><p class=\"sub2\">No images — circles, triangles and gradients only.</p><div class=\"stage\"><div class=\"sunset\"><div class=\"sun\"></div><div class=\"cloud c1\"></div><div class=\"cloud c2\"></div><span class=\"boat\">⛵</span><div class=\"sea\"></div><div class=\"mtn m1\"></div><div class=\"mtn m2\"></div></div></div></main></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>CSS Sunset</h1><p class=\"sub2\">No images — circles, triangles and gradients only.</p><div class=\"stage\"><div class=\"sunset\"><div class=\"sun\"></div><div class=\"cloud c1\"></div><div class=\"cloud c2\"></div><span class=\"boat\">⛵</span><div class=\"sea\"></div><div class=\"mtn m1\"></div><div class=\"mtn m2\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#831843;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sunset{position:relative;width:min(520px,94vw);height:320px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#fde68a,#f9a8d4 45%,#c4b5fd);box-shadow:0 24px 55px rgba(219,39,119,.22)}.sun{position:absolute;left:50%;top:44%;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:radial-gradient(circle,#fff7ed,#fb923c);box-shadow:0 0 50px 14px rgba(251,146,60,.55);animation:sunbob 5s ease-in-out infinite}@keyframes sunbob{50%{transform:translateY(10px)}}.cloud{position:absolute;width:110px;height:30px;border-radius:99px;background:rgba(255,255,255,.85)}.c1{top:44px;left:12%;animation:driftc 13s linear infinite}.c2{top:84px;left:58%;animation:driftc 19s linear infinite}@keyframes driftc{to{transform:translateX(150px)}}.sea{position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,#38bdf8,#0369a1)}.sea:before{content:\"\";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 14px,rgba(255,255,255,.14) 14px 16px)}.mtn{position:absolute;bottom:78px;width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent}.m1{left:2%;border-bottom:130px solid #6d28d9}.m2{right:0;border-bottom:170px solid #4c1d95}.boat{position:absolute;bottom:44px;left:58%;font-size:1.8rem;animation:boatbob 3.4s ease-in-out infinite}@keyframes boatbob{50%{transform:translateY(-5px) rotate(-3deg)}}"
+   }
+  ],
+  "howto": "Mountains are border triangles; sea stripes are repeating-linear-gradient.",
+  "featured": false
+ },
+ {
+  "id": "anim-css-art-rocket",
+  "title": "CSS Art: Rocket Launch",
+  "category": "Animations & Effects",
+  "desc": "Rocket assembled from divs with a flickering flame and drifting stars.",
+  "icon": "🚀",
+  "difficulty": "Intermediate",
+  "tags": [
+   "css-art",
+   "rocket",
+   "pure-css",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sky{position:relative;width:min(420px,94vw);height:330px;border-radius:24px;background:radial-gradient(500px 300px at 50% 0%,#312e81,transparent 65%),#0b0812;overflow:hidden}.star{position:absolute;color:#fde68a;animation:twinkle 2.2s ease-in-out infinite}.star.s1{top:36px;left:16%}.star.s2{top:70px;right:18%;animation-delay:.7s}.star.s3{top:120px;left:36%;animation-delay:1.3s}@keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}.rocket{position:absolute;left:50%;top:52px;margin-left:-34px;width:68px;animation:hoverr 3s ease-in-out infinite}@keyframes hoverr{50%{transform:translateY(-16px)}}.rbody2{width:68px;height:150px;background:linear-gradient(180deg,#f1f5f9,#cbd5e1);border-radius:50% 50% 14px 14px;position:relative;box-shadow:inset -10px 0 18px rgba(15,23,42,.12)}.rwin{display:block;width:30px;height:30px;margin:44px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7dd3fc,#0369a1);border:4px solid #94a3b8}.rfin{position:absolute;bottom:-6px;width:0;height:0;border-bottom:52px solid #dc2626}.rfin.left{left:-24px;border-left:26px solid transparent;border-right:8px solid transparent;transform:rotate(18deg)}.rfin.right{right:-24px;border-left:8px solid transparent;border-right:26px solid transparent;transform:rotate(-18deg)}.flame{position:absolute;left:50%;bottom:-44px;margin-left:-13px;width:26px;height:46px;background:linear-gradient(180deg,#fde68a,#f97316 55%,transparent);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:flickf .22s ease-in-out infinite alternate}@keyframes flickf{to{transform:scaleY(.72) scaleX(1.15)}}</style></head><body><main><h1>CSS Rocket</h1><p class=\"sub2\">Body, window, fins and flame — zero images.</p><div class=\"stage\"><div class=\"sky\"><span class=\"star s1\">✦</span><span class=\"star s2\">✦</span><span class=\"star s3\">✦</span><div class=\"rocket\"><div class=\"rbody2\"><i class=\"rwin\"></i></div><i class=\"rfin left\"></i><i class=\"rfin right\"></i><i class=\"flame\"></i></div></div></div></main></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>CSS Rocket</h1><p class=\"sub2\">Body, window, fins and flame — zero images.</p><div class=\"stage\"><div class=\"sky\"><span class=\"star s1\">✦</span><span class=\"star s2\">✦</span><span class=\"star s3\">✦</span><div class=\"rocket\"><div class=\"rbody2\"><i class=\"rwin\"></i></div><i class=\"rfin left\"></i><i class=\"rfin right\"></i><i class=\"flame\"></i></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sky{position:relative;width:min(420px,94vw);height:330px;border-radius:24px;background:radial-gradient(500px 300px at 50% 0%,#312e81,transparent 65%),#0b0812;overflow:hidden}.star{position:absolute;color:#fde68a;animation:twinkle 2.2s ease-in-out infinite}.star.s1{top:36px;left:16%}.star.s2{top:70px;right:18%;animation-delay:.7s}.star.s3{top:120px;left:36%;animation-delay:1.3s}@keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}.rocket{position:absolute;left:50%;top:52px;margin-left:-34px;width:68px;animation:hoverr 3s ease-in-out infinite}@keyframes hoverr{50%{transform:translateY(-16px)}}.rbody2{width:68px;height:150px;background:linear-gradient(180deg,#f1f5f9,#cbd5e1);border-radius:50% 50% 14px 14px;position:relative;box-shadow:inset -10px 0 18px rgba(15,23,42,.12)}.rwin{display:block;width:30px;height:30px;margin:44px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7dd3fc,#0369a1);border:4px solid #94a3b8}.rfin{position:absolute;bottom:-6px;width:0;height:0;border-bottom:52px solid #dc2626}.rfin.left{left:-24px;border-left:26px solid transparent;border-right:8px solid transparent;transform:rotate(18deg)}.rfin.right{right:-24px;border-left:8px solid transparent;border-right:26px solid transparent;transform:rotate(-18deg)}.flame{position:absolute;left:50%;bottom:-44px;margin-left:-13px;width:26px;height:46px;background:linear-gradient(180deg,#fde68a,#f97316 55%,transparent);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:flickf .22s ease-in-out infinite alternate}@keyframes flickf{to{transform:scaleY(.72) scaleX(1.15)}}"
+   }
+  ],
+  "howto": "Fins are border triangles rotated outward; flame flickers with scale.",
+  "featured": false
+ },
+ {
+  "id": "anim-text-scramble",
+  "title": "Text Scramble Decode",
+  "category": "Animations & Effects",
+  "desc": "Matrix-style scramble that resolves into your headline, character by character.",
+  "icon": "🔤",
+  "difficulty": "Intermediate",
+  "tags": [
+   "text",
+   "scramble",
+   "decode",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#02120a;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.scramble{font-family:Consolas,monospace;font-size:clamp(1.9rem,7vw,3.4rem);font-weight:900;letter-spacing:.08em;margin:0 0 18px;color:#4ade80;text-shadow:0 0 18px rgba(74,222,128,.45)}.rep3{border:0;padding:13px 22px;border-radius:999px;font-weight:900;background:#052e16;color:#4ade80;border:1.5px solid #166534;cursor:pointer}</style></head><body><main><h1>Scramble Text</h1><p class=\"sub2\">Press decode — chaos resolves into clarity.</p><div class=\"stage\"><h2 class=\"scramble\" id=\"scrambleH\">CODEKHAZANA</h2><button class=\"rep3\" id=\"scrambleBtn\">↻ Decode again</button></div></main><script>var target='CODEKHAZANA';var chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ#@%*+=0123456789';var frame=0;var iv=null;function runScramble(){frame=0;clearInterval(iv);iv=setInterval(function(){frame++;var out='';for(var i=0;i<target.length;i++){out+=i<frame?target[i]:chars[Math.floor(Math.random()*chars.length)];}scrambleH.textContent=out;if(frame>=target.length)clearInterval(iv);},55);}scrambleBtn.onclick=runScramble;runScramble();</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Scramble Text</h1><p class=\"sub2\">Press decode — chaos resolves into clarity.</p><div class=\"stage\"><h2 class=\"scramble\" id=\"scrambleH\">CODEKHAZANA</h2><button class=\"rep3\" id=\"scrambleBtn\">↻ Decode again</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#02120a;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.scramble{font-family:Consolas,monospace;font-size:clamp(1.9rem,7vw,3.4rem);font-weight:900;letter-spacing:.08em;margin:0 0 18px;color:#4ade80;text-shadow:0 0 18px rgba(74,222,128,.45)}.rep3{border:0;padding:13px 22px;border-radius:999px;font-weight:900;background:#052e16;color:#4ade80;border:1.5px solid #166534;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var target='CODEKHAZANA';var chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ#@%*+=0123456789';var frame=0;var iv=null;function runScramble(){frame=0;clearInterval(iv);iv=setInterval(function(){frame++;var out='';for(var i=0;i<target.length;i++){out+=i<frame?target[i]:chars[Math.floor(Math.random()*chars.length)];}scrambleH.textContent=out;if(frame>=target.length)clearInterval(iv);},55);}scrambleBtn.onclick=runScramble;runScramble();"
+   }
+  ],
+  "howto": "Each tick locks one more character — frame counter drives resolution.",
+  "featured": false
+ },
+ {
+  "id": "anim-cursor-sparkles",
+  "title": "Cursor Sparkle Trail",
+  "category": "Animations & Effects",
+  "desc": "✦ particles burst from your pointer and fade as they fall. Move fast!",
+  "icon": "✨",
+  "difficulty": "Intermediate",
+  "tags": [
+   "cursor",
+   "sparkles",
+   "trail",
+   "particles"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sparkstage{position:relative;width:min(520px,94vw);height:250px;border-radius:24px;background:radial-gradient(500px 260px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#c4b5fd;display:grid;place-items:center;overflow:hidden;font-weight:800}.spark{position:absolute;pointer-events:none;color:#fde68a;font-size:15px;animation:sparkfade .75s ease-out forwards}@keyframes sparkfade{to{transform:translateY(22px) rotate(70deg) scale(.4);opacity:0}}</style></head><body><main><h1>Sparkle Trail</h1><p class=\"sub2\">Move your mouse (or finger) around the stage.</p><div class=\"stage\"><div class=\"sparkstage\" id=\"sparkStage\"><p>Wave your pointer here ✦</p></div></div></main><script>var last=0;sparkStage.addEventListener('pointermove',function(e){var now=Date.now();if(now-last<45)return;last=now;var r=sparkStage.getBoundingClientRect();var s=document.createElement('span');s.className='spark';s.textContent=['✦','✧','⭐'][Math.floor(Math.random()*3)];s.style.left=(e.clientX-r.left-6)+'px';s.style.top=(e.clientY-r.top-8)+'px';sparkStage.appendChild(s);setTimeout(function(){s.remove();},780);});</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Sparkle Trail</h1><p class=\"sub2\">Move your mouse (or finger) around the stage.</p><div class=\"stage\"><div class=\"sparkstage\" id=\"sparkStage\"><p>Wave your pointer here ✦</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sparkstage{position:relative;width:min(520px,94vw);height:250px;border-radius:24px;background:radial-gradient(500px 260px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#c4b5fd;display:grid;place-items:center;overflow:hidden;font-weight:800}.spark{position:absolute;pointer-events:none;color:#fde68a;font-size:15px;animation:sparkfade .75s ease-out forwards}@keyframes sparkfade{to{transform:translateY(22px) rotate(70deg) scale(.4);opacity:0}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var last=0;sparkStage.addEventListener('pointermove',function(e){var now=Date.now();if(now-last<45)return;last=now;var r=sparkStage.getBoundingClientRect();var s=document.createElement('span');s.className='spark';s.textContent=['✦','✧','⭐'][Math.floor(Math.random()*3)];s.style.left=(e.clientX-r.left-6)+'px';s.style.top=(e.clientY-r.top-8)+'px';sparkStage.appendChild(s);setTimeout(function(){s.remove();},780);});"
+   }
+  ],
+  "howto": "Throttle spawns (45ms) and remove nodes on timeout to stay smooth.",
+  "featured": false
+ },
+ {
+  "id": "anim-scroll-snap",
+  "title": "Scroll-Snap Gallery",
+  "category": "Animations & Effects",
+  "desc": "Horizontal gallery that snaps each card into place. Scroll it sideways.",
+  "icon": "🎞️",
+  "difficulty": "Beginner",
+  "tags": [
+   "scroll-snap",
+   "gallery",
+   "horizontal",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.snapgal{display:flex;gap:14px;overflow-x:auto;width:min(560px,96vw);scroll-snap-type:x mandatory;padding:8px 4px 16px;scrollbar-width:thin}.snapcard{flex:none;width:230px;height:210px;border-radius:22px;scroll-snap-align:center;display:grid;place-items:center;align-content:center;color:#fff;font-size:3rem;font-weight:900;gap:8px}.snapcard small{font-size:.9rem;letter-spacing:.08em}</style></head><body><main><h1>Snap Gallery</h1><p class=\"sub2\">Flick sideways — cards magnetically settle.</p><div class=\"stage\"><div class=\"snapgal\" id=\"snapGal\"></div></div></main><script>var scenes=[['🌅','SUNRISE','#c2410c'],['🌊','OCEAN','#0369a1'],['🌸','BLOSSOM','#be185d'],['🏔️','PEAKS','#4338ca'],['🌵','DESERT','#a16207']];snapGal.innerHTML=scenes.map(function(s){return '<div class=\"snapcard\" style=\"background:linear-gradient(150deg,'+s[2]+',#0f172a)\">'+s[0]+'<small>'+s[1]+'</small></div>'}).join('');</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Snap Gallery</h1><p class=\"sub2\">Flick sideways — cards magnetically settle.</p><div class=\"stage\"><div class=\"snapgal\" id=\"snapGal\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.snapgal{display:flex;gap:14px;overflow-x:auto;width:min(560px,96vw);scroll-snap-type:x mandatory;padding:8px 4px 16px;scrollbar-width:thin}.snapcard{flex:none;width:230px;height:210px;border-radius:22px;scroll-snap-align:center;display:grid;place-items:center;align-content:center;color:#fff;font-size:3rem;font-weight:900;gap:8px}.snapcard small{font-size:.9rem;letter-spacing:.08em}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var scenes=[['🌅','SUNRISE','#c2410c'],['🌊','OCEAN','#0369a1'],['🌸','BLOSSOM','#be185d'],['🏔️','PEAKS','#4338ca'],['🌵','DESERT','#a16207']];snapGal.innerHTML=scenes.map(function(s){return '<div class=\"snapcard\" style=\"background:linear-gradient(150deg,'+s[2]+',#0f172a)\">'+s[0]+'<small>'+s[1]+'</small></div>'}).join('');"
+   }
+  ],
+  "howto": "scroll-snap-type on container + align on children — two lines of CSS.",
+  "featured": false
+ },
+ {
+  "id": "anim-grayscale-color",
+  "title": "Grayscale to Color Hover",
+  "category": "Animations & Effects",
+  "desc": "Scenes start monochrome and bloom into color on hover.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "grayscale",
+   "color",
+   "hover",
+   "filter"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.grayrow{display:flex;gap:13px;flex-wrap:wrap;justify-content:center}.graytile{width:140px;height:160px;border-radius:20px;display:grid;place-items:center;font-size:3rem;filter:grayscale(1);transition:.45s;cursor:pointer}.graytile:hover{filter:grayscale(0);transform:scale(1.06)}</style></head><body><main><h1>Gray → Color</h1><p class=\"sub2\">Hover a tile — color floods back in.</p><div class=\"stage\"><div class=\"grayrow\"><div class=\"graytile\" style=\"background:linear-gradient(140deg,#38bdf8,#2563eb)\">🌊</div><div class=\"graytile\" style=\"background:linear-gradient(140deg,#fb923c,#dc2626)\">🌅</div><div class=\"graytile\" style=\"background:linear-gradient(140deg,#4ade80,#059669)\">🌴</div></div></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Gray → Color</h1><p class=\"sub2\">Hover a tile — color floods back in.</p><div class=\"stage\"><div class=\"grayrow\"><div class=\"graytile\" style=\"background:linear-gradient(140deg,#38bdf8,#2563eb)\">🌊</div><div class=\"graytile\" style=\"background:linear-gradient(140deg,#fb923c,#dc2626)\">🌅</div><div class=\"graytile\" style=\"background:linear-gradient(140deg,#4ade80,#059669)\">🌴</div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.grayrow{display:flex;gap:13px;flex-wrap:wrap;justify-content:center}.graytile{width:140px;height:160px;border-radius:20px;display:grid;place-items:center;font-size:3rem;filter:grayscale(1);transition:.45s;cursor:pointer}.graytile:hover{filter:grayscale(0);transform:scale(1.06)}"
+   }
+  ],
+  "howto": "filter transitions animate smoothly — same trick works on photos.",
+  "featured": false
+ },
+ {
+  "id": "anim-page-wipe",
+  "title": "Page Wipe Transition",
+  "category": "Animations & Effects",
+  "desc": "Full-screen wipe that swaps the headline mid-sweep.",
+  "icon": "🪟",
+  "difficulty": "Intermediate",
+  "tags": [
+   "transition",
+   "wipe",
+   "page",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wipewrap{position:relative;overflow:hidden;width:min(480px,94vw);height:230px;border-radius:24px;background:#fff;border:1px solid #e2e8f0;display:grid;place-items:center;align-content:center;gap:16px}.wipewrap h2{margin:0;font-size:1.9rem}.wipewrap button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;position:relative;z-index:2}.wipepanel{position:absolute;inset:0;background:linear-gradient(120deg,#f59e0b,#ec4899,#8b5cf6);transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.7,0,.3,1);z-index:1}</style></head><body><main><h1>Page Wipe</h1><p class=\"sub2\">Press the button — the panel wipes across and the text changes underneath.</p><div class=\"stage\"><div class=\"wipewrap\"><h2 id=\"wipeHead\">Hello, world 👋</h2><button id=\"wipeBtn\">Wipe & swap →</button><div class=\"wipepanel\" id=\"wipePanel\"></div></div></div></main><script>var alt=false;wipeBtn.onclick=function(){var p=document.getElementById('wipePanel');p.style.transformOrigin='left';p.style.transform='scaleX(1)';setTimeout(function(){alt=!alt;wipeHead.textContent=alt?'Wiped! New headline 🎉':'Hello, world 👋';p.style.transformOrigin='right';p.style.transform='scaleX(0)';},340);};</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Page Wipe</h1><p class=\"sub2\">Press the button — the panel wipes across and the text changes underneath.</p><div class=\"stage\"><div class=\"wipewrap\"><h2 id=\"wipeHead\">Hello, world 👋</h2><button id=\"wipeBtn\">Wipe & swap →</button><div class=\"wipepanel\" id=\"wipePanel\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wipewrap{position:relative;overflow:hidden;width:min(480px,94vw);height:230px;border-radius:24px;background:#fff;border:1px solid #e2e8f0;display:grid;place-items:center;align-content:center;gap:16px}.wipewrap h2{margin:0;font-size:1.9rem}.wipewrap button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;position:relative;z-index:2}.wipepanel{position:absolute;inset:0;background:linear-gradient(120deg,#f59e0b,#ec4899,#8b5cf6);transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.7,0,.3,1);z-index:1}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var alt=false;wipeBtn.onclick=function(){var p=document.getElementById('wipePanel');p.style.transformOrigin='left';p.style.transform='scaleX(1)';setTimeout(function(){alt=!alt;wipeHead.textContent=alt?'Wiped! New headline 🎉':'Hello, world 👋';p.style.transformOrigin='right';p.style.transform='scaleX(0)';},340);};"
+   }
+  ],
+  "howto": "Cover from left, swap content, exit to right — app transition 101.",
+  "featured": false
+ },
+ {
+  "id": "anim-floating-cubes",
+  "title": "Floating 3D Cubes",
+  "category": "Animations & Effects",
+  "desc": "Gradient cubes tumbling and floating at different depths.",
+  "icon": "🧊",
+  "difficulty": "Intermediate",
+  "tags": [
+   "cubes",
+   "3d",
+   "floating",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cubestage{display:flex;gap:36px;align-items:flex-end;perspective:700px;padding:24px 0}.cube3{width:74px;height:74px;border-radius:16px;background:linear-gradient(140deg,#f59e0b,#ec4899);box-shadow:inset -12px -12px 24px rgba(0,0,0,.22),0 22px 30px rgba(0,0,0,.28);animation:cubeanim 3.4s ease-in-out infinite}.cube3.c2{background:linear-gradient(140deg,#38bdf8,#2563eb);animation-delay:.7s;width:60px;height:60px}.cube3.c3{background:linear-gradient(140deg,#a78bfa,#7c3aed);animation-delay:1.4s;width:88px;height:88px}@keyframes cubeanim{0%,100%{transform:translateY(0) rotateX(18deg) rotateY(-14deg)}50%{transform:translateY(-26px) rotateX(-12deg) rotateY(22deg)}}</style></head><body><main><h1>Floating Cubes</h1><p class=\"sub2\">Three cubes, three rhythms, one perspective stage.</p><div class=\"stage\"><div class=\"cubestage\"><div class=\"cube3 c1\"></div><div class=\"cube3 c2\"></div><div class=\"cube3 c3\"></div></div></div></main></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Floating Cubes</h1><p class=\"sub2\">Three cubes, three rhythms, one perspective stage.</p><div class=\"stage\"><div class=\"cubestage\"><div class=\"cube3 c1\"></div><div class=\"cube3 c2\"></div><div class=\"cube3 c3\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cubestage{display:flex;gap:36px;align-items:flex-end;perspective:700px;padding:24px 0}.cube3{width:74px;height:74px;border-radius:16px;background:linear-gradient(140deg,#f59e0b,#ec4899);box-shadow:inset -12px -12px 24px rgba(0,0,0,.22),0 22px 30px rgba(0,0,0,.28);animation:cubeanim 3.4s ease-in-out infinite}.cube3.c2{background:linear-gradient(140deg,#38bdf8,#2563eb);animation-delay:.7s;width:60px;height:60px}.cube3.c3{background:linear-gradient(140deg,#a78bfa,#7c3aed);animation-delay:1.4s;width:88px;height:88px}@keyframes cubeanim{0%,100%{transform:translateY(0) rotateX(18deg) rotateY(-14deg)}50%{transform:translateY(-26px) rotateX(-12deg) rotateY(22deg)}}"
+   }
+  ],
+  "howto": "rotateX/rotateY wobble inside perspective sells the 3D float.",
+  "featured": false
+ },
+ {
+  "id": "anim-marquee-vertical",
+  "title": "Vertical News Ticker",
+  "category": "Animations & Effects",
+  "desc": "Headlines scrolling upward in a seamless loop.",
+  "icon": "🗞️",
+  "difficulty": "Beginner",
+  "tags": [
+   "ticker",
+   "vertical",
+   "marquee",
+   "news"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vtick{height:150px;overflow:hidden;width:min(430px,94vw);background:#0f172a;border-radius:18px;position:relative;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}.vseq{display:grid;animation:vscroll 14s linear infinite}.vtick:hover .vseq{animation-play-state:paused}.vseq span{display:flex;gap:10px;align-items:center;color:#e2e8f0;font-weight:800;padding:13px 18px;text-align:left}.vseq b{color:#f59e0b;flex:none}@keyframes vscroll{to{transform:translateY(-50%)}}</style></head><body><main><h1>News Ticker</h1><p class=\"sub2\">Headlines rise forever — hover pauses the wire.</p><div class=\"stage\"><div class=\"vtick\"><div class=\"vseq\" id=\"vSeq\"></div></div></div></main><script>var news=[['🚀','CodeKhazana crosses 284 snippets'],['🏆','DSA batch 3 hits 86 solved'],['🎬','MovieFlix adds free classics'],['🎨','New loading animations released'],['⚡','v5 playground tools are live']];var one=news.map(function(n){return '<span><b>'+n[0]+'</b>'+n[1]+'</span>'}).join('');vSeq.innerHTML=one+one;</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>News Ticker</h1><p class=\"sub2\">Headlines rise forever — hover pauses the wire.</p><div class=\"stage\"><div class=\"vtick\"><div class=\"vseq\" id=\"vSeq\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vtick{height:150px;overflow:hidden;width:min(430px,94vw);background:#0f172a;border-radius:18px;position:relative;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}.vseq{display:grid;animation:vscroll 14s linear infinite}.vtick:hover .vseq{animation-play-state:paused}.vseq span{display:flex;gap:10px;align-items:center;color:#e2e8f0;font-weight:800;padding:13px 18px;text-align:left}.vseq b{color:#f59e0b;flex:none}@keyframes vscroll{to{transform:translateY(-50%)}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var news=[['🚀','CodeKhazana crosses 284 snippets'],['🏆','DSA batch 3 hits 86 solved'],['🎬','MovieFlix adds free classics'],['🎨','New loading animations released'],['⚡','v5 playground tools are live']];var one=news.map(function(n){return '<span><b>'+n[0]+'</b>'+n[1]+'</span>'}).join('');vSeq.innerHTML=one+one;"
+   }
+  ],
+  "howto": "Duplicate list once, translateY −50% loops seamlessly (vertical twin of the marquee).",
+  "featured": false
+ },
+ {
+  "id": "anim-reveal-words",
+  "title": "Blur Word Reveal",
+  "category": "Animations & Effects",
+  "desc": "Headline words fade from blur, one after another.",
+  "icon": "🌫️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "words",
+   "blur",
+   "reveal",
+   "headline"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wordrev{font-size:clamp(1.8rem,6vw,3rem);font-weight:900;line-height:1.25;max-width:520px;margin:0 0 18px}.wordrev span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);animation:wordin .6s ease forwards}@keyframes wordin{to{opacity:1;filter:none;transform:none}}.rep4{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Word Reveal</h1><p class=\"sub2\">Click replay — words materialize from fog.</p><div class=\"stage\"><h2 class=\"wordrev\" id=\"wordRev\"></h2><button class=\"rep4\" id=\"wordBtn\">↻ Replay</button></div></main><script>function buildW(){wordRev.innerHTML='';'Design in the browser, ship on the web.'.split(' ').forEach(function(w,i){var s=document.createElement('span');s.textContent=w+'\\u00A0';s.style.animationDelay=(i*0.16)+'s';wordRev.appendChild(s);});}wordBtn.onclick=buildW;buildW();</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Word Reveal</h1><p class=\"sub2\">Click replay — words materialize from fog.</p><div class=\"stage\"><h2 class=\"wordrev\" id=\"wordRev\"></h2><button class=\"rep4\" id=\"wordBtn\">↻ Replay</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wordrev{font-size:clamp(1.8rem,6vw,3rem);font-weight:900;line-height:1.25;max-width:520px;margin:0 0 18px}.wordrev span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);animation:wordin .6s ease forwards}@keyframes wordin{to{opacity:1;filter:none;transform:none}}.rep4{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function buildW(){wordRev.innerHTML='';'Design in the browser, ship on the web.'.split(' ').forEach(function(w,i){var s=document.createElement('span');s.textContent=w+'\\u00A0';s.style.animationDelay=(i*0.16)+'s';wordRev.appendChild(s);});}wordBtn.onclick=buildW;buildW();"
+   }
+  ],
+  "howto": "Filter blur + opacity + rise per word — softer than letter cascades.",
+  "featured": false
+ },
+ {
+  "id": "anim-hover-tilt-img",
+  "title": "Hover Tilt Tiles",
+  "category": "Animations & Effects",
+  "desc": "Gallery tiles tilting in 3D on hover — CSS only, per-tile directions.",
+  "icon": "🃏",
+  "difficulty": "Intermediate",
+  "tags": [
+   "tilt",
+   "hover",
+   "gallery",
+   "3d"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tiltrow{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;perspective:800px}.ttile{width:118px;height:150px;border-radius:18px;display:grid;place-items:center;align-content:center;gap:8px;font-size:2.4rem;color:#fff;font-weight:900;transition:transform .35s cubic-bezier(.2,.8,.2,1);cursor:pointer}.ttile small{font-size:.78rem;letter-spacing:.1em}.t1{background:linear-gradient(150deg,#f59e0b,#dc2626)}.t2{background:linear-gradient(150deg,#38bdf8,#2563eb)}.t3{background:linear-gradient(150deg,#64748b,#1e293b)}.t4{background:linear-gradient(150deg,#f472b6,#9333ea)}.ttile.t1:hover{transform:rotateY(-14deg) rotateX(6deg) scale(1.04)}.ttile.t2:hover{transform:rotateY(12deg) rotateX(-8deg) scale(1.04)}.ttile.t3:hover{transform:rotateX(14deg) scale(1.04)}.ttile.t4:hover{transform:rotate(-5deg) scale(1.07)}</style></head><body><main><h1>Tilt Tiles</h1><p class=\"sub2\">Hover each tile — every one leans a different way.</p><div class=\"stage\"><div class=\"tiltrow\"><div class=\"ttile t1\">🌅<small>Sunrise</small></div><div class=\"ttile t2\">🌊<small>Ocean</small></div><div class=\"ttile t3\">🏔️<small>Peaks</small></div><div class=\"ttile t4\">🌸<small>Bloom</small></div></div></div></main></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Tilt Tiles</h1><p class=\"sub2\">Hover each tile — every one leans a different way.</p><div class=\"stage\"><div class=\"tiltrow\"><div class=\"ttile t1\">🌅<small>Sunrise</small></div><div class=\"ttile t2\">🌊<small>Ocean</small></div><div class=\"ttile t3\">🏔️<small>Peaks</small></div><div class=\"ttile t4\">🌸<small>Bloom</small></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tiltrow{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;perspective:800px}.ttile{width:118px;height:150px;border-radius:18px;display:grid;place-items:center;align-content:center;gap:8px;font-size:2.4rem;color:#fff;font-weight:900;transition:transform .35s cubic-bezier(.2,.8,.2,1);cursor:pointer}.ttile small{font-size:.78rem;letter-spacing:.1em}.t1{background:linear-gradient(150deg,#f59e0b,#dc2626)}.t2{background:linear-gradient(150deg,#38bdf8,#2563eb)}.t3{background:linear-gradient(150deg,#64748b,#1e293b)}.t4{background:linear-gradient(150deg,#f472b6,#9333ea)}.ttile.t1:hover{transform:rotateY(-14deg) rotateX(6deg) scale(1.04)}.ttile.t2:hover{transform:rotateY(12deg) rotateX(-8deg) scale(1.04)}.ttile.t3:hover{transform:rotateX(14deg) scale(1.04)}.ttile.t4:hover{transform:rotate(-5deg) scale(1.07)}"
+   }
+  ],
+  "howto": "Pure CSS hover tilts — zero JS, add JS tracking only if you need cursor-following.",
+  "featured": false
+ },
+ {
+  "id": "anim-border-beam",
+  "title": "Traveling Border Beam",
+  "category": "Animations & Effects",
+  "desc": "A light beam endlessly orbits the card border (conic @property).",
+  "icon": "🔦",
+  "difficulty": "Intermediate",
+  "tags": [
+   "border",
+   "beam",
+   "conic",
+   "card"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070510;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.beamcard{width:min(360px,94vw);background:#120b22;border-radius:22px;padding:30px;color:#fff;text-align:center;border:2px solid transparent;background:linear-gradient(#120b22,#120b22) padding-box,conic-gradient(from var(--a),transparent 0deg,#f59e0b 60deg,transparent 130deg,#ec4899 220deg,transparent 300deg) border-box;animation:beamanim 4.5s linear infinite}@property --a{syntax:\"<angle>\";initial-value:0deg;inherits:false}@keyframes beamanim{to{--a:360deg}}</style></head><body><main><h1>Border Beam</h1><p class=\"sub2\">The glow laps the card forever via a rotating conic angle.</p><div class=\"stage\"><div class=\"beamcard\"><span style=\"font-size:2.4rem\">⚡</span><h3>Beam me up</h3><p>One pseudo-layer, one rotating angle, endless orbit.</p></div></div></main></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Border Beam</h1><p class=\"sub2\">The glow laps the card forever via a rotating conic angle.</p><div class=\"stage\"><div class=\"beamcard\"><span style=\"font-size:2.4rem\">⚡</span><h3>Beam me up</h3><p>One pseudo-layer, one rotating angle, endless orbit.</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070510;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.beamcard{width:min(360px,94vw);background:#120b22;border-radius:22px;padding:30px;color:#fff;text-align:center;border:2px solid transparent;background:linear-gradient(#120b22,#120b22) padding-box,conic-gradient(from var(--a),transparent 0deg,#f59e0b 60deg,transparent 130deg,#ec4899 220deg,transparent 300deg) border-box;animation:beamanim 4.5s linear infinite}@property --a{syntax:\"<angle>\";initial-value:0deg;inherits:false}@keyframes beamanim{to{--a:360deg}}"
+   }
+  ],
+  "howto": "padding-box/border-box layering reserves the border for the gradient.",
+  "featured": false
+ },
+ {
+  "id": "tool-gradient-generator",
+  "title": "CSS Gradient Generator",
+  "category": "Developer Tools",
+  "desc": "Pick colors and angle — live preview with copyable CSS.",
+  "icon": "🌈",
+  "difficulty": "Beginner",
+  "tags": [
+   "gradient",
+   "generator",
+   "css",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ggen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;box-shadow:0 18px 45px rgba(15,23,42,.08)}.gprev{height:170px;border-radius:16px;margin-bottom:18px;transition:.2s}.grow5{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center}.grow5 label{font-weight:800;font-size:.82rem;display:flex;gap:8px;align-items:center}.grow5 input[type=color]{width:52px;height:38px;border:1.5px solid #e2e8f0;border-radius:10px;cursor:pointer}.gcode{display:flex;gap:9px;align-items:center;background:#0f172a;border-radius:13px;padding:12px 14px;margin-top:18px}.gcode code{flex:1;color:#e2e8f0;font-size:.82rem;overflow-x:auto;white-space:nowrap}.gcode button{border:0;background:#f59e0b;color:#1c1206;border-radius:9px;padding:9px 14px;font-weight:900;cursor:pointer;flex:none}</style></head><body><main><h1>Gradient Generator</h1><p class=\"sub2\">Drag colors and angle — CSS updates instantly.</p><div class=\"stage\"><div class=\"ggen\"><div class=\"gprev\" id=\"gPrev\"></div><div class=\"grow5\"><label>From<input type=\"color\" id=\"gC1\" value=\"#2563eb\"></label><label>To<input type=\"color\" id=\"gC2\" value=\"#ec4899\"></label><label>Angle <input type=\"range\" id=\"gAng\" min=\"0\" max=\"360\" value=\"120\"></label></div><div class=\"gcode\"><code id=\"gCode\"></code><button id=\"gCopy\">Copy CSS</button></div></div></div></main><script>function paintG(){var a=gAng.value;var css='linear-gradient('+a+'deg, '+gC1.value+', '+gC2.value+')';gPrev.style.background=css;gCode.textContent='background: '+css+';';}['gC1','gC2','gAng'].forEach(function(id){document.getElementById(id).addEventListener('input',paintG);});gCopy.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(gCode.textContent);gCopy.textContent='Copied ✓';setTimeout(function(){gCopy.textContent='Copy CSS';},1300);};paintG();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Gradient Generator</h1><p class=\"sub2\">Drag colors and angle — CSS updates instantly.</p><div class=\"stage\"><div class=\"ggen\"><div class=\"gprev\" id=\"gPrev\"></div><div class=\"grow5\"><label>From<input type=\"color\" id=\"gC1\" value=\"#2563eb\"></label><label>To<input type=\"color\" id=\"gC2\" value=\"#ec4899\"></label><label>Angle <input type=\"range\" id=\"gAng\" min=\"0\" max=\"360\" value=\"120\"></label></div><div class=\"gcode\"><code id=\"gCode\"></code><button id=\"gCopy\">Copy CSS</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ggen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;box-shadow:0 18px 45px rgba(15,23,42,.08)}.gprev{height:170px;border-radius:16px;margin-bottom:18px;transition:.2s}.grow5{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center}.grow5 label{font-weight:800;font-size:.82rem;display:flex;gap:8px;align-items:center}.grow5 input[type=color]{width:52px;height:38px;border:1.5px solid #e2e8f0;border-radius:10px;cursor:pointer}.gcode{display:flex;gap:9px;align-items:center;background:#0f172a;border-radius:13px;padding:12px 14px;margin-top:18px}.gcode code{flex:1;color:#e2e8f0;font-size:.82rem;overflow-x:auto;white-space:nowrap}.gcode button{border:0;background:#f59e0b;color:#1c1206;border-radius:9px;padding:9px 14px;font-weight:900;cursor:pointer;flex:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintG(){var a=gAng.value;var css='linear-gradient('+a+'deg, '+gC1.value+', '+gC2.value+')';gPrev.style.background=css;gCode.textContent='background: '+css+';';}['gC1','gC2','gAng'].forEach(function(id){document.getElementById(id).addEventListener('input',paintG);});gCopy.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(gCode.textContent);gCopy.textContent='Copied ✓';setTimeout(function(){gCopy.textContent='Copy CSS';},1300);};paintG();"
+   }
+  ],
+  "howto": "One paint() from three inputs — the playground pattern.",
+  "featured": false
+ },
+ {
+  "id": "tool-shadow-generator",
+  "title": "Box Shadow Generator",
+  "category": "Developer Tools",
+  "desc": "Offset, blur, spread and color sliders building a live box-shadow.",
+  "icon": "🕶️",
+  "difficulty": "Beginner",
+  "tags": [
+   "shadow",
+   "generator",
+   "css",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px}.sprev{width:190px;height:120px;margin:8px auto 24px;border-radius:18px;background:linear-gradient(140deg,#f59e0b,#ec4899);display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.2rem}.scontrols{display:grid;grid-template-columns:1fr 1fr;gap:13px 20px;text-align:left}.scontrols label{font-weight:800;font-size:.82rem;display:grid;gap:6px}.scode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:13px;margin-top:20px;font-size:.85rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Shadow Generator</h1><p class=\"sub2\">Move the sliders — the card shadow morphs in real time.</p><div class=\"stage\"><div class=\"sgen\"><div class=\"sprev\" id=\"sPrev\">Preview</div><div class=\"scontrols\"><label>Offset X <input type=\"range\" id=\"sX\" min=\"-40\" max=\"40\" value=\"12\"></label><label>Offset Y <input type=\"range\" id=\"sY\" min=\"-40\" max=\"40\" value=\"18\"></label><label>Blur <input type=\"range\" id=\"sB\" min=\"0\" max=\"80\" value=\"30\"></label><label>Spread <input type=\"range\" id=\"sS\" min=\"-10\" max=\"30\" value=\"0\"></label><label>Color <input type=\"color\" id=\"sC\" value=\"#2563eb\"></label></div><code class=\"scode\" id=\"sCode\"></code></div></div></main><script>function paintS(){var v='box-shadow: '+sX.value+'px '+sY.value+'px '+sB.value+'px '+sS.value+'px '+sC.value+';';sPrev.style.boxShadow=sX.value+'px '+sY.value+'px '+sB.value+'px '+sS.value+'px '+sC.value;sCode.textContent=v;}['sX','sY','sB','sS','sC'].forEach(function(id){document.getElementById(id).addEventListener('input',paintS);});paintS();</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Shadow Generator</h1><p class=\"sub2\">Move the sliders — the card shadow morphs in real time.</p><div class=\"stage\"><div class=\"sgen\"><div class=\"sprev\" id=\"sPrev\">Preview</div><div class=\"scontrols\"><label>Offset X <input type=\"range\" id=\"sX\" min=\"-40\" max=\"40\" value=\"12\"></label><label>Offset Y <input type=\"range\" id=\"sY\" min=\"-40\" max=\"40\" value=\"18\"></label><label>Blur <input type=\"range\" id=\"sB\" min=\"0\" max=\"80\" value=\"30\"></label><label>Spread <input type=\"range\" id=\"sS\" min=\"-10\" max=\"30\" value=\"0\"></label><label>Color <input type=\"color\" id=\"sC\" value=\"#2563eb\"></label></div><code class=\"scode\" id=\"sCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px}.sprev{width:190px;height:120px;margin:8px auto 24px;border-radius:18px;background:linear-gradient(140deg,#f59e0b,#ec4899);display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.2rem}.scontrols{display:grid;grid-template-columns:1fr 1fr;gap:13px 20px;text-align:left}.scontrols label{font-weight:800;font-size:.82rem;display:grid;gap:6px}.scode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:13px;margin-top:20px;font-size:.85rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintS(){var v='box-shadow: '+sX.value+'px '+sY.value+'px '+sB.value+'px '+sS.value+'px '+sC.value+';';sPrev.style.boxShadow=sX.value+'px '+sY.value+'px '+sB.value+'px '+sS.value+'px '+sC.value;sCode.textContent=v;}['sX','sY','sB','sS','sC'].forEach(function(id){document.getElementById(id).addEventListener('input',paintS);});paintS();"
+   }
+  ],
+  "howto": "Shadow syntax: offset-x offset-y blur spread color — sliders map 1:1.",
+  "featured": false
+ },
+ {
+  "id": "tool-radius-generator",
+  "title": "Border Radius Blob Generator",
+  "category": "Developer Tools",
+  "desc": "Two sliders sculpt an organic blob shape with live CSS output.",
+  "icon": "🫠",
+  "difficulty": "Beginner",
+  "tags": [
+   "radius",
+   "blob",
+   "generator",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rgen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px}.rprev{width:200px;height:200px;margin:6px auto 22px;background:linear-gradient(140deg,#8b5cf6,#ec4899);transition:border-radius .15s}.rcontrols{display:grid;gap:13px;text-align:left}.rcontrols label{font-weight:800;font-size:.85rem;display:grid;gap:6px}.rcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:13px;margin-top:20px;font-size:.85rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Blob Generator</h1><p class=\"sub2\">Horizontal vs vertical radii make endless organic blobs.</p><div class=\"stage\"><div class=\"rgen\"><div class=\"rprev\" id=\"rPrev\"></div><div class=\"rcontrols\"><label>Width radius <input type=\"range\" id=\"rX\" min=\"0\" max=\"50\" value=\"38\"></label><label>Height radius <input type=\"range\" id=\"rY\" min=\"0\" max=\"50\" value=\"42\"></label></div><code class=\"rcode\" id=\"rCode\"></code></div></div></main><script>function paintR2(){var x=rX.value,y=rY.value;var negX=100-x,negY=100-y;var v=x+'% '+negX+'% '+negX+'% '+x+'% / '+y+'% '+y+'% '+negY+'% '+negY+'%';rPrev.style.borderRadius=v;rCode.textContent='border-radius: '+v+';';}['rX','rY'].forEach(function(id){document.getElementById(id).addEventListener('input',paintR2);});paintR2();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Blob Generator</h1><p class=\"sub2\">Horizontal vs vertical radii make endless organic blobs.</p><div class=\"stage\"><div class=\"rgen\"><div class=\"rprev\" id=\"rPrev\"></div><div class=\"rcontrols\"><label>Width radius <input type=\"range\" id=\"rX\" min=\"0\" max=\"50\" value=\"38\"></label><label>Height radius <input type=\"range\" id=\"rY\" min=\"0\" max=\"50\" value=\"42\"></label></div><code class=\"rcode\" id=\"rCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rgen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px}.rprev{width:200px;height:200px;margin:6px auto 22px;background:linear-gradient(140deg,#8b5cf6,#ec4899);transition:border-radius .15s}.rcontrols{display:grid;gap:13px;text-align:left}.rcontrols label{font-weight:800;font-size:.85rem;display:grid;gap:6px}.rcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:13px;margin-top:20px;font-size:.85rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintR2(){var x=rX.value,y=rY.value;var negX=100-x,negY=100-y;var v=x+'% '+negX+'% '+negX+'% '+x+'% / '+y+'% '+y+'% '+negY+'% '+negY+'%';rPrev.style.borderRadius=v;rCode.textContent='border-radius: '+v+';';}['rX','rY'].forEach(function(id){document.getElementById(id).addEventListener('input',paintR2);});paintR2();"
+   }
+  ],
+  "howto": "Eight-value radius (two axes) is the blob formula — mirrors sum to 100%.",
+  "featured": false
+ },
+ {
+  "id": "tool-flex-playground",
+  "title": "Flexbox Playground",
+  "category": "Developer Tools",
+  "desc": "Justify and align experiments on a live flex container.",
+  "icon": "🧩",
+  "difficulty": "Beginner",
+  "tags": [
+   "flexbox",
+   "layout",
+   "playground",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fplay{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px}.flexbox{display:flex;gap:10px;height:190px;background:#f1f5f9;border:2px dashed #cbd5e1;border-radius:16px;padding:12px;margin-bottom:18px;transition:.25s}.flexbox span{width:58px;height:58px;border-radius:14px;background:linear-gradient(140deg,#f59e0b,#ec4899);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.2rem}.fbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0}.fbtns button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}.fbtns button:hover{border-color:#2563eb;color:#2563eb}.fcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:14px;font-size:.85rem}</style></head><body><main><h1>Flex Playground</h1><p class=\"sub2\">Press buttons — boxes obey instantly, CSS readout follows.</p><div class=\"stage\"><div class=\"fplay\"><div class=\"flexbox\" id=\"flexBox\"><span>1</span><span>2</span><span>3</span></div><div class=\"fbtns\"><b>justify:</b><button data-j=\"flex-start\">start</button><button data-j=\"center\">center</button><button data-j=\"space-between\">between</button><button data-j=\"space-around\">around</button></div><div class=\"fbtns\"><b>align:</b><button data-a=\"flex-start\">start</button><button data-a=\"center\">center</button><button data-a=\"stretch\">stretch</button></div><code class=\"fcode\" id=\"fCode\"></code></div></div></main><script>function paintF(){fCode.textContent='display:flex; justify-content:'+flexBox.style.justifyContent+'; align-items:'+flexBox.style.alignItems+';';}document.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){flexBox.style.justifyContent=b.dataset.j;paintF();};});document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){flexBox.style.alignItems=b.dataset.a;paintF();};});flexBox.style.justifyContent='center';flexBox.style.alignItems='center';paintF();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Flex Playground</h1><p class=\"sub2\">Press buttons — boxes obey instantly, CSS readout follows.</p><div class=\"stage\"><div class=\"fplay\"><div class=\"flexbox\" id=\"flexBox\"><span>1</span><span>2</span><span>3</span></div><div class=\"fbtns\"><b>justify:</b><button data-j=\"flex-start\">start</button><button data-j=\"center\">center</button><button data-j=\"space-between\">between</button><button data-j=\"space-around\">around</button></div><div class=\"fbtns\"><b>align:</b><button data-a=\"flex-start\">start</button><button data-a=\"center\">center</button><button data-a=\"stretch\">stretch</button></div><code class=\"fcode\" id=\"fCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fplay{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px}.flexbox{display:flex;gap:10px;height:190px;background:#f1f5f9;border:2px dashed #cbd5e1;border-radius:16px;padding:12px;margin-bottom:18px;transition:.25s}.flexbox span{width:58px;height:58px;border-radius:14px;background:linear-gradient(140deg,#f59e0b,#ec4899);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.2rem}.fbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0}.fbtns button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}.fbtns button:hover{border-color:#2563eb;color:#2563eb}.fcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:14px;font-size:.85rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintF(){fCode.textContent='display:flex; justify-content:'+flexBox.style.justifyContent+'; align-items:'+flexBox.style.alignItems+';';}document.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){flexBox.style.justifyContent=b.dataset.j;paintF();};});document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){flexBox.style.alignItems=b.dataset.a;paintF();};});flexBox.style.justifyContent='center';flexBox.style.alignItems='center';paintF();"
+   }
+  ],
+  "howto": "Set style properties directly — playground mirrors the generated CSS.",
+  "featured": false
+ },
+ {
+  "id": "tool-image-filters",
+  "title": "Image Filter Playground",
+  "category": "Developer Tools",
+  "desc": "Brightness, contrast, saturation and blur sliders over a live scene.",
+  "icon": "🎛️",
+  "difficulty": "Beginner",
+  "tags": [
+   "filters",
+   "image",
+   "css",
+   "playground"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.fprev{height:200px;border-radius:18px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(140deg,#f59e0b,#be185d);margin-bottom:20px}.fcontrols{display:grid;gap:12px;text-align:left}.fcontrols label{font-weight:800;font-size:.85rem;display:grid;gap:5px}.fcode2{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:18px;font-size:.82rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Filter Playground</h1><p class=\"sub2\">Drag sliders — the scene responds like a photo editor.</p><div class=\"stage\"><div class=\"fgen\"><div class=\"fprev\" id=\"fPrev\">🌄</div><div class=\"fcontrols\"><label>Brightness <input type=\"range\" id=\"fBri\" min=\"40\" max=\"180\" value=\"100\"></label><label>Contrast <input type=\"range\" id=\"fCon\" min=\"40\" max=\"200\" value=\"100\"></label><label>Saturation <input type=\"range\" id=\"fSat\" min=\"0\" max=\"250\" value=\"100\"></label><label>Blur <input type=\"range\" id=\"fBlur\" min=\"0\" max=\"6\" value=\"0\"></label></div><code class=\"fcode2\" id=\"fCode2\"></code></div></div></main><script>function paintFi(){var v='filter: brightness('+fBri.value+'%) contrast('+fCon.value+'%) saturate('+fSat.value+'%) blur('+fBlur.value+'px)';fPrev.style.filter='brightness('+fBri.value+'%) contrast('+fCon.value+'%) saturate('+fSat.value+'%) blur('+fBlur.value+'px)';fCode2.textContent=v+';';}['fBri','fCon','fSat','fBlur'].forEach(function(id){document.getElementById(id).addEventListener('input',paintFi);});paintFi();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Filter Playground</h1><p class=\"sub2\">Drag sliders — the scene responds like a photo editor.</p><div class=\"stage\"><div class=\"fgen\"><div class=\"fprev\" id=\"fPrev\">🌄</div><div class=\"fcontrols\"><label>Brightness <input type=\"range\" id=\"fBri\" min=\"40\" max=\"180\" value=\"100\"></label><label>Contrast <input type=\"range\" id=\"fCon\" min=\"40\" max=\"200\" value=\"100\"></label><label>Saturation <input type=\"range\" id=\"fSat\" min=\"0\" max=\"250\" value=\"100\"></label><label>Blur <input type=\"range\" id=\"fBlur\" min=\"0\" max=\"6\" value=\"0\"></label></div><code class=\"fcode2\" id=\"fCode2\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.fprev{height:200px;border-radius:18px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(140deg,#f59e0b,#be185d);margin-bottom:20px}.fcontrols{display:grid;gap:12px;text-align:left}.fcontrols label{font-weight:800;font-size:.85rem;display:grid;gap:5px}.fcode2{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:18px;font-size:.82rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintFi(){var v='filter: brightness('+fBri.value+'%) contrast('+fCon.value+'%) saturate('+fSat.value+'%) blur('+fBlur.value+'px)';fPrev.style.filter='brightness('+fBri.value+'%) contrast('+fCon.value+'%) saturate('+fSat.value+'%) blur('+fBlur.value+'px)';fCode2.textContent=v+';';}['fBri','fCon','fSat','fBlur'].forEach(function(id){document.getElementById(id).addEventListener('input',paintFi);});paintFi();"
+   }
+  ],
+  "howto": "filter functions chain left-to-right; % values make sliders intuitive.",
+  "featured": false
+ },
+ {
+  "id": "tool-contrast-checker",
+  "title": "Color Contrast Checker",
+  "category": "Developer Tools",
+  "desc": "WCAG contrast ratio between text and background, graded live.",
+  "icon": "👁️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "contrast",
+   "wcag",
+   "accessibility",
+   "color"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cchk{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.cprevs{border-radius:16px;padding:30px;font-size:2rem;font-weight:900;text-align:center;margin-bottom:18px;transition:.2s;border:1px solid #e2e8f0}.ccontrols{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.ccontrols label{font-weight:800;display:flex;gap:8px;align-items:center}.ccontrols input{width:56px;height:40px;border:1.5px solid #e2e8f0;border-radius:10px;cursor:pointer}.cratio{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:18px}.cratio b{font-size:1.6rem;font-family:Consolas,monospace}.cratio span{border-radius:999px;padding:7px 15px;font-weight:900;color:#fff;background:#16a34a}</style></head><body><main><h1>Contrast Checker</h1><p class=\"sub2\">Black on white scores 21:1. Try pastel on white and watch it fail.</p><div class=\"stage\"><div class=\"cchk\"><div class=\"cprevs\" id=\"cPrev\">Aa Sample text</div><div class=\"ccontrols\"><label>Text <input type=\"color\" id=\"cFg\" value=\"#0f172a\"></label><label>Background <input type=\"color\" id=\"cBg\" value=\"#ffffff\"></label></div><div class=\"cratio\"><b id=\"cRatio\">21.0 : 1</b><span id=\"cGrade\">AAA</span></div></div></div></main><script>function lum(hex){var c=hex.replace('#','');var rgb=[0,2,4].map(function(i){var v=parseInt(c.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];}function paintC(){var l1=lum(cFg.value),l2=lum(cBg.value);var ratio=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);cPrev.style.color=cFg.value;cPrev.style.background=cBg.value;cRatio.textContent=ratio.toFixed(1)+' : 1';var g=ratio>=7?'AAA · Excellent':ratio>=4.5?'AA · Good for text':ratio>=3?'AA Large · Headings only':'Fail · Hard to read';cGrade.textContent=g.split(' ·')[0];cGrade.style.background=ratio>=7?'#16a34a':ratio>=4.5?'#65a30d':ratio>=3?'#d97706':'#dc2626';}['cFg','cBg'].forEach(function(id){document.getElementById(id).addEventListener('input',paintC);});paintC();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Contrast Checker</h1><p class=\"sub2\">Black on white scores 21:1. Try pastel on white and watch it fail.</p><div class=\"stage\"><div class=\"cchk\"><div class=\"cprevs\" id=\"cPrev\">Aa Sample text</div><div class=\"ccontrols\"><label>Text <input type=\"color\" id=\"cFg\" value=\"#0f172a\"></label><label>Background <input type=\"color\" id=\"cBg\" value=\"#ffffff\"></label></div><div class=\"cratio\"><b id=\"cRatio\">21.0 : 1</b><span id=\"cGrade\">AAA</span></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cchk{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.cprevs{border-radius:16px;padding:30px;font-size:2rem;font-weight:900;text-align:center;margin-bottom:18px;transition:.2s;border:1px solid #e2e8f0}.ccontrols{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.ccontrols label{font-weight:800;display:flex;gap:8px;align-items:center}.ccontrols input{width:56px;height:40px;border:1.5px solid #e2e8f0;border-radius:10px;cursor:pointer}.cratio{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:18px}.cratio b{font-size:1.6rem;font-family:Consolas,monospace}.cratio span{border-radius:999px;padding:7px 15px;font-weight:900;color:#fff;background:#16a34a}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function lum(hex){var c=hex.replace('#','');var rgb=[0,2,4].map(function(i){var v=parseInt(c.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];}function paintC(){var l1=lum(cFg.value),l2=lum(cBg.value);var ratio=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);cPrev.style.color=cFg.value;cPrev.style.background=cBg.value;cRatio.textContent=ratio.toFixed(1)+' : 1';var g=ratio>=7?'AAA · Excellent':ratio>=4.5?'AA · Good for text':ratio>=3?'AA Large · Headings only':'Fail · Hard to read';cGrade.textContent=g.split(' ·')[0];cGrade.style.background=ratio>=7?'#16a34a':ratio>=4.5?'#65a30d':ratio>=3?'#d97706':'#dc2626';}['cFg','cBg'].forEach(function(id){document.getElementById(id).addEventListener('input',paintC);});paintC();"
+   }
+  ],
+  "howto": "WCAG luminance: linearize sRGB, weight channels, compare ratios.",
+  "featured": false
+ },
+ {
+  "id": "tool-type-scale",
+  "title": "Type Scale Visualizer",
+  "category": "Developer Tools",
+  "desc": "Base size × ratio — see a full heading scale morph live.",
+  "icon": "🔤",
+  "difficulty": "Beginner",
+  "tags": [
+   "typography",
+   "scale",
+   "headings",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tgen{width:min(540px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.tcontrols{display:flex;gap:22px;wrap:wrap;align-items:center;flex-wrap:wrap;margin-bottom:20px}.tcontrols label{font-weight:800;display:flex;gap:9px;align-items:center}.tcontrols select{padding:10px;border:1.5px solid #cbd5e1;border-radius:11px;font-weight:700}.tscale{display:grid;gap:6px;border-top:1.5px dashed #e2e8f0;padding-top:16px}.tscale div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}.tscale small{color:#94a3b8;font-weight:800;font-family:Consolas,monospace;flex:none}</style></head><body><main><h1>Type Scale</h1><p class=\"sub2\">Change base or ratio — every level recomputes.</p><div class=\"stage\"><div class=\"tgen\"><div class=\"tcontrols\"><label>Base <input type=\"range\" id=\"tBase\" min=\"12\" max=\"24\" value=\"16\"><b id=\"tBaseVal\">16px</b></label><label>Ratio<select id=\"tRatio\"><option value=\"1.25\">1.25 Minor third</option><option value=\"1.5\" selected>1.5 Perfect fifth</option><option value=\"2\">2.0 Double</option></select></label></div><div class=\"tscale\" id=\"tScale\"></div></div></div></main><script>function paintT(){var base=Number(tBase.value),r=Number(tRatio.value);tBaseVal.textContent=base+'px';var levels=[['Body',1],['Lead',1.25],['H4',1.5],['H3',2],['H2',3],['H1',4]];tScale.innerHTML=levels.map(function(l){var px=Math.round(base*Math.pow(r,l[1]>=3?l[1]-1:l[1]));return '<div><span style=\"font-size:'+px+'px;font-weight:800;line-height:1.25\">'+l[0]+' heading</span><small>'+px+'px</small></div>'}).join('');}['tBase','tRatio'].forEach(function(id){document.getElementById(id).addEventListener('input',paintT);});paintT();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Type Scale</h1><p class=\"sub2\">Change base or ratio — every level recomputes.</p><div class=\"stage\"><div class=\"tgen\"><div class=\"tcontrols\"><label>Base <input type=\"range\" id=\"tBase\" min=\"12\" max=\"24\" value=\"16\"><b id=\"tBaseVal\">16px</b></label><label>Ratio<select id=\"tRatio\"><option value=\"1.25\">1.25 Minor third</option><option value=\"1.5\" selected>1.5 Perfect fifth</option><option value=\"2\">2.0 Double</option></select></label></div><div class=\"tscale\" id=\"tScale\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tgen{width:min(540px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.tcontrols{display:flex;gap:22px;wrap:wrap;align-items:center;flex-wrap:wrap;margin-bottom:20px}.tcontrols label{font-weight:800;display:flex;gap:9px;align-items:center}.tcontrols select{padding:10px;border:1.5px solid #cbd5e1;border-radius:11px;font-weight:700}.tscale{display:grid;gap:6px;border-top:1.5px dashed #e2e8f0;padding-top:16px}.tscale div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}.tscale small{color:#94a3b8;font-weight:800;font-family:Consolas,monospace;flex:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintT(){var base=Number(tBase.value),r=Number(tRatio.value);tBaseVal.textContent=base+'px';var levels=[['Body',1],['Lead',1.25],['H4',1.5],['H3',2],['H2',3],['H1',4]];tScale.innerHTML=levels.map(function(l){var px=Math.round(base*Math.pow(r,l[1]>=3?l[1]-1:l[1]));return '<div><span style=\"font-size:'+px+'px;font-weight:800;line-height:1.25\">'+l[0]+' heading</span><small>'+px+'px</small></div>'}).join('');}['tBase','tRatio'].forEach(function(id){document.getElementById(id).addEventListener('input',paintT);});paintT();"
+   }
+  ],
+  "howto": "Each level = base × ratio^n — harmonious scales from two numbers.",
+  "featured": false
+ },
+ {
+  "id": "tool-easing-visualizer",
+  "title": "Easing Visualizer",
+  "category": "Developer Tools",
+  "desc": "Compare timing functions as a box races across the track.",
+  "icon": "🏎️",
+  "difficulty": "Beginner",
+  "tags": [
+   "easing",
+   "animation",
+   "timing",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.egen{width:min(540px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.etrack{height:76px;background:#f1f5f9;border-radius:16px;position:relative;margin-bottom:18px;overflow:hidden}.ebox{position:absolute;left:8px;top:12px;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center;font-size:1.4rem}.ebtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}.ebtns button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer;font-family:Consolas,monospace;font-size:.82rem}.ebtns button.on{background:#0f172a;color:#fff;border-color:#0f172a}.erun{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:13px 26px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Easing Visualizer</h1><p class=\"sub2\">Pick an easing, hit Run — feel the difference.</p><div class=\"stage\"><div class=\"egen\"><div class=\"etrack\"><div class=\"ebox\" id=\"eBox\">🚀</div></div><div class=\"ebtns\" id=\"eBtns\"><button data-e=\"linear\">linear</button><button data-e=\"ease-out\" class=\"on\">ease-out</button><button data-e=\"ease-in-out\">ease-in-out</button><button data-e=\"cubic-bezier(.34,1.8,.64,1)\">springy overshoot</button></div><button class=\"erun\" id=\"eRun\">▶ Run</button></div></div></main><script>var easing='ease-out';eBtns.querySelectorAll('button').forEach(function(b){b.onclick=function(){eBtns.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');easing=b.dataset.e;resetE();};});function resetE(){eBox.style.transition='none';eBox.style.left='8px';void eBox.offsetWidth;}eRun.onclick=function(){resetE();requestAnimationFrame(function(){requestAnimationFrame(function(){eBox.style.transition='left 1.6s '+easing;eBox.style.left='calc(100% - 60px)';});});};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Easing Visualizer</h1><p class=\"sub2\">Pick an easing, hit Run — feel the difference.</p><div class=\"stage\"><div class=\"egen\"><div class=\"etrack\"><div class=\"ebox\" id=\"eBox\">🚀</div></div><div class=\"ebtns\" id=\"eBtns\"><button data-e=\"linear\">linear</button><button data-e=\"ease-out\" class=\"on\">ease-out</button><button data-e=\"ease-in-out\">ease-in-out</button><button data-e=\"cubic-bezier(.34,1.8,.64,1)\">springy overshoot</button></div><button class=\"erun\" id=\"eRun\">▶ Run</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.egen{width:min(540px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.etrack{height:76px;background:#f1f5f9;border-radius:16px;position:relative;margin-bottom:18px;overflow:hidden}.ebox{position:absolute;left:8px;top:12px;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center;font-size:1.4rem}.ebtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}.ebtns button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer;font-family:Consolas,monospace;font-size:.82rem}.ebtns button.on{background:#0f172a;color:#fff;border-color:#0f172a}.erun{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:13px 26px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var easing='ease-out';eBtns.querySelectorAll('button').forEach(function(b){b.onclick=function(){eBtns.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');easing=b.dataset.e;resetE();};});function resetE(){eBox.style.transition='none';eBox.style.left='8px';void eBox.offsetWidth;}eRun.onclick=function(){resetE();requestAnimationFrame(function(){requestAnimationFrame(function(){eBox.style.transition='left 1.6s '+easing;eBox.style.left='calc(100% - 60px)';});});};"
+   }
+  ],
+  "howto": "transition-timing-function IS the easing — swap the string, keep the motion.",
+  "featured": false
+ },
+ {
+  "id": "ui-chat-conversation",
+  "title": "Chat Conversation UI",
+  "category": "UI Components",
+  "desc": "Bubble conversation with a working send box and auto-reply.",
+  "icon": "💬",
+  "difficulty": "Intermediate",
+  "tags": [
+   "chat",
+   "messaging",
+   "bubbles",
+   "ui"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.chatbox{width:min(440px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}.chathead{display:flex;gap:11px;align-items:center;padding:14px 17px;border-bottom:1px solid #f1f5f9}.cava{width:42px;height:42px;border-radius:50%;background:#db2777;color:#fff;display:grid;place-items:center;font-weight:900}.chathead small{display:block;color:#059669;font-weight:800}.chatbody{padding:16px;display:grid;gap:9px;max-height:300px;overflow-y:auto;background:#f8fafc}.bub{max-width:78%;padding:11px 14px;border-radius:17px;line-height:1.5;font-weight:600}.bub.them{background:#fff;border:1px solid #e2e8f0;border-bottom-left-radius:5px;justify-self:start}.bub.me{background:#2563eb;color:#fff;border-bottom-right-radius:5px;justify-self:end}.chatform{display:flex;gap:8px;padding:11px;border-top:1px solid #f1f5f9}.chatform input{flex:1;min-width:0;border:1.5px solid #cbd5e1;border-radius:999px;padding:12px 16px}.chatform button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:0 19px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Chat UI</h1><p class=\"sub2\">Send a message — Priya replies like clockwork.</p><div class=\"stage\"><div class=\"chatbox\"><div class=\"chathead\"><span class=\"cava\">P</span><div><b>Priya Sharma</b><small>online now</small></div></div><div class=\"chatbody\" id=\"chatBody\"></div><form class=\"chatform\" id=\"chatForm\"><input id=\"chatInput\" placeholder=\"Type a message…\"><button>Send</button></form></div></div></main><script>function addBub(text,me){var d=document.createElement('div');d.className='bub '+(me?'me':'them');d.textContent=text;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight;}addBub('Did you see the new snippets drop?',false);addBub('Yes! The cart drawer is slick.',true);addBub('Right? It took one evening.',false);var repl=['Ooh, tell me more 👀','That sounds perfect','Let us ship it Friday 🚀'];var ri=0;chatForm.addEventListener('submit',function(e){e.preventDefault();var v=chatInput.value.trim();if(!v)return;addBub(v,true);chatInput.value='';setTimeout(function(){addBub(repl[ri%repl.length],false);ri++;},650);});</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Chat UI</h1><p class=\"sub2\">Send a message — Priya replies like clockwork.</p><div class=\"stage\"><div class=\"chatbox\"><div class=\"chathead\"><span class=\"cava\">P</span><div><b>Priya Sharma</b><small>online now</small></div></div><div class=\"chatbody\" id=\"chatBody\"></div><form class=\"chatform\" id=\"chatForm\"><input id=\"chatInput\" placeholder=\"Type a message…\"><button>Send</button></form></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.chatbox{width:min(440px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}.chathead{display:flex;gap:11px;align-items:center;padding:14px 17px;border-bottom:1px solid #f1f5f9}.cava{width:42px;height:42px;border-radius:50%;background:#db2777;color:#fff;display:grid;place-items:center;font-weight:900}.chathead small{display:block;color:#059669;font-weight:800}.chatbody{padding:16px;display:grid;gap:9px;max-height:300px;overflow-y:auto;background:#f8fafc}.bub{max-width:78%;padding:11px 14px;border-radius:17px;line-height:1.5;font-weight:600}.bub.them{background:#fff;border:1px solid #e2e8f0;border-bottom-left-radius:5px;justify-self:start}.bub.me{background:#2563eb;color:#fff;border-bottom-right-radius:5px;justify-self:end}.chatform{display:flex;gap:8px;padding:11px;border-top:1px solid #f1f5f9}.chatform input{flex:1;min-width:0;border:1.5px solid #cbd5e1;border-radius:999px;padding:12px 16px}.chatform button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:0 19px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function addBub(text,me){var d=document.createElement('div');d.className='bub '+(me?'me':'them');d.textContent=text;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight;}addBub('Did you see the new snippets drop?',false);addBub('Yes! The cart drawer is slick.',true);addBub('Right? It took one evening.',false);var repl=['Ooh, tell me more 👀','That sounds perfect','Let us ship it Friday 🚀'];var ri=0;chatForm.addEventListener('submit',function(e){e.preventDefault();var v=chatInput.value.trim();if(!v)return;addBub(v,true);chatInput.value='';setTimeout(function(){addBub(repl[ri%repl.length],false);ri++;},650);});"
+   }
+  ],
+  "howto": "Me bubbles right/blue, them left/white — the universal chat grammar.",
+  "featured": false
+ },
+ {
+  "id": "ui-comment-thread",
+  "title": "Comment Thread UI",
+  "category": "UI Components",
+  "desc": "Comments with like buttons and expandable nested replies.",
+  "icon": "💬",
+  "difficulty": "Intermediate",
+  "tags": [
+   "comments",
+   "thread",
+   "social",
+   "replies"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.threads{width:min(520px,96vw);display:grid;gap:13px;text-align:left}.comment{background:#fff;border:1px solid #e2e8f0;border-radius:19px;padding:16px}.chead{display:flex;gap:11px;align-items:center;margin-bottom:8px}.cava2{width:42px;height:42px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:900;flex:none}.chead small{color:#94a3b8;font-weight:800}.comment p{margin:0 0 11px;line-height:1.6;color:#334155}.cactions{display:flex;gap:8px}.cactions button{border:1px solid #e2e8f0;background:#f8fafc;border-radius:999px;padding:7px 13px;font-weight:800;cursor:pointer;font-size:.84rem}.cactions button.liked{background:#fff1f2;border-color:#fecdd3;color:#be123c}.replies{margin:13px 0 0 53px;display:none;gap:10px}.replies.open{display:grid}.reply{background:#f8fafc;border:1px solid #eef2f7;border-radius:14px;padding:12px 14px}.reply p{margin:4px 0 0}</style></head><body><main><h1>Comments</h1><p class=\"sub2\">Like posts, expand replies — nested threads included.</p><div class=\"stage\"><div class=\"threads\" id=\"threads\"></div></div></main><script>var posts=[['PS','Priya Sharma','2h','#db2777','The cart drawer snippet saved my shop. Copy, paste, sold.','12',[['RV','Rahul','1h','Cleanest drawer code I have seen.']]],['AK','Arjun Kapoor','5h','#059669','That heatmap widget is dangerously good looking.','7',[]]];threads.innerHTML=posts.map(function(p,pi){return '<div class=\"comment\"><div class=\"chead\"><span class=\"cava2\" style=\"background:'+p[3]+'\">'+p[0]+'</span><div><b>'+p[1]+'</b><br><small>'+p[2]+' ago</small></div></div><p>'+p[4]+'</p><div class=\"cactions\"><button class=\"likeBtn\">♥ '+p[5]+'</button>'+(p[6].length?'<button class=\"repBtn\">↩ '+p[6].length+' reply</button>':'')+'</div>'+(p[6].length?'<div class=\"replies\">'+p[6].map(function(r){return '<div class=\"reply\"><b>'+r[1]+'</b> <small style=\"color:#94a3b8;font-weight:800\">'+r[2]+' ago</small><p>'+r[3]+'</p></div>'}).join('')+'</div>':'')+'</div>'}).join('');threads.querySelectorAll('.likeBtn').forEach(function(b){b.onclick=function(){var on=b.classList.toggle('liked');var n=parseInt(b.textContent.split(' ')[1],10);b.textContent='♥ '+(on?n+1:n-1);};});threads.querySelectorAll('.repBtn').forEach(function(b){b.onclick=function(){b.parentElement.nextElementSibling.classList.toggle('open');};});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Comments</h1><p class=\"sub2\">Like posts, expand replies — nested threads included.</p><div class=\"stage\"><div class=\"threads\" id=\"threads\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.threads{width:min(520px,96vw);display:grid;gap:13px;text-align:left}.comment{background:#fff;border:1px solid #e2e8f0;border-radius:19px;padding:16px}.chead{display:flex;gap:11px;align-items:center;margin-bottom:8px}.cava2{width:42px;height:42px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:900;flex:none}.chead small{color:#94a3b8;font-weight:800}.comment p{margin:0 0 11px;line-height:1.6;color:#334155}.cactions{display:flex;gap:8px}.cactions button{border:1px solid #e2e8f0;background:#f8fafc;border-radius:999px;padding:7px 13px;font-weight:800;cursor:pointer;font-size:.84rem}.cactions button.liked{background:#fff1f2;border-color:#fecdd3;color:#be123c}.replies{margin:13px 0 0 53px;display:none;gap:10px}.replies.open{display:grid}.reply{background:#f8fafc;border:1px solid #eef2f7;border-radius:14px;padding:12px 14px}.reply p{margin:4px 0 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var posts=[['PS','Priya Sharma','2h','#db2777','The cart drawer snippet saved my shop. Copy, paste, sold.','12',[['RV','Rahul','1h','Cleanest drawer code I have seen.']]],['AK','Arjun Kapoor','5h','#059669','That heatmap widget is dangerously good looking.','7',[]]];threads.innerHTML=posts.map(function(p,pi){return '<div class=\"comment\"><div class=\"chead\"><span class=\"cava2\" style=\"background:'+p[3]+'\">'+p[0]+'</span><div><b>'+p[1]+'</b><br><small>'+p[2]+' ago</small></div></div><p>'+p[4]+'</p><div class=\"cactions\"><button class=\"likeBtn\">♥ '+p[5]+'</button>'+(p[6].length?'<button class=\"repBtn\">↩ '+p[6].length+' reply</button>':'')+'</div>'+(p[6].length?'<div class=\"replies\">'+p[6].map(function(r){return '<div class=\"reply\"><b>'+r[1]+'</b> <small style=\"color:#94a3b8;font-weight:800\">'+r[2]+' ago</small><p>'+r[3]+'</p></div>'}).join('')+'</div>':'')+'</div>'}).join('');threads.querySelectorAll('.likeBtn').forEach(function(b){b.onclick=function(){var on=b.classList.toggle('liked');var n=parseInt(b.textContent.split(' ')[1],10);b.textContent='♥ '+(on?n+1:n-1);};});threads.querySelectorAll('.repBtn').forEach(function(b){b.onclick=function(){b.parentElement.nextElementSibling.classList.toggle('open');};});"
+   }
+  ],
+  "howto": "Nested replies live in a collapsible indent block.",
+  "featured": false
+ },
+ {
+  "id": "ui-file-explorer",
+  "title": "File Explorer Tree",
+  "category": "UI Components",
+  "desc": "Folder tree with expand/collapse, file icons and selection state.",
+  "icon": "📁",
+  "difficulty": "Intermediate",
+  "tags": [
+   "files",
+   "tree",
+   "explorer",
+   "folders"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ftree{width:min(380px,94vw);background:#0f172a;border-radius:20px;padding:16px;text-align:left;color:#e2e8f0;font-family:Consolas,monospace;font-size:.92rem}.fitem{padding:8px 10px;border-radius:9px;cursor:pointer;display:flex;gap:9px;align-items:center}.fitem:hover{background:#1e293b}.fitem.sel{background:#2563eb;color:#fff}.fchildren{margin-left:22px;border-left:1.5px solid #334155;padding-left:8px;display:none}.fchildren.open{display:block}.fitem .chev{transition:.25s;display:inline-block;width:14px}.fitem.open .chev{transform:rotate(90deg)}</style></head><body><main><h1>File Tree</h1><p class=\"sub2\">Click folders to expand — files select on click.</p><div class=\"stage\"><div class=\"ftree\" id=\"ftree\"></div></div></main><script>var tree=[['📁','src',1,[['📄','App.jsx',0],['📁','components',1,[['📄','Button.jsx',0],['📄','Card.jsx',0]]],['📄','main.jsx',0]]],['📄','package.json',0],['📄','README.md',0]];function render(nodes,parent){nodes.forEach(function(n){var row=document.createElement('div');row.className='fitem';row.innerHTML='<span class=\"chev\">'+(n[2]?'›':'')+'</span> '+n[0]+' '+n[1];parent.appendChild(row);if(n[2]){var kids=document.createElement('div');kids.className='fchildren';parent.appendChild(kids);render(n[3],kids);row.onclick=function(){kids.classList.toggle('open');row.classList.toggle('open');};}else{row.onclick=function(){ftree.querySelectorAll('.fitem').forEach(function(x){x.classList.remove('sel')});row.classList.add('sel');};}});}render(tree,ftree);</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>File Tree</h1><p class=\"sub2\">Click folders to expand — files select on click.</p><div class=\"stage\"><div class=\"ftree\" id=\"ftree\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ftree{width:min(380px,94vw);background:#0f172a;border-radius:20px;padding:16px;text-align:left;color:#e2e8f0;font-family:Consolas,monospace;font-size:.92rem}.fitem{padding:8px 10px;border-radius:9px;cursor:pointer;display:flex;gap:9px;align-items:center}.fitem:hover{background:#1e293b}.fitem.sel{background:#2563eb;color:#fff}.fchildren{margin-left:22px;border-left:1.5px solid #334155;padding-left:8px;display:none}.fchildren.open{display:block}.fitem .chev{transition:.25s;display:inline-block;width:14px}.fitem.open .chev{transform:rotate(90deg)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var tree=[['📁','src',1,[['📄','App.jsx',0],['📁','components',1,[['📄','Button.jsx',0],['📄','Card.jsx',0]]],['📄','main.jsx',0]]],['📄','package.json',0],['📄','README.md',0]];function render(nodes,parent){nodes.forEach(function(n){var row=document.createElement('div');row.className='fitem';row.innerHTML='<span class=\"chev\">'+(n[2]?'›':'')+'</span> '+n[0]+' '+n[1];parent.appendChild(row);if(n[2]){var kids=document.createElement('div');kids.className='fchildren';parent.appendChild(kids);render(n[3],kids);row.onclick=function(){kids.classList.toggle('open');row.classList.toggle('open');};}else{row.onclick=function(){ftree.querySelectorAll('.fitem').forEach(function(x){x.classList.remove('sel')});row.classList.add('sel');};}});}render(tree,ftree);"
+   }
+  ],
+  "howto": "Recursive render from a nested array — real trees from APIs look identical.",
+  "featured": false
+ },
+ {
+  "id": "ui-org-chart",
+  "title": "Org Chart UI",
+  "category": "Dashboards & Layouts",
+  "desc": "Company hierarchy boxes with connector lines.",
+  "icon": "🏢",
+  "difficulty": "Beginner",
+  "tags": [
+   "org",
+   "chart",
+   "hierarchy",
+   "team"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.org{padding:10px}.orow{display:flex;gap:16px;justify-content:center;position:relative;margin-top:26px;flex-wrap:wrap}.orow:before{content:\"\";position:absolute;top:-14px;left:16%;right:16%;height:14px;border-top:2px solid #cbd5e1;border-left:2px solid #cbd5e1;border-right:2px solid #cbd5e1}.onode{background:#fff;border:1.5px solid #c4b5fd;border-radius:16px;padding:13px 20px;text-align:center;box-shadow:0 10px 26px rgba(124,58,237,.1);position:relative}.onode:before{content:\"\";position:absolute;left:50%;top:-15px;width:2px;height:14px;background:#cbd5e1}.onode.root{border-color:#f59e0b;background:#fffbeb}.onode small{display:block;color:#94a3b8;font-weight:800}.ocol{display:grid;justify-items:center;gap:9px}.osubrow{display:flex;gap:7px}.osubrow span{background:#f5f3ff;border:1px solid #ede9fe;color:#6d28d9;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:900}</style></head><body><main><h1>Org Chart</h1><p class=\"sub2\">CEO on top, leads below, squads at the leaves.</p><div class=\"stage\"><div class=\"org\"><div class=\"onode root\"><b>👑 CEO</b><small>Atharva</small></div><div class=\"orow\"><div class=\"ocol\"><div class=\"onode\"><b>Design</b><small>Priya</small></div><div class=\"osubrow\"><span>UI</span><span>Brand</span></div></div><div class=\"ocol\"><div class=\"onode\"><b>Engineering</b><small>Rahul</small></div><div class=\"osubrow\"><span>Web</span><span>API</span></div></div><div class=\"ocol\"><div class=\"onode\"><b>Data</b><small>Sneha</small></div><div class=\"osubrow\"><span>ML</span><span>Reports</span></div></div></div></div></div></main></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Org Chart</h1><p class=\"sub2\">CEO on top, leads below, squads at the leaves.</p><div class=\"stage\"><div class=\"org\"><div class=\"onode root\"><b>👑 CEO</b><small>Atharva</small></div><div class=\"orow\"><div class=\"ocol\"><div class=\"onode\"><b>Design</b><small>Priya</small></div><div class=\"osubrow\"><span>UI</span><span>Brand</span></div></div><div class=\"ocol\"><div class=\"onode\"><b>Engineering</b><small>Rahul</small></div><div class=\"osubrow\"><span>Web</span><span>API</span></div></div><div class=\"ocol\"><div class=\"onode\"><b>Data</b><small>Sneha</small></div><div class=\"osubrow\"><span>ML</span><span>Reports</span></div></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.org{padding:10px}.orow{display:flex;gap:16px;justify-content:center;position:relative;margin-top:26px;flex-wrap:wrap}.orow:before{content:\"\";position:absolute;top:-14px;left:16%;right:16%;height:14px;border-top:2px solid #cbd5e1;border-left:2px solid #cbd5e1;border-right:2px solid #cbd5e1}.onode{background:#fff;border:1.5px solid #c4b5fd;border-radius:16px;padding:13px 20px;text-align:center;box-shadow:0 10px 26px rgba(124,58,237,.1);position:relative}.onode:before{content:\"\";position:absolute;left:50%;top:-15px;width:2px;height:14px;background:#cbd5e1}.onode.root{border-color:#f59e0b;background:#fffbeb}.onode small{display:block;color:#94a3b8;font-weight:800}.ocol{display:grid;justify-items:center;gap:9px}.osubrow{display:flex;gap:7px}.osubrow span{background:#f5f3ff;border:1px solid #ede9fe;color:#6d28d9;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:900}"
+   }
+  ],
+  "howto": "Horizontal bus line + vertical drops — the classic org connector trick.",
+  "featured": false
+ },
+ {
+  "id": "ui-vertical-tabs",
+  "title": "Vertical Tabs",
+  "category": "UI Components",
+  "desc": "Side tab list driving a content panel (settings-page pattern).",
+  "icon": "📑",
+  "difficulty": "Beginner",
+  "tags": [
+   "tabs",
+   "vertical",
+   "settings",
+   "panel"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vtabs{display:flex;gap:0;background:#fff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;width:min(560px,96vw);text-align:left}.vtablist{display:grid;align-content:start;background:#f8fafc;border-right:1px solid #e2e8f0;padding:10px;gap:5px;min-width:168px}.vtablist button{border:0;background:none;text-align:left;padding:12px 13px;border-radius:11px;font-weight:800;cursor:pointer;color:#475569;font-size:.95rem}.vtablist button.on{background:#0f172a;color:#fff}.vpanel{flex:1;padding:24px;color:#475569;line-height:1.65}.vpanel h3{color:#0f172a;margin-top:0}@media(max-width:560px){.vtabs{flex-direction:column}.vtablist{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid #e2e8f0}}</style></head><body><main><h1>Vertical Tabs</h1><p class=\"sub2\">Account, Billing, Security — switch the panel.</p><div class=\"stage\"><div class=\"vtabs\"><div class=\"vtablist\" id=\"vtabList\"><button class=\"on\" data-k=\"account\">👤 Account</button><button data-k=\"billing\">💳 Billing</button><button data-k=\"security\">🔒 Security</button><button data-k=\"notify\">🔔 Notifications</button></div><div class=\"vpanel\" id=\"vPanel\"></div></div></div></main><script>var panels={account:'<h3>Account</h3><p>Your name, photo and public profile live here. Changes sync everywhere instantly.</p>',billing:'<h3>Billing</h3><p>Pro plan · renews Nov 1 · ₹499/mo. Invoices and cards managed here.</p>',security:'<h3>Security</h3><p>Two-factor is ON. Last password change: 42 days ago. Sessions: this device only.</p>',notify:'<h3>Notifications</h3><p>Email digests on Fridays. Product announcements only when they matter.</p>'};function showV(k){vPanel.innerHTML=panels[k];}vtabList.querySelectorAll('button').forEach(function(b){b.onclick=function(){vtabList.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showV(b.dataset.k);};});showV('account');</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Vertical Tabs</h1><p class=\"sub2\">Account, Billing, Security — switch the panel.</p><div class=\"stage\"><div class=\"vtabs\"><div class=\"vtablist\" id=\"vtabList\"><button class=\"on\" data-k=\"account\">👤 Account</button><button data-k=\"billing\">💳 Billing</button><button data-k=\"security\">🔒 Security</button><button data-k=\"notify\">🔔 Notifications</button></div><div class=\"vpanel\" id=\"vPanel\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vtabs{display:flex;gap:0;background:#fff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;width:min(560px,96vw);text-align:left}.vtablist{display:grid;align-content:start;background:#f8fafc;border-right:1px solid #e2e8f0;padding:10px;gap:5px;min-width:168px}.vtablist button{border:0;background:none;text-align:left;padding:12px 13px;border-radius:11px;font-weight:800;cursor:pointer;color:#475569;font-size:.95rem}.vtablist button.on{background:#0f172a;color:#fff}.vpanel{flex:1;padding:24px;color:#475569;line-height:1.65}.vpanel h3{color:#0f172a;margin-top:0}@media(max-width:560px){.vtabs{flex-direction:column}.vtablist{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid #e2e8f0}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var panels={account:'<h3>Account</h3><p>Your name, photo and public profile live here. Changes sync everywhere instantly.</p>',billing:'<h3>Billing</h3><p>Pro plan · renews Nov 1 · ₹499/mo. Invoices and cards managed here.</p>',security:'<h3>Security</h3><p>Two-factor is ON. Last password change: 42 days ago. Sessions: this device only.</p>',notify:'<h3>Notifications</h3><p>Email digests on Fridays. Product announcements only when they matter.</p>'};function showV(k){vPanel.innerHTML=panels[k];}vtabList.querySelectorAll('button').forEach(function(b){b.onclick=function(){vtabList.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showV(b.dataset.k);};});showV('account');"
+   }
+  ],
+  "howto": "One panel, keyed content object — settings pages in 20 lines.",
+  "featured": false
+ },
+ {
+  "id": "ui-progress-variants",
+  "title": "Progress Bar Variants",
+  "category": "UI Components",
+  "desc": "Striped, indeterminate, segmented and glowing bars compared.",
+  "icon": "📊",
+  "difficulty": "Beginner",
+  "tags": [
+   "progress",
+   "bars",
+   "variants",
+   "loading"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pvars{width:min(460px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left;display:grid;gap:9px}.pvars label{font-weight:900;font-size:.82rem;color:#475569;margin-top:6px}.pbar{height:14px;background:#f1f5f9;border-radius:99px;overflow:hidden;position:relative}.pbar i{display:block;height:100%}.striped i{width:64%;background:repeating-linear-gradient(45deg,#2563eb 0 12px,#3b82f6 12px 24px);animation:stripemove .8s linear infinite}@keyframes stripemove{to{background-position:34px 0}}.indet i{width:38%;background:#db2777;animation:indetmove 1.4s ease-in-out infinite}@keyframes indetmove{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}.pseg{display:flex;gap:6px}.pseg i{flex:1;height:14px;border-radius:6px;background:#e2e8f0}.pseg i.f{background:#059669}.glow i{background:linear-gradient(90deg,#f59e0b,#ec4899);box-shadow:0 0 14px rgba(236,72,153,.7)}</style></head><body><main><h1>Progress Variants</h1><p class=\"sub2\">Four flavors of progress in one showcase.</p><div class=\"stage\"><div class=\"pvars\"><label>Striped animated</label><div class=\"pbar striped\"><i></i></div><label>Indeterminate</label><div class=\"pbar indet\"><i></i></div><label>Segmented</label><div class=\"pseg\"><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i></i><i></i></div><label>Glowing determinate · 72%</label><div class=\"pbar glow\"><i style=\"width:72%\"></i></div></div></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Progress Variants</h1><p class=\"sub2\">Four flavors of progress in one showcase.</p><div class=\"stage\"><div class=\"pvars\"><label>Striped animated</label><div class=\"pbar striped\"><i></i></div><label>Indeterminate</label><div class=\"pbar indet\"><i></i></div><label>Segmented</label><div class=\"pseg\"><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i></i><i></i></div><label>Glowing determinate · 72%</label><div class=\"pbar glow\"><i style=\"width:72%\"></i></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pvars{width:min(460px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left;display:grid;gap:9px}.pvars label{font-weight:900;font-size:.82rem;color:#475569;margin-top:6px}.pbar{height:14px;background:#f1f5f9;border-radius:99px;overflow:hidden;position:relative}.pbar i{display:block;height:100%}.striped i{width:64%;background:repeating-linear-gradient(45deg,#2563eb 0 12px,#3b82f6 12px 24px);animation:stripemove .8s linear infinite}@keyframes stripemove{to{background-position:34px 0}}.indet i{width:38%;background:#db2777;animation:indetmove 1.4s ease-in-out infinite}@keyframes indetmove{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}.pseg{display:flex;gap:6px}.pseg i{flex:1;height:14px;border-radius:6px;background:#e2e8f0}.pseg i.f{background:#059669}.glow i{background:linear-gradient(90deg,#f59e0b,#ec4899);box-shadow:0 0 14px rgba(236,72,153,.7)}"
+   }
+  ],
+  "howto": "Stripes move via background-position; indeterminate via translateX.",
+  "featured": false
+ },
+ {
+  "id": "ui-popover-profile",
+  "title": "Hover Profile Popover",
+  "category": "UI Components",
+  "desc": "Avatar hover popover with profile card — pure CSS focus support.",
+  "icon": "👤",
+  "difficulty": "Intermediate",
+  "tags": [
+   "popover",
+   "hover",
+   "profile",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#831843;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.popwrap{position:relative;padding-top:118px}.popava{position:relative;width:62px;height:62px;border-radius:50%;border:3px solid #db2777;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;font-size:1.4rem;font-weight:900;cursor:pointer}.popover{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);width:230px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:17px;color:#0f172a;text-align:left;opacity:0;visibility:hidden;transition:.2s;z-index:5}.popava:hover .popover,.popava:focus-visible .popover{opacity:1;visibility:visible;transform:translateX(-50%)}.popover small{display:block;color:#94a3b8;font-weight:700;margin:3px 0 11px}.popstats{display:flex;gap:16px;margin-bottom:12px}.popstats b{display:block;font-size:1rem}.popstats span{color:#94a3b8;font-size:.74rem;font-weight:800}.popover em{display:block;text-align:center;background:#db2777;color:#fff;border-radius:999px;padding:9px;font-style:normal;font-weight:900;font-size:.85rem}</style></head><body><main><h1>Profile Popover</h1><p class=\"sub2\">Hover or tab to the avatar — the card pops.</p><div class=\"stage\"><div class=\"popwrap\"><button class=\"popava\" aria-label=\"View Priya profile\">P<span class=\"popover\"><b>Priya Sharma</b><small>Design Lead · Pune</small><span class=\"popstats\"><span><b>48</b>Projects</span><span><b>9.2k</b>Followers</span></span><em>Message</em></span></button><p style=\"font-weight:800;color:#475569\">Hover / focus the avatar</p></div></div></main></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Profile Popover</h1><p class=\"sub2\">Hover or tab to the avatar — the card pops.</p><div class=\"stage\"><div class=\"popwrap\"><button class=\"popava\" aria-label=\"View Priya profile\">P<span class=\"popover\"><b>Priya Sharma</b><small>Design Lead · Pune</small><span class=\"popstats\"><span><b>48</b>Projects</span><span><b>9.2k</b>Followers</span></span><em>Message</em></span></button><p style=\"font-weight:800;color:#475569\">Hover / focus the avatar</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#831843;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.popwrap{position:relative;padding-top:118px}.popava{position:relative;width:62px;height:62px;border-radius:50%;border:3px solid #db2777;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;font-size:1.4rem;font-weight:900;cursor:pointer}.popover{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);width:230px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:17px;color:#0f172a;text-align:left;opacity:0;visibility:hidden;transition:.2s;z-index:5}.popava:hover .popover,.popava:focus-visible .popover{opacity:1;visibility:visible;transform:translateX(-50%)}.popover small{display:block;color:#94a3b8;font-weight:700;margin:3px 0 11px}.popstats{display:flex;gap:16px;margin-bottom:12px}.popstats b{display:block;font-size:1rem}.popstats span{color:#94a3b8;font-size:.74rem;font-weight:800}.popover em{display:block;text-align:center;background:#db2777;color:#fff;border-radius:999px;padding:9px;font-style:normal;font-weight:900;font-size:.85rem}"
+   }
+  ],
+  "howto": ":focus-visible support makes hover popovers keyboard-accessible.",
+  "featured": false
+ },
+ {
+  "id": "ui-keyboard-shortcuts",
+  "title": "Keyboard Shortcuts Reference",
+  "category": "Developer Tools",
+  "desc": "Searchable shortcut cheat-sheet with styled kbd keys.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "shortcuts",
+   "keyboard",
+   "kbd",
+   "reference"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.kbs{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.kbs input{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;margin-bottom:14px}.kbrow{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid #f1f5f9;font-weight:700}.kbrow:last-child{border:0}kbd{background:#f1f5f9;border:1.5px solid #cbd5e1;border-bottom-width:3px;border-radius:8px;padding:4px 9px;font-family:Consolas,monospace;font-size:.82rem;font-weight:900}</style></head><body><main><h1>Shortcuts</h1><p class=\"sub2\">Filter by action — try typing “copy”.</p><div class=\"stage\"><div class=\"kbs\"><input id=\"kbSearch\" placeholder=\"Filter shortcuts…\"><div id=\"kbList\"></div></div></div></main><script>var keys=[['Open command palette','Ctrl K'],['Copy snippet','Ctrl C'],['Save favorite','S'],['Random gem','R'],['Close dialog','Esc'],['Search snippets','/'],['Toggle theme','T'],['Download ZIP','Ctrl S']];function paintKb(){var v=kbSearch.value.toLowerCase();kbList.innerHTML=keys.filter(function(k){return (k[0]+' '+k[1]).toLowerCase().indexOf(v)>=0}).map(function(k){return '<div class=\"kbrow\"><span>'+k[0]+'</span><kbd>'+k[1]+'</kbd></div>'}).join('')||'<p style=\"color:#94a3b8;font-weight:700\">No shortcuts match.</p>';}kbSearch.addEventListener('input',paintKb);paintKb();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Shortcuts</h1><p class=\"sub2\">Filter by action — try typing “copy”.</p><div class=\"stage\"><div class=\"kbs\"><input id=\"kbSearch\" placeholder=\"Filter shortcuts…\"><div id=\"kbList\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.kbs{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.kbs input{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;margin-bottom:14px}.kbrow{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid #f1f5f9;font-weight:700}.kbrow:last-child{border:0}kbd{background:#f1f5f9;border:1.5px solid #cbd5e1;border-bottom-width:3px;border-radius:8px;padding:4px 9px;font-family:Consolas,monospace;font-size:.82rem;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var keys=[['Open command palette','Ctrl K'],['Copy snippet','Ctrl C'],['Save favorite','S'],['Random gem','R'],['Close dialog','Esc'],['Search snippets','/'],['Toggle theme','T'],['Download ZIP','Ctrl S']];function paintKb(){var v=kbSearch.value.toLowerCase();kbList.innerHTML=keys.filter(function(k){return (k[0]+' '+k[1]).toLowerCase().indexOf(v)>=0}).map(function(k){return '<div class=\"kbrow\"><span>'+k[0]+'</span><kbd>'+k[1]+'</kbd></div>'}).join('')||'<p style=\"color:#94a3b8;font-weight:700\">No shortcuts match.</p>';}kbSearch.addEventListener('input',paintKb);paintKb();"
+   }
+  ],
+  "howto": "kbd styling: light bg + bottom-heavy border = physical key illusion.",
+  "featured": false
+ },
+ {
+  "id": "ui-sticky-table",
+  "title": "Sticky Header Table",
+  "category": "UI Components",
+  "desc": "Long table whose header sticks while rows scroll beneath.",
+  "icon": "📌",
+  "difficulty": "Beginner",
+  "tags": [
+   "table",
+   "sticky",
+   "header",
+   "scroll"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.stickwrap{width:min(520px,96vw);height:260px;overflow-y:auto;background:#fff;border:1px solid #e2e8f0;border-radius:20px}.stickwrap table{width:100%;border-collapse:collapse;text-align:left}.stickwrap th{position:sticky;top:0;background:#0f172a;color:#fff;padding:14px 16px;z-index:2}.stickwrap td{padding:12px 16px;border-bottom:1px solid #f1f5f9;font-weight:700}.stickwrap tr:hover td{background:#f8fafc}</style></head><body><main><h1>Sticky Table</h1><p class=\"sub2\">Scroll inside the box — the header never moves.</p><div class=\"stage\"><div class=\"stickwrap\"><table><thead><tr><th>#</th><th>Customer</th><th>City</th><th>Amount</th></tr></thead><tbody id=\"stickBody\"></tbody></table></div></div></main><script>var rows=[];var names=['Priya','Rahul','Sneha','Arjun','Kavya','Dev','Meera','Vikram','Ananya','Kabir'];var cities=['Pune','Mumbai','Delhi','Goa','Indore','Jaipur'];for(var i=1;i<=14;i++){rows.push('<tr><td>'+i+'</td><td>'+names[i%names.length]+'</td><td>'+cities[i%cities.length]+'</td><td>₹'+((i*733)%9000+499).toLocaleString('en-IN')+'</td></tr>');}stickBody.innerHTML=rows.join('');</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Sticky Table</h1><p class=\"sub2\">Scroll inside the box — the header never moves.</p><div class=\"stage\"><div class=\"stickwrap\"><table><thead><tr><th>#</th><th>Customer</th><th>City</th><th>Amount</th></tr></thead><tbody id=\"stickBody\"></tbody></table></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.stickwrap{width:min(520px,96vw);height:260px;overflow-y:auto;background:#fff;border:1px solid #e2e8f0;border-radius:20px}.stickwrap table{width:100%;border-collapse:collapse;text-align:left}.stickwrap th{position:sticky;top:0;background:#0f172a;color:#fff;padding:14px 16px;z-index:2}.stickwrap td{padding:12px 16px;border-bottom:1px solid #f1f5f9;font-weight:700}.stickwrap tr:hover td{background:#f8fafc}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var rows=[];var names=['Priya','Rahul','Sneha','Arjun','Kavya','Dev','Meera','Vikram','Ananya','Kabir'];var cities=['Pune','Mumbai','Delhi','Goa','Indore','Jaipur'];for(var i=1;i<=14;i++){rows.push('<tr><td>'+i+'</td><td>'+names[i%names.length]+'</td><td>'+cities[i%cities.length]+'</td><td>₹'+((i*733)%9000+499).toLocaleString('en-IN')+'</td></tr>');}stickBody.innerHTML=rows.join('');"
+   }
+  ],
+  "howto": "position:sticky on th + scrollable wrapper — two ingredients.",
+  "featured": false
+ },
+ {
+  "id": "ui-load-more",
+  "title": "Load More Feed",
+  "category": "UI Components",
+  "desc": "Feed that appends pages of cards until the end.",
+  "icon": "📰",
+  "difficulty": "Beginner",
+  "tags": [
+   "load-more",
+   "feed",
+   "pagination",
+   "infinite"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.feed3{display:grid;gap:10px;width:min(440px,94vw);text-align:left}.fpost{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center}.fpost b{display:block}.fpost small{color:#94a3b8;font-weight:700}.fpost span{font-size:1.5rem}.lmore{margin-top:16px;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer}.lmore:disabled{background:#e2e8f0;color:#94a3b8;cursor:default}</style></head><body><main><h1>Load More</h1><p class=\"sub2\">The button appends a batch each press — then retires.</p><div class=\"stage\"><div class=\"feed3\" id=\"feed3\"></div><button class=\"lmore\" id=\"lmoreBtn\">Load more ↓</button><p id=\"lmoreMsg\" style=\"font-weight:800;color:#94a3b8\"></p></div></main><script>var all=[['🚀','v6 drops 400 snippets','Just now'],['🎨','New playground tools','1h'],['⌨️','Keyboard-first navigation','2h'],['🛒','Cart drawer deep-dive','3h'],['📊','Charts without libraries','5h'],['🌙','Dark logins ranked','Yesterday'],['🐍','Python lab programs','Yesterday'],['⚡','Loaders that feel instant','2d']];var shown=0;function addBatch(){var slice=all.slice(shown,shown+3);slice.forEach(function(p){var d=document.createElement('div');d.className='fpost';d.innerHTML='<span>'+p[0]+'</span><div><b>'+p[1]+'</b><small>'+p[2]+'</small></div>';feed3.appendChild(d);});shown+=slice.length;lmoreMsg.textContent=shown+' of '+all.length+' posts';if(shown>=all.length){lmoreBtn.disabled=true;lmoreBtn.textContent='All caught up ✓';}}lmoreBtn.onclick=addBatch;addBatch();</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Load More</h1><p class=\"sub2\">The button appends a batch each press — then retires.</p><div class=\"stage\"><div class=\"feed3\" id=\"feed3\"></div><button class=\"lmore\" id=\"lmoreBtn\">Load more ↓</button><p id=\"lmoreMsg\" style=\"font-weight:800;color:#94a3b8\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.feed3{display:grid;gap:10px;width:min(440px,94vw);text-align:left}.fpost{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center}.fpost b{display:block}.fpost small{color:#94a3b8;font-weight:700}.fpost span{font-size:1.5rem}.lmore{margin-top:16px;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer}.lmore:disabled{background:#e2e8f0;color:#94a3b8;cursor:default}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var all=[['🚀','v6 drops 400 snippets','Just now'],['🎨','New playground tools','1h'],['⌨️','Keyboard-first navigation','2h'],['🛒','Cart drawer deep-dive','3h'],['📊','Charts without libraries','5h'],['🌙','Dark logins ranked','Yesterday'],['🐍','Python lab programs','Yesterday'],['⚡','Loaders that feel instant','2d']];var shown=0;function addBatch(){var slice=all.slice(shown,shown+3);slice.forEach(function(p){var d=document.createElement('div');d.className='fpost';d.innerHTML='<span>'+p[0]+'</span><div><b>'+p[1]+'</b><small>'+p[2]+'</small></div>';feed3.appendChild(d);});shown+=slice.length;lmoreMsg.textContent=shown+' of '+all.length+' posts';if(shown>=all.length){lmoreBtn.disabled=true;lmoreBtn.textContent='All caught up ✓';}}lmoreBtn.onclick=addBatch;addBatch();"
+   }
+  ],
+  "howto": "Cursor-based batches beat page numbers for feeds.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-ocean",
+  "title": "Hero Theme: Ocean",
+  "category": "Landing Sections",
+  "desc": "Ocean gradient hero — badge, headline, dual CTA. Retheme by changing two stops.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "ocean",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#082f49,#075985 55%,#0e7490);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #93c5fd;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#38bdf8;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #93c5fd;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Ocean theme</span><h1>Dive into calmer onboarding</h1><p>Ship-ready pages with deep-sea confidence. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Ocean theme</span><h1>Dive into calmer onboarding</h1><p>Ship-ready pages with deep-sea confidence. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#082f49,#075985 55%,#0e7490);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #93c5fd;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#38bdf8;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #93c5fd;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — body text uses inherited ink token.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-sunset",
+  "title": "Hero Theme: Sunset",
+  "category": "Landing Sections",
+  "desc": "Sunset gradient hero — badge, headline, dual CTA. Retheme by changing two stops.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "sunset",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#7c2d12,#c2410c 55%,#db2777);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fdba74;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#fbbf24;color:#451a03;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fdba74;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Sunset theme</span><h1>Golden hour, all day</h1><p>Warm gradients that make headlines feel like evenings. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Sunset theme</span><h1>Golden hour, all day</h1><p>Warm gradients that make headlines feel like evenings. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#7c2d12,#c2410c 55%,#db2777);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fdba74;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#fbbf24;color:#451a03;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fdba74;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — body text uses inherited ink token.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-forest",
+  "title": "Hero Theme: Forest",
+  "category": "Landing Sections",
+  "desc": "Forest gradient hero — badge, headline, dual CTA. Retheme by changing two stops.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "forest",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#052e16,#14532d 55%,#166534);color:#ecfdf5;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #86efac;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#4ade80;color:#052e16;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #86efac;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Forest theme</span><h1>Grow something lasting</h1><p>Fresh, calm and credible — fintech and wellness approved. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Forest theme</span><h1>Grow something lasting</h1><p>Fresh, calm and credible — fintech and wellness approved. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#052e16,#14532d 55%,#166534);color:#ecfdf5;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #86efac;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#4ade80;color:#052e16;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #86efac;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — body text uses inherited ink token.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-lavender",
+  "title": "Hero Theme: Lavender",
+  "category": "Landing Sections",
+  "desc": "Lavender gradient hero — badge, headline, dual CTA. Retheme by changing two stops.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "lavender",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ede9fe,#ddd6fe 55%,#f5d0fe);color:#3b0764;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #c4b5fd;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#7c3aed;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #c4b5fd;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Lavender theme</span><h1>Soft landing, strong product</h1><p>Pastel structure with a violet spine. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Lavender theme</span><h1>Soft landing, strong product</h1><p>Pastel structure with a violet spine. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ede9fe,#ddd6fe 55%,#f5d0fe);color:#3b0764;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #c4b5fd;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#7c3aed;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #c4b5fd;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — body text uses inherited ink token.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-rose",
+  "title": "Hero Theme: Rose",
+  "category": "Landing Sections",
+  "desc": "Rose gradient hero — badge, headline, dual CTA. Retheme by changing two stops.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "rose",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fff1f2,#fecdd3 55%,#fbcfe8);color:#881337;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fda4af;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#e11d48;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fda4af;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Rose theme</span><h1>Made with warmth</h1><p>For brands that lead with care, not volume. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Rose theme</span><h1>Made with warmth</h1><p>For brands that lead with care, not volume. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fff1f2,#fecdd3 55%,#fbcfe8);color:#881337;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fda4af;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#e11d48;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fda4af;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — body text uses inherited ink token.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-mono-dark",
+  "title": "Hero Theme: Mono Dark",
+  "category": "Landing Sections",
+  "desc": "Mono Dark gradient hero — badge, headline, dual CTA. Retheme by changing two stops.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "mono dark",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 0%,#1e293b,transparent 65%),#020617;color:#f8fafc;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #334155;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#e2e8f0;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #334155;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Mono Dark theme</span><h1>Black and white, nothing to hide</h1><p>The most honest theme: contrast does all the talking. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Mono Dark theme</span><h1>Black and white, nothing to hide</h1><p>The most honest theme: contrast does all the talking. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 0%,#1e293b,transparent 65%),#020617;color:#f8fafc;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #334155;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#e2e8f0;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #334155;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — body text uses inherited ink token.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-peach",
+  "title": "Hero Theme: Peach",
+  "category": "Landing Sections",
+  "desc": "Peach gradient hero — badge, headline, dual CTA. Retheme by changing two stops.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "peach",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ffedd5,#fef3c7 55%,#ffe4e6);color:#451a03;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fdba74;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#ea580c;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fdba74;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Peach theme</span><h1>Sweet first impression</h1><p>Boutique energy for food, beauty and lifestyle. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Peach theme</span><h1>Sweet first impression</h1><p>Boutique energy for food, beauty and lifestyle. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ffedd5,#fef3c7 55%,#ffe4e6);color:#451a03;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fdba74;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#ea580c;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fdba74;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — body text uses inherited ink token.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-aurora",
+  "title": "Hero Theme: Aurora",
+  "category": "Landing Sections",
+  "desc": "Aurora gradient hero — badge, headline, dual CTA. Retheme by changing two stops.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "aurora",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#0f766e,#2563eb 45%,#7c3aed 75%,#db2777);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #a5b4fc;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#f0abfc;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #a5b4fc;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Aurora theme</span><h1>Northern lights marketing</h1><p>Teal to violet to pink — a sky that refuses to sit still. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Aurora theme</span><h1>Northern lights marketing</h1><p>Teal to violet to pink — a sky that refuses to sit still. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#0f766e,#2563eb 45%,#7c3aed 75%,#db2777);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #a5b4fc;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#f0abfc;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #a5b4fc;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — body text uses inherited ink token.",
+  "featured": false
+ },
+ {
+  "id": "btn-theme-flat",
+  "title": "Button Theme: Flat Solid",
+  "category": "UI Components",
+  "desc": "The honest workhorse: one color, zero decoration, perfect contrast.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "flat",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#2563eb;color:#f8fafc;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:11px;padding:15px 28px;font-weight:900;color:#fff;background:#2563eb;cursor:pointer;transition:.18s}.tb:hover{background:#1d4ed8}</style></head><body><main><h1>Button: Flat Solid</h1><p class=\"sub2\">The honest workhorse: one color, zero decoration, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Edit profile</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Flat Solid</h1><p class=\"sub2\">The honest workhorse: one color, zero decoration, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Edit profile</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#2563eb;color:#f8fafc;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:11px;padding:15px 28px;font-weight:900;color:#fff;background:#2563eb;cursor:pointer;transition:.18s}.tb:hover{background:#1d4ed8}"
+   }
+  ],
+  "howto": "Border-radius and fill carry the personality — hover does the talking.",
+  "featured": false
+ },
+ {
+  "id": "btn-theme-soft",
+  "title": "Button Theme: Soft Pastel",
+  "category": "UI Components",
+  "desc": "Low-saturation surface with deep text — gentle on the eyes for long sessions.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "soft",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#fae8ff;color:#fdf4ff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#86198f;background:#fae8ff;cursor:pointer;transition:.18s}.tb:hover{background:#f5d0fe;transform:translateY(-2px)}</style></head><body><main><h1>Button: Soft Pastel</h1><p class=\"sub2\">Low-saturation surface with deep text — gentle on the eyes for long sessions.</p><div class=\"stage\"><button class=\"tb\">Save draft</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Soft Pastel</h1><p class=\"sub2\">Low-saturation surface with deep text — gentle on the eyes for long sessions.</p><div class=\"stage\"><button class=\"tb\">Save draft</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#fae8ff;color:#fdf4ff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#86198f;background:#fae8ff;cursor:pointer;transition:.18s}.tb:hover{background:#f5d0fe;transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Border-radius and fill carry the personality — hover does the talking.",
+  "featured": false
+ },
+ {
+  "id": "btn-theme-dark-min",
+  "title": "Button Theme: Dark Minimal",
+  "category": "UI Components",
+  "desc": "Black button on light ground — the Linear/Vercel signature.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "dark",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:10px;padding:15px 28px;font-weight:900;color:#fff;background:#0f172a;cursor:pointer;transition:.18s}.tb:hover{background:#1e293b;transform:translateY(-1px)}</style></head><body><main><h1>Button: Dark Minimal</h1><p class=\"sub2\">Black button on light ground — the Linear/Vercel signature.</p><div class=\"stage\"><button class=\"tb\">Continue</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Dark Minimal</h1><p class=\"sub2\">Black button on light ground — the Linear/Vercel signature.</p><div class=\"stage\"><button class=\"tb\">Continue</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:10px;padding:15px 28px;font-weight:900;color:#fff;background:#0f172a;cursor:pointer;transition:.18s}.tb:hover{background:#1e293b;transform:translateY(-1px)}"
+   }
+  ],
+  "howto": "Border-radius and fill carry the personality — hover does the talking.",
+  "featured": false
+ },
+ {
+  "id": "btn-theme-gold",
+  "title": "Button Theme: Luxury Gold",
+  "category": "UI Components",
+  "desc": "Gold fill on near-black — premium tiers only.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "luxury",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#14100a;color:#1c1206;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 30px;font-weight:900;letter-spacing:.04em;color:#1c1206;background:linear-gradient(120deg,#fbbf24,#f59e0b);cursor:pointer;box-shadow:0 12px 28px rgba(245,158,11,.35)}.tb:hover{filter:brightness(1.07)}</style></head><body><main><h1>Button: Luxury Gold</h1><p class=\"sub2\">Gold fill on near-black — premium tiers only.</p><div class=\"stage\"><button class=\"tb\">Upgrade to Pro</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Luxury Gold</h1><p class=\"sub2\">Gold fill on near-black — premium tiers only.</p><div class=\"stage\"><button class=\"tb\">Upgrade to Pro</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#14100a;color:#1c1206;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 30px;font-weight:900;letter-spacing:.04em;color:#1c1206;background:linear-gradient(120deg,#fbbf24,#f59e0b);cursor:pointer;box-shadow:0 12px 28px rgba(245,158,11,.35)}.tb:hover{filter:brightness(1.07)}"
+   }
+  ],
+  "howto": "Border-radius and fill carry the personality — hover does the talking.",
+  "featured": false
+ },
+ {
+  "id": "btn-theme-outline-bold",
+  "title": "Button Theme: Bold Outline",
+  "category": "UI Components",
+  "desc": "Thick border, fills on hover — editorial and confident.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "bold",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#ffffff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:3px solid #0f172a;border-radius:6px;padding:14px 28px;font-weight:900;color:#0f172a;background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:#0f172a;color:#fff}</style></head><body><main><h1>Button: Bold Outline</h1><p class=\"sub2\">Thick border, fills on hover — editorial and confident.</p><div class=\"stage\"><button class=\"tb\">Learn more</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Bold Outline</h1><p class=\"sub2\">Thick border, fills on hover — editorial and confident.</p><div class=\"stage\"><button class=\"tb\">Learn more</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#ffffff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:3px solid #0f172a;border-radius:6px;padding:14px 28px;font-weight:900;color:#0f172a;background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:#0f172a;color:#fff}"
+   }
+  ],
+  "howto": "Border-radius and fill carry the personality — hover does the talking.",
+  "featured": false
+ },
+ {
+  "id": "btn-theme-candy",
+  "title": "Button Theme: Candy Gradient",
+  "category": "UI Components",
+  "desc": "Pink-to-orange candy gradient for playful products.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "candy",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#fff0f6;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 30px;font-weight:900;color:#fff;background:linear-gradient(120deg,#ec4899,#fb923c);cursor:pointer;box-shadow:0 14px 30px rgba(236,72,153,.35)}.tb:hover{transform:translateY(-3px) scale(1.02)}</style></head><body><main><h1>Button: Candy Gradient</h1><p class=\"sub2\">Pink-to-orange candy gradient for playful products.</p><div class=\"stage\"><button class=\"tb\">Let us go</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Candy Gradient</h1><p class=\"sub2\">Pink-to-orange candy gradient for playful products.</p><div class=\"stage\"><button class=\"tb\">Let us go</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:background:#fff0f6;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 30px;font-weight:900;color:#fff;background:linear-gradient(120deg,#ec4899,#fb923c);cursor:pointer;box-shadow:0 14px 30px rgba(236,72,153,.35)}.tb:hover{transform:translateY(-3px) scale(1.02)}"
+   }
+  ],
+  "howto": "Border-radius and fill carry the personality — hover does the talking.",
+  "featured": false
+ },
+ {
+  "id": "input-theme-pill",
+  "title": "Input Theme: Pill Fields",
+  "category": "Forms & Inputs",
+  "desc": "Full-round fields feel friendly and modern — search bars especially.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "pill",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:3px solid #dbeafe;border-color:#2563eb}</style></head><body><main><h1>Input: Pill Fields</h1><p class=\"sub2\">Full-round fields feel friendly and modern — search bars especially.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:999px;padding:14px 20px;border:1.5px solid #cbd5e1;background:#fff\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: Pill Fields</h1><p class=\"sub2\">Full-round fields feel friendly and modern — search bars especially.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:999px;padding:14px 20px;border:1.5px solid #cbd5e1;background:#fff\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:3px solid #dbeafe;border-color:#2563eb}"
+   }
+  ],
+  "howto": "Swap border-radius and border color to move between themes.",
+  "featured": false
+ },
+ {
+  "id": "input-theme-sharp",
+  "title": "Input Theme: Sharp Square",
+  "category": "Forms & Inputs",
+  "desc": "Brutalist square fields with a hard black border — zero softness.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "sharp",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ffffff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem}.ti:focus{outline:none;box-shadow:5px 5px 0 #f59e0b}</style></head><body><main><h1>Input: Sharp Square</h1><p class=\"sub2\">Brutalist square fields with a hard black border — zero softness.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:4px;padding:14px 15px;border:2px solid #0f172a;background:#fff\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: Sharp Square</h1><p class=\"sub2\">Brutalist square fields with a hard black border — zero softness.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:4px;padding:14px 15px;border:2px solid #0f172a;background:#fff\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ffffff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem}.ti:focus{outline:none;box-shadow:5px 5px 0 #f59e0b}"
+   }
+  ],
+  "howto": "Swap border-radius and border color to move between themes.",
+  "featured": false
+ },
+ {
+  "id": "input-theme-soft-shadow",
+  "title": "Input Theme: Soft Shadow",
+  "category": "Forms & Inputs",
+  "desc": "Shadow replaces border — fields float gently above the surface.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "soft",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;box-shadow:0 14px 34px rgba(37,99,235,.2);border-color:#bfdbfe}</style></head><body><main><h1>Input: Soft Shadow</h1><p class=\"sub2\">Shadow replaces border — fields float gently above the surface.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:16px;padding:15px 17px;border:1.5px solid #f1f5f9;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.07)\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: Soft Shadow</h1><p class=\"sub2\">Shadow replaces border — fields float gently above the surface.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:16px;padding:15px 17px;border:1.5px solid #f1f5f9;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.07)\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;box-shadow:0 14px 34px rgba(37,99,235,.2);border-color:#bfdbfe}"
+   }
+  ],
+  "howto": "Swap border-radius and border color to move between themes.",
+  "featured": false
+ },
+ {
+  "id": "input-theme-dark-glass",
+  "title": "Input Theme: Dark Glass",
+  "category": "Forms & Inputs",
+  "desc": "Glass field for dark heroes — pair with a gradient backdrop.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "dark",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17102b;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem}.ti::placeholder{color:rgba(255,255,255,.65)}.ti:focus{outline:none;border-color:#f0abfc;box-shadow:0 0 0 4px rgba(236,72,153,.25)}</style></head><body><main><h1>Input: Dark Glass</h1><p class=\"sub2\">Glass field for dark heroes — pair with a gradient backdrop.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:14px;padding:14px 16px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: Dark Glass</h1><p class=\"sub2\">Glass field for dark heroes — pair with a gradient backdrop.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:14px;padding:14px 16px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17102b;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem}.ti::placeholder{color:rgba(255,255,255,.65)}.ti:focus{outline:none;border-color:#f0abfc;box-shadow:0 0 0 4px rgba(236,72,153,.25)}"
+   }
+  ],
+  "howto": "Swap border-radius and border color to move between themes.",
+  "featured": false
+ },
+ {
+  "id": "input-theme-underline-thick",
+  "title": "Input Theme: Thick Underline",
+  "category": "Forms & Inputs",
+  "desc": "A confident 3px underline that grows darker on focus.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "thick",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1.1rem}.ti:focus{outline:none;border-bottom-color:#d97706}</style></head><body><main><h1>Input: Thick Underline</h1><p class=\"sub2\">A confident 3px underline that grows darker on focus.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border:0;border-bottom:3px solid #cbd5e1;padding:12px 4px;background:transparent\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: Thick Underline</h1><p class=\"sub2\">A confident 3px underline that grows darker on focus.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border:0;border-bottom:3px solid #cbd5e1;padding:12px 4px;background:transparent\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1.1rem}.ti:focus{outline:none;border-bottom-color:#d97706}"
+   }
+  ],
+  "howto": "Swap border-radius and border color to move between themes.",
+  "featured": false
+ },
+ {
+  "id": "input-theme-pastel",
+  "title": "Input Theme: Pastel Border",
+  "category": "Forms & Inputs",
+  "desc": "Candy outlines for lifestyle and wellness brands.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "pastel",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#831843;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem}.ti:focus{outline:none;border-color:#ec4899;box-shadow:0 0 0 4px #fce7f3}</style></head><body><main><h1>Input: Pastel Border</h1><p class=\"sub2\">Candy outlines for lifestyle and wellness brands.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:14px;padding:14px 16px;border:2px solid #fbcfe8;background:#fff5f9\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: Pastel Border</h1><p class=\"sub2\">Candy outlines for lifestyle and wellness brands.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:14px;padding:14px 16px;border:2px solid #fbcfe8;background:#fff5f9\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#831843;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem}.ti:focus{outline:none;border-color:#ec4899;box-shadow:0 0 0 4px #fce7f3}"
+   }
+  ],
+  "howto": "Swap border-radius and border color to move between themes.",
+  "featured": false
  }
 ];
