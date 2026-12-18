@@ -738,6 +738,56 @@ select:focus { outline: 3px solid rgba(124,58,237,.25); outline-offset: 1px; }
 .quick-copy.copied { background: #dcfce7 !important; color: #166534 !important; border-color: #86efac !important; }
 .palette-item.active { background: #f5f3ff; border-color: var(--line-strong); }
 
+/* ---------- v9: collections, pagination, editor, notes ---------- */
+.collections-bar {
+  margin: 18px 0 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 15px 17px;
+  backdrop-filter: blur(8px);
+}
+.collections-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.collections-head span { color: var(--muted); font-size: .88rem; }
+#packDownloadBtn { margin-top: 12px; }
+.load-more-row { text-align: center; margin: 28px 0 8px; }
+.load-more-row p { color: var(--muted); font-weight: 700; font-size: .9rem; margin: 10px 0 0; }
+.code-editor {
+  width: 100%;
+  min-height: 330px;
+  background: #0b1020;
+  color: #e8ecf6;
+  border-radius: 14px;
+  border: 1px solid #2b3350;
+  padding: 16px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .88rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+.my-note {
+  margin-top: 18px;
+  background: #fffdf4;
+  border: 1px dashed #f0d48a;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.my-note label { font-weight: 900; font-size: .85rem; }
+.my-note label span { color: var(--muted); font-weight: 700; }
+.my-note textarea {
+  width: 100%;
+  margin-top: 8px;
+  border: 1.5px solid #ead9a8;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: inherit;
+  resize: vertical;
+  background: #fffef9;
+}
+.fav-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+.fav-import { display: inline-flex; align-items: center; cursor: pointer; }
+.collections-bar .chip-row, .collections-bar .chip { flex-wrap: wrap; }
+
 @media (prefers-reduced-motion: reduce) {
   .btn, .chip, .snip-card, .fav-chip, .how-card, .bg-orbs i, .bg-orbs .sparkle, .float-chip { transition: none; animation: none; }
 }

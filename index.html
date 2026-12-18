@@ -21,7 +21,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>CodeKhazana — Ready Code for Developers | Login Pages, Components & Backend Starters</title>
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -130,6 +130,12 @@
         <div class="toolbar">
             <div class="chip-row" id="categoryChips" role="group" aria-label="Filter by category"></div>
             <div class="toolbar-right">
+                <select id="diffFilter" aria-label="Filter by difficulty">
+                    <option value="all">All levels</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
                 <select id="techFilter" aria-label="Filter by technology">
                     <option value="all">All stacks</option>
                     <option value="html">HTML/CSS/JS</option>
@@ -152,11 +158,22 @@
             <button type="button" class="view-btn" data-view-mode="trending">🔥 Trending</button>
             <button type="button" class="view-btn" data-view-mode="beginner">🌱 Beginner Picks</button>
             <button type="button" class="view-btn" data-view-mode="favorites">⭐ Favorites</button>
+            <button type="button" class="view-btn" data-view-mode="recent">🕐 Recent</button>
             <button type="button" class="view-btn" data-view-mode="previewable">👁 Live previews</button>
+        </div>
+
+        <div class="collections-bar">
+            <div class="collections-head"><b>🎁 Snippet Packs</b><span>Curated bundles — filter the vault, or download a whole pack as one ZIP.</span></div>
+            <div class="chip-row" id="collectionChips" role="group" aria-label="Snippet collections"></div>
+            <button type="button" class="btn primary small" id="packDownloadBtn" hidden>⬇ Download pack ZIP</button>
         </div>
 
         <p class="result-note" id="resultNote" role="status"></p>
         <div class="grid" id="snippetGrid"></div>
+        <div class="load-more-row">
+            <button type="button" class="btn primary" id="loadMoreBtn" hidden>Show more</button>
+            <p id="loadMoreInfo"></p>
+        </div>
         <div class="empty-state" id="emptyState" hidden>
             <div class="empty-icon">🗝️</div>
             <h3>Nothing in this part of the vault</h3>
@@ -170,6 +187,10 @@
         <p class="band-sub">Snippets you star live here (saved only in this browser).</p>
         <div class="fav-row" id="favRow"></div>
         <p class="empty-note" id="favEmpty">Tap the ⭐ on any card to keep it here for quick access.</p>
+        <div class="fav-tools">
+            <button type="button" class="btn ghost small" id="favExportBtn">⬇ Export favorites</button>
+            <label class="btn ghost small fav-import">⬆ Import favorites<input type="file" id="favImportInput" accept=".json,application/json" hidden></label>
+        </div>
     </section>
 
     <section class="how" id="how">
@@ -257,16 +278,23 @@
                     <span class="code-filename" id="codeFilename"></span>
                     <button type="button" class="btn primary small" id="copyFileBtn">📋 Copy this file</button>
                     <button type="button" class="btn ghost small" id="copyAllBtn">Copy all files</button>
+                    <button type="button" class="btn ghost small" id="editToggleBtn">✎ Edit</button>
+                    <button type="button" class="btn primary small" id="rerunBtn" hidden>▶ Rerun preview</button>
                 </div>
-                <pre class="code-block"><code id="codeBlock"></code></pre>
+                <pre class="code-block" id="codePre"><code id="codeBlock"></code></pre>
+                <textarea id="codeEditor" class="code-editor" hidden spellcheck="false" aria-label="Edit code"></textarea>
                 <p class="howto" id="detailHowto"></p>
+            </div>
+            <div class="my-note">
+                <label for="noteInput">📝 My note <span>(saved in this browser)</span></label>
+                <textarea id="noteInput" rows="2" placeholder="Write a note about this snippet — reminders, tweaks, where you used it…"></textarea>
             </div>
         </div>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="snippets.js?v=8"></script>
-    <script src="script.js?v=8"></script>
+    <script src="snippets.js?v=9"></script>
+    <script src="script.js?v=9"></script>
 </body>
 </html>

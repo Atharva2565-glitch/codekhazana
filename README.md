@@ -10,7 +10,7 @@
 
 **Live site:** https://atharva2565-glitch.github.io/codekhazana/
 
-## ✨ What's inside (704 snippets — and growing)
+## ✨ What's inside (812 snippets — and growing)
 
 | Category | Snippets |
 |---|---|
@@ -52,7 +52,15 @@
 
 ## 🎯 Features built to be used *frequently*
 
-- **Live previews that actually run** — 680 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
+- **Live previews that actually run** — 760 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
+- **Lazy data loading** — `snippets.js` is a light index (~328 KB, 812 entries); the full per-snippet payloads (files, preview, how-to) are fetched from `data/<id>.json` on demand, so the page loads instantly and each snippet's detail opens without blocking the grid.
+- **Collections (Packs)** — curated packs (Login, Loader, Dashboard, Games, Animation, Beginner Kit, Full Apps, Commerce) as filter chips; click a chip to filter the grid and download the whole pack as a ZIP (JSZip).
+- **Load More** — grid paginates (48 per page); "Show more" reveals the rest without reloading.
+- **Diff filter** — difficulty filter (`all` / `beginner` / …) in the toolbar.
+- **Recent view** — last opened snippets (stored in `localStorage`) with a dedicated "Recent" view mode and `?recent=1` support.
+- **Per-snippet notes** — add a note for any snippet; persisted in `localStorage` and restored on reopen.
+- **In-browser editor** — open a snippet's code file in the editor, edit it, and hit **Rerun** to regenerate the preview iframe from your edited files (Edit ↔ code view toggle in the detail modal).
+- **Favorites import/export** — export your favorites to a JSON file, or import one to restore them.
 - **Search everywhere** — hero search with relevance ranking, quick-search pills, category chips, stack filter (HTML / Tailwind / React / Node / Python / C), sorting (featured, most copied, A–Z, newest, favorites-first), **Trending / Beginner Picks / Live-previews view modes**, and a **Ctrl+K command palette** with ↑↓+Enter keyboard navigation
 - **Daily!** — a date-seeded **Snippet of the Day**, a **🎲 Surprise me** random picker, and **More gems you may like** on every snippet page
 - **Copy your way** — quick-copy from any card (with a 🎉 confetti burst + button feedback), copy a single file, copy all files, or **download the whole snippet as a ZIP** (JSZip) with a HOW-TO-USE.txt
@@ -63,7 +71,7 @@
 
 ## 🚀 Run locally
 
-No build step, no dependencies (Snippets data ships as a plain JS file):
+No build step, no dependencies (snippets.js is a light index; each snippet's full data lives in `data/<id>.json` and is fetched on demand):
 
 ```bash
 git clone https://github.com/Atharva2565-glitch/codekhazana.git
@@ -76,7 +84,7 @@ python -m http.server 8000
 
 ## ➕ Add a snippet
 
-1. Add an entry to the generator data (`gen_snippets.py` in the repo root of the author's workspace, or edit `snippets.js` directly):
+1. Add an entry to the generator scripts (`v*_part*.py` in the repo root) or edit `snippets.js` + create `data/<id>.json` with `files`, `preview` and `howto`. `snippets.js` stays a light index (id, title, category, desc, icon, difficulty, tags, stacks, previewHeight, hasPreview); the full payload is loaded lazily from `data/<id>.json` when the snippet's detail/preview is opened.
    - `id`, `title`, `category`, `desc`, `icon`, `difficulty`, `tags`, `stacks`
    - `preview` (full standalone HTML) or `null` for code-only snippets
    - `files`: `[{name, lang, code}]` — exactly what users copy/download
@@ -91,7 +99,8 @@ style.css       # bright aurora-glass theme (lavender + gold + pink), cursor glo
 script.js       # rendering + reveals, search/filters/sort/view-modes (incl. Beginner Picks),
                 # detail modal (device toggle, related gems), quick/full copy + confetti,
                 # ZIP download, favorites, Ctrl+K palette, PWA
-snippets.js     # the library data: 704 snippets with previews + files (generated)
+snippets.js     # the light index: ~812 entries (id, title, category, desc, icon, difficulty, tags, stacks, previewHeight, hasPreview) — generated
+                  # data/<id>.json per snippet: files, preview, howto (fetched lazily on open)
 sw.js + manifest.webmanifest + icons/   # PWA offline support
 docs/           # screenshot.png, social-preview.png
 ```
