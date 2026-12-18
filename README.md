@@ -10,7 +10,7 @@
 
 **Live site:** https://atharva2565-glitch.github.io/codekhazana/
 
-## ✨ What's inside (400 snippets — and growing)
+## ✨ What's inside (500 snippets — and growing)
 
 | Category | Snippets |
 |---|---|
@@ -37,10 +37,16 @@
 | 🧪 Live Playgrounds | CSS Gradient Generator · Box Shadow Generator · Blob Radius · Flexbox Playground · Image Filters · WCAG Contrast Checker · Type Scale · Easing Visualizer |
 | 🔐 Auth Flows & More Forms | 2FA Setup · Biometric Prompt · Passkey · Captcha · Magic Link · Session Expired · Payment Card Form · Booking · RSVP · Job Application |
 | 🎨 CSS Art & Effects | Sunset Scene · Rocket · Text Scramble · Cursor Sparkles · Scroll-Snap Gallery · Page Wipe · Border Beam · Floating Cubes · Vertical Ticker |
+| 🎮 Playable Games | Pong · Brick Breaker · Flappy Clone · Sky Dodger · Minesweeper Lite · Whack-a-Mole · Simon Memory · Aim Trainer |
+| 📱 Full App Pages | Analytics Dashboard · E-commerce Admin · Chat App · Email Inbox · Social Feed · Notes App · Video Browse · Job Board · Calendar Planner · Music Library |
+| 🧪 More Playgrounds | Shades Generator · Clamp Calculator · Grid Playground · Box Model · Lorem Generator · Regex Tester · Bezier Editor · Responsive Width · Z-Index Stack · Flex Order |
+| 🧩 Advanced Components | Date Picker · Time Picker · Drag Reorder · Chips Input · Combobox · Dual Range · Zoom Lens · Tree Select · Chat UI · Comment Threads · File Explorer · Live Poll |
+| 🔷 SVG Icon Packs | Essential UI · Arrows & Direction · Media & Commerce · Geometric Shapes (44 stroke icons) |
+| 🎆 Scroll & Particle FX | Horizontal Scroll Section · Text Fill on Scroll · SVG Text Draw · Click Fireworks · Confetti Cannon · Blob Cursor · Clip-Path Reveal · 3D Marquee |
 
 ## 🎯 Features built to be used *frequently*
 
-- **Live previews that actually run** — 376 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
+- **Live previews that actually run** — 476 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
 - **Search everywhere** — hero search with relevance ranking, quick-search pills, category chips, stack filter (HTML / Tailwind / React / Node / Python / C), sorting (featured, most copied, A–Z, newest, favorites-first), **Trending / Beginner Picks / Live-previews view modes**, and a **Ctrl+K command palette** with ↑↓+Enter keyboard navigation
 - **Daily!** — a date-seeded **Snippet of the Day**, a **🎲 Surprise me** random picker, and **More gems you may like** on every snippet page
 - **Copy your way** — quick-copy from any card (with a 🎉 confetti burst + button feedback), copy a single file, copy all files, or **download the whole snippet as a ZIP** (JSZip) with a HOW-TO-USE.txt
@@ -79,7 +85,7 @@ style.css       # bright aurora-glass theme (lavender + gold + pink), cursor glo
 script.js       # rendering + reveals, search/filters/sort/view-modes (incl. Beginner Picks),
                 # detail modal (device toggle, related gems), quick/full copy + confetti,
                 # ZIP download, favorites, Ctrl+K palette, PWA
-snippets.js     # the library data: 400 snippets with previews + files (generated)
+snippets.js     # the library data: 500 snippets with previews + files (generated)
 sw.js + manifest.webmanifest + icons/   # PWA offline support
 docs/           # screenshot.png, social-preview.png
 ```

@@ -841,7 +841,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Snake</title><style>\n*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#052e16;font-family:Inter,system-ui,sans-serif;color:#dcfce7;padding:20px;text-align:center}\ncanvas{background:#071a0d;border:3px solid #22c55e;border-radius:18px;max-width:92vw;height:auto;box-shadow:0 24px 70px rgba(0,0,0,.4)}\n.meta{display:flex;gap:10px;justify-content:center;margin-bottom:14px}.pill{background:#14532d;border-radius:999px;padding:9px 15px;font-weight:800}\nbutton{margin-top:14px;border:0;border-radius:999px;padding:12px 22px;background:#22c55e;color:#052e16;font-weight:900;cursor:pointer}.touch{display:flex;gap:8px;justify-content:center;margin-top:12px}.touch button{background:#166534;color:white;padding:11px 17px}\n</style></head><body><main><h1>🐍 Snake</h1><div class=\"meta\"><span class=\"pill\">Score <b id=\"score\">0</b></span><span class=\"pill\">Best <b id=\"best\">0</b></span></div><canvas id=\"game\" width=\"420\" height=\"420\"></canvas><div><button id=\"start\">▶ Start / Restart</button></div><div class=\"touch\"><button data-dir=\"up\">↑</button><button data-dir=\"left\">←</button><button data-dir=\"down\">↓</button><button data-dir=\"right\">→</button></div><p>Arrow keys / WASD also work.</p></main><script>\nvar c=document.getElementById('game'),x=c.getContext('2d'),box=21,N=20,snake,dir,food,score=0,timer=null,best=Number(localStorage.getItem('snakeBest')||0);\ndocument.getElementById('best').textContent=best;\nfunction placeFood(){food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}\nfunction reset(){snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];dir={x:1,y:0};score=0;document.getElementById('score').textContent=0;placeFood();draw();}\nfunction draw(){x.fillStyle='#071a0d';x.fillRect(0,0,420,420);x.fillStyle='#f87171';x.beginPath();x.arc(food.x*box+10,food.y*box+10,8,0,7);x.fill();snake.forEach(function(s,i){x.fillStyle=i?'#22c55e':'#86efac';x.beginPath();x.roundRect(s.x*box+2,s.y*box+2,17,17,5);x.fill();});}\nfunction step(){var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(function(s){return s.x===h.x&&s.y===h.y})){clearInterval(timer);timer=null;best=Math.max(best,score);localStorage.setItem('snakeBest',best);document.getElementById('best').textContent=best;return;}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;document.getElementById('score').textContent=score;placeFood();}else snake.pop();draw();}\nfunction setDir(nx,ny){if(snake.length&&(dir.x===-nx&&nx!==0||dir.y===-ny&&ny!==0))return;dir={x:nx,y:ny};}\ndocument.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(k==='arrowup'||k==='w')setDir(0,-1);if(k==='arrowdown'||k==='s')setDir(0,1);if(k==='arrowleft'||k==='a')setDir(-1,0);if(k==='arrowright'||k==='d')setDir(1,0);});\ndocument.querySelectorAll('[data-dir]').forEach(function(b){b.onclick=function(){var d=b.dataset.dir;setDir(d==='left'?-1:d==='right'?1:0,d==='up'?-1:d==='down'?1:0);}});\ndocument.getElementById('start').onclick=function(){reset();clearInterval(timer);timer=setInterval(step,135);};\nreset();\n</script></body></html>",
+  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Snake</title><style>\n*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#052e16;font-family:Inter,system-ui,sans-serif;color:#dcfce7;padding:20px;text-align:center}\ncanvas{background:#071a0d;border:3px solid #22c55e;border-radius:18px;max-width:92vw;height:auto;box-shadow:0 24px 70px rgba(0,0,0,.4)}\n.meta{display:flex;gap:10px;justify-content:center;margin-bottom:14px}.pill{background:#14532d;border-radius:999px;padding:9px 15px;font-weight:800}\nbutton{margin-top:14px;border:0;border-radius:999px;padding:12px 22px;background:#22c55e;color:#052e16;font-weight:900;cursor:pointer}.touch{display:flex;gap:8px;justify-content:center;margin-top:12px}.touch button{background:#166534;color:white;padding:11px 17px}\n</style></head><body><main><h1>🐍 Snake</h1><div class=\"meta\"><span class=\"pill\">Score <b id=\"score\">0</b></span><span class=\"pill\">Best <b id=\"best\">0</b></span></div><canvas id=\"game\" width=\"420\" height=\"420\"></canvas><div><button id=\"start\">▶ Start / Restart</button></div><div class=\"touch\"><button data-dir=\"up\">↑</button><button data-dir=\"left\">←</button><button data-dir=\"down\">↓</button><button data-dir=\"right\">→</button></div><p>Arrow keys / WASD also work.</p></main><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar c=document.getElementById('game'),x=c.getContext('2d'),box=21,N=20,snake,dir,food,score=0,timer=null,best=Number(lsGet('snakeBest')||0);\ndocument.getElementById('best').textContent=best;\nfunction placeFood(){food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}\nfunction reset(){snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];dir={x:1,y:0};score=0;document.getElementById('score').textContent=0;placeFood();draw();}\nfunction draw(){x.fillStyle='#071a0d';x.fillRect(0,0,420,420);x.fillStyle='#f87171';x.beginPath();x.arc(food.x*box+10,food.y*box+10,8,0,7);x.fill();snake.forEach(function(s,i){x.fillStyle=i?'#22c55e':'#86efac';x.beginPath();x.roundRect(s.x*box+2,s.y*box+2,17,17,5);x.fill();});}\nfunction step(){var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(function(s){return s.x===h.x&&s.y===h.y})){clearInterval(timer);timer=null;best=Math.max(best,score);lsSet('snakeBest',best);document.getElementById('best').textContent=best;return;}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;document.getElementById('score').textContent=score;placeFood();}else snake.pop();draw();}\nfunction setDir(nx,ny){if(snake.length&&(dir.x===-nx&&nx!==0||dir.y===-ny&&ny!==0))return;dir={x:nx,y:ny};}\ndocument.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(k==='arrowup'||k==='w')setDir(0,-1);if(k==='arrowdown'||k==='s')setDir(0,1);if(k==='arrowleft'||k==='a')setDir(-1,0);if(k==='arrowright'||k==='d')setDir(1,0);});\ndocument.querySelectorAll('[data-dir]').forEach(function(b){b.onclick=function(){var d=b.dataset.dir;setDir(d==='left'?-1:d==='right'?1:0,d==='up'?-1:d==='down'?1:0);}});\ndocument.getElementById('start').onclick=function(){reset();clearInterval(timer);timer=setInterval(step,135);};\nreset();\n</script></body></html>",
   "previewHeight": 700,
   "files": [
    {
@@ -857,7 +857,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "var c=document.getElementById('game'),x=c.getContext('2d'),box=21,N=20,snake,dir,food,score=0,timer=null,best=Number(localStorage.getItem('snakeBest')||0);\ndocument.getElementById('best').textContent=best;\nfunction placeFood(){food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}\nfunction reset(){snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];dir={x:1,y:0};score=0;document.getElementById('score').textContent=0;placeFood();draw();}\nfunction draw(){x.fillStyle='#071a0d';x.fillRect(0,0,420,420);x.fillStyle='#f87171';x.beginPath();x.arc(food.x*box+10,food.y*box+10,8,0,7);x.fill();snake.forEach(function(s,i){x.fillStyle=i?'#22c55e':'#86efac';x.beginPath();x.roundRect(s.x*box+2,s.y*box+2,17,17,5);x.fill();});}\nfunction step(){var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(function(s){return s.x===h.x&&s.y===h.y})){clearInterval(timer);timer=null;best=Math.max(best,score);localStorage.setItem('snakeBest',best);document.getElementById('best').textContent=best;return;}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;document.getElementById('score').textContent=score;placeFood();}else snake.pop();draw();}\nfunction setDir(nx,ny){if(snake.length&&(dir.x===-nx&&nx!==0||dir.y===-ny&&ny!==0))return;dir={x:nx,y:ny};}\ndocument.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(k==='arrowup'||k==='w')setDir(0,-1);if(k==='arrowdown'||k==='s')setDir(0,1);if(k==='arrowleft'||k==='a')setDir(-1,0);if(k==='arrowright'||k==='d')setDir(1,0);});\ndocument.querySelectorAll('[data-dir]').forEach(function(b){b.onclick=function(){var d=b.dataset.dir;setDir(d==='left'?-1:d==='right'?1:0,d==='up'?-1:d==='down'?1:0);}});\ndocument.getElementById('start').onclick=function(){reset();clearInterval(timer);timer=setInterval(step,135);};\nreset();"
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar c=document.getElementById('game'),x=c.getContext('2d'),box=21,N=20,snake,dir,food,score=0,timer=null,best=Number(lsGet('snakeBest')||0);\ndocument.getElementById('best').textContent=best;\nfunction placeFood(){food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}\nfunction reset(){snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];dir={x:1,y:0};score=0;document.getElementById('score').textContent=0;placeFood();draw();}\nfunction draw(){x.fillStyle='#071a0d';x.fillRect(0,0,420,420);x.fillStyle='#f87171';x.beginPath();x.arc(food.x*box+10,food.y*box+10,8,0,7);x.fill();snake.forEach(function(s,i){x.fillStyle=i?'#22c55e':'#86efac';x.beginPath();x.roundRect(s.x*box+2,s.y*box+2,17,17,5);x.fill();});}\nfunction step(){var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(function(s){return s.x===h.x&&s.y===h.y})){clearInterval(timer);timer=null;best=Math.max(best,score);lsSet('snakeBest',best);document.getElementById('best').textContent=best;return;}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;document.getElementById('score').textContent=score;placeFood();}else snake.pop();draw();}\nfunction setDir(nx,ny){if(snake.length&&(dir.x===-nx&&nx!==0||dir.y===-ny&&ny!==0))return;dir={x:nx,y:ny};}\ndocument.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(k==='arrowup'||k==='w')setDir(0,-1);if(k==='arrowdown'||k==='s')setDir(0,1);if(k==='arrowleft'||k==='a')setDir(-1,0);if(k==='arrowright'||k==='d')setDir(1,0);});\ndocument.querySelectorAll('[data-dir]').forEach(function(b){b.onclick=function(){var d=b.dataset.dir;setDir(d==='left'?-1:d==='right'?1:0,d==='up'?-1:d==='down'?1:0);}});\ndocument.getElementById('start').onclick=function(){reset();clearInterval(timer);timer=setInterval(step,135);};\nreset();"
    }
   ],
   "howto": "Change speed by editing the 135ms interval; N controls grid size. The full version can add levels and wrap mode.",
@@ -879,7 +879,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Todo App</title><style>\n*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#eff6ff,#fdf4ff);font-family:Inter,system-ui,sans-serif;color:#172554;padding:20px}\nmain{width:min(620px,100%)}h1{text-align:center}.form{display:flex;gap:9px;background:white;padding:10px;border-radius:999px;border:1px solid #bfdbfe;box-shadow:0 16px 40px rgba(37,99,235,.12)}.form input{flex:1;border:0;outline:0;font-size:1rem;padding:0 12px}.form button{border:0;background:#2563eb;color:white;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer}\n.filters{display:flex;gap:8px;justify-content:center;margin:18px 0}.filters button{border:1px solid #bfdbfe;background:white;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.filters button.active{background:#172554;color:white}\nul{list-style:none;padding:0;display:grid;gap:10px}.task{display:flex;gap:11px;align-items:center;background:white;border:1px solid #dbeafe;border-radius:16px;padding:14px 16px}.task span{flex:1}.task.done span{text-decoration:line-through;color:#94a3b8}.task button{border:0;background:#fee2e2;color:#b91c1c;border-radius:10px;padding:8px 11px;cursor:pointer;font-weight:900}\n</style></head><body><main><h1>✓ TodoFlow</h1><form class=\"form\" id=\"form\"><input id=\"input\" placeholder=\"Add a task and press Enter…\" autocomplete=\"off\"><button>Add</button></form><div class=\"filters\"><button data-f=\"all\" class=\"active\">All</button><button data-f=\"active\">Active</button><button data-f=\"done\">Done</button></div><ul id=\"list\"></ul><p id=\"empty\">No tasks here yet.</p></main><script>\nvar tasks=JSON.parse(localStorage.getItem('todoDemo')||'[]'),filter='all';\nfunction save(){localStorage.setItem('todoDemo',JSON.stringify(tasks))}\nfunction render(){var list=document.getElementById('list');list.innerHTML='';var shown=tasks.filter(function(t){return filter==='all'||(filter==='done'?t.done:!t.done)});document.getElementById('empty').style.display=shown.length?'none':'block';\nshown.forEach(function(t){var li=document.createElement('li');li.className='task'+(t.done?' done':'');var cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=function(){t.done=cb.checked;save();render();};var s=document.createElement('span');s.textContent=t.text;var del=document.createElement('button');del.textContent='✕';del.onclick=function(){tasks=tasks.filter(function(x){return x!==t});save();render();};li.append(cb,s,del);list.appendChild(li);});}\ndocument.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var v=input.value.trim();if(!v)return;tasks.unshift({text:v,done:false});input.value='';save();render();});\ndocument.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b)});render();}});\nrender();\n</script></body></html>",
+  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Todo App</title><style>\n*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#eff6ff,#fdf4ff);font-family:Inter,system-ui,sans-serif;color:#172554;padding:20px}\nmain{width:min(620px,100%)}h1{text-align:center}.form{display:flex;gap:9px;background:white;padding:10px;border-radius:999px;border:1px solid #bfdbfe;box-shadow:0 16px 40px rgba(37,99,235,.12)}.form input{flex:1;border:0;outline:0;font-size:1rem;padding:0 12px}.form button{border:0;background:#2563eb;color:white;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer}\n.filters{display:flex;gap:8px;justify-content:center;margin:18px 0}.filters button{border:1px solid #bfdbfe;background:white;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.filters button.active{background:#172554;color:white}\nul{list-style:none;padding:0;display:grid;gap:10px}.task{display:flex;gap:11px;align-items:center;background:white;border:1px solid #dbeafe;border-radius:16px;padding:14px 16px}.task span{flex:1}.task.done span{text-decoration:line-through;color:#94a3b8}.task button{border:0;background:#fee2e2;color:#b91c1c;border-radius:10px;padding:8px 11px;cursor:pointer;font-weight:900}\n</style></head><body><main><h1>✓ TodoFlow</h1><form class=\"form\" id=\"form\"><input id=\"input\" placeholder=\"Add a task and press Enter…\" autocomplete=\"off\"><button>Add</button></form><div class=\"filters\"><button data-f=\"all\" class=\"active\">All</button><button data-f=\"active\">Active</button><button data-f=\"done\">Done</button></div><ul id=\"list\"></ul><p id=\"empty\">No tasks here yet.</p></main><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar tasks=JSON.parse(lsGet('todoDemo')||'[]'),filter='all';\nfunction save(){lsSet('todoDemo',JSON.stringify(tasks))}\nfunction render(){var list=document.getElementById('list');list.innerHTML='';var shown=tasks.filter(function(t){return filter==='all'||(filter==='done'?t.done:!t.done)});document.getElementById('empty').style.display=shown.length?'none':'block';\nshown.forEach(function(t){var li=document.createElement('li');li.className='task'+(t.done?' done':'');var cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=function(){t.done=cb.checked;save();render();};var s=document.createElement('span');s.textContent=t.text;var del=document.createElement('button');del.textContent='✕';del.onclick=function(){tasks=tasks.filter(function(x){return x!==t});save();render();};li.append(cb,s,del);list.appendChild(li);});}\ndocument.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var v=input.value.trim();if(!v)return;tasks.unshift({text:v,done:false});input.value='';save();render();});\ndocument.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b)});render();}});\nrender();\n</script></body></html>",
   "previewHeight": 620,
   "files": [
    {
@@ -895,7 +895,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "var tasks=JSON.parse(localStorage.getItem('todoDemo')||'[]'),filter='all';\nfunction save(){localStorage.setItem('todoDemo',JSON.stringify(tasks))}\nfunction render(){var list=document.getElementById('list');list.innerHTML='';var shown=tasks.filter(function(t){return filter==='all'||(filter==='done'?t.done:!t.done)});document.getElementById('empty').style.display=shown.length?'none':'block';\nshown.forEach(function(t){var li=document.createElement('li');li.className='task'+(t.done?' done':'');var cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=function(){t.done=cb.checked;save();render();};var s=document.createElement('span');s.textContent=t.text;var del=document.createElement('button');del.textContent='✕';del.onclick=function(){tasks=tasks.filter(function(x){return x!==t});save();render();};li.append(cb,s,del);list.appendChild(li);});}\ndocument.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var v=input.value.trim();if(!v)return;tasks.unshift({text:v,done:false});input.value='';save();render();});\ndocument.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b)});render();}});\nrender();"
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar tasks=JSON.parse(lsGet('todoDemo')||'[]'),filter='all';\nfunction save(){lsSet('todoDemo',JSON.stringify(tasks))}\nfunction render(){var list=document.getElementById('list');list.innerHTML='';var shown=tasks.filter(function(t){return filter==='all'||(filter==='done'?t.done:!t.done)});document.getElementById('empty').style.display=shown.length?'none':'block';\nshown.forEach(function(t){var li=document.createElement('li');li.className='task'+(t.done?' done':'');var cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=function(){t.done=cb.checked;save();render();};var s=document.createElement('span');s.textContent=t.text;var del=document.createElement('button');del.textContent='✕';del.onclick=function(){tasks=tasks.filter(function(x){return x!==t});save();render();};li.append(cb,s,del);list.appendChild(li);});}\ndocument.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var v=input.value.trim();if(!v)return;tasks.unshift({text:v,done:false});input.value='';save();render();});\ndocument.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b)});render();}});\nrender();"
    }
   ],
   "howto": "point form at your API and swap localStorage for fetch calls — the UI stays identical.",
@@ -1031,7 +1031,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>FocusFlow</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fff1f2,#fff7ed);font-family:Inter,system-ui,sans-serif;color:#881337;padding:22px}.card{width:min(560px,100%);background:white;border:1px solid #fecdd3;border-radius:30px;padding:32px;text-align:center;box-shadow:0 24px 70px rgba(190,24,93,.14)}h1{margin:0}.modes{display:flex;gap:8px;justify-content:center;margin:20px}.modes button{border:1px solid #fbcfe8;background:white;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.modes button.active{background:#e11d48;color:white;border-color:#e11d48}.time{font-size:5rem;font-weight:900;font-family:Consolas,monospace;color:#881337}.actions{display:flex;gap:10px;justify-content:center;margin:18px}.actions button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}.primary{background:#e11d48;color:white}.ghost{background:#fff1f2;color:#881337;border:1px solid #fecdd3!important}.sessions{font-weight:800;color:#9f1239}</style></head><body><main class=\"card\"><h1>🍅 FocusFlow</h1><div class=\"modes\"><button data-min=\"25\" class=\"active\">Focus 25</button><button data-min=\"5\">Break 5</button><button data-min=\"50\">Deep 50</button></div><div class=\"time\" id=\"time\">25:00</div><p id=\"taskLabel\">Ready when you are.</p><div class=\"actions\"><button class=\"primary\" id=\"toggle\">Start</button><button class=\"ghost\" id=\"reset\">Reset</button></div><p class=\"sessions\">Completed focus sessions: <b id=\"count\">0</b></p></main><script>\nvar total=25*60,left=total,timer=null,count=Number(localStorage.getItem('pomoCount')||0);\ndocument.getElementById('count').textContent=count;\nfunction paint(){var m=Math.floor(left/60),s=left%60;time.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;}\nfunction stop(){clearInterval(timer);timer=null;toggle.textContent='Start';}\ntoggle.onclick=function(){if(timer){stop();return;}toggle.textContent='Pause';timer=setInterval(function(){left--;paint();if(left<=0){stop();left=0;paint();count++;localStorage.setItem('pomoCount',count);document.getElementById('count').textContent=count;taskLabel.textContent='🎉 Session complete — take a break!';try{new AudioContext().resume();}catch(e){}}},1000);};\ndocument.getElementById('reset').onclick=function(){stop();left=total;paint();};\ndocument.querySelectorAll('.modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.modes button').forEach(function(x){x.classList.toggle('active',x===b)});stop();total=left=Number(b.dataset.min)*60;paint();taskLabel.textContent=b.textContent+' selected.';}});\npaint();\n</script></body></html>",
+  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>FocusFlow</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fff1f2,#fff7ed);font-family:Inter,system-ui,sans-serif;color:#881337;padding:22px}.card{width:min(560px,100%);background:white;border:1px solid #fecdd3;border-radius:30px;padding:32px;text-align:center;box-shadow:0 24px 70px rgba(190,24,93,.14)}h1{margin:0}.modes{display:flex;gap:8px;justify-content:center;margin:20px}.modes button{border:1px solid #fbcfe8;background:white;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.modes button.active{background:#e11d48;color:white;border-color:#e11d48}.time{font-size:5rem;font-weight:900;font-family:Consolas,monospace;color:#881337}.actions{display:flex;gap:10px;justify-content:center;margin:18px}.actions button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}.primary{background:#e11d48;color:white}.ghost{background:#fff1f2;color:#881337;border:1px solid #fecdd3!important}.sessions{font-weight:800;color:#9f1239}</style></head><body><main class=\"card\"><h1>🍅 FocusFlow</h1><div class=\"modes\"><button data-min=\"25\" class=\"active\">Focus 25</button><button data-min=\"5\">Break 5</button><button data-min=\"50\">Deep 50</button></div><div class=\"time\" id=\"time\">25:00</div><p id=\"taskLabel\">Ready when you are.</p><div class=\"actions\"><button class=\"primary\" id=\"toggle\">Start</button><button class=\"ghost\" id=\"reset\">Reset</button></div><p class=\"sessions\">Completed focus sessions: <b id=\"count\">0</b></p></main><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar total=25*60,left=total,timer=null,count=Number(lsGet('pomoCount')||0);\ndocument.getElementById('count').textContent=count;\nfunction paint(){var m=Math.floor(left/60),s=left%60;time.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;}\nfunction stop(){clearInterval(timer);timer=null;toggle.textContent='Start';}\ntoggle.onclick=function(){if(timer){stop();return;}toggle.textContent='Pause';timer=setInterval(function(){left--;paint();if(left<=0){stop();left=0;paint();count++;lsSet('pomoCount',count);document.getElementById('count').textContent=count;taskLabel.textContent='🎉 Session complete — take a break!';try{new AudioContext().resume();}catch(e){}}},1000);};\ndocument.getElementById('reset').onclick=function(){stop();left=total;paint();};\ndocument.querySelectorAll('.modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.modes button').forEach(function(x){x.classList.toggle('active',x===b)});stop();total=left=Number(b.dataset.min)*60;paint();taskLabel.textContent=b.textContent+' selected.';}});\npaint();\n</script></body></html>",
   "previewHeight": 620,
   "files": [
    {
@@ -1047,7 +1047,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "var total=25*60,left=total,timer=null,count=Number(localStorage.getItem('pomoCount')||0);\ndocument.getElementById('count').textContent=count;\nfunction paint(){var m=Math.floor(left/60),s=left%60;time.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;}\nfunction stop(){clearInterval(timer);timer=null;toggle.textContent='Start';}\ntoggle.onclick=function(){if(timer){stop();return;}toggle.textContent='Pause';timer=setInterval(function(){left--;paint();if(left<=0){stop();left=0;paint();count++;localStorage.setItem('pomoCount',count);document.getElementById('count').textContent=count;taskLabel.textContent='🎉 Session complete — take a break!';try{new AudioContext().resume();}catch(e){}}},1000);};\ndocument.getElementById('reset').onclick=function(){stop();left=total;paint();};\ndocument.querySelectorAll('.modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.modes button').forEach(function(x){x.classList.toggle('active',x===b)});stop();total=left=Number(b.dataset.min)*60;paint();taskLabel.textContent=b.textContent+' selected.';}});\npaint();"
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar total=25*60,left=total,timer=null,count=Number(lsGet('pomoCount')||0);\ndocument.getElementById('count').textContent=count;\nfunction paint(){var m=Math.floor(left/60),s=left%60;time.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;}\nfunction stop(){clearInterval(timer);timer=null;toggle.textContent='Start';}\ntoggle.onclick=function(){if(timer){stop();return;}toggle.textContent='Pause';timer=setInterval(function(){left--;paint();if(left<=0){stop();left=0;paint();count++;lsSet('pomoCount',count);document.getElementById('count').textContent=count;taskLabel.textContent='🎉 Session complete — take a break!';try{new AudioContext().resume();}catch(e){}}},1000);};\ndocument.getElementById('reset').onclick=function(){stop();left=total;paint();};\ndocument.querySelectorAll('.modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.modes button').forEach(function(x){x.classList.toggle('active',x===b)});stop();total=left=Number(b.dataset.min)*60;paint();taskLabel.textContent=b.textContent+' selected.';}});\npaint();"
    }
   ],
   "howto": "Persist settings and add task names per session. Web Audio beep can replace the completion state.",
@@ -1484,7 +1484,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Theme Toggle</title><style>\n*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;transition:background .3s,color .3s;background:#f8fafc;color:#0f172a;padding:34px}body.dark{background:#0f172a;color:#e2e8f0}.card{max-width:620px;margin:auto;background:var(--card,#fff);border:1px solid var(--line,#e2e8f0);border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(15,23,42,.1)}body.dark .card{background:#1e293b;border-color:#334155}button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;background:#2563eb;color:white}.hint{color:#64748b}body.dark .hint{color:#94a3b8}\n:root{--card:#fff;--line:#e2e8f0}\n</style></head><body><main class=\"card\"><h1>🌗 Theme Toggle</h1><p class=\"hint\">Click the button — your choice persists in localStorage and applies on reload.</p><button id=\"toggle\">Switch to dark 🌙</button><p id=\"state\"></p></main><script>\nfunction apply(theme){document.body.classList.toggle('dark',theme==='dark');toggle.textContent=theme==='dark'?'Switch to light ☀️':'Switch to dark 🌙';state.textContent='Current theme: '+theme;}\nvar saved=localStorage.getItem('demoTheme')||'light';apply(saved);\ntoggle.onclick=function(){var next=document.body.classList.contains('dark')?'light':'dark';localStorage.setItem('demoTheme',next);apply(next);};\n</script></body></html>",
+  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Theme Toggle</title><style>\n*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;transition:background .3s,color .3s;background:#f8fafc;color:#0f172a;padding:34px}body.dark{background:#0f172a;color:#e2e8f0}.card{max-width:620px;margin:auto;background:var(--card,#fff);border:1px solid var(--line,#e2e8f0);border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(15,23,42,.1)}body.dark .card{background:#1e293b;border-color:#334155}button{border:0;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;background:#2563eb;color:white}.hint{color:#64748b}body.dark .hint{color:#94a3b8}\n:root{--card:#fff;--line:#e2e8f0}\n</style></head><body><main class=\"card\"><h1>🌗 Theme Toggle</h1><p class=\"hint\">Click the button — your choice persists in localStorage and applies on reload.</p><button id=\"toggle\">Switch to dark 🌙</button><p id=\"state\"></p></main><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nfunction apply(theme){document.body.classList.toggle('dark',theme==='dark');toggle.textContent=theme==='dark'?'Switch to light ☀️':'Switch to dark 🌙';state.textContent='Current theme: '+theme;}\nvar saved=lsGet('demoTheme')||'light';apply(saved);\ntoggle.onclick=function(){var next=document.body.classList.contains('dark')?'light':'dark';lsSet('demoTheme',next);apply(next);};\n</script></body></html>",
   "previewHeight": 460,
   "files": [
    {
@@ -1500,7 +1500,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "function apply(theme){document.body.classList.toggle('dark',theme==='dark');toggle.textContent=theme==='dark'?'Switch to light ☀️':'Switch to dark 🌙';state.textContent='Current theme: '+theme;}\nvar saved=localStorage.getItem('demoTheme')||'light';apply(saved);\ntoggle.onclick=function(){var next=document.body.classList.contains('dark')?'light':'dark';localStorage.setItem('demoTheme',next);apply(next);};"
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nfunction apply(theme){document.body.classList.toggle('dark',theme==='dark');toggle.textContent=theme==='dark'?'Switch to light ☀️':'Switch to dark 🌙';state.textContent='Current theme: '+theme;}\nvar saved=lsGet('demoTheme')||'light';apply(saved);\ntoggle.onclick=function(){var next=document.body.classList.contains('dark')?'light':'dark';lsSet('demoTheme',next);apply(next);};"
    }
   ],
   "howto": "Move theme vars to your global stylesheet and apply the class on <html> to avoid a flash on load.",
@@ -1989,7 +1989,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Habit Tracker</title><style>\n*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fffbeb;color:#451a03;padding:28px}main{max-width:860px;margin:auto}h1{margin-top:0}.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.habit{background:white;border:1px solid #fde68a;border-radius:20px;padding:20px}.habit h3{margin:0 0 6px}.days{display:flex;gap:6px;margin:14px 0}.days button{flex:1;height:42px;border-radius:11px;border:1px solid #fde68a;background:#fffbeb;font-weight:900;cursor:pointer}.days button.on{background:#f59e0b;color:#451a03;border-color:#f59e0b}.streak{font-weight:900;color:#b45309}.add{display:flex;gap:9px;margin-bottom:18px}.add input{flex:1;padding:13px;border:1.5px solid #fde68a;border-radius:13px}.add button{border:0;background:#451a03;color:#fde68a;border-radius:13px;padding:0 20px;font-weight:900;cursor:pointer}\n</style></head><body><main><h1>🌱 Habit Streak Board</h1><form class=\"add\" id=\"form\"><input id=\"name\" placeholder=\"New habit — e.g. Read 10 pages\"><button>Add habit</button></form><div class=\"week\" id=\"week\"></div></main><script>\nvar days=['M','T','W','T','F','S','S'];\nvar habits=JSON.parse(localStorage.getItem('habitDemo')||'null')||[{name:'Read 10 pages',done:[1,1,0,1,0,0,0]},{name:'Exercise 20 min',done:[1,0,1,1,1,0,0]}];\nfunction save(){localStorage.setItem('habitDemo',JSON.stringify(habits))}\nfunction render(){week.innerHTML='';habits.forEach(function(h){var d=document.createElement('div');d.className='habit';var streak=0;for(var i=6;i>=0;i--){if(h.done[i])streak++;else break;}d.innerHTML='<h3></h3><div class=\"days\"></div><div class=\"streak\">🔥 '+streak+' day streak</div>';d.querySelector('h3').textContent=h.name;var row=d.querySelector('.days');days.forEach(function(letter,i){var b=document.createElement('button');b.textContent=letter;b.className=h.done[i]?'on':'';b.onclick=function(){h.done[i]=h.done[i]?0:1;save();render();};row.appendChild(b);});week.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=name.value.trim();if(!v)return;habits.push({name:v,done:[0,0,0,0,0,0,0]});name.value='';save();render();};\nrender();\n</script></body></html>",
+  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Habit Tracker</title><style>\n*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fffbeb;color:#451a03;padding:28px}main{max-width:860px;margin:auto}h1{margin-top:0}.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.habit{background:white;border:1px solid #fde68a;border-radius:20px;padding:20px}.habit h3{margin:0 0 6px}.days{display:flex;gap:6px;margin:14px 0}.days button{flex:1;height:42px;border-radius:11px;border:1px solid #fde68a;background:#fffbeb;font-weight:900;cursor:pointer}.days button.on{background:#f59e0b;color:#451a03;border-color:#f59e0b}.streak{font-weight:900;color:#b45309}.add{display:flex;gap:9px;margin-bottom:18px}.add input{flex:1;padding:13px;border:1.5px solid #fde68a;border-radius:13px}.add button{border:0;background:#451a03;color:#fde68a;border-radius:13px;padding:0 20px;font-weight:900;cursor:pointer}\n</style></head><body><main><h1>🌱 Habit Streak Board</h1><form class=\"add\" id=\"form\"><input id=\"name\" placeholder=\"New habit — e.g. Read 10 pages\"><button>Add habit</button></form><div class=\"week\" id=\"week\"></div></main><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar days=['M','T','W','T','F','S','S'];\nvar habits=JSON.parse(lsGet('habitDemo')||'null')||[{name:'Read 10 pages',done:[1,1,0,1,0,0,0]},{name:'Exercise 20 min',done:[1,0,1,1,1,0,0]}];\nfunction save(){lsSet('habitDemo',JSON.stringify(habits))}\nfunction render(){week.innerHTML='';habits.forEach(function(h){var d=document.createElement('div');d.className='habit';var streak=0;for(var i=6;i>=0;i--){if(h.done[i])streak++;else break;}d.innerHTML='<h3></h3><div class=\"days\"></div><div class=\"streak\">🔥 '+streak+' day streak</div>';d.querySelector('h3').textContent=h.name;var row=d.querySelector('.days');days.forEach(function(letter,i){var b=document.createElement('button');b.textContent=letter;b.className=h.done[i]?'on':'';b.onclick=function(){h.done[i]=h.done[i]?0:1;save();render();};row.appendChild(b);});week.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=name.value.trim();if(!v)return;habits.push({name:v,done:[0,0,0,0,0,0,0]});name.value='';save();render();};\nrender();\n</script></body></html>",
   "previewHeight": 600,
   "files": [
    {
@@ -2005,7 +2005,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "var days=['M','T','W','T','F','S','S'];\nvar habits=JSON.parse(localStorage.getItem('habitDemo')||'null')||[{name:'Read 10 pages',done:[1,1,0,1,0,0,0]},{name:'Exercise 20 min',done:[1,0,1,1,1,0,0]}];\nfunction save(){localStorage.setItem('habitDemo',JSON.stringify(habits))}\nfunction render(){week.innerHTML='';habits.forEach(function(h){var d=document.createElement('div');d.className='habit';var streak=0;for(var i=6;i>=0;i--){if(h.done[i])streak++;else break;}d.innerHTML='<h3></h3><div class=\"days\"></div><div class=\"streak\">🔥 '+streak+' day streak</div>';d.querySelector('h3').textContent=h.name;var row=d.querySelector('.days');days.forEach(function(letter,i){var b=document.createElement('button');b.textContent=letter;b.className=h.done[i]?'on':'';b.onclick=function(){h.done[i]=h.done[i]?0:1;save();render();};row.appendChild(b);});week.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=name.value.trim();if(!v)return;habits.push({name:v,done:[0,0,0,0,0,0,0]});name.value='';save();render();};\nrender();"
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar days=['M','T','W','T','F','S','S'];\nvar habits=JSON.parse(lsGet('habitDemo')||'null')||[{name:'Read 10 pages',done:[1,1,0,1,0,0,0]},{name:'Exercise 20 min',done:[1,0,1,1,1,0,0]}];\nfunction save(){lsSet('habitDemo',JSON.stringify(habits))}\nfunction render(){week.innerHTML='';habits.forEach(function(h){var d=document.createElement('div');d.className='habit';var streak=0;for(var i=6;i>=0;i--){if(h.done[i])streak++;else break;}d.innerHTML='<h3></h3><div class=\"days\"></div><div class=\"streak\">🔥 '+streak+' day streak</div>';d.querySelector('h3').textContent=h.name;var row=d.querySelector('.days');days.forEach(function(letter,i){var b=document.createElement('button');b.textContent=letter;b.className=h.done[i]?'on':'';b.onclick=function(){h.done[i]=h.done[i]?0:1;save();render();};row.appendChild(b);});week.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=name.value.trim();if(!v)return;habits.push({name:v,done:[0,0,0,0,0,0,0]});name.value='';save();render();};\nrender();"
    }
   ],
   "howto": "Streak counts back from Sunday in this demo — use real dates in production for correct streaks.",
@@ -2027,7 +2027,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Expense Tracker</title><style>\n*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f0fdf4;color:#14532d;padding:28px}main{max-width:820px;margin:auto}h1{margin-top:0}.card{background:white;border:1px solid #bbf7d0;border-radius:22px;padding:24px;box-shadow:0 18px 50px rgba(22,163,74,.1)}.form{display:grid;grid-template-columns:1.4fr .8fr auto;gap:9px}@media(max-width:640px){.form{grid-template-columns:1fr}}input,select{padding:13px;border:1.5px solid #bbf7d0;border-radius:12px;font-size:1rem}button{border:0;border-radius:12px;background:#16a34a;color:white;font-weight:900;padding:13px 20px;cursor:pointer}.total{font-size:1.4rem;font-weight:900;margin:18px 0}.item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #dcfce7;padding:12px 2px}.item button{background:#fee2e2;color:#991b1b;padding:7px 11px}\n</style></head><body><main><div class=\"card\"><h1>💸 Expense Tracker</h1><form class=\"form\" id=\"form\"><input id=\"title\" placeholder=\"What did you buy?\" required><input id=\"amount\" type=\"number\" min=\"1\" placeholder=\"₹ Amount\" required><select id=\"cat\"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Other</option></select><button>Add expense</button></form><p class=\"total\">Total spent: <span id=\"total\">₹0</span></p><div id=\"list\"></div></div></main><script>\nvar items=JSON.parse(localStorage.getItem('expenseDemo')||'[]');\nfunction save(){localStorage.setItem('expenseDemo',JSON.stringify(items))}\nfunction render(){var total=items.reduce(function(s,i){return s+i.amount},0);document.getElementById('total').textContent='₹'+total.toLocaleString('en-IN');list.innerHTML=items.length?'':'<p style=\"color:#64748b\">No expenses yet — add your first one above.</p>';\nitems.forEach(function(it){var d=document.createElement('div');d.className='item';d.innerHTML='<span><b></b> · '+it.cat+'</span><span>₹'+it.amount.toLocaleString('en-IN')+' <button>✕</button></span>';d.querySelector('b').textContent=it.title;d.querySelector('button').onclick=function(){items=items.filter(function(x){return x!==it});save();render();};list.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();items.unshift({title:title.value.trim(),amount:Number(amount.value),cat:cat.value});title.value='';amount.value='';save();render();};\nrender();\n</script></body></html>",
+  "preview": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Expense Tracker</title><style>\n*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f0fdf4;color:#14532d;padding:28px}main{max-width:820px;margin:auto}h1{margin-top:0}.card{background:white;border:1px solid #bbf7d0;border-radius:22px;padding:24px;box-shadow:0 18px 50px rgba(22,163,74,.1)}.form{display:grid;grid-template-columns:1.4fr .8fr auto;gap:9px}@media(max-width:640px){.form{grid-template-columns:1fr}}input,select{padding:13px;border:1.5px solid #bbf7d0;border-radius:12px;font-size:1rem}button{border:0;border-radius:12px;background:#16a34a;color:white;font-weight:900;padding:13px 20px;cursor:pointer}.total{font-size:1.4rem;font-weight:900;margin:18px 0}.item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #dcfce7;padding:12px 2px}.item button{background:#fee2e2;color:#991b1b;padding:7px 11px}\n</style></head><body><main><div class=\"card\"><h1>💸 Expense Tracker</h1><form class=\"form\" id=\"form\"><input id=\"title\" placeholder=\"What did you buy?\" required><input id=\"amount\" type=\"number\" min=\"1\" placeholder=\"₹ Amount\" required><select id=\"cat\"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Other</option></select><button>Add expense</button></form><p class=\"total\">Total spent: <span id=\"total\">₹0</span></p><div id=\"list\"></div></div></main><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar items=JSON.parse(lsGet('expenseDemo')||'[]');\nfunction save(){lsSet('expenseDemo',JSON.stringify(items))}\nfunction render(){var total=items.reduce(function(s,i){return s+i.amount},0);document.getElementById('total').textContent='₹'+total.toLocaleString('en-IN');list.innerHTML=items.length?'':'<p style=\"color:#64748b\">No expenses yet — add your first one above.</p>';\nitems.forEach(function(it){var d=document.createElement('div');d.className='item';d.innerHTML='<span><b></b> · '+it.cat+'</span><span>₹'+it.amount.toLocaleString('en-IN')+' <button>✕</button></span>';d.querySelector('b').textContent=it.title;d.querySelector('button').onclick=function(){items=items.filter(function(x){return x!==it});save();render();};list.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();items.unshift({title:title.value.trim(),amount:Number(amount.value),cat:cat.value});title.value='';amount.value='';save();render();};\nrender();\n</script></body></html>",
   "previewHeight": 600,
   "files": [
    {
@@ -2043,7 +2043,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "var items=JSON.parse(localStorage.getItem('expenseDemo')||'[]');\nfunction save(){localStorage.setItem('expenseDemo',JSON.stringify(items))}\nfunction render(){var total=items.reduce(function(s,i){return s+i.amount},0);document.getElementById('total').textContent='₹'+total.toLocaleString('en-IN');list.innerHTML=items.length?'':'<p style=\"color:#64748b\">No expenses yet — add your first one above.</p>';\nitems.forEach(function(it){var d=document.createElement('div');d.className='item';d.innerHTML='<span><b></b> · '+it.cat+'</span><span>₹'+it.amount.toLocaleString('en-IN')+' <button>✕</button></span>';d.querySelector('b').textContent=it.title;d.querySelector('button').onclick=function(){items=items.filter(function(x){return x!==it});save();render();};list.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();items.unshift({title:title.value.trim(),amount:Number(amount.value),cat:cat.value});title.value='';amount.value='';save();render();};\nrender();"
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar items=JSON.parse(lsGet('expenseDemo')||'[]');\nfunction save(){lsSet('expenseDemo',JSON.stringify(items))}\nfunction render(){var total=items.reduce(function(s,i){return s+i.amount},0);document.getElementById('total').textContent='₹'+total.toLocaleString('en-IN');list.innerHTML=items.length?'':'<p style=\"color:#64748b\">No expenses yet — add your first one above.</p>';\nitems.forEach(function(it){var d=document.createElement('div');d.className='item';d.innerHTML='<span><b></b> · '+it.cat+'</span><span>₹'+it.amount.toLocaleString('en-IN')+' <button>✕</button></span>';d.querySelector('b').textContent=it.title;d.querySelector('button').onclick=function(){items=items.filter(function(x){return x!==it});save();render();};list.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();items.unshift({title:title.value.trim(),amount:Number(amount.value),cat:cat.value});title.value='';amount.value='';save();render();};\nrender();"
    }
   ],
   "howto": "Add monthly budgets per category as the natural next feature — totals already compute per render.",
@@ -3840,7 +3840,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f1f5f9;color:#0f172a;padding:26px}main{max-width:1060px;margin:auto}h1{margin-top:0}#form{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}#form input{flex:1;min-width:200px;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px}#form select{padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;background:white}#form button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.board{grid-template-columns:1fr}}.col{background:#e2e8f0;border-radius:18px;padding:14px;min-height:320px}.col h3{margin:2px 0 12px}.task{background:white;border:1px solid #cbd5e1;border-radius:14px;padding:14px;margin-bottom:10px;cursor:grab;box-shadow:0 8px 20px rgba(15,23,42,.06)}.task:active{cursor:grabbing}.col.over{outline:3px dashed #2563eb;outline-offset:-6px}</style></head><body><main><h1>📌 Project Board</h1><form id=\"form\"><input id=\"title\" placeholder=\"New task title…\"><select id=\"colSel\"><option value=\"todo\">To do</option><option value=\"doing\">Doing</option><option value=\"done\">Done</option></select><button>Add task</button></form><div class=\"board\" id=\"board\"></div></main><script>var cols=[['todo','📋 To do'],['doing','🏃 Doing'],['done','✅ Done']];\nvar tasks=JSON.parse(localStorage.getItem('kanbanDemo')||'null')||[{t:'Design homepage hero',c:'todo'},{t:'Wire login API',c:'doing'},{t:'Write README',c:'done'}];\nfunction save(){localStorage.setItem('kanbanDemo',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.dataset.col=c[0];col.innerHTML='<h3>'+c[1]+'</h3>';\n col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over')});\n col.addEventListener('dragleave',function(){col.classList.remove('over')});\n col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');var idx=Number(e.dataTransfer.getData('text/plain'));tasks[idx].c=c[0];save();render();});\n tasks.forEach(function(task,i){if(task.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=task.t;d.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',i)});col.appendChild(d);});\n board.appendChild(col);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:colSel.value});title.value='';save();render();};\nrender();</script></body></html>",
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f1f5f9;color:#0f172a;padding:26px}main{max-width:1060px;margin:auto}h1{margin-top:0}#form{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}#form input{flex:1;min-width:200px;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px}#form select{padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;background:white}#form button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.board{grid-template-columns:1fr}}.col{background:#e2e8f0;border-radius:18px;padding:14px;min-height:320px}.col h3{margin:2px 0 12px}.task{background:white;border:1px solid #cbd5e1;border-radius:14px;padding:14px;margin-bottom:10px;cursor:grab;box-shadow:0 8px 20px rgba(15,23,42,.06)}.task:active{cursor:grabbing}.col.over{outline:3px dashed #2563eb;outline-offset:-6px}</style></head><body><main><h1>📌 Project Board</h1><form id=\"form\"><input id=\"title\" placeholder=\"New task title…\"><select id=\"colSel\"><option value=\"todo\">To do</option><option value=\"doing\">Doing</option><option value=\"done\">Done</option></select><button>Add task</button></form><div class=\"board\" id=\"board\"></div></main><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}var cols=[['todo','📋 To do'],['doing','🏃 Doing'],['done','✅ Done']];\nvar tasks=JSON.parse(lsGet('kanbanDemo')||'null')||[{t:'Design homepage hero',c:'todo'},{t:'Wire login API',c:'doing'},{t:'Write README',c:'done'}];\nfunction save(){lsSet('kanbanDemo',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.dataset.col=c[0];col.innerHTML='<h3>'+c[1]+'</h3>';\n col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over')});\n col.addEventListener('dragleave',function(){col.classList.remove('over')});\n col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');var idx=Number(e.dataTransfer.getData('text/plain'));tasks[idx].c=c[0];save();render();});\n tasks.forEach(function(task,i){if(task.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=task.t;d.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',i)});col.appendChild(d);});\n board.appendChild(col);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:colSel.value});title.value='';save();render();};\nrender();</script></body></html>",
   "previewHeight": 640,
   "files": [
    {
@@ -3856,7 +3856,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "var cols=[['todo','📋 To do'],['doing','🏃 Doing'],['done','✅ Done']];\nvar tasks=JSON.parse(localStorage.getItem('kanbanDemo')||'null')||[{t:'Design homepage hero',c:'todo'},{t:'Wire login API',c:'doing'},{t:'Write README',c:'done'}];\nfunction save(){localStorage.setItem('kanbanDemo',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.dataset.col=c[0];col.innerHTML='<h3>'+c[1]+'</h3>';\n col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over')});\n col.addEventListener('dragleave',function(){col.classList.remove('over')});\n col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');var idx=Number(e.dataTransfer.getData('text/plain'));tasks[idx].c=c[0];save();render();});\n tasks.forEach(function(task,i){if(task.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=task.t;d.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',i)});col.appendChild(d);});\n board.appendChild(col);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:colSel.value});title.value='';save();render();};\nrender();"
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar cols=[['todo','📋 To do'],['doing','🏃 Doing'],['done','✅ Done']];\nvar tasks=JSON.parse(lsGet('kanbanDemo')||'null')||[{t:'Design homepage hero',c:'todo'},{t:'Wire login API',c:'doing'},{t:'Write README',c:'done'}];\nfunction save(){lsSet('kanbanDemo',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.dataset.col=c[0];col.innerHTML='<h3>'+c[1]+'</h3>';\n col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over')});\n col.addEventListener('dragleave',function(){col.classList.remove('over')});\n col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');var idx=Number(e.dataTransfer.getData('text/plain'));tasks[idx].c=c[0];save();render();});\n tasks.forEach(function(task,i){if(task.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=task.t;d.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',i)});col.appendChild(d);});\n board.appendChild(col);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:colSel.value});title.value='';save();render();};\nrender();"
    }
   ],
   "howto": "HTML5 drag-and-drop with dataTransfer index. For touch, add tap-to-move buttons per card.",
@@ -4099,7 +4099,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f1f5f9;color:#0f172a;padding:26px}main{max-width:980px;margin:auto}#f{display:flex;gap:9px;margin-bottom:18px}#f input{flex:1;min-width:200px;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px}#f button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}@media(max-width:720px){.board{grid-template-columns:1fr}}.col{background:#e2e8f0;border-radius:18px;padding:14px;min-height:280px}.col h3{margin:2px 0 12px}.task{background:white;border:1px solid #cbd5e1;border-radius:13px;padding:13px;margin-bottom:9px;cursor:grab;font-weight:700}.col.over{outline:3px dashed #2563eb;outline-offset:-6px}</style></head><body><main><h1>📌 Sprint Board</h1><form id=\"f\"><input id=\"title\" placeholder=\"Task title…\"><button>Add</button></form><div class=\"board\" id=\"board\"></div></main><script>var cols=[['todo','To do'],['doing','Doing'],['done','Done']];\nvar tasks=JSON.parse(localStorage.getItem('kanbanLite')||'null')||[{t:'Mockups',c:'todo'},{t:'Build API',c:'doing'},{t:'Setup repo',c:'done'}];\nfunction save(){localStorage.setItem('kanbanLite',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.innerHTML='<h3>'+c[1]+'</h3>';\ncol.ondragover=function(e){e.preventDefault();col.classList.add('over')};\ncol.ondragleave=function(){col.classList.remove('over')};\ncol.ondrop=function(e){e.preventDefault();col.classList.remove('over');tasks[Number(e.dataTransfer.getData('text/plain'))].c=c[0];save();render();};\ntasks.forEach(function(t,i){if(t.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=t.t;d.ondragstart=function(e){e.dataTransfer.setData('text/plain',i)};col.appendChild(d);});\nboard.appendChild(col);});}\ndocument.getElementById('f').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:'todo'});title.value='';save();render();};\nrender();</script></body></html>",
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f1f5f9;color:#0f172a;padding:26px}main{max-width:980px;margin:auto}#f{display:flex;gap:9px;margin-bottom:18px}#f input{flex:1;min-width:200px;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px}#f button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}@media(max-width:720px){.board{grid-template-columns:1fr}}.col{background:#e2e8f0;border-radius:18px;padding:14px;min-height:280px}.col h3{margin:2px 0 12px}.task{background:white;border:1px solid #cbd5e1;border-radius:13px;padding:13px;margin-bottom:9px;cursor:grab;font-weight:700}.col.over{outline:3px dashed #2563eb;outline-offset:-6px}</style></head><body><main><h1>📌 Sprint Board</h1><form id=\"f\"><input id=\"title\" placeholder=\"Task title…\"><button>Add</button></form><div class=\"board\" id=\"board\"></div></main><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}var cols=[['todo','To do'],['doing','Doing'],['done','Done']];\nvar tasks=JSON.parse(lsGet('kanbanLite')||'null')||[{t:'Mockups',c:'todo'},{t:'Build API',c:'doing'},{t:'Setup repo',c:'done'}];\nfunction save(){lsSet('kanbanLite',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.innerHTML='<h3>'+c[1]+'</h3>';\ncol.ondragover=function(e){e.preventDefault();col.classList.add('over')};\ncol.ondragleave=function(){col.classList.remove('over')};\ncol.ondrop=function(e){e.preventDefault();col.classList.remove('over');tasks[Number(e.dataTransfer.getData('text/plain'))].c=c[0];save();render();};\ntasks.forEach(function(t,i){if(t.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=t.t;d.ondragstart=function(e){e.dataTransfer.setData('text/plain',i)};col.appendChild(d);});\nboard.appendChild(col);});}\ndocument.getElementById('f').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:'todo'});title.value='';save();render();};\nrender();</script></body></html>",
   "previewHeight": 580,
   "files": [
    {
@@ -4115,7 +4115,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "var cols=[['todo','To do'],['doing','Doing'],['done','Done']];\nvar tasks=JSON.parse(localStorage.getItem('kanbanLite')||'null')||[{t:'Mockups',c:'todo'},{t:'Build API',c:'doing'},{t:'Setup repo',c:'done'}];\nfunction save(){localStorage.setItem('kanbanLite',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.innerHTML='<h3>'+c[1]+'</h3>';\ncol.ondragover=function(e){e.preventDefault();col.classList.add('over')};\ncol.ondragleave=function(){col.classList.remove('over')};\ncol.ondrop=function(e){e.preventDefault();col.classList.remove('over');tasks[Number(e.dataTransfer.getData('text/plain'))].c=c[0];save();render();};\ntasks.forEach(function(t,i){if(t.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=t.t;d.ondragstart=function(e){e.dataTransfer.setData('text/plain',i)};col.appendChild(d);});\nboard.appendChild(col);});}\ndocument.getElementById('f').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:'todo'});title.value='';save();render();};\nrender();"
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar cols=[['todo','To do'],['doing','Doing'],['done','Done']];\nvar tasks=JSON.parse(lsGet('kanbanLite')||'null')||[{t:'Mockups',c:'todo'},{t:'Build API',c:'doing'},{t:'Setup repo',c:'done'}];\nfunction save(){lsSet('kanbanLite',JSON.stringify(tasks))}\nfunction render(){board.innerHTML='';cols.forEach(function(c){var col=document.createElement('div');col.className='col';col.innerHTML='<h3>'+c[1]+'</h3>';\ncol.ondragover=function(e){e.preventDefault();col.classList.add('over')};\ncol.ondragleave=function(){col.classList.remove('over')};\ncol.ondrop=function(e){e.preventDefault();col.classList.remove('over');tasks[Number(e.dataTransfer.getData('text/plain'))].c=c[0];save();render();};\ntasks.forEach(function(t,i){if(t.c!==c[0])return;var d=document.createElement('div');d.className='task';d.draggable=true;d.textContent=t.t;d.ondragstart=function(e){e.dataTransfer.setData('text/plain',i)};col.appendChild(d);});\nboard.appendChild(col);});}\ndocument.getElementById('f').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;tasks.push({t:v,c:'todo'});title.value='';save();render();};\nrender();"
    }
   ],
   "howto": "Compact sibling of the full Kanban app — same HTML5 drag pattern, fewer frills.",
@@ -4327,7 +4327,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:28px}main{max-width:800px;margin:auto}#form{display:flex;gap:9px;flex-wrap:wrap}#form input,#form select{padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;background:white}#form input[type=text]{flex:1;min-width:180px}#form button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.filters{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.filters button{border:1px solid #cbd5e1;background:white;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.filters button.active{background:#0f172a;color:white}ul{list-style:none;padding:0;display:grid;gap:10px}.task{display:flex;gap:11px;align-items:center;background:white;border:1px solid #e2e8f0;border-radius:15px;padding:14px 16px}.task .grow{flex:1}.task.done .grow{text-decoration:line-through;color:#94a3b8}.badge{border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:900}.High{background:#fee2e2;color:#991b1b}.Medium{background:#fef3c7;color:#92400e}.Low{background:#dcfce7;color:#166534}.due{color:#64748b;font-size:.83rem;font-weight:700}.task button{border:0;background:#fee2e2;color:#991b1b;border-radius:10px;padding:8px 11px;font-weight:900;cursor:pointer}#stats{font-weight:800;color:#475569}</style></head><body><main><h1>🎯 Priority Tasks</h1><form id=\"form\"><input id=\"title\" placeholder=\"Task title…\"><select id=\"priority\"><option>High</option><option selected>Medium</option><option>Low</option></select><input type=\"date\" id=\"due\"><button>Add</button></form><div class=\"filters\" id=\"filters\"></div><ul id=\"list\"></ul><p id=\"stats\"></p></main><script>var tasks=JSON.parse(localStorage.getItem('todoAdv')||'null')||[{t:'Finish project README',p:'High',due:'Today',done:false},{t:'Revise DSA patterns',p:'Medium',due:'Tomorrow',done:false},{t:'Water plants',p:'Low',due:'',done:true}];\nvar filter='all';\nfunction save(){localStorage.setItem('todoAdv',JSON.stringify(tasks))}\nfunction render(){list.innerHTML='';var shown=tasks.filter(function(t){return filter==='all'||(filter==='done'?t.done:!t.done)});\nshown.forEach(function(t){var li=document.createElement('li');li.className='task'+(t.done?' done':'');var cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=function(){t.done=cb.checked;save();render();};\nvar grow=document.createElement('span');grow.className='grow';grow.textContent=t.t;\nvar badge=document.createElement('span');badge.className='badge '+t.p;badge.textContent=t.p;\nvar due=document.createElement('span');due.className='due';due.textContent=t.due||'';\nvar del=document.createElement('button');del.textContent='✕';del.onclick=function(){tasks=tasks.filter(function(x){return x!==t});save();render();};\nli.append(cb,grow,badge,due,del);list.appendChild(li);});\nvar doneCount=tasks.filter(function(t){return t.done}).length;\nstats.textContent=tasks.length?('Done '+doneCount+' / '+tasks.length+' · '+Math.round(doneCount/tasks.length*100)+'% complete'):'No tasks yet.';}\n['all','active','done'].forEach(function(f){var b=document.createElement('button');b.textContent=f;b.className=f===filter?'active':'';b.onclick=function(){filter=f;document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b)});render();};filters.appendChild(b);});\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;var dueTxt=due.value?new Date(due.value+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';tasks.unshift({t:v,p:priority.value,due:dueTxt,done:false});title.value='';due.value='';save();render();};\nrender();</script></body></html>",
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#f8fafc;color:#0f172a;padding:28px}main{max-width:800px;margin:auto}#form{display:flex;gap:9px;flex-wrap:wrap}#form input,#form select{padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;background:white}#form input[type=text]{flex:1;min-width:180px}#form button{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:0 22px;cursor:pointer}.filters{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.filters button{border:1px solid #cbd5e1;background:white;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.filters button.active{background:#0f172a;color:white}ul{list-style:none;padding:0;display:grid;gap:10px}.task{display:flex;gap:11px;align-items:center;background:white;border:1px solid #e2e8f0;border-radius:15px;padding:14px 16px}.task .grow{flex:1}.task.done .grow{text-decoration:line-through;color:#94a3b8}.badge{border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:900}.High{background:#fee2e2;color:#991b1b}.Medium{background:#fef3c7;color:#92400e}.Low{background:#dcfce7;color:#166534}.due{color:#64748b;font-size:.83rem;font-weight:700}.task button{border:0;background:#fee2e2;color:#991b1b;border-radius:10px;padding:8px 11px;font-weight:900;cursor:pointer}#stats{font-weight:800;color:#475569}</style></head><body><main><h1>🎯 Priority Tasks</h1><form id=\"form\"><input id=\"title\" placeholder=\"Task title…\"><select id=\"priority\"><option>High</option><option selected>Medium</option><option>Low</option></select><input type=\"date\" id=\"due\"><button>Add</button></form><div class=\"filters\" id=\"filters\"></div><ul id=\"list\"></ul><p id=\"stats\"></p></main><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}var tasks=JSON.parse(lsGet('todoAdv')||'null')||[{t:'Finish project README',p:'High',due:'Today',done:false},{t:'Revise DSA patterns',p:'Medium',due:'Tomorrow',done:false},{t:'Water plants',p:'Low',due:'',done:true}];\nvar filter='all';\nfunction save(){lsSet('todoAdv',JSON.stringify(tasks))}\nfunction render(){list.innerHTML='';var shown=tasks.filter(function(t){return filter==='all'||(filter==='done'?t.done:!t.done)});\nshown.forEach(function(t){var li=document.createElement('li');li.className='task'+(t.done?' done':'');var cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=function(){t.done=cb.checked;save();render();};\nvar grow=document.createElement('span');grow.className='grow';grow.textContent=t.t;\nvar badge=document.createElement('span');badge.className='badge '+t.p;badge.textContent=t.p;\nvar due=document.createElement('span');due.className='due';due.textContent=t.due||'';\nvar del=document.createElement('button');del.textContent='✕';del.onclick=function(){tasks=tasks.filter(function(x){return x!==t});save();render();};\nli.append(cb,grow,badge,due,del);list.appendChild(li);});\nvar doneCount=tasks.filter(function(t){return t.done}).length;\nstats.textContent=tasks.length?('Done '+doneCount+' / '+tasks.length+' · '+Math.round(doneCount/tasks.length*100)+'% complete'):'No tasks yet.';}\n['all','active','done'].forEach(function(f){var b=document.createElement('button');b.textContent=f;b.className=f===filter?'active':'';b.onclick=function(){filter=f;document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b)});render();};filters.appendChild(b);});\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;var dueTxt=due.value?new Date(due.value+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';tasks.unshift({t:v,p:priority.value,due:dueTxt,done:false});title.value='';due.value='';save();render();};\nrender();</script></body></html>",
   "previewHeight": 600,
   "files": [
    {
@@ -4343,7 +4343,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "var tasks=JSON.parse(localStorage.getItem('todoAdv')||'null')||[{t:'Finish project README',p:'High',due:'Today',done:false},{t:'Revise DSA patterns',p:'Medium',due:'Tomorrow',done:false},{t:'Water plants',p:'Low',due:'',done:true}];\nvar filter='all';\nfunction save(){localStorage.setItem('todoAdv',JSON.stringify(tasks))}\nfunction render(){list.innerHTML='';var shown=tasks.filter(function(t){return filter==='all'||(filter==='done'?t.done:!t.done)});\nshown.forEach(function(t){var li=document.createElement('li');li.className='task'+(t.done?' done':'');var cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=function(){t.done=cb.checked;save();render();};\nvar grow=document.createElement('span');grow.className='grow';grow.textContent=t.t;\nvar badge=document.createElement('span');badge.className='badge '+t.p;badge.textContent=t.p;\nvar due=document.createElement('span');due.className='due';due.textContent=t.due||'';\nvar del=document.createElement('button');del.textContent='✕';del.onclick=function(){tasks=tasks.filter(function(x){return x!==t});save();render();};\nli.append(cb,grow,badge,due,del);list.appendChild(li);});\nvar doneCount=tasks.filter(function(t){return t.done}).length;\nstats.textContent=tasks.length?('Done '+doneCount+' / '+tasks.length+' · '+Math.round(doneCount/tasks.length*100)+'% complete'):'No tasks yet.';}\n['all','active','done'].forEach(function(f){var b=document.createElement('button');b.textContent=f;b.className=f===filter?'active':'';b.onclick=function(){filter=f;document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b)});render();};filters.appendChild(b);});\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;var dueTxt=due.value?new Date(due.value+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';tasks.unshift({t:v,p:priority.value,due:dueTxt,done:false});title.value='';due.value='';save();render();};\nrender();"
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar tasks=JSON.parse(lsGet('todoAdv')||'null')||[{t:'Finish project README',p:'High',due:'Today',done:false},{t:'Revise DSA patterns',p:'Medium',due:'Tomorrow',done:false},{t:'Water plants',p:'Low',due:'',done:true}];\nvar filter='all';\nfunction save(){lsSet('todoAdv',JSON.stringify(tasks))}\nfunction render(){list.innerHTML='';var shown=tasks.filter(function(t){return filter==='all'||(filter==='done'?t.done:!t.done)});\nshown.forEach(function(t){var li=document.createElement('li');li.className='task'+(t.done?' done':'');var cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=function(){t.done=cb.checked;save();render();};\nvar grow=document.createElement('span');grow.className='grow';grow.textContent=t.t;\nvar badge=document.createElement('span');badge.className='badge '+t.p;badge.textContent=t.p;\nvar due=document.createElement('span');due.className='due';due.textContent=t.due||'';\nvar del=document.createElement('button');del.textContent='✕';del.onclick=function(){tasks=tasks.filter(function(x){return x!==t});save();render();};\nli.append(cb,grow,badge,due,del);list.appendChild(li);});\nvar doneCount=tasks.filter(function(t){return t.done}).length;\nstats.textContent=tasks.length?('Done '+doneCount+' / '+tasks.length+' · '+Math.round(doneCount/tasks.length*100)+'% complete'):'No tasks yet.';}\n['all','active','done'].forEach(function(f){var b=document.createElement('button');b.textContent=f;b.className=f===filter?'active':'';b.onclick=function(){filter=f;document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('active',x===b)});render();};filters.appendChild(b);});\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim();if(!v)return;var dueTxt=due.value?new Date(due.value+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';tasks.unshift({t:v,p:priority.value,due:dueTxt,done:false});title.value='';due.value='';save();render();};\nrender();"
    }
   ],
   "howto": "Priority sorts visually via badges — add sort-by-priority for a real planner feel.",
@@ -4365,7 +4365,7 @@ window.CODEKHAZANA_SNIPPETS = [
   "stacks": [
    "html"
   ],
-  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#fffbeb;color:#451a03;padding:28px}main{max-width:820px;margin:auto}h1{margin-top:0}#form{display:flex;gap:9px;flex-wrap:wrap}#form input,#form select{padding:13px;border:1.5px solid #fde68a;border-radius:12px;font-size:1rem;background:white}#form input:first-child{flex:1;min-width:180px}#form button{border:0;border-radius:12px;background:#451a03;color:#fde68a;font-weight:900;padding:0 22px;cursor:pointer}.brow{background:white;border:1px solid #fde68a;border-radius:16px;padding:15px;margin-top:12px}.brow .top{display:flex;justify-content:space-between;font-weight:900}.bar{height:11px;background:#fef3c7;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;transition:.3s}ul{list-style:none;padding:0}.item{display:flex;justify-content:space-between;background:white;border:1px solid #fde68a;border-radius:13px;padding:12px 15px;margin-top:9px}.item button{border:0;background:#fee2e2;color:#991b1b;border-radius:9px;padding:6px 10px;font-weight:900;cursor:pointer}#total{font-size:1.15rem;font-weight:900}</style></head><body><main><h1>💰 Monthly Budget</h1><form id=\"form\"><input id=\"title\" placeholder=\"Expense name…\"><input id=\"amount\" type=\"number\" min=\"1\" placeholder=\"₹ Amount\"><select id=\"cat\"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option></select><button>Add</button></form><div id=\"bars\"></div><p id=\"total\"></p><ul id=\"list\"></ul></main><script>var limits={Food:6000,Travel:3000,Shopping:4000,Bills:5000},colors={Food:'#ef4444',Travel:'#3b82f6',Shopping:'#ec4899',Bills:'#f59e0b'};\nvar items=JSON.parse(localStorage.getItem('budgetDemo')||'null')||[{t:'Groceries',a:1450,c:'Food'},{t:'Metro card',a:600,c:'Travel'},{t:'Headphones',a:2999,c:'Shopping'}];\nfunction save(){localStorage.setItem('budgetDemo',JSON.stringify(items))}\nfunction render(){var spent={};Object.keys(limits).forEach(function(k){spent[k]=0});items.forEach(function(i){spent[i.c]=(spent[i.c]||0)+i.a;});\nbars.innerHTML=Object.keys(limits).map(function(k){var pct=Math.min(100,Math.round(spent[k]/limits[k]*100));var col=pct>=100?'#dc2626':pct>=80?'#f59e0b':colors[k];return '<div class=\"brow\"><div class=\"top\"><span>'+k+'</span><span>₹'+spent[k].toLocaleString('en-IN')+' / ₹'+limits[k].toLocaleString('en-IN')+' · '+pct+'%</span></div><div class=\"bar\"><i style=\"width:'+pct+'%;background:'+col+'\"></i></div></div>'}).join('');\nvar tot=items.reduce(function(s,i){return s+i.a},0);var limTotal=Object.values(limits).reduce(function(a,b){return a+b},0);\ntotal.textContent='Total spent ₹'+tot.toLocaleString('en-IN')+' of ₹'+limTotal.toLocaleString('en-IN')+' budget';\nlist.innerHTML='';items.forEach(function(it){var d=document.createElement('li');d.className='item';d.innerHTML='<span><b></b> · '+it.c+'</span><span>₹'+it.a.toLocaleString('en-IN')+' <button>✕</button></span>';d.querySelector('b').textContent=it.t;d.querySelector('button').onclick=function(){items=items.filter(function(x){return x!==it});save();render();};list.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim(),amt=Number(amount.value);if(!v||!amt)return;items.unshift({t:v,a:amt,c:cat.value});title.value='';amount.value='';save();render();};\nrender();</script></body></html>",
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui;background:#fffbeb;color:#451a03;padding:28px}main{max-width:820px;margin:auto}h1{margin-top:0}#form{display:flex;gap:9px;flex-wrap:wrap}#form input,#form select{padding:13px;border:1.5px solid #fde68a;border-radius:12px;font-size:1rem;background:white}#form input:first-child{flex:1;min-width:180px}#form button{border:0;border-radius:12px;background:#451a03;color:#fde68a;font-weight:900;padding:0 22px;cursor:pointer}.brow{background:white;border:1px solid #fde68a;border-radius:16px;padding:15px;margin-top:12px}.brow .top{display:flex;justify-content:space-between;font-weight:900}.bar{height:11px;background:#fef3c7;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;transition:.3s}ul{list-style:none;padding:0}.item{display:flex;justify-content:space-between;background:white;border:1px solid #fde68a;border-radius:13px;padding:12px 15px;margin-top:9px}.item button{border:0;background:#fee2e2;color:#991b1b;border-radius:9px;padding:6px 10px;font-weight:900;cursor:pointer}#total{font-size:1.15rem;font-weight:900}</style></head><body><main><h1>💰 Monthly Budget</h1><form id=\"form\"><input id=\"title\" placeholder=\"Expense name…\"><input id=\"amount\" type=\"number\" min=\"1\" placeholder=\"₹ Amount\"><select id=\"cat\"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option></select><button>Add</button></form><div id=\"bars\"></div><p id=\"total\"></p><ul id=\"list\"></ul></main><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}var limits={Food:6000,Travel:3000,Shopping:4000,Bills:5000},colors={Food:'#ef4444',Travel:'#3b82f6',Shopping:'#ec4899',Bills:'#f59e0b'};\nvar items=JSON.parse(lsGet('budgetDemo')||'null')||[{t:'Groceries',a:1450,c:'Food'},{t:'Metro card',a:600,c:'Travel'},{t:'Headphones',a:2999,c:'Shopping'}];\nfunction save(){lsSet('budgetDemo',JSON.stringify(items))}\nfunction render(){var spent={};Object.keys(limits).forEach(function(k){spent[k]=0});items.forEach(function(i){spent[i.c]=(spent[i.c]||0)+i.a;});\nbars.innerHTML=Object.keys(limits).map(function(k){var pct=Math.min(100,Math.round(spent[k]/limits[k]*100));var col=pct>=100?'#dc2626':pct>=80?'#f59e0b':colors[k];return '<div class=\"brow\"><div class=\"top\"><span>'+k+'</span><span>₹'+spent[k].toLocaleString('en-IN')+' / ₹'+limits[k].toLocaleString('en-IN')+' · '+pct+'%</span></div><div class=\"bar\"><i style=\"width:'+pct+'%;background:'+col+'\"></i></div></div>'}).join('');\nvar tot=items.reduce(function(s,i){return s+i.a},0);var limTotal=Object.values(limits).reduce(function(a,b){return a+b},0);\ntotal.textContent='Total spent ₹'+tot.toLocaleString('en-IN')+' of ₹'+limTotal.toLocaleString('en-IN')+' budget';\nlist.innerHTML='';items.forEach(function(it){var d=document.createElement('li');d.className='item';d.innerHTML='<span><b></b> · '+it.c+'</span><span>₹'+it.a.toLocaleString('en-IN')+' <button>✕</button></span>';d.querySelector('b').textContent=it.t;d.querySelector('button').onclick=function(){items=items.filter(function(x){return x!==it});save();render();};list.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim(),amt=Number(amount.value);if(!v||!amt)return;items.unshift({t:v,a:amt,c:cat.value});title.value='';amount.value='';save();render();};\nrender();</script></body></html>",
   "previewHeight": 640,
   "files": [
    {
@@ -4381,7 +4381,7 @@ window.CODEKHAZANA_SNIPPETS = [
    {
     "name": "script.js",
     "lang": "js",
-    "code": "var limits={Food:6000,Travel:3000,Shopping:4000,Bills:5000},colors={Food:'#ef4444',Travel:'#3b82f6',Shopping:'#ec4899',Bills:'#f59e0b'};\nvar items=JSON.parse(localStorage.getItem('budgetDemo')||'null')||[{t:'Groceries',a:1450,c:'Food'},{t:'Metro card',a:600,c:'Travel'},{t:'Headphones',a:2999,c:'Shopping'}];\nfunction save(){localStorage.setItem('budgetDemo',JSON.stringify(items))}\nfunction render(){var spent={};Object.keys(limits).forEach(function(k){spent[k]=0});items.forEach(function(i){spent[i.c]=(spent[i.c]||0)+i.a;});\nbars.innerHTML=Object.keys(limits).map(function(k){var pct=Math.min(100,Math.round(spent[k]/limits[k]*100));var col=pct>=100?'#dc2626':pct>=80?'#f59e0b':colors[k];return '<div class=\"brow\"><div class=\"top\"><span>'+k+'</span><span>₹'+spent[k].toLocaleString('en-IN')+' / ₹'+limits[k].toLocaleString('en-IN')+' · '+pct+'%</span></div><div class=\"bar\"><i style=\"width:'+pct+'%;background:'+col+'\"></i></div></div>'}).join('');\nvar tot=items.reduce(function(s,i){return s+i.a},0);var limTotal=Object.values(limits).reduce(function(a,b){return a+b},0);\ntotal.textContent='Total spent ₹'+tot.toLocaleString('en-IN')+' of ₹'+limTotal.toLocaleString('en-IN')+' budget';\nlist.innerHTML='';items.forEach(function(it){var d=document.createElement('li');d.className='item';d.innerHTML='<span><b></b> · '+it.c+'</span><span>₹'+it.a.toLocaleString('en-IN')+' <button>✕</button></span>';d.querySelector('b').textContent=it.t;d.querySelector('button').onclick=function(){items=items.filter(function(x){return x!==it});save();render();};list.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim(),amt=Number(amount.value);if(!v||!amt)return;items.unshift({t:v,a:amt,c:cat.value});title.value='';amount.value='';save();render();};\nrender();"
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar limits={Food:6000,Travel:3000,Shopping:4000,Bills:5000},colors={Food:'#ef4444',Travel:'#3b82f6',Shopping:'#ec4899',Bills:'#f59e0b'};\nvar items=JSON.parse(lsGet('budgetDemo')||'null')||[{t:'Groceries',a:1450,c:'Food'},{t:'Metro card',a:600,c:'Travel'},{t:'Headphones',a:2999,c:'Shopping'}];\nfunction save(){lsSet('budgetDemo',JSON.stringify(items))}\nfunction render(){var spent={};Object.keys(limits).forEach(function(k){spent[k]=0});items.forEach(function(i){spent[i.c]=(spent[i.c]||0)+i.a;});\nbars.innerHTML=Object.keys(limits).map(function(k){var pct=Math.min(100,Math.round(spent[k]/limits[k]*100));var col=pct>=100?'#dc2626':pct>=80?'#f59e0b':colors[k];return '<div class=\"brow\"><div class=\"top\"><span>'+k+'</span><span>₹'+spent[k].toLocaleString('en-IN')+' / ₹'+limits[k].toLocaleString('en-IN')+' · '+pct+'%</span></div><div class=\"bar\"><i style=\"width:'+pct+'%;background:'+col+'\"></i></div></div>'}).join('');\nvar tot=items.reduce(function(s,i){return s+i.a},0);var limTotal=Object.values(limits).reduce(function(a,b){return a+b},0);\ntotal.textContent='Total spent ₹'+tot.toLocaleString('en-IN')+' of ₹'+limTotal.toLocaleString('en-IN')+' budget';\nlist.innerHTML='';items.forEach(function(it){var d=document.createElement('li');d.className='item';d.innerHTML='<span><b></b> · '+it.c+'</span><span>₹'+it.a.toLocaleString('en-IN')+' <button>✕</button></span>';d.querySelector('b').textContent=it.t;d.querySelector('button').onclick=function(){items=items.filter(function(x){return x!==it});save();render();};list.appendChild(d);});}\ndocument.getElementById('form').onsubmit=function(e){e.preventDefault();var v=title.value.trim(),amt=Number(amount.value);if(!v||!amt)return;items.unshift({t:v,a:amt,c:cat.value});title.value='';amount.value='';save();render();};\nrender();"
    }
   ],
   "howto": "Limits object drives bars + warnings (amber ≥80%, red ≥100%). Persist items in localStorage.",
@@ -14353,6 +14353,3692 @@ window.CODEKHAZANA_SNIPPETS = [
    }
   ],
   "howto": "Swap border-radius and border color to move between themes.",
+  "featured": false
+ },
+ {
+  "id": "game-pong",
+  "title": "Pong Game (Canvas)",
+  "category": "Games & Fun",
+  "desc": "Classic pong vs computer — mouse paddle, AI opponent, first to score.",
+  "icon": "🏓",
+  "difficulty": "Intermediate",
+  "tags": [
+   "game",
+   "pong",
+   "canvas",
+   "arcade"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(480px,96vw);height:auto;background:#0b0812;border-radius:18px;box-shadow:0 20px 50px rgba(15,23,42,.25)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Pong</h1><p class=\"sub2\">Move your mouse over the court. First to 5 wins.</p><div class=\"stage\"><canvas id=\"pong\" width=\"480\" height=\"260\"></canvas><button class=\"gbtn\" id=\"pongStart\">Start match</button><p class=\"gstat\" id=\"pongMsg\">Press start — you are the left paddle.</p></div></main><script>var pc=document.getElementById('pong'),px=pc.getContext('2d');var py=100,bx=240,by=130,vx=3,vy=2,oy=100,s1=0,s2=0,playing=false;pc.addEventListener('pointermove',function(e){var r=pc.getBoundingClientRect();py=(e.clientY-r.top)*(pc.height/r.height)-30;});function resetBall(d){bx=240;by=130;vx=3*d;vy=(Math.random()*2-1)*2;}function drawPong(){px.clearRect(0,0,480,260);px.fillStyle='#2c2145';for(var y=8;y<260;y+=24)px.fillRect(237,y,6,13);px.fillStyle='#f59e0b';px.fillRect(12,py,10,60);px.fillStyle='#38bdf8';px.fillRect(458,oy,10,60);px.beginPath();px.arc(bx,by,9,0,7);px.fillStyle='#fff';px.fill();px.font='900 26px Inter,sans-serif';px.fillText(s1,190,36);px.fillText(s2,272,36);if(!playing){px.fillStyle='rgba(255,255,255,.75)';px.font='700 16px Inter,sans-serif';px.fillText('Press start',192,150);}}function loopPong(){if(playing){bx+=vx;by+=vy;oy+=((by-30)-oy)*0.09;if(by<9||by>251)vy*=-1;if(bx<24&&by>py&&by<py+60)vx=Math.abs(vx)+0.15;if(bx>456&&by>oy&&by<oy+60)vx=-(Math.abs(vx)+0.15);if(bx<0){s2++;if(s2>=5){playing=false;pongMsg.textContent='Computer wins 5 — rematch?';}resetBall(1);}if(bx>480){s1++;if(s1>=5){playing=false;pongMsg.textContent='You win 5 — champion!';}resetBall(-1);}}drawPong();requestAnimationFrame(loopPong);}pongStart.onclick=function(){s1=0;s2=0;playing=true;resetBall(Math.random()<0.5?-1:1);pongMsg.textContent='Match on — defend the left side!';};loopPong();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Pong</h1><p class=\"sub2\">Move your mouse over the court. First to 5 wins.</p><div class=\"stage\"><canvas id=\"pong\" width=\"480\" height=\"260\"></canvas><button class=\"gbtn\" id=\"pongStart\">Start match</button><p class=\"gstat\" id=\"pongMsg\">Press start — you are the left paddle.</p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(480px,96vw);height:auto;background:#0b0812;border-radius:18px;box-shadow:0 20px 50px rgba(15,23,42,.25)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var pc=document.getElementById('pong'),px=pc.getContext('2d');var py=100,bx=240,by=130,vx=3,vy=2,oy=100,s1=0,s2=0,playing=false;pc.addEventListener('pointermove',function(e){var r=pc.getBoundingClientRect();py=(e.clientY-r.top)*(pc.height/r.height)-30;});function resetBall(d){bx=240;by=130;vx=3*d;vy=(Math.random()*2-1)*2;}function drawPong(){px.clearRect(0,0,480,260);px.fillStyle='#2c2145';for(var y=8;y<260;y+=24)px.fillRect(237,y,6,13);px.fillStyle='#f59e0b';px.fillRect(12,py,10,60);px.fillStyle='#38bdf8';px.fillRect(458,oy,10,60);px.beginPath();px.arc(bx,by,9,0,7);px.fillStyle='#fff';px.fill();px.font='900 26px Inter,sans-serif';px.fillText(s1,190,36);px.fillText(s2,272,36);if(!playing){px.fillStyle='rgba(255,255,255,.75)';px.font='700 16px Inter,sans-serif';px.fillText('Press start',192,150);}}function loopPong(){if(playing){bx+=vx;by+=vy;oy+=((by-30)-oy)*0.09;if(by<9||by>251)vy*=-1;if(bx<24&&by>py&&by<py+60)vx=Math.abs(vx)+0.15;if(bx>456&&by>oy&&by<oy+60)vx=-(Math.abs(vx)+0.15);if(bx<0){s2++;if(s2>=5){playing=false;pongMsg.textContent='Computer wins 5 — rematch?';}resetBall(1);}if(bx>480){s1++;if(s1>=5){playing=false;pongMsg.textContent='You win 5 — champion!';}resetBall(-1);}}drawPong();requestAnimationFrame(loopPong);}pongStart.onclick=function(){s1=0;s2=0;playing=true;resetBall(Math.random()<0.5?-1:1);pongMsg.textContent='Match on — defend the left side!';};loopPong();"
+   }
+  ],
+  "howto": "AI paddle eases toward the ball (lerp 0.09) — beatable but alive.",
+  "featured": false
+ },
+ {
+  "id": "game-breakout",
+  "title": "Brick Breaker Game",
+  "category": "Games & Fun",
+  "desc": "Breakout with paddle, brick grid, lives and levels of speed.",
+  "icon": "🧱",
+  "difficulty": "Intermediate",
+  "tags": [
+   "game",
+   "breakout",
+   "canvas",
+   "bricks"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(480px,96vw);height:auto;background:#0b1020;border-radius:18px;box-shadow:0 20px 50px rgba(15,23,42,.25)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Breakout</h1><p class=\"sub2\">Move the mouse, smash every brick. Speed rises as you clear rows.</p><div class=\"stage\"><canvas id=\"brk\" width=\"480\" height=\"300\"></canvas><button class=\"gbtn\" id=\"brkStart\">Start game</button><p class=\"gstat\" id=\"brkMsg\">Press start.</p></div></main><script>var bc=document.getElementById('brk'),bx2=bc.getContext('2d');var pad=190,ballX=240,ballY=240,vx3=2.6,vy3=-3,score=0,lives=3,playing=false;var cols=['#f59e0b','#ec4899','#8b5cf6','#06b6d4','#22c55e'];var bricks=[];function buildBricks(){bricks=[];for(var r=0;r<5;r++)for(var c=0;c<6;c++)bricks.push({x:18+c*76,y:36+r*24,w:66,h:17,alive:true,col:cols[r]});}buildBricks();bc.addEventListener('pointermove',function(e){var r=bc.getBoundingClientRect();pad=(e.clientX-r.left)*(480/r.width)-45;pad=Math.max(0,Math.min(390,pad));});function drawBrk(){bx2.clearRect(0,0,480,300);bricks.forEach(function(b){if(!b.alive)return;bx2.fillStyle=b.col;bx2.beginPath();bx2.roundRect?bx2.roundRect(b.x,b.y,b.w,b.h,6):bx2.rect(b.x,b.y,b.w,b.h);bx2.fill();});bx2.fillStyle='#e2e8f0';bx2.beginPath();bx2.arc(ballX,ballY,8,0,7);bx2.fill();bx2.fillStyle='#f59e0b';bx2.fillRect(pad,278,90,12);bx2.fillStyle='#fff';bx2.font='900 15px Inter,sans-serif';bx2.fillText('Score '+score,14,24);bx2.fillText('Lives ♥'.repeat(lives)+' '.repeat(4),380,24);if(!playing){bx2.fillStyle='rgba(255,255,255,.8)';bx2.font='700 16px Inter,sans-serif';bx2.fillText('Press start',186,160);}}function loopBrk(){if(playing){ballX+=vx3;ballY+=vy3;if(ballX<8||ballX>472)vx3*=-1;if(ballY<8)vy3*=-1;bricks.forEach(function(b){if(b.alive&&ballX>b.x-8&&ballX<b.x+b.w+8&&ballY>b.y-8&&ballY<b.y+b.h+8){b.alive=false;vy3*=-1;score+=10;}});if(ballY>272&&ballX>pad&&ballX<pad+90){vy3=-Math.abs(vy3);vx3=(ballX-(pad+45))/14;}if(ballY>300){lives--;ballX=240;ballY=240;vx3=2.6;vy3=-3;if(lives<=0){playing=false;brkMsg.textContent='Game over — score '+score+'. Press start to retry.';}}if(bricks.every(function(b){return !b.alive;})){playing=false;brkMsg.textContent='Board cleared! Score '+score+' — press start for more.';}}drawBrk();requestAnimationFrame(loopBrk);}brkStart.onclick=function(){score=0;lives=3;playing=true;buildBricks();ballX=240;ballY=240;vx3=2.6;vy3=-3;brkMsg.textContent='Smash all the bricks!';};loopBrk();</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Breakout</h1><p class=\"sub2\">Move the mouse, smash every brick. Speed rises as you clear rows.</p><div class=\"stage\"><canvas id=\"brk\" width=\"480\" height=\"300\"></canvas><button class=\"gbtn\" id=\"brkStart\">Start game</button><p class=\"gstat\" id=\"brkMsg\">Press start.</p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(480px,96vw);height:auto;background:#0b1020;border-radius:18px;box-shadow:0 20px 50px rgba(15,23,42,.25)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var bc=document.getElementById('brk'),bx2=bc.getContext('2d');var pad=190,ballX=240,ballY=240,vx3=2.6,vy3=-3,score=0,lives=3,playing=false;var cols=['#f59e0b','#ec4899','#8b5cf6','#06b6d4','#22c55e'];var bricks=[];function buildBricks(){bricks=[];for(var r=0;r<5;r++)for(var c=0;c<6;c++)bricks.push({x:18+c*76,y:36+r*24,w:66,h:17,alive:true,col:cols[r]});}buildBricks();bc.addEventListener('pointermove',function(e){var r=bc.getBoundingClientRect();pad=(e.clientX-r.left)*(480/r.width)-45;pad=Math.max(0,Math.min(390,pad));});function drawBrk(){bx2.clearRect(0,0,480,300);bricks.forEach(function(b){if(!b.alive)return;bx2.fillStyle=b.col;bx2.beginPath();bx2.roundRect?bx2.roundRect(b.x,b.y,b.w,b.h,6):bx2.rect(b.x,b.y,b.w,b.h);bx2.fill();});bx2.fillStyle='#e2e8f0';bx2.beginPath();bx2.arc(ballX,ballY,8,0,7);bx2.fill();bx2.fillStyle='#f59e0b';bx2.fillRect(pad,278,90,12);bx2.fillStyle='#fff';bx2.font='900 15px Inter,sans-serif';bx2.fillText('Score '+score,14,24);bx2.fillText('Lives ♥'.repeat(lives)+' '.repeat(4),380,24);if(!playing){bx2.fillStyle='rgba(255,255,255,.8)';bx2.font='700 16px Inter,sans-serif';bx2.fillText('Press start',186,160);}}function loopBrk(){if(playing){ballX+=vx3;ballY+=vy3;if(ballX<8||ballX>472)vx3*=-1;if(ballY<8)vy3*=-1;bricks.forEach(function(b){if(b.alive&&ballX>b.x-8&&ballX<b.x+b.w+8&&ballY>b.y-8&&ballY<b.y+b.h+8){b.alive=false;vy3*=-1;score+=10;}});if(ballY>272&&ballX>pad&&ballX<pad+90){vy3=-Math.abs(vy3);vx3=(ballX-(pad+45))/14;}if(ballY>300){lives--;ballX=240;ballY=240;vx3=2.6;vy3=-3;if(lives<=0){playing=false;brkMsg.textContent='Game over — score '+score+'. Press start to retry.';}}if(bricks.every(function(b){return !b.alive;})){playing=false;brkMsg.textContent='Board cleared! Score '+score+' — press start for more.';}}drawBrk();requestAnimationFrame(loopBrk);}brkStart.onclick=function(){score=0;lives=3;playing=true;buildBricks();ballX=240;ballY=240;vx3=2.6;vy3=-3;brkMsg.textContent='Smash all the bricks!';};loopBrk();"
+   }
+  ],
+  "howto": "AABB collision per brick; paddle angle from hit position adds control.",
+  "featured": false
+ },
+ {
+  "id": "game-flappy",
+  "title": "Flappy Bird Clone",
+  "category": "Games & Fun",
+  "desc": "One-tap flappy physics: gravity, pipes and distance scoring.",
+  "icon": "🐦",
+  "difficulty": "Intermediate",
+  "tags": [
+   "game",
+   "flappy",
+   "canvas",
+   "arcade"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#082f49;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(380px,94vw);height:auto;background:linear-gradient(180deg,#38bdf8,#bae6fd);border-radius:18px;cursor:pointer;box-shadow:0 20px 50px rgba(2,132,199,.25)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Flappy</h1><p class=\"sub2\">Click the sky (or the button) to flap. Thread the pipes.</p><div class=\"stage\"><canvas id=\"flap\" width=\"380\" height=\"320\"></canvas><div style=\"display:flex;gap:10px\"><button class=\"gbtn\" id=\"flapBtn\">🪽 Flap</button><button class=\"gbtn\" id=\"flapStart\">Start</button></div><p class=\"gstat\" id=\"flapMsg\">Press start, then click the sky.</p></div></main><script>var fc=document.getElementById('flap'),fx=fc.getContext('2d');var birdY=160,vel=0,pipes=[],score2=0,playing=false;function flap(){if(!playing)return;vel=-6.2;}fc.addEventListener('pointerdown',flap);flapBtn.onclick=flap;function resetFlap(){birdY=160;vel=0;pipes=[];score2=0;playing=true;flapMsg.textContent='Score: 0 — tap to stay alive!';}flapStart.onclick=resetFlap;function drawFlap(){fx.clearRect(0,0,380,320);fx.fillStyle='#16a34a';pipes.forEach(function(p){fx.fillRect(p.x,0,54,p.gapY-58);fx.fillRect(p.x,p.gapY+58,54,320);fx.fillStyle='#14532d';fx.fillRect(p.x-4,p.gapY-70,62,14);fx.fillRect(p.x-4,p.gapY+58,62,14);fx.fillStyle='#16a34a';});fx.fillStyle='#facc15';fx.beginPath();fx.arc(70,birdY,15,0,7);fx.fill();fx.fillStyle='#f97316';fx.beginPath();fx.moveTo(82,birdY);fx.lineTo(96,birdY+4);fx.lineTo(82,birdY+8);fx.fill();fx.fillStyle='#0f172a';fx.beginPath();fx.arc(76,birdY-4,3,0,7);fx.fill();fx.fillStyle='#0369a1';fx.fillRect(0,306,380,14);fx.font='900 20px Inter,sans-serif';fx.fillStyle='#fff';fx.fillText(score2,178,34);}function loopFlap(){if(playing){vel+=0.32;birdY+=vel;if(!pipes.length||pipes[pipes.length-1].x<240)pipes.push({x:380,gapY:70+Math.random()*150,passed:false});pipes.forEach(function(p){p.x-=2.4;if(!p.passed&&p.x+54<58){p.passed=true;score2++;flapMsg.textContent='Score: '+score2;}if(58>p.x&&58<p.x+54&&(birdY-13<p.gapY-58||birdY+13>p.gapY+58)){playing=false;flapMsg.textContent='Crashed at '+score2+' — press start to retry.';}});pipes=pipes.filter(function(p){return p.x>-70;});if(birdY>300||birdY<10){playing=false;flapMsg.textContent='Down! Score '+score2+'. Press start.';}}drawFlap();requestAnimationFrame(loopFlap);}loopFlap();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Flappy</h1><p class=\"sub2\">Click the sky (or the button) to flap. Thread the pipes.</p><div class=\"stage\"><canvas id=\"flap\" width=\"380\" height=\"320\"></canvas><div style=\"display:flex;gap:10px\"><button class=\"gbtn\" id=\"flapBtn\">🪽 Flap</button><button class=\"gbtn\" id=\"flapStart\">Start</button></div><p class=\"gstat\" id=\"flapMsg\">Press start, then click the sky.</p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#082f49;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(380px,94vw);height:auto;background:linear-gradient(180deg,#38bdf8,#bae6fd);border-radius:18px;cursor:pointer;box-shadow:0 20px 50px rgba(2,132,199,.25)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var fc=document.getElementById('flap'),fx=fc.getContext('2d');var birdY=160,vel=0,pipes=[],score2=0,playing=false;function flap(){if(!playing)return;vel=-6.2;}fc.addEventListener('pointerdown',flap);flapBtn.onclick=flap;function resetFlap(){birdY=160;vel=0;pipes=[];score2=0;playing=true;flapMsg.textContent='Score: 0 — tap to stay alive!';}flapStart.onclick=resetFlap;function drawFlap(){fx.clearRect(0,0,380,320);fx.fillStyle='#16a34a';pipes.forEach(function(p){fx.fillRect(p.x,0,54,p.gapY-58);fx.fillRect(p.x,p.gapY+58,54,320);fx.fillStyle='#14532d';fx.fillRect(p.x-4,p.gapY-70,62,14);fx.fillRect(p.x-4,p.gapY+58,62,14);fx.fillStyle='#16a34a';});fx.fillStyle='#facc15';fx.beginPath();fx.arc(70,birdY,15,0,7);fx.fill();fx.fillStyle='#f97316';fx.beginPath();fx.moveTo(82,birdY);fx.lineTo(96,birdY+4);fx.lineTo(82,birdY+8);fx.fill();fx.fillStyle='#0f172a';fx.beginPath();fx.arc(76,birdY-4,3,0,7);fx.fill();fx.fillStyle='#0369a1';fx.fillRect(0,306,380,14);fx.font='900 20px Inter,sans-serif';fx.fillStyle='#fff';fx.fillText(score2,178,34);}function loopFlap(){if(playing){vel+=0.32;birdY+=vel;if(!pipes.length||pipes[pipes.length-1].x<240)pipes.push({x:380,gapY:70+Math.random()*150,passed:false});pipes.forEach(function(p){p.x-=2.4;if(!p.passed&&p.x+54<58){p.passed=true;score2++;flapMsg.textContent='Score: '+score2;}if(58>p.x&&58<p.x+54&&(birdY-13<p.gapY-58||birdY+13>p.gapY+58)){playing=false;flapMsg.textContent='Crashed at '+score2+' — press start to retry.';}});pipes=pipes.filter(function(p){return p.x>-70;});if(birdY>300||birdY<10){playing=false;flapMsg.textContent='Down! Score '+score2+'. Press start.';}}drawFlap();requestAnimationFrame(loopFlap);}loopFlap();"
+   }
+  ],
+  "howto": "Gravity 0.32/frame, flap impulse −6.2 — tune both for difficulty.",
+  "featured": false
+ },
+ {
+  "id": "game-dodger",
+  "title": "Sky Dodger Game",
+  "category": "Games & Fun",
+  "desc": "Steer the ship, dodge falling blocks, chase the distance score.",
+  "icon": "🚀",
+  "difficulty": "Intermediate",
+  "tags": [
+   "game",
+   "dodger",
+   "canvas",
+   "survival"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(420px,94vw);height:auto;background:#0b0812;border-radius:18px;cursor:none;box-shadow:0 20px 50px rgba(15,23,42,.25)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Dodger</h1><p class=\"sub2\">Mouse steers. Blocks fall faster the longer you live.</p><div class=\"stage\"><canvas id=\"dodge\" width=\"420\" height=\"300\"></canvas><button class=\"gbtn\" id=\"dodgeStart\">Launch</button><p class=\"gstat\" id=\"dodgeMsg\">Press launch and dodge everything.</p></div></main><script>var dc=document.getElementById('dodge'),dx=dc.getContext('2d');var shipX=200,blocks=[],dist=0,playing=false,frame=0;dc.addEventListener('pointermove',function(e){var r=dc.getBoundingClientRect();shipX=(e.clientX-r.left)*(420/r.width)-17;});function drawDodge(){dx.clearRect(0,0,420,300);dx.fillStyle='rgba(255,255,255,.75)';for(var i=0;i<26;i++){dx.fillRect((i*97+frame*0.4)%420,(i*61)%300,2,2);}dx.fillStyle='#f59e0b';blocks.forEach(function(b){dx.fillRect(b.x,b.y,b.s,b.s);});dx.fillStyle='#38bdf8';dx.beginPath();dx.moveTo(shipX+17,252);dx.lineTo(shipX,282);dx.lineTo(shipX+34,282);dx.fill();dx.fillStyle='#f97316';dx.beginPath();dx.moveTo(shipX+11,282);dx.lineTo(shipX+17,296+Math.random()*6);dx.lineTo(shipX+23,282);dx.fill();dx.font='900 16px Inter,sans-serif';dx.fillStyle='#fff';dx.fillText(Math.floor(dist/10)+'m',340,26);}function loopDodge(){if(playing){frame++;dist++;if(frame%26===0)blocks.push({x:Math.random()*392,y:-24,s:18+Math.random()*16,v:2+Math.random()*2+dist/900});blocks.forEach(function(b){b.y+=b.v;});blocks=blocks.filter(function(b){return b.y<320;});for(var j=0;j<blocks.length;j++){var b=blocks[j];if(b.x<shipX+30&&b.x+b.s>shipX+4&&b.y+blocks[j].s>252&&b.y<282){playing=false;dodgeMsg.textContent='Crashed at '+Math.floor(dist/10)+'m — launch again!';break;}}}drawDodge();requestAnimationFrame(loopDodge);}dodgeStart.onclick=function(){blocks=[];dist=0;frame=0;playing=true;dodgeMsg.textContent='Dodge! Blocks speed up over time.';};loopDodge();</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Dodger</h1><p class=\"sub2\">Mouse steers. Blocks fall faster the longer you live.</p><div class=\"stage\"><canvas id=\"dodge\" width=\"420\" height=\"300\"></canvas><button class=\"gbtn\" id=\"dodgeStart\">Launch</button><p class=\"gstat\" id=\"dodgeMsg\">Press launch and dodge everything.</p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(420px,94vw);height:auto;background:#0b0812;border-radius:18px;cursor:none;box-shadow:0 20px 50px rgba(15,23,42,.25)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var dc=document.getElementById('dodge'),dx=dc.getContext('2d');var shipX=200,blocks=[],dist=0,playing=false,frame=0;dc.addEventListener('pointermove',function(e){var r=dc.getBoundingClientRect();shipX=(e.clientX-r.left)*(420/r.width)-17;});function drawDodge(){dx.clearRect(0,0,420,300);dx.fillStyle='rgba(255,255,255,.75)';for(var i=0;i<26;i++){dx.fillRect((i*97+frame*0.4)%420,(i*61)%300,2,2);}dx.fillStyle='#f59e0b';blocks.forEach(function(b){dx.fillRect(b.x,b.y,b.s,b.s);});dx.fillStyle='#38bdf8';dx.beginPath();dx.moveTo(shipX+17,252);dx.lineTo(shipX,282);dx.lineTo(shipX+34,282);dx.fill();dx.fillStyle='#f97316';dx.beginPath();dx.moveTo(shipX+11,282);dx.lineTo(shipX+17,296+Math.random()*6);dx.lineTo(shipX+23,282);dx.fill();dx.font='900 16px Inter,sans-serif';dx.fillStyle='#fff';dx.fillText(Math.floor(dist/10)+'m',340,26);}function loopDodge(){if(playing){frame++;dist++;if(frame%26===0)blocks.push({x:Math.random()*392,y:-24,s:18+Math.random()*16,v:2+Math.random()*2+dist/900});blocks.forEach(function(b){b.y+=b.v;});blocks=blocks.filter(function(b){return b.y<320;});for(var j=0;j<blocks.length;j++){var b=blocks[j];if(b.x<shipX+30&&b.x+b.s>shipX+4&&b.y+blocks[j].s>252&&b.y<282){playing=false;dodgeMsg.textContent='Crashed at '+Math.floor(dist/10)+'m — launch again!';break;}}}drawDodge();requestAnimationFrame(loopDodge);}dodgeStart.onclick=function(){blocks=[];dist=0;frame=0;playing=true;dodgeMsg.textContent='Dodge! Blocks speed up over time.';};loopDodge();"
+   }
+  ],
+  "howto": "Spawn rate + speed scale with distance — endless escalation for free.",
+  "featured": false
+ },
+ {
+  "id": "game-minesweeper",
+  "title": "Minesweeper Lite",
+  "category": "Games & Fun",
+  "desc": "9×9 board, 10 mines, neighbour counts and a flag mode.",
+  "icon": "💣",
+  "difficulty": "Intermediate",
+  "tags": [
+   "game",
+   "minesweeper",
+   "logic",
+   "grid"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ms-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:14px}.msgrid{display:grid;grid-template-columns:repeat(9,38px);gap:5px;justify-content:center}.mscell{width:38px;height:38px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f1f5f9;font-weight:900;font-size:1rem;cursor:pointer}.mscell.open{background:#fff;border-color:#e2e8f0;cursor:default}.mscell.mine{background:#fee2e2}.mscell.flagged{background:#fef3c7}</style></head><body><main><h1>Minesweeper</h1><p class=\"sub2\">Click to reveal. Flag mode marks suspected mines. Clear every safe tile.</p><div class=\"stage\"><div class=\"ms-controls\"><button class=\"gbtn\" id=\"msReset\">↺ New board</button><button class=\"gbtn\" id=\"msFlag\" style=\"background:#475569\">🚩 Flag mode: OFF</button><span class=\"gstat\" id=\"msMsg\">10 mines hidden.</span></div><div class=\"msgrid\" id=\"msGrid\"></div></div></main><script>var mines=new Set(),revealed=0,flagMode=false,over=false;function neighbors(i){var r=Math.floor(i/9),c=i%9,n=0;for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;var rr=r+dr,cc=c+dc;if(rr>=0&&rr<9&&cc>=0&&cc<9&&mines.has(rr*9+cc))n++;}return n;}function buildMs(){mines=new Set();while(mines.size<10)mines.add(Math.floor(Math.random()*81));revealed=0;over=false;msGrid.innerHTML='';for(var i=0;i<81;i++){(function(idx){var b=document.createElement('button');b.className='mscell';b.onclick=function(){if(over)return;if(flagMode){b.classList.toggle('flagged');b.textContent=b.classList.contains('flagged')?'🚩':'';return;}if(b.classList.contains('flagged')||b.classList.contains('open'))return;if(mines.has(idx)){over=true;b.classList.add('mine');b.textContent='💥';msGrid.querySelectorAll('.mscell').forEach(function(x,j){if(mines.has(j)){x.classList.add('mine');x.textContent='💣';}});msMsg.textContent='Boom! New board to retry.';return;}var n=neighbors(idx);b.classList.add('open');b.textContent=n||'';b.style.color=['','#2563eb','#059669','#dc2626'][n]||'#334155';revealed++;if(revealed>=71){over=true;msMsg.textContent='🎉 Board cleared — zero mines touched!';}};msGrid.appendChild(b);})(i);}msMsg.textContent='10 mines hidden. Good luck.';}msReset.onclick=buildMs;msFlag.onclick=function(){flagMode=!flagMode;msFlag.textContent='🚩 Flag mode: '+(flagMode?'ON':'OFF');msFlag.style.background=flagMode?'#d97706':'#475569';};buildMs();</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Minesweeper</h1><p class=\"sub2\">Click to reveal. Flag mode marks suspected mines. Clear every safe tile.</p><div class=\"stage\"><div class=\"ms-controls\"><button class=\"gbtn\" id=\"msReset\">↺ New board</button><button class=\"gbtn\" id=\"msFlag\" style=\"background:#475569\">🚩 Flag mode: OFF</button><span class=\"gstat\" id=\"msMsg\">10 mines hidden.</span></div><div class=\"msgrid\" id=\"msGrid\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ms-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:14px}.msgrid{display:grid;grid-template-columns:repeat(9,38px);gap:5px;justify-content:center}.mscell{width:38px;height:38px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f1f5f9;font-weight:900;font-size:1rem;cursor:pointer}.mscell.open{background:#fff;border-color:#e2e8f0;cursor:default}.mscell.mine{background:#fee2e2}.mscell.flagged{background:#fef3c7}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var mines=new Set(),revealed=0,flagMode=false,over=false;function neighbors(i){var r=Math.floor(i/9),c=i%9,n=0;for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;var rr=r+dr,cc=c+dc;if(rr>=0&&rr<9&&cc>=0&&cc<9&&mines.has(rr*9+cc))n++;}return n;}function buildMs(){mines=new Set();while(mines.size<10)mines.add(Math.floor(Math.random()*81));revealed=0;over=false;msGrid.innerHTML='';for(var i=0;i<81;i++){(function(idx){var b=document.createElement('button');b.className='mscell';b.onclick=function(){if(over)return;if(flagMode){b.classList.toggle('flagged');b.textContent=b.classList.contains('flagged')?'🚩':'';return;}if(b.classList.contains('flagged')||b.classList.contains('open'))return;if(mines.has(idx)){over=true;b.classList.add('mine');b.textContent='💥';msGrid.querySelectorAll('.mscell').forEach(function(x,j){if(mines.has(j)){x.classList.add('mine');x.textContent='💣';}});msMsg.textContent='Boom! New board to retry.';return;}var n=neighbors(idx);b.classList.add('open');b.textContent=n||'';b.style.color=['','#2563eb','#059669','#dc2626'][n]||'#334155';revealed++;if(revealed>=71){over=true;msMsg.textContent='🎉 Board cleared — zero mines touched!';}};msGrid.appendChild(b);})(i);}msMsg.textContent='10 mines hidden. Good luck.';}msReset.onclick=buildMs;msFlag.onclick=function(){flagMode=!flagMode;msFlag.textContent='🚩 Flag mode: '+(flagMode?'ON':'OFF');msFlag.style.background=flagMode?'#d97706':'#475569';};buildMs();"
+   }
+  ],
+  "howto": "Neighbor counts precomputed per reveal; flag mode reuses the same click.",
+  "featured": false
+ },
+ {
+  "id": "game-whack-mole",
+  "title": "Whack-a-Mole",
+  "category": "Games & Fun",
+  "desc": "20-second reflex game: moles pop up, bonk them for points.",
+  "icon": "🔨",
+  "difficulty": "Beginner",
+  "tags": [
+   "game",
+   "whack",
+   "reflex",
+   "timer"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wholes{display:grid;grid-template-columns:repeat(3,92px);gap:12px;justify-content:center}.hole{width:92px;height:78px;border-radius:16px;background:radial-gradient(ellipse at 50% 78%,#92400e 58%,#b45309);display:grid;place-items:end center;overflow:hidden;cursor:pointer}.mole{font-size:2.6rem;transform:translateY(110%);transition:transform .18s;line-height:1}.hole.up .mole{transform:none}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Whack-a-Mole</h1><p class=\"sub2\">Start, then bonk every mole that dares to appear.</p><div class=\"stage\"><div style=\"display:flex;gap:10px;align-items:center\"><button class=\"gbtn\" id=\"whackStart\">Start · 20s</button><p class=\"gstat\" id=\"whackMsg\">Score: 0</p></div><div class=\"wholes\" id=\"holes\"></div></div></main><script>var holesEl=document.getElementById('holes');var holeEls=[];for(var i=0;i<9;i++){var h=document.createElement('div');h.className='hole';h.innerHTML='<span class=\"mole\">🦫</span>';holesEl.appendChild(h);holeEls.push(h);}var score3=0,timeLeft=20,timers=[];function stopWhack(){timers.forEach(clearInterval);timers=[];holeEls.forEach(function(h){h.classList.remove('up')});}whackStart.onclick=function(){stopWhack();score3=0;timeLeft=20;whackMsg.textContent='Score: 0 · ⏱ 20s';var spawn=setInterval(function(){holeEls.forEach(function(h){h.classList.remove('up')});var h=holeEls[Math.floor(Math.random()*9)];h.classList.add('up');setTimeout(function(){h.classList.remove('up')},650);},720);var tick=setInterval(function(){timeLeft--;whackMsg.textContent='Score: '+score3+' · ⏱ '+Math.max(0,timeLeft)+'s';if(timeLeft<=0){clearInterval(spawn);clearInterval(tick);holeEls.forEach(function(h){h.classList.remove('up')});whackMsg.textContent='Time! Final score: '+score3+' 🎉';}},1000);timers=[spawn,tick];};holeEls.forEach(function(h){h.addEventListener('pointerdown',function(){if(h.classList.contains('up')){score3++;h.classList.remove('up');whackMsg.textContent='Score: '+score3+' · ⏱ '+Math.max(0,timeLeft)+'s';}});});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Whack-a-Mole</h1><p class=\"sub2\">Start, then bonk every mole that dares to appear.</p><div class=\"stage\"><div style=\"display:flex;gap:10px;align-items:center\"><button class=\"gbtn\" id=\"whackStart\">Start · 20s</button><p class=\"gstat\" id=\"whackMsg\">Score: 0</p></div><div class=\"wholes\" id=\"holes\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wholes{display:grid;grid-template-columns:repeat(3,92px);gap:12px;justify-content:center}.hole{width:92px;height:78px;border-radius:16px;background:radial-gradient(ellipse at 50% 78%,#92400e 58%,#b45309);display:grid;place-items:end center;overflow:hidden;cursor:pointer}.mole{font-size:2.6rem;transform:translateY(110%);transition:transform .18s;line-height:1}.hole.up .mole{transform:none}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var holesEl=document.getElementById('holes');var holeEls=[];for(var i=0;i<9;i++){var h=document.createElement('div');h.className='hole';h.innerHTML='<span class=\"mole\">🦫</span>';holesEl.appendChild(h);holeEls.push(h);}var score3=0,timeLeft=20,timers=[];function stopWhack(){timers.forEach(clearInterval);timers=[];holeEls.forEach(function(h){h.classList.remove('up')});}whackStart.onclick=function(){stopWhack();score3=0;timeLeft=20;whackMsg.textContent='Score: 0 · ⏱ 20s';var spawn=setInterval(function(){holeEls.forEach(function(h){h.classList.remove('up')});var h=holeEls[Math.floor(Math.random()*9)];h.classList.add('up');setTimeout(function(){h.classList.remove('up')},650);},720);var tick=setInterval(function(){timeLeft--;whackMsg.textContent='Score: '+score3+' · ⏱ '+Math.max(0,timeLeft)+'s';if(timeLeft<=0){clearInterval(spawn);clearInterval(tick);holeEls.forEach(function(h){h.classList.remove('up')});whackMsg.textContent='Time! Final score: '+score3+' 🎉';}},1000);timers=[spawn,tick];};holeEls.forEach(function(h){h.addEventListener('pointerdown',function(){if(h.classList.contains('up')){score3++;h.classList.remove('up');whackMsg.textContent='Score: '+score3+' · ⏱ '+Math.max(0,timeLeft)+'s';}});});"
+   }
+  ],
+  "howto": "Spawn interval + hide timeout bound every mole lifetime.",
+  "featured": false
+ },
+ {
+  "id": "game-simon",
+  "title": "Simon Says Memory",
+  "category": "Games & Fun",
+  "desc": "Watch the color sequence, replay it longer every round.",
+  "icon": "🔴",
+  "difficulty": "Intermediate",
+  "tags": [
+   "game",
+   "simon",
+   "memory",
+   "sequence"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.simon{display:grid;grid-template-columns:repeat(2,104px);gap:12px;justify-content:center}.simon button{width:104px;height:104px;border-radius:22px;border:0;cursor:pointer;opacity:.55;transition:.15s}.simon button.lit{opacity:1;transform:scale(1.07);box-shadow:0 0 0 5px rgba(255,255,255,.85),0 16px 34px rgba(0,0,0,.25)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Simon</h1><p class=\"sub2\">Watch the flashes, then repeat the sequence exactly.</p><div class=\"stage\"><div class=\"simon\" id=\"simon\"><button data-c=\"0\" style=\"background:#ef4444\"></button><button data-c=\"1\" style=\"background:#3b82f6\"></button><button data-c=\"2\" style=\"background:#22c55e\"></button><button data-c=\"3\" style=\"background:#eab308\"></button></div><div style=\"display:flex;gap:10px;align-items:center\"><button class=\"gbtn\" id=\"simonStart\">Start</button><p class=\"gstat\" id=\"simonMsg\">Press start and watch.</p></div></div></main><script>var seq=[],step=0,accepting=false;var pads=simon.querySelectorAll('button');function flash(i){pads[i].classList.add('lit');setTimeout(function(){pads[i].classList.remove('lit')},330);}function playSeq(){accepting=false;step=0;seq.forEach(function(c,idx){setTimeout(function(){flash(c);if(idx===seq.length-1)accepting=true;},(idx+1)*520);});}function nextRound(){seq.push(Math.floor(Math.random()*4));simonMsg.textContent='Level '+seq.length+' — watch…';setTimeout(playSeq,650);}simonStart.onclick=function(){seq=[];simonMsg.textContent='Listen…';nextRound();};pads.forEach(function(b){b.onclick=function(){if(!accepting)return;var c=Number(b.dataset.c);flash(c);if(c!==seq[step]){accepting=false;simonMsg.textContent='Wrong at level '+seq.length+' — press start to retry.';return;}step++;if(step>=seq.length){accepting=false;simonMsg.textContent='Level '+seq.length+' cleared! 🎉';setTimeout(nextRound,800);}};});</script></body></html>",
+  "previewHeight": 580,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Simon</h1><p class=\"sub2\">Watch the flashes, then repeat the sequence exactly.</p><div class=\"stage\"><div class=\"simon\" id=\"simon\"><button data-c=\"0\" style=\"background:#ef4444\"></button><button data-c=\"1\" style=\"background:#3b82f6\"></button><button data-c=\"2\" style=\"background:#22c55e\"></button><button data-c=\"3\" style=\"background:#eab308\"></button></div><div style=\"display:flex;gap:10px;align-items:center\"><button class=\"gbtn\" id=\"simonStart\">Start</button><p class=\"gstat\" id=\"simonMsg\">Press start and watch.</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.simon{display:grid;grid-template-columns:repeat(2,104px);gap:12px;justify-content:center}.simon button{width:104px;height:104px;border-radius:22px;border:0;cursor:pointer;opacity:.55;transition:.15s}.simon button.lit{opacity:1;transform:scale(1.07);box-shadow:0 0 0 5px rgba(255,255,255,.85),0 16px 34px rgba(0,0,0,.25)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var seq=[],step=0,accepting=false;var pads=simon.querySelectorAll('button');function flash(i){pads[i].classList.add('lit');setTimeout(function(){pads[i].classList.remove('lit')},330);}function playSeq(){accepting=false;step=0;seq.forEach(function(c,idx){setTimeout(function(){flash(c);if(idx===seq.length-1)accepting=true;},(idx+1)*520);});}function nextRound(){seq.push(Math.floor(Math.random()*4));simonMsg.textContent='Level '+seq.length+' — watch…';setTimeout(playSeq,650);}simonStart.onclick=function(){seq=[];simonMsg.textContent='Listen…';nextRound();};pads.forEach(function(b){b.onclick=function(){if(!accepting)return;var c=Number(b.dataset.c);flash(c);if(c!==seq[step]){accepting=false;simonMsg.textContent='Wrong at level '+seq.length+' — press start to retry.';return;}step++;if(step>=seq.length){accepting=false;simonMsg.textContent='Level '+seq.length+' cleared! 🎉';setTimeout(nextRound,800);}};});"
+   }
+  ],
+  "howto": "Sequence array + timed flashes; input lock during playback prevents cheating.",
+  "featured": false
+ },
+ {
+  "id": "game-aim-trainer",
+  "title": "Aim Trainer",
+  "category": "Games & Fun",
+  "desc": "Click targets as fast as you can in 20 seconds.",
+  "icon": "🎯",
+  "difficulty": "Beginner",
+  "tags": [
+   "game",
+   "aim",
+   "reaction",
+   "target"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.aimstage{position:relative;width:min(480px,94vw);height:250px;background:radial-gradient(420px 220px at 50% 0%,#312e81,transparent 65%),#0b0812;border-radius:20px;overflow:hidden}#aimTarget{position:absolute;width:56px;height:56px;border-radius:50%;border:0;background:radial-gradient(circle,#ef4444 28%,#fff 29%,#fff 52%,#ef4444 53%);font-size:0;cursor:pointer;display:none;transform:translate(-50%,-50%)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Aim Trainer</h1><p class=\"sub2\">Start — targets pop randomly. Every hit relocates it.</p><div class=\"stage\"><div class=\"aimstage\" id=\"aimStage\"><button id=\"aimTarget\">◎</button></div><div style=\"display:flex;gap:10px;align-items:center\"><button class=\"gbtn\" id=\"aimStart\">Start · 20s</button><p class=\"gstat\" id=\"aimMsg\">Score: 0</p></div></div></main><script>var hits=0,secs=20,aimTimer=null;function moveTarget(){aimTarget.style.left=(30+Math.random()*380)+'px';aimTarget.style.top=(34+Math.random()*180)+'px';}aimStart.onclick=function(){hits=0;secs=20;aimTarget.style.display='block';moveTarget();aimMsg.textContent='Score: 0 · ⏱ 20s';clearInterval(aimTimer);aimTimer=setInterval(function(){secs--;aimMsg.textContent='Score: '+hits+' · ⏱ '+Math.max(0,secs)+'s';if(secs<=0){clearInterval(aimTimer);aimTarget.style.display='none';aimMsg.textContent='Time! Score: '+hits+' hits 🎯';}},1000);};aimTarget.onclick=function(){hits++;aimMsg.textContent='Score: '+hits+' · ⏱ '+Math.max(0,secs)+'s';moveTarget();};</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Aim Trainer</h1><p class=\"sub2\">Start — targets pop randomly. Every hit relocates it.</p><div class=\"stage\"><div class=\"aimstage\" id=\"aimStage\"><button id=\"aimTarget\">◎</button></div><div style=\"display:flex;gap:10px;align-items:center\"><button class=\"gbtn\" id=\"aimStart\">Start · 20s</button><p class=\"gstat\" id=\"aimMsg\">Score: 0</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.aimstage{position:relative;width:min(480px,94vw);height:250px;background:radial-gradient(420px 220px at 50% 0%,#312e81,transparent 65%),#0b0812;border-radius:20px;overflow:hidden}#aimTarget{position:absolute;width:56px;height:56px;border-radius:50%;border:0;background:radial-gradient(circle,#ef4444 28%,#fff 29%,#fff 52%,#ef4444 53%);font-size:0;cursor:pointer;display:none;transform:translate(-50%,-50%)}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var hits=0,secs=20,aimTimer=null;function moveTarget(){aimTarget.style.left=(30+Math.random()*380)+'px';aimTarget.style.top=(34+Math.random()*180)+'px';}aimStart.onclick=function(){hits=0;secs=20;aimTarget.style.display='block';moveTarget();aimMsg.textContent='Score: 0 · ⏱ 20s';clearInterval(aimTimer);aimTimer=setInterval(function(){secs--;aimMsg.textContent='Score: '+hits+' · ⏱ '+Math.max(0,secs)+'s';if(secs<=0){clearInterval(aimTimer);aimTarget.style.display='none';aimMsg.textContent='Time! Score: '+hits+' hits 🎯';}},1000);};aimTarget.onclick=function(){hits++;aimMsg.textContent='Score: '+hits+' · ⏱ '+Math.max(0,secs)+'s';moveTarget();};"
+   }
+  ],
+  "howto": "Random absolute positioning inside a clipped stage — pure aim practice.",
+  "featured": false
+ },
+ {
+  "id": "app-analytics",
+  "title": "Analytics Dashboard App",
+  "category": "Full Mini Apps",
+  "desc": "Complete dashboard: dark sidebar, KPI row, chart card and live table.",
+  "icon": "📊",
+  "difficulty": "Intermediate",
+  "tags": [
+   "dashboard",
+   "analytics",
+   "app",
+   "admin"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f6f7fb;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}</style></head><body><div class=\"app\"><aside class=\"aside\"><b>◆ NovaMetrics</b><a class=\"on\" href=\"#\">📊 Overview</a><a href=\"#\">👥 Audience</a><a href=\"#\">🛒 Sales</a><a href=\"#\">⚙️ Settings</a></aside><main class=\"main\"><h1 style=\"margin:2px 0 4px\">Good evening, Atharva 👋</h1><p style=\"color:#64748b;margin:0 0 20px\">Here is today across all products.</p><div class=\"krow\"><div class=\"kcard\"><small>REVENUE</small><b>₹84,200</b><span class=\"up\">↑ 18.2%</span></div><div class=\"kcard\"><small>VISITORS</small><b>12,408</b><span class=\"up\">↑ 6.4%</span></div><div class=\"kcard\"><small>ORDERS</small><b>342</b><span style=\"color:#dc2626;font-weight:900\">↓ 2.1%</span></div><div class=\"kcard\"><small>CONVERSION</small><b>2.8%</b><span class=\"up\">↑ 0.4%</span></div></div><div class=\"card\"><b>Weekly revenue</b><div style=\"display:flex;gap:10px;align-items:flex-end;height:150px;margin-top:18px\"><div style=\"flex:1;height:45%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb)\"></div><div style=\"flex:1;height:68%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb)\"></div><div style=\"flex:1;height:52%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb)\"></div><div style=\"flex:1;height:84%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#a78bfa,#7c3aed)\"></div><div style=\"flex:1;height:62%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb)\"></div><div style=\"flex:1;height:96%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#a78bfa,#7c3aed)\"></div></div></div></main></div></body></html>",
+  "previewHeight": 760,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"app\"><aside class=\"aside\"><b>◆ NovaMetrics</b><a class=\"on\" href=\"#\">📊 Overview</a><a href=\"#\">👥 Audience</a><a href=\"#\">🛒 Sales</a><a href=\"#\">⚙️ Settings</a></aside><main class=\"main\"><h1 style=\"margin:2px 0 4px\">Good evening, Atharva 👋</h1><p style=\"color:#64748b;margin:0 0 20px\">Here is today across all products.</p><div class=\"krow\"><div class=\"kcard\"><small>REVENUE</small><b>₹84,200</b><span class=\"up\">↑ 18.2%</span></div><div class=\"kcard\"><small>VISITORS</small><b>12,408</b><span class=\"up\">↑ 6.4%</span></div><div class=\"kcard\"><small>ORDERS</small><b>342</b><span style=\"color:#dc2626;font-weight:900\">↓ 2.1%</span></div><div class=\"kcard\"><small>CONVERSION</small><b>2.8%</b><span class=\"up\">↑ 0.4%</span></div></div><div class=\"card\"><b>Weekly revenue</b><div style=\"display:flex;gap:10px;align-items:flex-end;height:150px;margin-top:18px\"><div style=\"flex:1;height:45%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb)\"></div><div style=\"flex:1;height:68%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb)\"></div><div style=\"flex:1;height:52%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb)\"></div><div style=\"flex:1;height:84%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#a78bfa,#7c3aed)\"></div><div style=\"flex:1;height:62%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb)\"></div><div style=\"flex:1;height:96%;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#a78bfa,#7c3aed)\"></div></div></div></main></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f6f7fb;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}"
+   }
+  ],
+  "howto": "Sidebar + KPI grid + chart card: the dashboard skeleton every SaaS starts from.",
+  "featured": true
+ },
+ {
+  "id": "app-ecommerce-admin",
+  "title": "E-commerce Admin App",
+  "category": "Full Mini Apps",
+  "desc": "Orders dashboard: status filters row, revenue cards and orders table.",
+  "icon": "🛍️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "admin",
+   "ecommerce",
+   "orders",
+   "app"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#dc2626,#f59e0b);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}</style></head><body><div class=\"app\"><aside class=\"aside\"><b>◆ ShopKart Admin</b><a href=\"#\">🏠 Dashboard</a><a class=\"on\" href=\"#\">🧾 Orders</a><a href=\"#\">📦 Products</a><a href=\"#\">👥 Customers</a><a href=\"#\">⚙️ Settings</a></aside><main class=\"main\"><h1 style=\"margin:2px 0 16px\">Orders</h1><div class=\"krow\"><div class=\"kcard\"><small>TODAY SALES</small><b>₹42,180</b><span class=\"up\">↑ 12%</span></div><div class=\"kcard\"><small>PENDING</small><b>18</b><span class=\"up\">Needs packing</span></div><div class=\"kcard\"><small>RETURNS</small><b>3</b><span class=\"up\">This week</span></div></div><div class=\"card\"><table style=\"width:100%;border-collapse:collapse\"><tr style=\"color:#94a3b8;text-align:left\"><th style=\"padding:10px\">ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>STATUS</th></tr><tr style=\"border-top:1px solid #f1f5f9\"><td style=\"padding:12px 10px\"><b>#1042</b></td><td>Priya Sharma</td><td>2</td><td>₹2,499</td><td><span style=\"background:#dcfce7;color:#166534;border-radius:999px;padding:4px 11px;font-weight:900;font-size:.78rem\">Delivered</span></td></tr><tr style=\"border-top:1px solid #f1f5f9\"><td style=\"padding:12px 10px\"><b>#1043</b></td><td>Rahul Verma</td><td>1</td><td>₹899</td><td><span style=\"background:#fef3c7;color:#92400e;border-radius:999px;padding:4px 11px;font-weight:900;font-size:.78rem\">Packed</span></td></tr><tr style=\"border-top:1px solid #f1f5f9\"><td style=\"padding:12px 10px\"><b>#1044</b></td><td>Sneha Patel</td><td>3</td><td>₹4,150</td><td><span style=\"background:#fee2e2;color:#991b1b;border-radius:999px;padding:4px 11px;font-weight:900;font-size:.78rem\">Return</span></td></tr></table></div></main></div></body></html>",
+  "previewHeight": 760,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"app\"><aside class=\"aside\"><b>◆ ShopKart Admin</b><a href=\"#\">🏠 Dashboard</a><a class=\"on\" href=\"#\">🧾 Orders</a><a href=\"#\">📦 Products</a><a href=\"#\">👥 Customers</a><a href=\"#\">⚙️ Settings</a></aside><main class=\"main\"><h1 style=\"margin:2px 0 16px\">Orders</h1><div class=\"krow\"><div class=\"kcard\"><small>TODAY SALES</small><b>₹42,180</b><span class=\"up\">↑ 12%</span></div><div class=\"kcard\"><small>PENDING</small><b>18</b><span class=\"up\">Needs packing</span></div><div class=\"kcard\"><small>RETURNS</small><b>3</b><span class=\"up\">This week</span></div></div><div class=\"card\"><table style=\"width:100%;border-collapse:collapse\"><tr style=\"color:#94a3b8;text-align:left\"><th style=\"padding:10px\">ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>STATUS</th></tr><tr style=\"border-top:1px solid #f1f5f9\"><td style=\"padding:12px 10px\"><b>#1042</b></td><td>Priya Sharma</td><td>2</td><td>₹2,499</td><td><span style=\"background:#dcfce7;color:#166534;border-radius:999px;padding:4px 11px;font-weight:900;font-size:.78rem\">Delivered</span></td></tr><tr style=\"border-top:1px solid #f1f5f9\"><td style=\"padding:12px 10px\"><b>#1043</b></td><td>Rahul Verma</td><td>1</td><td>₹899</td><td><span style=\"background:#fef3c7;color:#92400e;border-radius:999px;padding:4px 11px;font-weight:900;font-size:.78rem\">Packed</span></td></tr><tr style=\"border-top:1px solid #f1f5f9\"><td style=\"padding:12px 10px\"><b>#1044</b></td><td>Sneha Patel</td><td>3</td><td>₹4,150</td><td><span style=\"background:#fee2e2;color:#991b1b;border-radius:999px;padding:4px 11px;font-weight:900;font-size:.78rem\">Return</span></td></tr></table></div></main></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#dc2626,#f59e0b);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}"
+   }
+  ],
+  "howto": "Admin pattern: stat cards on top, dense table below, status pills.",
+  "featured": false
+ },
+ {
+  "id": "app-chat",
+  "title": "Chat App (Two-Pane)",
+  "category": "Full Mini Apps",
+  "desc": "Messaging app layout: contacts pane plus conversation pane.",
+  "icon": "💬",
+  "difficulty": "Intermediate",
+  "tags": [
+   "chat",
+   "messaging",
+   "app",
+   "two-pane"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#eef2ff;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}.chatapp{grid-template-columns:280px 1fr}@media(max-width:700px){.chatapp{grid-template-columns:1fr}.chatapp aside{display:none}}</style></head><body><div style=\"display:grid;grid-template-columns:280px 1fr;min-height:100vh\" class=\"chatapp\"><aside style=\"background:#0f172a;color:#e2e8f0;padding:20px 14px\"><b style=\"color:#fff;display:block;margin-bottom:16px\">◆ Messages</b><div style=\"background:#1e293b;border-radius:13px;padding:13px 15px;margin-bottom:9px\"><b style=\"color:#fff\">Priya Sharma</b><br><small style=\"color:#94a3b8\">See you at the demo 🚀</small></div><div style=\"padding:13px 15px;border-radius:13px\"><b>Rahul Verma</b><br><small style=\"color:#94a3b8\">Deploy is green ✓</small></div><div style=\"padding:13px 15px;border-radius:13px\"><b>Sneha Patel</b><br><small style=\"color:#94a3b8\">Sent the dataset</small></div><div style=\"padding:13px 15px;border-radius:13px\"><b>Arjun Mehta</b><br><small style=\"color:#94a3b8\">gg last night</small></div></aside><main style=\"padding:24px;display:grid;align-content:start;gap:11px;background:#f8fafc\"><b>Priya Sharma</b><div style=\"max-width:70%;background:#fff;border:1px solid #e2e8f0;border-radius:17px;border-bottom-left-radius:5px;padding:12px 15px\">The new dashboard looks clean!</div><div style=\"max-width:70%;justify-self:end;background:#2563eb;color:#fff;border-radius:17px;border-bottom-right-radius:5px;padding:12px 15px\">Right? Shipping it tonight.</div><div style=\"max-width:70%;background:#fff;border:1px solid #e2e8f0;border-radius:17px;border-bottom-left-radius:5px;padding:12px 15px\">Perfect — demo at 6?</div><div style=\"margin-top:auto;display:flex;gap:9px\"><input placeholder=\"Type a message…\" style=\"flex:1;padding:13px 16px;border:1.5px solid #cbd5e1;border-radius:999px\"><button class=\"btn\">Send</button></div></main></div></body></html>",
+  "previewHeight": 700,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div style=\"display:grid;grid-template-columns:280px 1fr;min-height:100vh\" class=\"chatapp\"><aside style=\"background:#0f172a;color:#e2e8f0;padding:20px 14px\"><b style=\"color:#fff;display:block;margin-bottom:16px\">◆ Messages</b><div style=\"background:#1e293b;border-radius:13px;padding:13px 15px;margin-bottom:9px\"><b style=\"color:#fff\">Priya Sharma</b><br><small style=\"color:#94a3b8\">See you at the demo 🚀</small></div><div style=\"padding:13px 15px;border-radius:13px\"><b>Rahul Verma</b><br><small style=\"color:#94a3b8\">Deploy is green ✓</small></div><div style=\"padding:13px 15px;border-radius:13px\"><b>Sneha Patel</b><br><small style=\"color:#94a3b8\">Sent the dataset</small></div><div style=\"padding:13px 15px;border-radius:13px\"><b>Arjun Mehta</b><br><small style=\"color:#94a3b8\">gg last night</small></div></aside><main style=\"padding:24px;display:grid;align-content:start;gap:11px;background:#f8fafc\"><b>Priya Sharma</b><div style=\"max-width:70%;background:#fff;border:1px solid #e2e8f0;border-radius:17px;border-bottom-left-radius:5px;padding:12px 15px\">The new dashboard looks clean!</div><div style=\"max-width:70%;justify-self:end;background:#2563eb;color:#fff;border-radius:17px;border-bottom-right-radius:5px;padding:12px 15px\">Right? Shipping it tonight.</div><div style=\"max-width:70%;background:#fff;border:1px solid #e2e8f0;border-radius:17px;border-bottom-left-radius:5px;padding:12px 15px\">Perfect — demo at 6?</div><div style=\"margin-top:auto;display:flex;gap:9px\"><input placeholder=\"Type a message…\" style=\"flex:1;padding:13px 16px;border:1.5px solid #cbd5e1;border-radius:999px\"><button class=\"btn\">Send</button></div></main></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#eef2ff;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}.chatapp{grid-template-columns:280px 1fr}@media(max-width:700px){.chatapp{grid-template-columns:1fr}.chatapp aside{display:none}}"
+   }
+  ],
+  "howto": "Two-pane layout collapses to conversation-only on mobile.",
+  "featured": false
+ },
+ {
+  "id": "app-email-inbox",
+  "title": "Email Inbox App",
+  "category": "Full Mini Apps",
+  "desc": "Mail client: folder sidebar, message list and reading pane.",
+  "icon": "✉️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "email",
+   "inbox",
+   "mail",
+   "app"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#0891b2);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}@media(max-width:860px){.mailapp{grid-template-columns:1fr!important}.mailapp aside,.mailapp section{display:none}}</style></head><body><div style=\"display:grid;grid-template-columns:200px 300px 1fr;min-height:100vh\" class=\"mailapp\"><aside style=\"background:#0f172a;color:#cbd5e1;padding:20px 14px;display:grid;align-content:start;gap:5px\"><b style=\"color:#fff;padding:4px 10px 14px\">◆ MailBox</b><a href=\"#\" style=\"background:#2563eb;color:#fff;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">📥 Inbox · 4</a><a href=\"#\" style=\"color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">📤 Sent</a><a href=\"#\" style=\"color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">⭐ Starred</a><a href=\"#\" style=\"color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🗑 Trash</a></aside><section style=\"border-right:1px solid #e2e8f0;background:#fff;padding:16px;display:grid;align-content:start;gap:8px\"><b>Inbox</b><div style=\"border-left:4px solid #2563eb;background:#eff6ff;border-radius:10px;padding:12px\"><b>Priya — Design review</b><br><small style=\"color:#94a3b8\">New mockups attached…</small></div><div style=\"padding:12px\"><b>Rahul — Deploy green</b><br><small style=\"color:#94a3b8\">Build #482 passed…</small></div><div style=\"padding:12px\"><b>GitHub — Star gained</b><br><small style=\"color:#94a3b8\">codekhazana got a star…</small></div></section><main style=\"padding:26px;background:#f8fafc\" class=\"reading\"><h2 style=\"margin-top:0\">Design review — round 2</h2><p style=\"color:#64748b\">Priya · 9:41 AM</p><p style=\"line-height:1.7;color:#334155\">Hey team, the new dashboard mockups are attached. Focus areas: sidebar contrast and the chart empty state. Add your notes by EOD please.</p><p style=\"line-height:1.7;color:#334155\">Thanks for the fast turnaround on round one.</p></main></div></body></html>",
+  "previewHeight": 700,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div style=\"display:grid;grid-template-columns:200px 300px 1fr;min-height:100vh\" class=\"mailapp\"><aside style=\"background:#0f172a;color:#cbd5e1;padding:20px 14px;display:grid;align-content:start;gap:5px\"><b style=\"color:#fff;padding:4px 10px 14px\">◆ MailBox</b><a href=\"#\" style=\"background:#2563eb;color:#fff;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">📥 Inbox · 4</a><a href=\"#\" style=\"color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">📤 Sent</a><a href=\"#\" style=\"color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">⭐ Starred</a><a href=\"#\" style=\"color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🗑 Trash</a></aside><section style=\"border-right:1px solid #e2e8f0;background:#fff;padding:16px;display:grid;align-content:start;gap:8px\"><b>Inbox</b><div style=\"border-left:4px solid #2563eb;background:#eff6ff;border-radius:10px;padding:12px\"><b>Priya — Design review</b><br><small style=\"color:#94a3b8\">New mockups attached…</small></div><div style=\"padding:12px\"><b>Rahul — Deploy green</b><br><small style=\"color:#94a3b8\">Build #482 passed…</small></div><div style=\"padding:12px\"><b>GitHub — Star gained</b><br><small style=\"color:#94a3b8\">codekhazana got a star…</small></div></section><main style=\"padding:26px;background:#f8fafc\" class=\"reading\"><h2 style=\"margin-top:0\">Design review — round 2</h2><p style=\"color:#64748b\">Priya · 9:41 AM</p><p style=\"line-height:1.7;color:#334155\">Hey team, the new dashboard mockups are attached. Focus areas: sidebar contrast and the chart empty state. Add your notes by EOD please.</p><p style=\"line-height:1.7;color:#334155\">Thanks for the fast turnaround on round one.</p></main></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#0891b2);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}@media(max-width:860px){.mailapp{grid-template-columns:1fr!important}.mailapp aside,.mailapp section{display:none}}"
+   }
+  ],
+  "howto": "Three panes (folders / list / reading) is the mail triad.",
+  "featured": false
+ },
+ {
+  "id": "app-social-feed",
+  "title": "Social Feed App",
+  "category": "Full Mini Apps",
+  "desc": "Stories row, post cards with like toggles and a profile rail.",
+  "icon": "📱",
+  "difficulty": "Intermediate",
+  "tags": [
+   "social",
+   "feed",
+   "posts",
+   "app"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fdf4ff;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#db2777,#8b5cf6);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}.likebtn{border:1.5px solid #f5d0fe;background:#fdf4ff;color:#be185d;border-radius:999px;padding:9px 15px;font-weight:900;cursor:pointer}.likebtn.on{background:#db2777;color:#fff;border-color:#db2777}</style></head><body><div style=\"max-width:640px;margin:auto;padding:24px 18px\"><h1 style=\"margin:0 0 4px\">◆ LoopFeed</h1><p style=\"color:#64748b;margin:0 0 18px\">Good morning, Atharva</p><div style=\"display:flex;gap:12px;overflow-x:auto;padding-bottom:16px\"><div style=\"text-align:center;flex:none\"><div style=\"width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center;color:#fff;font-weight:900;border:3px solid #fff\">+</div><small style=\"font-weight:800\">You</small></div><div style=\"text-align:center;flex:none\"><div style=\"width:62px;height:62px;border-radius:50%;background:#2563eb;display:grid;place-items:center;color:#fff;font-weight:900;border:3px solid #fff\">P</div><small style=\"font-weight:800\">Priya</small></div><div style=\"text-align:center;flex:none\"><div style=\"width:62px;height:62px;border-radius:50%;background:#059669;display:grid;place-items:center;color:#fff;font-weight:900;border:3px solid #fff\">R</div><small style=\"font-weight:800\">Rahul</small></div><div style=\"text-align:center;flex:none\"><div style=\"width:62px;height:62px;border-radius:50%;background:#d97706;display:grid;place-items:center;color:#fff;font-weight:900;border:3px solid #fff\">S</div><small style=\"font-weight:800\">Sneha</small></div></div><div id=\"feedPosts\" style=\"display:grid;gap:14px\"></div></div><script>var posts=[['PS','Priya Sharma','2h','🌄','Sunrise from the fort trek. Worth the 5 AM alarm.','128'],['RV','Rahul Verma','4h','🚀','Shipped v6 of our snippet vault today — 400 codes live.','342']];feedPosts.innerHTML=posts.map(function(p){return '<article class=\"card\"><div style=\"display:flex;gap:11px;align-items:center;margin-bottom:12px\"><span style=\"width:44px;height:44px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;font-weight:900\">'+p[0]+'</span><div><b>'+p[1]+'</b><br><small style=\"color:#94a3b8;font-weight:800\">'+p[2]+' ago</small></div></div><div style=\"height:190px;border-radius:16px;display:grid;place-items:center;font-size:3.6rem;background:linear-gradient(140deg,#f59e0b,#db2777)\">'+p[3]+'</div><p style=\"line-height:1.6;color:#334155\">'+p[4]+'</p><button class=\"likebtn\">♥ '+p[5]+'</button></article>'}).join('');feedPosts.querySelectorAll('.likebtn').forEach(function(b){b.onclick=function(){var on=b.classList.toggle('on');var n=parseInt(b.textContent.split(' ')[1],10);b.textContent='♥ '+(on?n+1:n-1);};});</script></body></html>",
+  "previewHeight": 900,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div style=\"max-width:640px;margin:auto;padding:24px 18px\"><h1 style=\"margin:0 0 4px\">◆ LoopFeed</h1><p style=\"color:#64748b;margin:0 0 18px\">Good morning, Atharva</p><div style=\"display:flex;gap:12px;overflow-x:auto;padding-bottom:16px\"><div style=\"text-align:center;flex:none\"><div style=\"width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center;color:#fff;font-weight:900;border:3px solid #fff\">+</div><small style=\"font-weight:800\">You</small></div><div style=\"text-align:center;flex:none\"><div style=\"width:62px;height:62px;border-radius:50%;background:#2563eb;display:grid;place-items:center;color:#fff;font-weight:900;border:3px solid #fff\">P</div><small style=\"font-weight:800\">Priya</small></div><div style=\"text-align:center;flex:none\"><div style=\"width:62px;height:62px;border-radius:50%;background:#059669;display:grid;place-items:center;color:#fff;font-weight:900;border:3px solid #fff\">R</div><small style=\"font-weight:800\">Rahul</small></div><div style=\"text-align:center;flex:none\"><div style=\"width:62px;height:62px;border-radius:50%;background:#d97706;display:grid;place-items:center;color:#fff;font-weight:900;border:3px solid #fff\">S</div><small style=\"font-weight:800\">Sneha</small></div></div><div id=\"feedPosts\" style=\"display:grid;gap:14px\"></div></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fdf4ff;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#db2777,#8b5cf6);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}.likebtn{border:1.5px solid #f5d0fe;background:#fdf4ff;color:#be185d;border-radius:999px;padding:9px 15px;font-weight:900;cursor:pointer}.likebtn.on{background:#db2777;color:#fff;border-color:#db2777}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var posts=[['PS','Priya Sharma','2h','🌄','Sunrise from the fort trek. Worth the 5 AM alarm.','128'],['RV','Rahul Verma','4h','🚀','Shipped v6 of our snippet vault today — 400 codes live.','342']];feedPosts.innerHTML=posts.map(function(p){return '<article class=\"card\"><div style=\"display:flex;gap:11px;align-items:center;margin-bottom:12px\"><span style=\"width:44px;height:44px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;font-weight:900\">'+p[0]+'</span><div><b>'+p[1]+'</b><br><small style=\"color:#94a3b8;font-weight:800\">'+p[2]+' ago</small></div></div><div style=\"height:190px;border-radius:16px;display:grid;place-items:center;font-size:3.6rem;background:linear-gradient(140deg,#f59e0b,#db2777)\">'+p[3]+'</div><p style=\"line-height:1.6;color:#334155\">'+p[4]+'</p><button class=\"likebtn\">♥ '+p[5]+'</button></article>'}).join('');feedPosts.querySelectorAll('.likebtn').forEach(function(b){b.onclick=function(){var on=b.classList.toggle('on');var n=parseInt(b.textContent.split(' ')[1],10);b.textContent='♥ '+(on?n+1:n-1);};});"
+   }
+  ],
+  "howto": "Stories rail + post cards: the social feed skeleton.",
+  "featured": false
+ },
+ {
+  "id": "app-notes",
+  "title": "Notes App (Local)",
+  "category": "Full Mini Apps",
+  "desc": "Working notes app: sidebar list, editor pane, saves to localStorage.",
+  "icon": "📝",
+  "difficulty": "Intermediate",
+  "tags": [
+   "notes",
+   "app",
+   "localstorage",
+   "editor"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fffbeb;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#d97706,#f59e0b);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}@media(max-width:720px){.notesapp{grid-template-columns:1fr!important}}</style></head><body><div style=\"display:grid;grid-template-columns:250px 1fr;min-height:100vh\" class=\"notesapp\"><aside style=\"background:#451a03;color:#fde68a;padding:20px 14px;display:grid;align-content:start;gap:8px\"><b style=\"color:#fff;padding:2px 8px 10px\">◆ QuickNotes</b><button id=\"newNote\" style=\"border:0;background:#f59e0b;color:#451a03;border-radius:999px;padding:12px;font-weight:900;cursor:pointer\">+ New note</button><div id=\"noteList\" style=\"display:grid;gap:7px;margin-top:8px\"></div></aside><main style=\"padding:26px\"><input id=\"noteTitle\" placeholder=\"Note title\" style=\"width:100%;border:0;background:transparent;font-size:1.7rem;font-weight:900;outline:none;margin-bottom:12px\"><textarea id=\"noteBody\" placeholder=\"Start writing…\" style=\"width:100%;min-height:380px;border:1.5px solid #fde68a;border-radius:16px;padding:17px;font-size:1.02rem;font-family:inherit;background:#fffef8\"></textarea><p id=\"noteMsg\" style=\"font-weight:800;color:#b45309\"></p></main></div><script>var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}var notes=JSON.parse(lsGet('khazanaNotes')||'null')||[{t:'Welcome',b:'Click a note on the left, or press New note. Everything saves in your browser.'}];var cur=0;function saveNotes(msg){lsSet('khazanaNotes',JSON.stringify(notes));renderNotes();if(msg)noteMsg.textContent='✓ '+(msg||'Saved');}function renderNotes(){noteList.innerHTML=notes.map(function(n,i){return '<button data-i=\"'+i+'\" style=\"text-align:left;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:800;background:'+(i===cur?'#f59e0b':'#78350f')+';color:'+(i===cur?'#451a03':'#fde68a')+'\">'+(n.t||'Untitled')+'</button>'}).join('');noteList.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=Number(b.dataset.i);noteTitle.value=notes[cur].t;noteBody.value=notes[cur].b;renderNotes();};});}newNote.onclick=function(){notes.unshift({t:'Untitled',b:''});cur=0;noteTitle.value='';noteBody.value='';saveNotes('New note created');noteTitle.focus();};noteTitle.addEventListener('input',function(){notes[cur].t=noteTitle.value;saveNotes();});noteBody.addEventListener('input',function(){notes[cur].b=noteBody.value;saveNotes('Saved');});noteTitle.value=notes[0].t;noteBody.value=notes[0].b;renderNotes();</script></body></html>",
+  "previewHeight": 800,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div style=\"display:grid;grid-template-columns:250px 1fr;min-height:100vh\" class=\"notesapp\"><aside style=\"background:#451a03;color:#fde68a;padding:20px 14px;display:grid;align-content:start;gap:8px\"><b style=\"color:#fff;padding:2px 8px 10px\">◆ QuickNotes</b><button id=\"newNote\" style=\"border:0;background:#f59e0b;color:#451a03;border-radius:999px;padding:12px;font-weight:900;cursor:pointer\">+ New note</button><div id=\"noteList\" style=\"display:grid;gap:7px;margin-top:8px\"></div></aside><main style=\"padding:26px\"><input id=\"noteTitle\" placeholder=\"Note title\" style=\"width:100%;border:0;background:transparent;font-size:1.7rem;font-weight:900;outline:none;margin-bottom:12px\"><textarea id=\"noteBody\" placeholder=\"Start writing…\" style=\"width:100%;min-height:380px;border:1.5px solid #fde68a;border-radius:16px;padding:17px;font-size:1.02rem;font-family:inherit;background:#fffef8\"></textarea><p id=\"noteMsg\" style=\"font-weight:800;color:#b45309\"></p></main></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fffbeb;color:#17102b}.wrap{max-width:1000px;margin:auto;padding:0 20px}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#d97706,#f59e0b);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh}@media(max-width:760px){.app{grid-template-columns:1fr}.aside{display:none}}.aside{background:#0f0c1d;color:#cbd5e1;padding:22px 16px;display:grid;align-content:start;gap:5px}.aside b{color:#fff;padding:4px 10px 16px;font-size:1.1rem}.aside a{color:#a79fc0;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.aside a:hover,.aside a.on{background:#1e1b3a;color:#fff}.main{padding:24px;min-width:0}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}.kcard{background:#fff;border:1px solid #eceaf6;border-radius:17px;padding:17px}.kcard small{color:#94a3b8;font-weight:900;letter-spacing:.07em}.kcard b{display:block;font-size:1.45rem;margin:6px 0 3px}.up{color:#059669;font-weight:900}.thumb{height:120px;border-radius:15px;display:grid;place-items:center;font-size:2.6rem;margin-bottom:13px}@media(max-width:720px){.notesapp{grid-template-columns:1fr!important}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var _ls={};function lsGet(k){try{return localStorage.getItem(k);}catch(e){return Object.prototype.hasOwnProperty.call(_ls,k)?_ls[k]:null;}}function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_ls[k]=v;}}\nvar notes=JSON.parse(lsGet('khazanaNotes')||'null')||[{t:'Welcome',b:'Click a note on the left, or press New note. Everything saves in your browser.'}];var cur=0;function saveNotes(msg){lsSet('khazanaNotes',JSON.stringify(notes));renderNotes();if(msg)noteMsg.textContent='✓ '+(msg||'Saved');}function renderNotes(){noteList.innerHTML=notes.map(function(n,i){return '<button data-i=\"'+i+'\" style=\"text-align:left;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:800;background:'+(i===cur?'#f59e0b':'#78350f')+';color:'+(i===cur?'#451a03':'#fde68a')+'\">'+(n.t||'Untitled')+'</button>'}).join('');noteList.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=Number(b.dataset.i);noteTitle.value=notes[cur].t;noteBody.value=notes[cur].b;renderNotes();};});}newNote.onclick=function(){notes.unshift({t:'Untitled',b:''});cur=0;noteTitle.value='';noteBody.value='';saveNotes('New note created');noteTitle.focus();};noteTitle.addEventListener('input',function(){notes[cur].t=noteTitle.value;saveNotes();});noteBody.addEventListener('input',function(){notes[cur].b=noteBody.value;saveNotes('Saved');});noteTitle.value=notes[0].t;noteBody.value=notes[0].b;renderNotes();"
+   }
+  ],
+  "howto": "List + editor + localStorage = a real app in one file.",
+  "featured": true
+ },
+ {
+  "id": "app-video-browse",
+  "title": "Video Browse App",
+  "category": "Full Mini Apps",
+  "desc": "Streaming browse: category sidebar, featured hero and thumbnail grid.",
+  "icon": "📺",
+  "difficulty": "Intermediate",
+  "tags": [
+   "video",
+   "streaming",
+   "browse",
+   "app"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0d0a14;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#ec4899,#8b5cf6);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}@media(max-width:760px){.vidapp{grid-template-columns:1fr!important}.vidapp aside{display:none}}</style></head><body><div style=\"display:grid;grid-template-columns:210px 1fr;min-height:100vh\" class=\"vidapp\"><aside style=\"background:#120b22;color:#c4b5fd;padding:22px 15px;display:grid;align-content:start;gap:5px\"><b style=\"color:#fff;padding:4px 10px 15px\">◆ StreamHub</b><a href=\"#\" style=\"background:#2e1065;color:#fff;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🏠 Home</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🔥 Trending</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🎬 Movies</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🎵 Music</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">📚 Library</a></aside><main style=\"padding:24px;color:#fff\"><div style=\"background:linear-gradient(140deg,#500724,#2e1065);border-radius:24px;padding:30px;margin-bottom:20px\"><span style=\"background:rgba(255,255,255,.18);border-radius:999px;padding:6px 13px;font-size:.76rem;font-weight:900\">FEATURED</span><h1 style=\"margin:14px 0 8px;font-size:clamp(1.7rem,4vw,2.6rem)\">Midnight City — Official Trailer</h1><p style=\"color:#e9d5ff\">2.1M views · 4K</p><a class=\"btn\" href=\"#\">▶ Watch now</a></div><b style=\"font-size:1.15rem\">Up next</b><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:14px\"><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><div style=\"height:105px;border-radius:13px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(140deg,#2563eb,#0ea5e9);margin-bottom:11px\">🌊</div><b>Ocean Dreams</b><br><small style=\"color:#94a3b8\">12 min · 840K views</small></div><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><div style=\"height:105px;border-radius:13px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(140deg,#f59e0b,#dc2626);margin-bottom:11px\">🏔️</div><b>Mountain Code</b><br><small style=\"color:#94a3b8\">18 min · 1.2M views</small></div><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><div style=\"height:105px;border-radius:13px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(140deg,#22c55e,#0d9488);margin-bottom:11px\">🌴</div><b>Island Hacks</b><br><small style=\"color:#94a3b8\">9 min · 502K views</small></div></div></main></div></body></html>",
+  "previewHeight": 800,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div style=\"display:grid;grid-template-columns:210px 1fr;min-height:100vh\" class=\"vidapp\"><aside style=\"background:#120b22;color:#c4b5fd;padding:22px 15px;display:grid;align-content:start;gap:5px\"><b style=\"color:#fff;padding:4px 10px 15px\">◆ StreamHub</b><a href=\"#\" style=\"background:#2e1065;color:#fff;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🏠 Home</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🔥 Trending</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🎬 Movies</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🎵 Music</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">📚 Library</a></aside><main style=\"padding:24px;color:#fff\"><div style=\"background:linear-gradient(140deg,#500724,#2e1065);border-radius:24px;padding:30px;margin-bottom:20px\"><span style=\"background:rgba(255,255,255,.18);border-radius:999px;padding:6px 13px;font-size:.76rem;font-weight:900\">FEATURED</span><h1 style=\"margin:14px 0 8px;font-size:clamp(1.7rem,4vw,2.6rem)\">Midnight City — Official Trailer</h1><p style=\"color:#e9d5ff\">2.1M views · 4K</p><a class=\"btn\" href=\"#\">▶ Watch now</a></div><b style=\"font-size:1.15rem\">Up next</b><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:14px\"><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><div style=\"height:105px;border-radius:13px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(140deg,#2563eb,#0ea5e9);margin-bottom:11px\">🌊</div><b>Ocean Dreams</b><br><small style=\"color:#94a3b8\">12 min · 840K views</small></div><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><div style=\"height:105px;border-radius:13px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(140deg,#f59e0b,#dc2626);margin-bottom:11px\">🏔️</div><b>Mountain Code</b><br><small style=\"color:#94a3b8\">18 min · 1.2M views</small></div><div class=\"card\" style=\"background:#17102b;border-color:#2c2145;color:#fff\"><div style=\"height:105px;border-radius:13px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(140deg,#22c55e,#0d9488);margin-bottom:11px\">🌴</div><b>Island Hacks</b><br><small style=\"color:#94a3b8\">9 min · 502K views</small></div></div></main></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0d0a14;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#ec4899,#8b5cf6);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}@media(max-width:760px){.vidapp{grid-template-columns:1fr!important}.vidapp aside{display:none}}"
+   }
+  ],
+  "howto": "Featured hero panel + uniform thumb cards = the browse formula.",
+  "featured": false
+ },
+ {
+  "id": "app-job-board",
+  "title": "Job Board App (Search)",
+  "category": "Full Mini Apps",
+  "desc": "Job listings with live keyword filtering — type to narrow results.",
+  "icon": "💼",
+  "difficulty": "Intermediate",
+  "tags": [
+   "jobs",
+   "search",
+   "board",
+   "filter"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#059669);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}</style></head><body><main style=\"max-width:860px;margin:auto;padding:36px 20px\"><h1 style=\"text-align:center;margin:0 0 6px;font-size:2.2rem\">Find your next role</h1><p style=\"text-align:center;color:#64748b;margin:0 0 20px\">Remote-first · Updated today</p><div style=\"display:flex;gap:9px;max-width:560px;margin:0 auto 10px\"><span style=\"align-self:center;font-size:1.3rem\">🔍</span><input id=\"jobQ\" placeholder=\"Try react, remote, design…\" style=\"flex:1;padding:15px 17px;border:1.5px solid #cbd5e1;border-radius:999px;font-size:1rem\"></div><p id=\"jobCount\" style=\"text-align:center;font-weight:800;color:#2563eb\"></p><div id=\"jobList\" style=\"display:grid;gap:11px;margin-top:14px\"></div></main><script>var jobs=[['Frontend Intern','PixelWorks · Remote','React · CSS · ₹25k/mo','🌐'],['Backend Developer','ShopKart · Hybrid Pune','Node · MongoDB · ₹60k/mo','🛒'],['UI Designer','StudioK · Remote','Figma · ₹45k/mo','🎨'],['DSA Mentor','CodeGrind · Remote','Java · Teaching · ₹30k/mo','🧑‍🏫'],['Full-Stack Dev','Nova · Bengaluru','React · Node · ₹80k/mo','🚀']];function paintJobs(){var v=jobQ.value.toLowerCase();var hits=jobs.filter(function(j){return (j[0]+' '+j[1]+' '+j[2]).toLowerCase().indexOf(v)>=0;});jobCount.textContent=hits.length+' role(s) found';jobList.innerHTML=hits.map(function(j){return '<div class=\"card\" style=\"display:flex;gap:14px;align-items:center\"><span style=\"font-size:2rem\">'+j[3]+'</span><div style=\"flex:1\"><b>'+j[0]+'</b><br><small style=\"color:#64748b;font-weight:700\">'+j[1]+'<br>'+j[2]+'</small></div><button class=\"btn\" style=\"padding:10px 18px\">Apply</button></div>'}).join('')||'<p style=\"text-align:center;color:#94a3b8;font-weight:800\">No roles match — try a shorter keyword.</p>';}jobQ.addEventListener('input',paintJobs);paintJobs();</script></body></html>",
+  "previewHeight": 760,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main style=\"max-width:860px;margin:auto;padding:36px 20px\"><h1 style=\"text-align:center;margin:0 0 6px;font-size:2.2rem\">Find your next role</h1><p style=\"text-align:center;color:#64748b;margin:0 0 20px\">Remote-first · Updated today</p><div style=\"display:flex;gap:9px;max-width:560px;margin:0 auto 10px\"><span style=\"align-self:center;font-size:1.3rem\">🔍</span><input id=\"jobQ\" placeholder=\"Try react, remote, design…\" style=\"flex:1;padding:15px 17px;border:1.5px solid #cbd5e1;border-radius:999px;font-size:1rem\"></div><p id=\"jobCount\" style=\"text-align:center;font-weight:800;color:#2563eb\"></p><div id=\"jobList\" style=\"display:grid;gap:11px;margin-top:14px\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#059669);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var jobs=[['Frontend Intern','PixelWorks · Remote','React · CSS · ₹25k/mo','🌐'],['Backend Developer','ShopKart · Hybrid Pune','Node · MongoDB · ₹60k/mo','🛒'],['UI Designer','StudioK · Remote','Figma · ₹45k/mo','🎨'],['DSA Mentor','CodeGrind · Remote','Java · Teaching · ₹30k/mo','🧑‍🏫'],['Full-Stack Dev','Nova · Bengaluru','React · Node · ₹80k/mo','🚀']];function paintJobs(){var v=jobQ.value.toLowerCase();var hits=jobs.filter(function(j){return (j[0]+' '+j[1]+' '+j[2]).toLowerCase().indexOf(v)>=0;});jobCount.textContent=hits.length+' role(s) found';jobList.innerHTML=hits.map(function(j){return '<div class=\"card\" style=\"display:flex;gap:14px;align-items:center\"><span style=\"font-size:2rem\">'+j[3]+'</span><div style=\"flex:1\"><b>'+j[0]+'</b><br><small style=\"color:#64748b;font-weight:700\">'+j[1]+'<br>'+j[2]+'</small></div><button class=\"btn\" style=\"padding:10px 18px\">Apply</button></div>'}).join('')||'<p style=\"text-align:center;color:#94a3b8;font-weight:800\">No roles match — try a shorter keyword.</p>';}jobQ.addEventListener('input',paintJobs);paintJobs();"
+   }
+  ],
+  "howto": "Filter is one includes() over the joined row text — instant search.",
+  "featured": true
+ },
+ {
+  "id": "app-calendar-planner",
+  "title": "Calendar Planner App",
+  "category": "Full Mini Apps",
+  "desc": "Month calendar with selectable days and a per-day agenda pane.",
+  "icon": "📅",
+  "difficulty": "Intermediate",
+  "tags": [
+   "calendar",
+   "planner",
+   "schedule",
+   "app"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f5f3ff;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#7c3aed,#2563eb);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.calday{padding:13px 0;border-radius:12px;font-weight:900;cursor:pointer;border:1.5px solid transparent;background:#f8fafc}.calday:hover{border-color:#ddd6fe}.calday.today{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff}.calday.sel{border-color:#7c3aed;background:#ede9fe}@media(max-width:760px){.calapp{grid-template-columns:1fr!important}}</style></head><body><div style=\"display:grid;grid-template-columns:1.25fr .75fr;gap:18px;max-width:920px;margin:auto;padding:28px 20px\" class=\"calapp\"><section class=\"card\"><div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:16px\"><b id=\"calMonth\" style=\"font-size:1.2rem\"></b><span style=\"color:#94a3b8;font-weight:800\">Tap a day</span></div><div id=\"calGrid2\" style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center\"></div></section><aside class=\"card\"><b id=\"agendaTitle\">Today</b><div id=\"agendaList\" style=\"display:grid;gap:10px;margin-top:14px\"></div></aside></div><script>var now=new Date(),y=now.getFullYear(),m=now.getMonth();calMonth.textContent=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'});var first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();var html=['Su','Mo','Tu','We','Th','Fr','Sa'].map(function(d){return '<b style=\"color:#94a3b8;font-size:.74rem;padding:6px 0\">'+d+'</b>'}).join('');for(var i=0;i<first;i++)html+='<span></span>';for(var d2=1;d2<=count;d2++)html+='<div class=\"calday'+(d2===now.getDate()?' today':'')+'\" data-d=\"'+d2+'\">'+d2+'</div>';calGrid2.innerHTML=html;var agenda={'5':[['09:00','Team standup'],['13:00','Design review']],'14':[['10:00','Client demo'],['18:30','CodeKhazana launch']]};function paintAg(day){agendaTitle.textContent='Day '+day+' agenda';var ev=agenda[day]||[['—','No events — a free day 🎉']];agendaList.innerHTML=ev.map(function(e){return '<div style=\"background:#faf5ff;border:1px solid #ede9fe;border-radius:13px;padding:12px 14px\"><b>'+e[0]+'</b> · '+e[1]+'</div>'}).join('');}calGrid2.querySelectorAll('.calday').forEach(function(el){el.onclick=function(){calGrid2.querySelectorAll('.calday').forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');paintAg(el.dataset.d);};});paintAg(now.getDate());</script></body></html>",
+  "previewHeight": 700,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div style=\"display:grid;grid-template-columns:1.25fr .75fr;gap:18px;max-width:920px;margin:auto;padding:28px 20px\" class=\"calapp\"><section class=\"card\"><div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:16px\"><b id=\"calMonth\" style=\"font-size:1.2rem\"></b><span style=\"color:#94a3b8;font-weight:800\">Tap a day</span></div><div id=\"calGrid2\" style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center\"></div></section><aside class=\"card\"><b id=\"agendaTitle\">Today</b><div id=\"agendaList\" style=\"display:grid;gap:10px;margin-top:14px\"></div></aside></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f5f3ff;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#7c3aed,#2563eb);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.calday{padding:13px 0;border-radius:12px;font-weight:900;cursor:pointer;border:1.5px solid transparent;background:#f8fafc}.calday:hover{border-color:#ddd6fe}.calday.today{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff}.calday.sel{border-color:#7c3aed;background:#ede9fe}@media(max-width:760px){.calapp{grid-template-columns:1fr!important}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var now=new Date(),y=now.getFullYear(),m=now.getMonth();calMonth.textContent=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'});var first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();var html=['Su','Mo','Tu','We','Th','Fr','Sa'].map(function(d){return '<b style=\"color:#94a3b8;font-size:.74rem;padding:6px 0\">'+d+'</b>'}).join('');for(var i=0;i<first;i++)html+='<span></span>';for(var d2=1;d2<=count;d2++)html+='<div class=\"calday'+(d2===now.getDate()?' today':'')+'\" data-d=\"'+d2+'\">'+d2+'</div>';calGrid2.innerHTML=html;var agenda={'5':[['09:00','Team standup'],['13:00','Design review']],'14':[['10:00','Client demo'],['18:30','CodeKhazana launch']]};function paintAg(day){agendaTitle.textContent='Day '+day+' agenda';var ev=agenda[day]||[['—','No events — a free day 🎉']];agendaList.innerHTML=ev.map(function(e){return '<div style=\"background:#faf5ff;border:1px solid #ede9fe;border-radius:13px;padding:12px 14px\"><b>'+e[0]+'</b> · '+e[1]+'</div>'}).join('');}calGrid2.querySelectorAll('.calday').forEach(function(el){el.onclick=function(){calGrid2.querySelectorAll('.calday').forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');paintAg(el.dataset.d);};});paintAg(now.getDate());"
+   }
+  ],
+  "howto": "Calendar grid + agenda keyed by day number — planner in one file.",
+  "featured": false
+ },
+ {
+  "id": "app-music-library",
+  "title": "Music Library App",
+  "category": "Full Mini Apps",
+  "desc": "Library UI: playlists sidebar, track table and a now-playing bar.",
+  "icon": "🎵",
+  "difficulty": "Intermediate",
+  "tags": [
+   "music",
+   "library",
+   "player",
+   "app"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0d0a14;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#db2777,#8b5cf6);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.trackrow{display:grid;grid-template-columns:44px 1fr 90px 60px;gap:12px;align-items:center;padding:12px 14px;border-radius:13px;cursor:pointer}.trackrow:hover{background:#1e1b3a}.trackrow.playing{background:#2e1065}.trackrow small{color:#94a3b8}@media(max-width:760px){.musapp{grid-template-columns:1fr!important}.musapp aside{display:none}}</style></head><body><div style=\"display:grid;grid-template-columns:220px 1fr;min-height:100vh\" class=\"musapp\"><aside style=\"background:#120b22;color:#c4b5fd;padding:22px 15px;display:grid;align-content:start;gap:5px\"><b style=\"color:#fff;padding:4px 10px 15px\">◆ WaveRoom</b><a href=\"#\" style=\"background:#2e1065;color:#fff;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🏠 Home</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🎧 Library</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">❤️ Liked</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🎙 Podcasts</a></aside><main style=\"padding:26px;color:#fff\"><h1 style=\"margin:0 0 4px\">Your Library</h1><p style=\"color:#c4b5fd;margin:0 0 18px\">Recently played</p><div id=\"trackList\"></div><div style=\"margin-top:22px;background:linear-gradient(120deg,#500724,#2e1065);border-radius:18px;padding:17px 20px;display:flex;gap:14px;align-items:center\"><span id=\"npIcon\" style=\"font-size:2rem\">🎧</span><div style=\"flex:1\"><b id=\"npTitle\">Nothing playing</b><br><small id=\"npArtist\" style=\"color:#e9d5ff\">Pick a track above</small></div><span style=\"font-size:1.4rem\">⏮ ▶ ⏭</span></div></main></div><script>var tracks=[['🎧','Midnight Drive','VibeLab Ensemble','3:24'],['🌅','Golden Hour','Sunset Loops','2:58'],['🌧️','Lo-Fi Rain','Study Beats','4:12'],['⚡','Night Circuit','Neon Coast','3:41']];trackList.innerHTML=tracks.map(function(t,i){return '<div class=\"trackrow\" data-i=\"'+i+'\"><span style=\"font-size:1.5rem\">'+t[0]+'</span><span><b>'+t[1]+'</b><br><small>'+t[2]+'</small></span><small>'+t[2]+'</small><small>'+t[3]+'</small></div>'}).join('');trackList.querySelectorAll('.trackrow').forEach(function(r){r.onclick=function(){trackList.querySelectorAll('.trackrow').forEach(function(x){x.classList.remove('playing')});r.classList.add('playing');var t=tracks[Number(r.dataset.i)];npIcon.textContent=t[0];npTitle.textContent=t[1];npArtist.textContent=t[2];};});</script></body></html>",
+  "previewHeight": 700,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div style=\"display:grid;grid-template-columns:220px 1fr;min-height:100vh\" class=\"musapp\"><aside style=\"background:#120b22;color:#c4b5fd;padding:22px 15px;display:grid;align-content:start;gap:5px\"><b style=\"color:#fff;padding:4px 10px 15px\">◆ WaveRoom</b><a href=\"#\" style=\"background:#2e1065;color:#fff;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🏠 Home</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🎧 Library</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">❤️ Liked</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🎙 Podcasts</a></aside><main style=\"padding:26px;color:#fff\"><h1 style=\"margin:0 0 4px\">Your Library</h1><p style=\"color:#c4b5fd;margin:0 0 18px\">Recently played</p><div id=\"trackList\"></div><div style=\"margin-top:22px;background:linear-gradient(120deg,#500724,#2e1065);border-radius:18px;padding:17px 20px;display:flex;gap:14px;align-items:center\"><span id=\"npIcon\" style=\"font-size:2rem\">🎧</span><div style=\"flex:1\"><b id=\"npTitle\">Nothing playing</b><br><small id=\"npArtist\" style=\"color:#e9d5ff\">Pick a track above</small></div><span style=\"font-size:1.4rem\">⏮ ▶ ⏭</span></div></main></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0d0a14;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#db2777,#8b5cf6);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.trackrow{display:grid;grid-template-columns:44px 1fr 90px 60px;gap:12px;align-items:center;padding:12px 14px;border-radius:13px;cursor:pointer}.trackrow:hover{background:#1e1b3a}.trackrow.playing{background:#2e1065}.trackrow small{color:#94a3b8}@media(max-width:760px){.musapp{grid-template-columns:1fr!important}.musapp aside{display:none}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var tracks=[['🎧','Midnight Drive','VibeLab Ensemble','3:24'],['🌅','Golden Hour','Sunset Loops','2:58'],['🌧️','Lo-Fi Rain','Study Beats','4:12'],['⚡','Night Circuit','Neon Coast','3:41']];trackList.innerHTML=tracks.map(function(t,i){return '<div class=\"trackrow\" data-i=\"'+i+'\"><span style=\"font-size:1.5rem\">'+t[0]+'</span><span><b>'+t[1]+'</b><br><small>'+t[2]+'</small></span><small>'+t[2]+'</small><small>'+t[3]+'</small></div>'}).join('');trackList.querySelectorAll('.trackrow').forEach(function(r){r.onclick=function(){trackList.querySelectorAll('.trackrow').forEach(function(x){x.classList.remove('playing')});r.classList.add('playing');var t=tracks[Number(r.dataset.i)];npIcon.textContent=t[0];npTitle.textContent=t[1];npArtist.textContent=t[2];};});"
+   }
+  ],
+  "howto": "Track table rows double as play buttons; bar mirrors selection.",
+  "featured": false
+ },
+ {
+  "id": "tool-shades-generator",
+  "title": "Color Shades Generator",
+  "category": "Developer Tools",
+  "desc": "Base color in, nine tints and shades out — click to copy.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "color",
+   "shades",
+   "tints",
+   "palette",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.shgen{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.shgen input[type=color]{width:60px;height:42px;border:1.5px solid #e2e8f0;border-radius:11px;cursor:pointer;vertical-align:middle}.shades{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}.shade{width:64px;height:64px;border-radius:14px;border:0;cursor:pointer;font-size:.68rem;font-weight:900;font-family:Consolas,monospace;transition:.15s}.shade:hover{transform:scale(1.1)}</style></head><body><main><h1>Shades Generator</h1><p class=\"sub2\">Pick a base — click any swatch to copy its hex.</p><div class=\"stage\"><div class=\"shgen\"><div style=\"display:flex;gap:10px;align-items:center;justify-content:center\"><label style=\"font-weight:900\">Base <input type=\"color\" id=\"shBase\" value=\"#2563eb\"></label><b id=\"shHex\">#2563eb</b></div><div class=\"shades\" id=\"shades\"></div><p id=\"shMsg\" style=\"font-weight:800;min-height:22px\"></p></div></div></main><script>function mix(hex,target,amt){var c=hex.replace('#','');var out=[0,2,4].map(function(i){var v=parseInt(c.substr(i,2),16);var t=target==='white'?255:0;return Math.round(v+(t-v)*amt);});return '#'+out.map(function(v){return v.toString(16).padStart(2,'0')}).join('');}function paintSh(){shades.innerHTML='';shHex.textContent=shBase.value;for(var i=0;i<4;i++){var b=document.createElement('button');b.className='shade';var col=mix(shBase.value,'white',(4-i)*0.18);b.style.background=col;b.style.color='#334155';b.textContent=col;b.onclick=copyHex;b.dataset.hex=col;shades.appendChild(b);}var mid=document.createElement('button');mid.className='shade';mid.style.background=shBase.value;mid.style.color='#fff';mid.textContent=shBase.value;mid.dataset.hex=shBase.value;mid.onclick=copyHex;shades.appendChild(mid);for(var j=1;j<=4;j++){var s=document.createElement('button');s.className='shade';var col2=mix(shBase.value,'black',j*0.18);s.style.background=col2;s.style.color='#fff';s.textContent=col2;s.dataset.hex=col2;s.onclick=copyHex;shades.appendChild(s);}}function copyHex(e){var hex=e.currentTarget.dataset.hex;if(navigator.clipboard)navigator.clipboard.writeText(hex);shMsg.textContent='Copied '+hex+' ✓';}shBase.addEventListener('input',paintSh);paintSh();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Shades Generator</h1><p class=\"sub2\">Pick a base — click any swatch to copy its hex.</p><div class=\"stage\"><div class=\"shgen\"><div style=\"display:flex;gap:10px;align-items:center;justify-content:center\"><label style=\"font-weight:900\">Base <input type=\"color\" id=\"shBase\" value=\"#2563eb\"></label><b id=\"shHex\">#2563eb</b></div><div class=\"shades\" id=\"shades\"></div><p id=\"shMsg\" style=\"font-weight:800;min-height:22px\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.shgen{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.shgen input[type=color]{width:60px;height:42px;border:1.5px solid #e2e8f0;border-radius:11px;cursor:pointer;vertical-align:middle}.shades{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}.shade{width:64px;height:64px;border-radius:14px;border:0;cursor:pointer;font-size:.68rem;font-weight:900;font-family:Consolas,monospace;transition:.15s}.shade:hover{transform:scale(1.1)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function mix(hex,target,amt){var c=hex.replace('#','');var out=[0,2,4].map(function(i){var v=parseInt(c.substr(i,2),16);var t=target==='white'?255:0;return Math.round(v+(t-v)*amt);});return '#'+out.map(function(v){return v.toString(16).padStart(2,'0')}).join('');}function paintSh(){shades.innerHTML='';shHex.textContent=shBase.value;for(var i=0;i<4;i++){var b=document.createElement('button');b.className='shade';var col=mix(shBase.value,'white',(4-i)*0.18);b.style.background=col;b.style.color='#334155';b.textContent=col;b.onclick=copyHex;b.dataset.hex=col;shades.appendChild(b);}var mid=document.createElement('button');mid.className='shade';mid.style.background=shBase.value;mid.style.color='#fff';mid.textContent=shBase.value;mid.dataset.hex=shBase.value;mid.onclick=copyHex;shades.appendChild(mid);for(var j=1;j<=4;j++){var s=document.createElement('button');s.className='shade';var col2=mix(shBase.value,'black',j*0.18);s.style.background=col2;s.style.color='#fff';s.textContent=col2;s.dataset.hex=col2;s.onclick=copyHex;shades.appendChild(s);}}function copyHex(e){var hex=e.currentTarget.dataset.hex;if(navigator.clipboard)navigator.clipboard.writeText(hex);shMsg.textContent='Copied '+hex+' ✓';}shBase.addEventListener('input',paintSh);paintSh();"
+   }
+  ],
+  "howto": "Mix toward white (tints) and black (shades) in 18% steps.",
+  "featured": false
+ },
+ {
+  "id": "tool-clamp-calculator",
+  "title": "Fluid Type Clamp Calculator",
+  "category": "Developer Tools",
+  "desc": "Min/max font and viewport sizes in — production clamp() out.",
+  "icon": "🔤",
+  "difficulty": "Intermediate",
+  "tags": [
+   "clamp",
+   "responsive",
+   "typography",
+   "calculator"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.clgen{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.clcontrols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.clcontrols label{font-weight:800;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;gap:9px}.clcontrols input{width:86px;padding:10px;border:1.5px solid #cbd5e1;border-radius:10px}.clprev{background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:16px;padding:20px;margin:18px 0;text-align:center}.clprev p{margin:0 0 8px;font-weight:900;line-height:1.3}.clcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:13px;font-size:.85rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Clamp Calculator</h1><p class=\"sub2\">Set the four numbers — copy a fluid font-size.</p><div class=\"stage\"><div class=\"clgen\"><div class=\"clcontrols\"><label>Min font <input type=\"number\" id=\"clMinF\" value=\"18\">px</label><label>Max font <input type=\"number\" id=\"clMaxF\" value=\"42\">px</label><label>Min viewport <input type=\"number\" id=\"clMinV\" value=\"360\">px</label><label>Max viewport <input type=\"number\" id=\"clMaxV\" value=\"1200\">px</label></div><div class=\"clprev\"><p id=\"clPrev\">Fluid heading that grows with the screen</p><small id=\"clSizes\"></small></div><code class=\"clcode\" id=\"clCode\"></code></div></div></main><script>function paintCl(){var minF=Number(clMinF.value)||16,maxF=Number(clMaxF.value)||32,minV=Number(clMinV.value)||360,maxV=Number(clMaxV.value)||1200;if(maxV<=minV)maxV=minV+100;var slope=(maxF-minF)/(maxV-minV)*100;var intercept=minF-slope*minV/100;var css='clamp('+minF+'px, calc('+intercept.toFixed(2)+'px + '+slope.toFixed(2)+'vw), '+maxF+'px)';clCode.textContent='font-size: '+css+';';function at(w){return Math.max(minF,Math.min(maxF,intercept+slope*w/100));}clPrev.style.fontSize=css;clSizes.textContent='At 400px wide: '+at(400).toFixed(1)+'px · At 1000px wide: '+at(1000).toFixed(1)+'px';}['clMinF','clMaxF','clMinV','clMaxV'].forEach(function(id){document.getElementById(id).addEventListener('input',paintCl);});paintCl();</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Clamp Calculator</h1><p class=\"sub2\">Set the four numbers — copy a fluid font-size.</p><div class=\"stage\"><div class=\"clgen\"><div class=\"clcontrols\"><label>Min font <input type=\"number\" id=\"clMinF\" value=\"18\">px</label><label>Max font <input type=\"number\" id=\"clMaxF\" value=\"42\">px</label><label>Min viewport <input type=\"number\" id=\"clMinV\" value=\"360\">px</label><label>Max viewport <input type=\"number\" id=\"clMaxV\" value=\"1200\">px</label></div><div class=\"clprev\"><p id=\"clPrev\">Fluid heading that grows with the screen</p><small id=\"clSizes\"></small></div><code class=\"clcode\" id=\"clCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.clgen{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.clcontrols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.clcontrols label{font-weight:800;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;gap:9px}.clcontrols input{width:86px;padding:10px;border:1.5px solid #cbd5e1;border-radius:10px}.clprev{background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:16px;padding:20px;margin:18px 0;text-align:center}.clprev p{margin:0 0 8px;font-weight:900;line-height:1.3}.clcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:13px;font-size:.85rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintCl(){var minF=Number(clMinF.value)||16,maxF=Number(clMaxF.value)||32,minV=Number(clMinV.value)||360,maxV=Number(clMaxV.value)||1200;if(maxV<=minV)maxV=minV+100;var slope=(maxF-minF)/(maxV-minV)*100;var intercept=minF-slope*minV/100;var css='clamp('+minF+'px, calc('+intercept.toFixed(2)+'px + '+slope.toFixed(2)+'vw), '+maxF+'px)';clCode.textContent='font-size: '+css+';';function at(w){return Math.max(minF,Math.min(maxF,intercept+slope*w/100));}clPrev.style.fontSize=css;clSizes.textContent='At 400px wide: '+at(400).toFixed(1)+'px · At 1000px wide: '+at(1000).toFixed(1)+'px';}['clMinF','clMaxF','clMinV','clMaxV'].forEach(function(id){document.getElementById(id).addEventListener('input',paintCl);});paintCl();"
+   }
+  ],
+  "howto": "Slope = Δfont/Δviewport; intercept anchors the line at min viewport.",
+  "featured": false
+ },
+ {
+  "id": "tool-grid-playground",
+  "title": "CSS Grid Playground",
+  "category": "Developer Tools",
+  "desc": "Column and gap sliders reshaping a live grid with its CSS readout.",
+  "icon": "▦",
+  "difficulty": "Beginner",
+  "tags": [
+   "grid",
+   "layout",
+   "playground",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.gplay{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.gridbox{display:grid;margin-bottom:18px}.gridbox span{height:64px;border-radius:13px;background:linear-gradient(140deg,#38bdf8,#2563eb);color:#fff;display:grid;place-items:center;font-weight:900}.gcontrols{display:grid;gap:12px;text-align:left}.gcontrols label{font-weight:800;display:grid;grid-template-columns:90px 1fr 44px;align-items:center;gap:10px}.gpcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.84rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Grid Playground</h1><p class=\"sub2\">Drag sliders — boxes reflow, code follows.</p><div class=\"stage\"><div class=\"gplay\"><div class=\"gridbox\" id=\"gridBox\"></div><div class=\"gcontrols\"><label>Columns <input type=\"range\" id=\"gpCols\" min=\"2\" max=\"6\" value=\"3\"><b id=\"gpColsV\">3</b></label><label>Gap <input type=\"range\" id=\"gpGap\" min=\"4\" max=\"28\" value=\"12\"><b id=\"gpGapV\">12px</b></label></div><code class=\"gpcode\" id=\"gpCode\"></code></div></div></main><script>function paintGp(){var cols=Number(gpCols.value),gap=Number(gpGap.value);gpColsV.textContent=cols;gpGapV.textContent=gap+'px';gridBox.style.gridTemplateColumns='repeat('+cols+', 1fr)';gridBox.style.gap=gap+'px';var html='';for(var i=1;i<=cols*2;i++)html+='<span>'+i+'</span>';gridBox.innerHTML=html;gpCode.textContent='display:grid; grid-template-columns: repeat('+cols+', 1fr); gap: '+gap+'px;';}['gpCols','gpGap'].forEach(function(id){document.getElementById(id).addEventListener('input',paintGp);});paintGp();</script></body></html>",
+  "previewHeight": 580,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Grid Playground</h1><p class=\"sub2\">Drag sliders — boxes reflow, code follows.</p><div class=\"stage\"><div class=\"gplay\"><div class=\"gridbox\" id=\"gridBox\"></div><div class=\"gcontrols\"><label>Columns <input type=\"range\" id=\"gpCols\" min=\"2\" max=\"6\" value=\"3\"><b id=\"gpColsV\">3</b></label><label>Gap <input type=\"range\" id=\"gpGap\" min=\"4\" max=\"28\" value=\"12\"><b id=\"gpGapV\">12px</b></label></div><code class=\"gpcode\" id=\"gpCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.gplay{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.gridbox{display:grid;margin-bottom:18px}.gridbox span{height:64px;border-radius:13px;background:linear-gradient(140deg,#38bdf8,#2563eb);color:#fff;display:grid;place-items:center;font-weight:900}.gcontrols{display:grid;gap:12px;text-align:left}.gcontrols label{font-weight:800;display:grid;grid-template-columns:90px 1fr 44px;align-items:center;gap:10px}.gpcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.84rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintGp(){var cols=Number(gpCols.value),gap=Number(gpGap.value);gpColsV.textContent=cols;gpGapV.textContent=gap+'px';gridBox.style.gridTemplateColumns='repeat('+cols+', 1fr)';gridBox.style.gap=gap+'px';var html='';for(var i=1;i<=cols*2;i++)html+='<span>'+i+'</span>';gridBox.innerHTML=html;gpCode.textContent='display:grid; grid-template-columns: repeat('+cols+', 1fr); gap: '+gap+'px;';}['gpCols','gpGap'].forEach(function(id){document.getElementById(id).addEventListener('input',paintGp);});paintGp();"
+   }
+  ],
+  "howto": "repeat(cols, 1fr) is the one-liner behind every grid layout.",
+  "featured": false
+ },
+ {
+  "id": "tool-box-model",
+  "title": "Box Model Visualizer",
+  "category": "Developer Tools",
+  "desc": "Padding, border and margin sliders around a live diagram.",
+  "icon": "📦",
+  "difficulty": "Beginner",
+  "tags": [
+   "box-model",
+   "css",
+   "visualizer",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bmgen{width:min(540px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.bm-outer{display:grid;place-items:center;margin-bottom:20px}.bm-margin{background:#fef3c7;display:grid;place-items:center}.bm-border{background:#dbeafe;border-style:solid;border-color:#2563eb;display:grid;place-items:center}.bm-padding{background:#dcfce7;display:grid;place-items:center}.bm-content{background:#fff;border-radius:8px;padding:14px 20px;font-weight:900}.bmcontrols{display:grid;gap:11px;text-align:left}.bmcontrols label{font-weight:800;display:grid;grid-template-columns:84px 1fr;align-items:center;gap:10px}.bmcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.82rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Box Model</h1><p class=\"sub2\">Three sliders, one classic diagram — finally makes sense.</p><div class=\"stage\"><div class=\"bmgen\"><div class=\"bm-outer\" id=\"bmOuter\"><div class=\"bm-margin\" id=\"bmMargin\"><div class=\"bm-border\" id=\"bmBorder\"><div class=\"bm-padding\" id=\"bmPadding\"><div class=\"bm-content\">Content</div></div></div></div></div><div class=\"bmcontrols\"><label>Padding <input type=\"range\" id=\"bmP\" min=\"0\" max=\"44\" value=\"20\"></label><label>Border <input type=\"range\" id=\"bmB\" min=\"0\" max=\"12\" value=\"4\"></label><label>Margin <input type=\"range\" id=\"bmM\" min=\"0\" max=\"44\" value=\"16\"></label></div><code class=\"bmcode\" id=\"bmCode\"></code></div></div></main><script>function paintBm(){bmPadding.style.padding=bmP.value+'px';bmBorder.style.borderWidth=bmB.value+'px';bmMargin.style.padding=bmM.value+'px';bmCode.textContent='padding: '+bmP.value+'px; border: '+bmB.value+'px solid #2563eb; margin: '+bmM.value+'px;';}['bmP','bmB','bmM'].forEach(function(id){document.getElementById(id).addEventListener('input',paintBm);});paintBm();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Box Model</h1><p class=\"sub2\">Three sliders, one classic diagram — finally makes sense.</p><div class=\"stage\"><div class=\"bmgen\"><div class=\"bm-outer\" id=\"bmOuter\"><div class=\"bm-margin\" id=\"bmMargin\"><div class=\"bm-border\" id=\"bmBorder\"><div class=\"bm-padding\" id=\"bmPadding\"><div class=\"bm-content\">Content</div></div></div></div></div><div class=\"bmcontrols\"><label>Padding <input type=\"range\" id=\"bmP\" min=\"0\" max=\"44\" value=\"20\"></label><label>Border <input type=\"range\" id=\"bmB\" min=\"0\" max=\"12\" value=\"4\"></label><label>Margin <input type=\"range\" id=\"bmM\" min=\"0\" max=\"44\" value=\"16\"></label></div><code class=\"bmcode\" id=\"bmCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bmgen{width:min(540px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.bm-outer{display:grid;place-items:center;margin-bottom:20px}.bm-margin{background:#fef3c7;display:grid;place-items:center}.bm-border{background:#dbeafe;border-style:solid;border-color:#2563eb;display:grid;place-items:center}.bm-padding{background:#dcfce7;display:grid;place-items:center}.bm-content{background:#fff;border-radius:8px;padding:14px 20px;font-weight:900}.bmcontrols{display:grid;gap:11px;text-align:left}.bmcontrols label{font-weight:800;display:grid;grid-template-columns:84px 1fr;align-items:center;gap:10px}.bmcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.82rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintBm(){bmPadding.style.padding=bmP.value+'px';bmBorder.style.borderWidth=bmB.value+'px';bmMargin.style.padding=bmM.value+'px';bmCode.textContent='padding: '+bmP.value+'px; border: '+bmB.value+'px solid #2563eb; margin: '+bmM.value+'px;';}['bmP','bmB','bmM'].forEach(function(id){document.getElementById(id).addEventListener('input',paintBm);});paintBm();"
+   }
+  ],
+  "howto": "Margin wrapper visualized as padding here so labels stay inside the card.",
+  "featured": false
+ },
+ {
+  "id": "tool-lorem-generator",
+  "title": "Lorem Ipsum Generator",
+  "category": "Developer Tools",
+  "desc": "Placeholder text on demand — paragraphs, sentences, copy button.",
+  "icon": "📄",
+  "difficulty": "Beginner",
+  "tags": [
+   "lorem",
+   "placeholder",
+   "text",
+   "generator"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.lggen{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.gbtn2{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.gbtn2.ghost2{background:#e2e8f0;color:#0f172a}.lgout{text-align:left;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:16px;padding:18px;margin-top:18px;line-height:1.7;color:#475569;display:grid;gap:12px;max-height:300px;overflow:auto}.lgout p{margin:0}</style></head><body><main><h1>Lorem Generator</h1><p class=\"sub2\">Choose paragraphs, generate, copy into your mockup.</p><div class=\"stage\"><div class=\"lggen\"><div style=\"display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap\"><label style=\"font-weight:900\">Paragraphs <select id=\"lgCount\" style=\"padding:10px;border:1.5px solid #cbd5e1;border-radius:10px\"><option>1</option><option selected>2</option><option>3</option><option>5</option></select></label><button class=\"gbtn2\" id=\"lgGen\">Generate</button><button class=\"gbtn2 ghost2\" id=\"lgCopy\">Copy</button></div><div class=\"lgout\" id=\"lgOut\"></div></div></div></main><script>var bank=['Lorem ipsum dolor sit amet, consectetur adipiscing elit.','Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.','Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.','Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.','Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.','Curabitur pretium tincidunt lacus, nulla gravida orci a odio.','Nullam varius, turpis et commodo pharetra, est eros bibendum elit.'];function genLorem(){var n=Number(lgCount.value);var out='';for(var p=0;p<n;p++){var sents=[];for(var i=0;i<3;i++)sents.push(bank[Math.floor(Math.random()*bank.length)]);out+='<p>'+sents.join(' ')+'</p>';}lgOut.innerHTML=out;}lgGen.onclick=genLorem;lgCopy.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(lgOut.innerText);lgCopy.textContent='Copied ✓';setTimeout(function(){lgCopy.textContent='Copy';},1200);};genLorem();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Lorem Generator</h1><p class=\"sub2\">Choose paragraphs, generate, copy into your mockup.</p><div class=\"stage\"><div class=\"lggen\"><div style=\"display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap\"><label style=\"font-weight:900\">Paragraphs <select id=\"lgCount\" style=\"padding:10px;border:1.5px solid #cbd5e1;border-radius:10px\"><option>1</option><option selected>2</option><option>3</option><option>5</option></select></label><button class=\"gbtn2\" id=\"lgGen\">Generate</button><button class=\"gbtn2 ghost2\" id=\"lgCopy\">Copy</button></div><div class=\"lgout\" id=\"lgOut\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.lggen{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.gbtn2{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.gbtn2.ghost2{background:#e2e8f0;color:#0f172a}.lgout{text-align:left;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:16px;padding:18px;margin-top:18px;line-height:1.7;color:#475569;display:grid;gap:12px;max-height:300px;overflow:auto}.lgout p{margin:0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var bank=['Lorem ipsum dolor sit amet, consectetur adipiscing elit.','Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.','Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.','Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.','Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.','Curabitur pretium tincidunt lacus, nulla gravida orci a odio.','Nullam varius, turpis et commodo pharetra, est eros bibendum elit.'];function genLorem(){var n=Number(lgCount.value);var out='';for(var p=0;p<n;p++){var sents=[];for(var i=0;i<3;i++)sents.push(bank[Math.floor(Math.random()*bank.length)]);out+='<p>'+sents.join(' ')+'</p>';}lgOut.innerHTML=out;}lgGen.onclick=genLorem;lgCopy.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(lgOut.innerText);lgCopy.textContent='Copied ✓';setTimeout(function(){lgCopy.textContent='Copy';},1200);};genLorem();"
+   }
+  ],
+  "howto": "Sentence bank + random pick = believable filler in three lines of logic.",
+  "featured": false
+ },
+ {
+  "id": "tool-regex-tester",
+  "title": "Regex Tester",
+  "category": "Developer Tools",
+  "desc": "Live pattern matching with highlighted matches and counts.",
+  "icon": "🔍",
+  "difficulty": "Intermediate",
+  "tags": [
+   "regex",
+   "tester",
+   "highlight",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rgen2{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.rlabel{display:block;font-weight:900;font-size:.76rem;letter-spacing:.06em;margin:13px 0 6px;color:#475569}.rxin{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:.95rem;font-family:Consolas,monospace}.rxout{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;padding:16px;line-height:1.8;word-break:break-word}.rxout mark{background:#fde68a;border-radius:4px;padding:1px 3px}</style></head><body><main><h1>Regex Tester</h1><p class=\"sub2\">Pattern and text on the left, highlighted matches on the right.</p><div class=\"stage\"><div class=\"rgen2\"><label class=\"rlabel\">PATTERN</label><input id=\"rxPat\" value=\"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\" class=\"rxin\"><label class=\"rlabel\">TEST TEXT</label><textarea id=\"rxText\" rows=\"4\" class=\"rxin\">Mail atharva@example.com or support@codekhazana.dev. Bad: not-an-email, a@b</textarea><p id=\"rxMsg\" style=\"font-weight:900;min-height:24px\"></p><div class=\"rxout\" id=\"rxOut\"></div></div></div></main><script>function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}function testRx(){var pat=rxPat.value,text=rxText.value;try{var re=new RegExp(pat,'g');}catch(e){rxMsg.style.color='#dc2626';rxMsg.textContent='Invalid pattern: '+e.message;rxOut.textContent=text;return;}var matches=text.match(re)||[];rxMsg.style.color=matches.length?'#059669':'#d97706';rxMsg.textContent=matches.length?('✓ '+matches.length+' match(es): '+matches.join(', ')):'No matches — adjust the pattern.';rxOut.innerHTML=esc(text).replace(re,function(m){return '<mark>'+m+'</mark>'});}['rxPat','rxText'].forEach(function(id){document.getElementById(id).addEventListener('input',testRx);});testRx();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Regex Tester</h1><p class=\"sub2\">Pattern and text on the left, highlighted matches on the right.</p><div class=\"stage\"><div class=\"rgen2\"><label class=\"rlabel\">PATTERN</label><input id=\"rxPat\" value=\"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\" class=\"rxin\"><label class=\"rlabel\">TEST TEXT</label><textarea id=\"rxText\" rows=\"4\" class=\"rxin\">Mail atharva@example.com or support@codekhazana.dev. Bad: not-an-email, a@b</textarea><p id=\"rxMsg\" style=\"font-weight:900;min-height:24px\"></p><div class=\"rxout\" id=\"rxOut\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rgen2{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.rlabel{display:block;font-weight:900;font-size:.76rem;letter-spacing:.06em;margin:13px 0 6px;color:#475569}.rxin{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:.95rem;font-family:Consolas,monospace}.rxout{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;padding:16px;line-height:1.8;word-break:break-word}.rxout mark{background:#fde68a;border-radius:4px;padding:1px 3px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}function testRx(){var pat=rxPat.value,text=rxText.value;try{var re=new RegExp(pat,'g');}catch(e){rxMsg.style.color='#dc2626';rxMsg.textContent='Invalid pattern: '+e.message;rxOut.textContent=text;return;}var matches=text.match(re)||[];rxMsg.style.color=matches.length?'#059669':'#d97706';rxMsg.textContent=matches.length?('✓ '+matches.length+' match(es): '+matches.join(', ')):'No matches — adjust the pattern.';rxOut.innerHTML=esc(text).replace(re,function(m){return '<mark>'+m+'</mark>'});}['rxPat','rxText'].forEach(function(id){document.getElementById(id).addEventListener('input',testRx);});testRx();"
+   }
+  ],
+  "howto": "Same RegExp highlights via replace callback — escape HTML first!",
+  "featured": false
+ },
+ {
+  "id": "tool-bezier-editor",
+  "title": "Cubic Bezier Curve Editor",
+  "category": "Developer Tools",
+  "desc": "Preset easing curves plotted as SVG with a live race test.",
+  "icon": "〰️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "bezier",
+   "easing",
+   "curve",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bezgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.bezsvg{width:240px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:14px}.bezbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}.bezbtns button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}.bezbtns button.on{background:#0f172a;color:#fff;border-color:#0f172a}.etrack2{height:64px;background:#f1f5f9;border-radius:14px;position:relative;margin-bottom:14px}.ebox2{position:absolute;left:8px;top:8px;width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center}.bezcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.85rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Bezier Editor</h1><p class=\"sub2\">Pick a preset — curve, code and race update together.</p><div class=\"stage\"><div class=\"bezgen\"><svg viewBox=\"0 0 240 200\" class=\"bezsvg\"><g stroke=\"#e2e8f0\"><line x1=\"20\" y1=\"50\" x2=\"220\" y2=\"50\"/><line x1=\"20\" y1=\"100\" x2=\"220\" y2=\"100\"/><line x1=\"20\" y1=\"150\" x2=\"220\" y2=\"150\"/></g><path id=\"bezPath\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"3.5\"/><circle id=\"cp1\" r=\"6\" fill=\"#2563eb\"/><circle id=\"cp2\" r=\"6\" fill=\"#059669\"/></svg><div class=\"bezbtns\" id=\"bezBtns\"></div><div class=\"etrack2\"><div class=\"ebox2\" id=\"bezBox\">🚀</div></div><code class=\"bezcode\" id=\"bezCode\"></code></div></div></main><script>var presets={Linear:[0,0,1,1],'Ease Out':[0,0,0.58,1],'Ease In-Out':[0.42,0,0.58,1],Spring:[0.34,1.56,0.64,1],Snap:[0.2,0.9,0.25,1.4]};var cur='Ease Out';bezBtns.innerHTML=Object.keys(presets).map(function(k){return '<button data-k=\"'+k+'\" class=\"'+(k===cur?'on':'')+'\">'+k+'</button>'}).join('');function paintBez(){var p=presets[cur];var x1=20+p[0]*200,y1=180-p[1]*160,x2=20+p[2]*200,y2=180-p[3]*160;bezPath.setAttribute('d','M20,180 C'+x1+','+y1+' '+x2+','+y2+' 220,20');cp1.setAttribute('cx',x1);cp1.setAttribute('cy',y1);cp2.setAttribute('cx',x2);cp2.setAttribute('cy',y2);bezCode.textContent='transition-timing-function: cubic-bezier('+p.join(', ')+');';bezBox.style.transition='none';bezBox.style.left='8px';void bezBox.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){bezBox.style.transition='left 1.6s cubic-bezier('+p.join(',')+')';bezBox.style.left='calc(100% - 56px)';});});}bezBtns.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.k;bezBtns.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');paintBez();};});setTimeout(paintBez,400);</script></body></html>",
+  "previewHeight": 680,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Bezier Editor</h1><p class=\"sub2\">Pick a preset — curve, code and race update together.</p><div class=\"stage\"><div class=\"bezgen\"><svg viewBox=\"0 0 240 200\" class=\"bezsvg\"><g stroke=\"#e2e8f0\"><line x1=\"20\" y1=\"50\" x2=\"220\" y2=\"50\"/><line x1=\"20\" y1=\"100\" x2=\"220\" y2=\"100\"/><line x1=\"20\" y1=\"150\" x2=\"220\" y2=\"150\"/></g><path id=\"bezPath\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"3.5\"/><circle id=\"cp1\" r=\"6\" fill=\"#2563eb\"/><circle id=\"cp2\" r=\"6\" fill=\"#059669\"/></svg><div class=\"bezbtns\" id=\"bezBtns\"></div><div class=\"etrack2\"><div class=\"ebox2\" id=\"bezBox\">🚀</div></div><code class=\"bezcode\" id=\"bezCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bezgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.bezsvg{width:240px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:14px}.bezbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}.bezbtns button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}.bezbtns button.on{background:#0f172a;color:#fff;border-color:#0f172a}.etrack2{height:64px;background:#f1f5f9;border-radius:14px;position:relative;margin-bottom:14px}.ebox2{position:absolute;left:8px;top:8px;width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center}.bezcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.85rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var presets={Linear:[0,0,1,1],'Ease Out':[0,0,0.58,1],'Ease In-Out':[0.42,0,0.58,1],Spring:[0.34,1.56,0.64,1],Snap:[0.2,0.9,0.25,1.4]};var cur='Ease Out';bezBtns.innerHTML=Object.keys(presets).map(function(k){return '<button data-k=\"'+k+'\" class=\"'+(k===cur?'on':'')+'\">'+k+'</button>'}).join('');function paintBez(){var p=presets[cur];var x1=20+p[0]*200,y1=180-p[1]*160,x2=20+p[2]*200,y2=180-p[3]*160;bezPath.setAttribute('d','M20,180 C'+x1+','+y1+' '+x2+','+y2+' 220,20');cp1.setAttribute('cx',x1);cp1.setAttribute('cy',y1);cp2.setAttribute('cx',x2);cp2.setAttribute('cy',y2);bezCode.textContent='transition-timing-function: cubic-bezier('+p.join(', ')+');';bezBox.style.transition='none';bezBox.style.left='8px';void bezBox.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){bezBox.style.transition='left 1.6s cubic-bezier('+p.join(',')+')';bezBox.style.left='calc(100% - 56px)';});});}bezBtns.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.k;bezBtns.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');paintBez();};});setTimeout(paintBez,400);"
+   }
+  ],
+  "howto": "SVG path mirrors the CSS curve exactly — control points are the bezier values.",
+  "featured": false
+ },
+ {
+  "id": "tool-responsive-width",
+  "title": "Responsive Width Preview",
+  "category": "Developer Tools",
+  "desc": "Resize a pretend viewport — the card reflows like a media query.",
+  "icon": "📱",
+  "difficulty": "Beginner",
+  "tags": [
+   "responsive",
+   "preview",
+   "viewport",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rgen3{width:min(680px,97vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.rgen3 input[type=range]{width:70%}.rwframe{margin:18px auto 0;border:2px dashed #93c5fd;border-radius:16px;padding:12px;transition:width .15s;max-width:100%}.rwcard{display:flex;gap:14px;align-items:center;background:#eff6ff;border-radius:13px;padding:16px;text-align:left}.rwimg{font-size:2.6rem;flex:none}.rwcard h3{margin:0 0 5px}.rwcard p{margin:0;color:#475569;line-height:1.55}</style></head><body><main><h1>Width Preview</h1><p class=\"sub2\">Drag the viewport — the card stacks below 480px like a real breakpoint.</p><div class=\"stage\"><div class=\"rgen3\"><input type=\"range\" id=\"rwRange\" min=\"280\" max=\"640\" value=\"560\"><b id=\"rwLabel\">560px</b><div class=\"rwframe\" id=\"rwFrame\"><div class=\"rwcard\" id=\"rwCard\"><span class=\"rwimg\">🌄</span><div><h3>Card title</h3><p>Text wraps, image shrinks, layout stacks — exactly like your media query will.</p></div></div></div></div></div></main><script>function paintRw(){var w=Number(rwRange.value);rwFrame.style.width=w+'px';rwLabel.textContent=w+'px'+(w<480?' · stacked':' · row');rwCard.style.flexDirection=w<480?'column':'row';rwCard.style.textAlign=w<480?'center':'left';}rwRange.addEventListener('input',paintRw);paintRw();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Width Preview</h1><p class=\"sub2\">Drag the viewport — the card stacks below 480px like a real breakpoint.</p><div class=\"stage\"><div class=\"rgen3\"><input type=\"range\" id=\"rwRange\" min=\"280\" max=\"640\" value=\"560\"><b id=\"rwLabel\">560px</b><div class=\"rwframe\" id=\"rwFrame\"><div class=\"rwcard\" id=\"rwCard\"><span class=\"rwimg\">🌄</span><div><h3>Card title</h3><p>Text wraps, image shrinks, layout stacks — exactly like your media query will.</p></div></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rgen3{width:min(680px,97vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.rgen3 input[type=range]{width:70%}.rwframe{margin:18px auto 0;border:2px dashed #93c5fd;border-radius:16px;padding:12px;transition:width .15s;max-width:100%}.rwcard{display:flex;gap:14px;align-items:center;background:#eff6ff;border-radius:13px;padding:16px;text-align:left}.rwimg{font-size:2.6rem;flex:none}.rwcard h3{margin:0 0 5px}.rwcard p{margin:0;color:#475569;line-height:1.55}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintRw(){var w=Number(rwRange.value);rwFrame.style.width=w+'px';rwLabel.textContent=w+'px'+(w<480?' · stacked':' · row');rwCard.style.flexDirection=w<480?'column':'row';rwCard.style.textAlign=w<480?'center':'left';}rwRange.addEventListener('input',paintRw);paintRw();"
+   }
+  ],
+  "howto": "JS breakpoint mirrors @media (max-width:480px) — same mental model.",
+  "featured": false
+ },
+ {
+  "id": "tool-zindex-stack",
+  "title": "Z-Index Layer Stack",
+  "category": "Developer Tools",
+  "desc": "Click cards to bring them forward and watch z-index work.",
+  "icon": "🃏",
+  "difficulty": "Beginner",
+  "tags": [
+   "z-index",
+   "layers",
+   "stacking",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.zgen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.zstage{position:relative;height:220px}.zcard{position:absolute;width:150px;height:150px;border-radius:18px;display:grid;place-items:center;font-size:2.4rem;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 16px 36px rgba(15,23,42,.2)}.zcard.za{left:16px;top:26px;background:#2563eb}.zcard.zb{left:110px;top:10px;background:#db2777}.zcard.zc{left:200px;top:44px;background:#f59e0b}</style></head><body><main><h1>Z-Index Stack</h1><p class=\"sub2\">Click a card — it jumps to the front.</p><div class=\"stage\"><div class=\"zgen\"><div class=\"zstage\" id=\"zStage\"><div class=\"zcard za\" data-n=\"A\">A</div><div class=\"zcard zb\" data-n=\"B\">B</div><div class=\"zcard zc\" data-n=\"C\">C</div></div><p id=\"zMsg\" style=\"font-weight:900\"></p></div></div></main><script>var zTop=3,front='C';document.querySelectorAll('.zcard').forEach(function(c){c.style.zIndex=c.dataset.n==='A'?1:c.dataset.n==='B'?2:3;c.onclick=function(){c.style.zIndex=++zTop;front=c.dataset.n;paintZ();};});function paintZ(){zMsg.textContent='Front card: '+front+' · z-index counter: '+zTop;}paintZ();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Z-Index Stack</h1><p class=\"sub2\">Click a card — it jumps to the front.</p><div class=\"stage\"><div class=\"zgen\"><div class=\"zstage\" id=\"zStage\"><div class=\"zcard za\" data-n=\"A\">A</div><div class=\"zcard zb\" data-n=\"B\">B</div><div class=\"zcard zc\" data-n=\"C\">C</div></div><p id=\"zMsg\" style=\"font-weight:900\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.zgen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.zstage{position:relative;height:220px}.zcard{position:absolute;width:150px;height:150px;border-radius:18px;display:grid;place-items:center;font-size:2.4rem;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 16px 36px rgba(15,23,42,.2)}.zcard.za{left:16px;top:26px;background:#2563eb}.zcard.zb{left:110px;top:10px;background:#db2777}.zcard.zc{left:200px;top:44px;background:#f59e0b}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var zTop=3,front='C';document.querySelectorAll('.zcard').forEach(function(c){c.style.zIndex=c.dataset.n==='A'?1:c.dataset.n==='B'?2:3;c.onclick=function(){c.style.zIndex=++zTop;front=c.dataset.n;paintZ();};});function paintZ(){zMsg.textContent='Front card: '+front+' · z-index counter: '+zTop;}paintZ();"
+   }
+  ],
+  "howto": "Higher z-index paints above — click assigns the next value.",
+  "featured": false
+ },
+ {
+  "id": "tool-flex-order",
+  "title": "Flex Order Shuffle",
+  "category": "Developer Tools",
+  "desc": "Visual proof that flex order repaints boxes without touching DOM.",
+  "icon": "🔀",
+  "difficulty": "Beginner",
+  "tags": [
+   "flex",
+   "order",
+   "layout",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fogen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.forow{display:flex;gap:11px;justify-content:center;margin-bottom:18px}.forow span{width:64px;height:64px;border-radius:16px;color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.3rem;transition:.25s}.gbtn3{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.gbtn3.ghost3{background:#e2e8f0;color:#0f172a}.focode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.85rem}</style></head><body><main><h1>Order Shuffle</h1><p class=\"sub2\">Shuffle reorders visually — then Reset restores DOM order.</p><div class=\"stage\"><div class=\"fogen\"><div class=\"forow\" id=\"foRow\"><span style=\"background:#2563eb\">A</span><span style=\"background:#db2777\">B</span><span style=\"background:#059669\">C</span><span style=\"background:#d97706\">D</span></div><div style=\"display:flex;gap:9px;justify-content:center\"><button class=\"gbtn3\" id=\"foShuffle\">🔀 Shuffle order</button><button class=\"gbtn3 ghost3\" id=\"foReset\">Reset</button></div><code class=\"focode\" id=\"foCode\"></code></div></div></main><script>function paintFo(){var vals=Array.prototype.map.call(foRow.children,function(s){return s.textContent+':'+s.style.order||0});foCode.textContent='order values → A:'+(foRow.children[0].style.order||0)+' B:'+(foRow.children[1].style.order||0)+' C:'+(foRow.children[2].style.order||0)+' D:'+(foRow.children[3].style.order||0);}foShuffle.onclick=function(){var orders=[0,1,2,3].sort(function(){return Math.random()-0.5});Array.prototype.forEach.call(foRow.children,function(s,i){s.style.order=orders[i];});paintFo();};foReset.onclick=function(){Array.prototype.forEach.call(foRow.children,function(s){s.style.order=0;});paintFo();};paintFo();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Order Shuffle</h1><p class=\"sub2\">Shuffle reorders visually — then Reset restores DOM order.</p><div class=\"stage\"><div class=\"fogen\"><div class=\"forow\" id=\"foRow\"><span style=\"background:#2563eb\">A</span><span style=\"background:#db2777\">B</span><span style=\"background:#059669\">C</span><span style=\"background:#d97706\">D</span></div><div style=\"display:flex;gap:9px;justify-content:center\"><button class=\"gbtn3\" id=\"foShuffle\">🔀 Shuffle order</button><button class=\"gbtn3 ghost3\" id=\"foReset\">Reset</button></div><code class=\"focode\" id=\"foCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fogen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.forow{display:flex;gap:11px;justify-content:center;margin-bottom:18px}.forow span{width:64px;height:64px;border-radius:16px;color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.3rem;transition:.25s}.gbtn3{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.gbtn3.ghost3{background:#e2e8f0;color:#0f172a}.focode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.85rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintFo(){var vals=Array.prototype.map.call(foRow.children,function(s){return s.textContent+':'+s.style.order||0});foCode.textContent='order values → A:'+(foRow.children[0].style.order||0)+' B:'+(foRow.children[1].style.order||0)+' C:'+(foRow.children[2].style.order||0)+' D:'+(foRow.children[3].style.order||0);}foShuffle.onclick=function(){var orders=[0,1,2,3].sort(function(){return Math.random()-0.5});Array.prototype.forEach.call(foRow.children,function(s,i){s.style.order=orders[i];});paintFo();};foReset.onclick=function(){Array.prototype.forEach.call(foRow.children,function(s){s.style.order=0;});paintFo();};paintFo();"
+   }
+  ],
+  "howto": "order only affects visual layout — DOM and accessibility order stay put.",
+  "featured": false
+ },
+ {
+  "id": "comp-date-picker",
+  "title": "Custom Date Picker",
+  "category": "Forms & Inputs",
+  "desc": "Dropdown calendar that fills the input on day click.",
+  "icon": "📅",
+  "difficulty": "Intermediate",
+  "tags": [
+   "datepicker",
+   "calendar",
+   "dropdown",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pickwrap{position:relative;width:min(340px,94vw);text-align:left}.pickin{width:100%;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1rem;font-weight:700;background:#fff;cursor:pointer;text-align:left}.pickpop{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:15px;z-index:6;display:none}.pickwrap.open .pickpop{display:block}#dpGrid span{padding:8px 0;border-radius:9px;font-weight:800;font-size:.88rem;cursor:pointer}#dpGrid span:hover{background:#eff6ff}#dpGrid span.today{background:#2563eb;color:#fff}#dpGrid b{color:#94a3b8;font-size:.72rem;padding:4px 0}</style></head><body><main><h1>Date Picker</h1><p class=\"sub2\">Click the field, then pick any day.</p><div class=\"stage\"><div class=\"pickwrap\" id=\"datePick\"><button class=\"pickin\" id=\"dateBtn\" type=\"button\">📅 Pick a date</button><div class=\"pickpop\" style=\"width:290px\"><b id=\"dpTitle\"></b><div id=\"dpGrid\" style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center\"></div></div></div></div></main><script>var now=new Date(),yy=now.getFullYear(),mm=now.getMonth();dpTitle.textContent=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'});var first=new Date(yy,mm,1).getDay(),count=new Date(yy,mm+1,0).getDate();var html=['Su','Mo','Tu','We','Th','Fr','Sa'].map(function(d){return '<b>'+d+'</b>'}).join('');for(var i=0;i<first;i++)html+='<span></span>';for(var d2=1;d2<=count;d2++)html+='<span data-d=\"'+d2+'\" class=\"'+(d2===now.getDate()?'today':'')+'\">'+d2+'</span>';dpGrid.innerHTML=html;dateBtn.onclick=function(e){e.stopPropagation();datePick.classList.toggle('open');};document.addEventListener('click',function(e){if(!datePick.contains(e.target))datePick.classList.remove('open');});dpGrid.querySelectorAll('span[data-d]').forEach(function(el){el.onclick=function(){var d=new Date(yy,mm,Number(el.dataset.d));dateBtn.textContent='📅 '+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});datePick.classList.remove('open');};});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Date Picker</h1><p class=\"sub2\">Click the field, then pick any day.</p><div class=\"stage\"><div class=\"pickwrap\" id=\"datePick\"><button class=\"pickin\" id=\"dateBtn\" type=\"button\">📅 Pick a date</button><div class=\"pickpop\" style=\"width:290px\"><b id=\"dpTitle\"></b><div id=\"dpGrid\" style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center\"></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pickwrap{position:relative;width:min(340px,94vw);text-align:left}.pickin{width:100%;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1rem;font-weight:700;background:#fff;cursor:pointer;text-align:left}.pickpop{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:15px;z-index:6;display:none}.pickwrap.open .pickpop{display:block}#dpGrid span{padding:8px 0;border-radius:9px;font-weight:800;font-size:.88rem;cursor:pointer}#dpGrid span:hover{background:#eff6ff}#dpGrid span.today{background:#2563eb;color:#fff}#dpGrid b{color:#94a3b8;font-size:.72rem;padding:4px 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var now=new Date(),yy=now.getFullYear(),mm=now.getMonth();dpTitle.textContent=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'});var first=new Date(yy,mm,1).getDay(),count=new Date(yy,mm+1,0).getDate();var html=['Su','Mo','Tu','We','Th','Fr','Sa'].map(function(d){return '<b>'+d+'</b>'}).join('');for(var i=0;i<first;i++)html+='<span></span>';for(var d2=1;d2<=count;d2++)html+='<span data-d=\"'+d2+'\" class=\"'+(d2===now.getDate()?'today':'')+'\">'+d2+'</span>';dpGrid.innerHTML=html;dateBtn.onclick=function(e){e.stopPropagation();datePick.classList.toggle('open');};document.addEventListener('click',function(e){if(!datePick.contains(e.target))datePick.classList.remove('open');});dpGrid.querySelectorAll('span[data-d]').forEach(function(el){el.onclick=function(){var d=new Date(yy,mm,Number(el.dataset.d));dateBtn.textContent='📅 '+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});datePick.classList.remove('open');};});"
+   }
+  ],
+  "howto": "Build the month grid once; day click writes a formatted value back.",
+  "featured": false
+ },
+ {
+  "id": "comp-time-picker",
+  "title": "Custom Time Picker",
+  "category": "Forms & Inputs",
+  "desc": "Slot-grid time picker (30-minute steps) in a dropdown.",
+  "icon": "🕐",
+  "difficulty": "Beginner",
+  "tags": [
+   "timepicker",
+   "dropdown",
+   "slots",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pickwrap{position:relative;width:min(340px,94vw);text-align:left}.pickin{width:100%;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1rem;font-weight:700;background:#fff;cursor:pointer;text-align:left}.pickpop{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:15px;z-index:6;display:none}.pickwrap.open .pickpop{display:block}#timeSlots button{border:1.5px solid #e2e8f0;background:#f8fafc;border-radius:10px;padding:9px 4px;font-weight:800;cursor:pointer;font-size:.85rem}#timeSlots button:hover{border-color:#2563eb;color:#2563eb}</style></head><body><main><h1>Time Picker</h1><p class=\"sub2\">Click the field, choose a half-hour slot.</p><div class=\"stage\"><div class=\"pickwrap\" id=\"timePick\"><button class=\"pickin\" id=\"timeBtn\" type=\"button\">🕐 Pick a time</button><div class=\"pickpop\" style=\"width:300px\"><b>Available slots</b><div id=\"timeSlots\" style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px\"></div></div></div></div></main><script>var slots=[];for(var h=9;h<=20;h++){slots.push(h+':00');slots.push(h+':30');}timeSlots.innerHTML=slots.map(function(s){return '<button>'+s+'</button>'}).join('');timeBtn.onclick=function(e){e.stopPropagation();timePick.classList.toggle('open');};document.addEventListener('click',function(e){if(!timePick.contains(e.target))timePick.classList.remove('open');});timeSlots.querySelectorAll('button').forEach(function(b){b.onclick=function(){timeBtn.textContent='🕐 '+b.textContent;timePick.classList.remove('open');};});</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Time Picker</h1><p class=\"sub2\">Click the field, choose a half-hour slot.</p><div class=\"stage\"><div class=\"pickwrap\" id=\"timePick\"><button class=\"pickin\" id=\"timeBtn\" type=\"button\">🕐 Pick a time</button><div class=\"pickpop\" style=\"width:300px\"><b>Available slots</b><div id=\"timeSlots\" style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px\"></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pickwrap{position:relative;width:min(340px,94vw);text-align:left}.pickin{width:100%;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1rem;font-weight:700;background:#fff;cursor:pointer;text-align:left}.pickpop{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:15px;z-index:6;display:none}.pickwrap.open .pickpop{display:block}#timeSlots button{border:1.5px solid #e2e8f0;background:#f8fafc;border-radius:10px;padding:9px 4px;font-weight:800;cursor:pointer;font-size:.85rem}#timeSlots button:hover{border-color:#2563eb;color:#2563eb}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var slots=[];for(var h=9;h<=20;h++){slots.push(h+':00');slots.push(h+':30');}timeSlots.innerHTML=slots.map(function(s){return '<button>'+s+'</button>'}).join('');timeBtn.onclick=function(e){e.stopPropagation();timePick.classList.toggle('open');};document.addEventListener('click',function(e){if(!timePick.contains(e.target))timePick.classList.remove('open');});timeSlots.querySelectorAll('button').forEach(function(b){b.onclick=function(){timeBtn.textContent='🕐 '+b.textContent;timePick.classList.remove('open');};});"
+   }
+  ],
+  "howto": "Generate slots in a loop — swap the range for business hours.",
+  "featured": false
+ },
+ {
+  "id": "comp-drag-reorder",
+  "title": "Drag to Reorder List",
+  "category": "UI Components",
+  "desc": "HTML5 drag-and-drop reordering with a grab handle.",
+  "icon": "⠿",
+  "difficulty": "Intermediate",
+  "tags": [
+   "drag",
+   "reorder",
+   "sortable",
+   "list"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.draglist{list-style:none;padding:0;margin:0;display:grid;gap:9px;width:min(420px,94vw);text-align:left}.draglist li{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:15px 17px;font-weight:800;display:flex;gap:11px;align-items:center;cursor:grab}.draglist li.dragging{opacity:.45;border-style:dashed}.draglist li.over{border-color:#2563eb;background:#eff6ff}.handle{color:#94a3b8;cursor:grab;font-size:1.1rem}</style></head><body><main><h1>Drag Reorder</h1><p class=\"sub2\">Drag any row by its handle to a new position.</p><div class=\"stage\"><ul class=\"draglist\" id=\"dragList\"><li draggable=\"true\"><span class=\"handle\">⠿</span> Design homepage hero</li><li draggable=\"true\"><span class=\"handle\">⠿</span> Wire login API</li><li draggable=\"true\"><span class=\"handle\">⠿</span> Write tests</li><li draggable=\"true\"><span class=\"handle\">⠿</span> Deploy to production</li></ul><p id=\"dragOut\" style=\"font-weight:800;color:#64748b\"></p></div></main><script>var dragged=null;dragList.querySelectorAll('li').forEach(function(li){li.addEventListener('dragstart',function(){dragged=li;li.classList.add('dragging');});li.addEventListener('dragend',function(){li.classList.remove('dragging');dragList.querySelectorAll('li').forEach(function(x){x.classList.remove('over')});dragOut.textContent='Order: '+Array.prototype.map.call(dragList.children,function(x){return x.textContent.replace('⠿','').trim()}).join(' → ');});li.addEventListener('dragover',function(e){e.preventDefault();if(li!==dragged)li.classList.add('over');});li.addEventListener('dragleave',function(){li.classList.remove('over');});li.addEventListener('drop',function(e){e.preventDefault();if(li===dragged)return;var rect=li.getBoundingClientRect();var after=e.clientY>rect.top+rect.height/2;dragList.insertBefore(dragged,after?li.nextSibling:li);});});</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Drag Reorder</h1><p class=\"sub2\">Drag any row by its handle to a new position.</p><div class=\"stage\"><ul class=\"draglist\" id=\"dragList\"><li draggable=\"true\"><span class=\"handle\">⠿</span> Design homepage hero</li><li draggable=\"true\"><span class=\"handle\">⠿</span> Wire login API</li><li draggable=\"true\"><span class=\"handle\">⠿</span> Write tests</li><li draggable=\"true\"><span class=\"handle\">⠿</span> Deploy to production</li></ul><p id=\"dragOut\" style=\"font-weight:800;color:#64748b\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.draglist{list-style:none;padding:0;margin:0;display:grid;gap:9px;width:min(420px,94vw);text-align:left}.draglist li{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:15px 17px;font-weight:800;display:flex;gap:11px;align-items:center;cursor:grab}.draglist li.dragging{opacity:.45;border-style:dashed}.draglist li.over{border-color:#2563eb;background:#eff6ff}.handle{color:#94a3b8;cursor:grab;font-size:1.1rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var dragged=null;dragList.querySelectorAll('li').forEach(function(li){li.addEventListener('dragstart',function(){dragged=li;li.classList.add('dragging');});li.addEventListener('dragend',function(){li.classList.remove('dragging');dragList.querySelectorAll('li').forEach(function(x){x.classList.remove('over')});dragOut.textContent='Order: '+Array.prototype.map.call(dragList.children,function(x){return x.textContent.replace('⠿','').trim()}).join(' → ');});li.addEventListener('dragover',function(e){e.preventDefault();if(li!==dragged)li.classList.add('over');});li.addEventListener('dragleave',function(){li.classList.remove('over');});li.addEventListener('drop',function(e){e.preventDefault();if(li===dragged)return;var rect=li.getBoundingClientRect();var after=e.clientY>rect.top+rect.height/2;dragList.insertBefore(dragged,after?li.nextSibling:li);});});"
+   }
+  ],
+  "howto": "Midpoint check decides insert-before vs after — classic sortable logic.",
+  "featured": false
+ },
+ {
+  "id": "comp-sortable-buttons",
+  "title": "Up/Down Sortable List",
+  "category": "UI Components",
+  "desc": "Reorder with arrow buttons — touch-friendly alternative to dragging.",
+  "icon": "↕️",
+  "difficulty": "Beginner",
+  "tags": [
+   "sortable",
+   "buttons",
+   "reorder",
+   "list"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sortlist{list-style:none;padding:0;margin:0;display:grid;gap:9px;width:min(420px,94vw);text-align:left}.sortlist li{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px 15px;font-weight:800;display:flex;gap:10px;align-items:center}.sortlist .grow{flex:1}.sortlist button{width:38px;height:38px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;font-weight:900;cursor:pointer}.sortlist button:hover{border-color:#2563eb;color:#2563eb}</style></head><body><main><h1>Button Sortable</h1><p class=\"sub2\">Arrow buttons swap rows — great on touch devices.</p><div class=\"stage\"><ul class=\"sortlist\" id=\"sortList\"></ul></div></main><script>var items=['📚 Revise DSA patterns','🚀 Ship portfolio update','📝 Practice writing','🏃 Evening run'];function renderSort(){sortList.innerHTML=items.map(function(t,i){return '<li><span class=\"grow\">'+t+'</span><button data-i=\"'+i+'\" data-d=\"-1\" aria-label=\"Move up\">↑</button><button data-i=\"'+i+'\" data-d=\"1\" aria-label=\"Move down\">↓</button></li>'}).join('');sortList.querySelectorAll('button').forEach(function(b){b.onclick=function(){var i=Number(b.dataset.i),j=i+Number(b.dataset.d);if(j<0||j>=items.length)return;var tmp=items[i];items[i]=items[j];items[j]=tmp;renderSort();};});}renderSort();</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button Sortable</h1><p class=\"sub2\">Arrow buttons swap rows — great on touch devices.</p><div class=\"stage\"><ul class=\"sortlist\" id=\"sortList\"></ul></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sortlist{list-style:none;padding:0;margin:0;display:grid;gap:9px;width:min(420px,94vw);text-align:left}.sortlist li{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px 15px;font-weight:800;display:flex;gap:10px;align-items:center}.sortlist .grow{flex:1}.sortlist button{width:38px;height:38px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;font-weight:900;cursor:pointer}.sortlist button:hover{border-color:#2563eb;color:#2563eb}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var items=['📚 Revise DSA patterns','🚀 Ship portfolio update','📝 Practice writing','🏃 Evening run'];function renderSort(){sortList.innerHTML=items.map(function(t,i){return '<li><span class=\"grow\">'+t+'</span><button data-i=\"'+i+'\" data-d=\"-1\" aria-label=\"Move up\">↑</button><button data-i=\"'+i+'\" data-d=\"1\" aria-label=\"Move down\">↓</button></li>'}).join('');sortList.querySelectorAll('button').forEach(function(b){b.onclick=function(){var i=Number(b.dataset.i),j=i+Number(b.dataset.d);if(j<0||j>=items.length)return;var tmp=items[i];items[i]=items[j];items[j]=tmp;renderSort();};});}renderSort();"
+   }
+  ],
+  "howto": "Swap in the array, re-render — state and view can never drift.",
+  "featured": false
+ },
+ {
+  "id": "comp-zoom-lens",
+  "title": "Hover Zoom Lens",
+  "category": "UI Components",
+  "desc": "Image zooms toward the cursor with transform-origin tracking.",
+  "icon": "🔍",
+  "difficulty": "Intermediate",
+  "tags": [
+   "zoom",
+   "lens",
+   "hover",
+   "image"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.zoomstage{width:min(480px,94vw);height:280px;border-radius:22px;overflow:hidden;cursor:zoom-in;box-shadow:0 20px 50px rgba(15,23,42,.18)}.zoomimg{width:100%;height:100%;display:grid;place-items:center;font-size:6rem;background:linear-gradient(150deg,#f59e0b,#db2777 60%,#7c3aed);color:#fff;transition:transform .12s ease-out}</style></head><body><main><h1>Zoom Lens</h1><p class=\"sub2\">Hover the scene — it magnifies where you point.</p><div class=\"stage\"><div class=\"zoomstage\" id=\"zoomStage\"><div class=\"zoomimg\" id=\"zoomImg\">🌄</div></div></div></main><script>zoomStage.addEventListener('pointermove',function(e){var r=zoomStage.getBoundingClientRect();var x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;zoomImg.style.transformOrigin=x+'% '+y+'%';zoomImg.style.transform='scale(2.1)';});zoomStage.addEventListener('pointerleave',function(){zoomImg.style.transform='scale(1)';});</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Zoom Lens</h1><p class=\"sub2\">Hover the scene — it magnifies where you point.</p><div class=\"stage\"><div class=\"zoomstage\" id=\"zoomStage\"><div class=\"zoomimg\" id=\"zoomImg\">🌄</div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.zoomstage{width:min(480px,94vw);height:280px;border-radius:22px;overflow:hidden;cursor:zoom-in;box-shadow:0 20px 50px rgba(15,23,42,.18)}.zoomimg{width:100%;height:100%;display:grid;place-items:center;font-size:6rem;background:linear-gradient(150deg,#f59e0b,#db2777 60%,#7c3aed);color:#fff;transition:transform .12s ease-out}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "zoomStage.addEventListener('pointermove',function(e){var r=zoomStage.getBoundingClientRect();var x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;zoomImg.style.transformOrigin=x+'% '+y+'%';zoomImg.style.transform='scale(2.1)';});zoomStage.addEventListener('pointerleave',function(){zoomImg.style.transform='scale(1)';});"
+   }
+  ],
+  "howto": "transform-origin follows the pointer % — no extra lens element needed.",
+  "featured": false
+ },
+ {
+  "id": "comp-chips-input",
+  "title": "Tag Chips Input",
+  "category": "Forms & Inputs",
+  "desc": "Type and press Enter to create removable tag chips.",
+  "icon": "🏷️",
+  "difficulty": "Beginner",
+  "tags": [
+   "tags",
+   "chips",
+   "input",
+   "tokens"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.chipbox{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:min(480px,94vw);background:#fff;border:1.5px solid #ddd6fe;border-radius:16px;padding:11px}.chipdisplay{display:flex;gap:7px;flex-wrap:wrap}.tagchip{display:inline-flex;gap:7px;align-items:center;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:7px 8px 7px 13px;font-weight:900;font-size:.86rem}.tagchip button{border:0;background:#ddd6fe;width:20px;height:20px;border-radius:50%;cursor:pointer;font-weight:900;line-height:1}.chipbox input{flex:1;min-width:130px;border:0;outline:0;font-size:1rem}.chipbox>button{border:0;background:#7c3aed;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Chips Input</h1><p class=\"sub2\">Type a tag, press Enter — chips are removable.</p><div class=\"stage\"><div class=\"chipbox\"><div class=\"chipdisplay\" id=\"chipDisplay\"></div><input id=\"chipInput\" placeholder=\"Add a tag + Enter\"><button id=\"chipAdd\">Add</button></div><p id=\"chipOut\" style=\"font-weight:800;color:#6d28d9\"></p></div></main><script>var tags=['react','css','node'];function paintChips(){chipDisplay.innerHTML=tags.map(function(t,i){return '<span class=\"tagchip\">'+t+'<button data-i=\"'+i+'\" aria-label=\"Remove\">✕</button></span>'}).join('');chipDisplay.querySelectorAll('button').forEach(function(b){b.onclick=function(){tags.splice(Number(b.dataset.i),1);paintChips();};});chipOut.textContent=tags.length+' tag(s): '+tags.join(', ');}function addChip(){var v=chipInput.value.trim().toLowerCase();if(!v||tags.indexOf(v)>=0)return;tags.push(v);chipInput.value='';paintChips();}chipAdd.onclick=addChip;chipInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addChip();}});paintChips();</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Chips Input</h1><p class=\"sub2\">Type a tag, press Enter — chips are removable.</p><div class=\"stage\"><div class=\"chipbox\"><div class=\"chipdisplay\" id=\"chipDisplay\"></div><input id=\"chipInput\" placeholder=\"Add a tag + Enter\"><button id=\"chipAdd\">Add</button></div><p id=\"chipOut\" style=\"font-weight:800;color:#6d28d9\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.chipbox{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:min(480px,94vw);background:#fff;border:1.5px solid #ddd6fe;border-radius:16px;padding:11px}.chipdisplay{display:flex;gap:7px;flex-wrap:wrap}.tagchip{display:inline-flex;gap:7px;align-items:center;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:7px 8px 7px 13px;font-weight:900;font-size:.86rem}.tagchip button{border:0;background:#ddd6fe;width:20px;height:20px;border-radius:50%;cursor:pointer;font-weight:900;line-height:1}.chipbox input{flex:1;min-width:130px;border:0;outline:0;font-size:1rem}.chipbox>button{border:0;background:#7c3aed;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var tags=['react','css','node'];function paintChips(){chipDisplay.innerHTML=tags.map(function(t,i){return '<span class=\"tagchip\">'+t+'<button data-i=\"'+i+'\" aria-label=\"Remove\">✕</button></span>'}).join('');chipDisplay.querySelectorAll('button').forEach(function(b){b.onclick=function(){tags.splice(Number(b.dataset.i),1);paintChips();};});chipOut.textContent=tags.length+' tag(s): '+tags.join(', ');}function addChip(){var v=chipInput.value.trim().toLowerCase();if(!v||tags.indexOf(v)>=0)return;tags.push(v);chipInput.value='';paintChips();}chipAdd.onclick=addChip;chipInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addChip();}});paintChips();"
+   }
+  ],
+  "howto": "Enter creates, ✕ removes, array is the single source of truth.",
+  "featured": false
+ },
+ {
+  "id": "comp-avatar-zoom",
+  "title": "Avatar Zoom Slider",
+  "category": "UI Components",
+  "desc": "Zoom and reposition an avatar inside its circular crop.",
+  "icon": "⭕",
+  "difficulty": "Beginner",
+  "tags": [
+   "avatar",
+   "crop",
+   "zoom",
+   "slider"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.avcrop{display:grid;gap:16px;justify-items:center}.avframe{width:170px;height:170px;border-radius:50%;overflow:hidden;background:linear-gradient(140deg,#dbeafe,#fae8ff);display:grid;place-items:center;border:4px solid #fff;box-shadow:0 18px 45px rgba(15,23,42,.15)}.avframe span{line-height:1;transition:font-size .1s}.avcrop label{font-weight:800;display:flex;gap:11px;align-items:center}</style></head><body><main><h1>Avatar Crop</h1><p class=\"sub2\">Slide to zoom the face inside the circle.</p><div class=\"stage\"><div class=\"avcrop\"><div class=\"avframe\"><span id=\"avFace\">🧑‍🎨</span></div><label>Zoom <input type=\"range\" id=\"avZoom\" min=\"40\" max=\"130\" value=\"64\"></label></div></div></main><script>avZoom.addEventListener('input',function(){avFace.style.fontSize=avZoom.value+'px';});</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Avatar Crop</h1><p class=\"sub2\">Slide to zoom the face inside the circle.</p><div class=\"stage\"><div class=\"avcrop\"><div class=\"avframe\"><span id=\"avFace\">🧑‍🎨</span></div><label>Zoom <input type=\"range\" id=\"avZoom\" min=\"40\" max=\"130\" value=\"64\"></label></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.avcrop{display:grid;gap:16px;justify-items:center}.avframe{width:170px;height:170px;border-radius:50%;overflow:hidden;background:linear-gradient(140deg,#dbeafe,#fae8ff);display:grid;place-items:center;border:4px solid #fff;box-shadow:0 18px 45px rgba(15,23,42,.15)}.avframe span{line-height:1;transition:font-size .1s}.avcrop label{font-weight:800;display:flex;gap:11px;align-items:center}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "avZoom.addEventListener('input',function(){avFace.style.fontSize=avZoom.value+'px';});"
+   }
+  ],
+  "howto": "Font-size zoom stands in for scale transform in real croppers.",
+  "featured": false
+ },
+ {
+  "id": "comp-highlight-search",
+  "title": "Live Text Highlighter",
+  "category": "Developer Tools",
+  "desc": "Search a paragraph and watch matches light up in real time.",
+  "icon": "🖍️",
+  "difficulty": "Beginner",
+  "tags": [
+   "search",
+   "highlight",
+   "mark",
+   "text"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.hlbox{width:min(540px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.hlbox input{width:100%;padding:14px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1.05rem;margin-bottom:16px}.hlbox p{line-height:1.85;color:#334155;font-size:1.02rem}.hlbox mark{background:#fde68a;border-radius:5px;padding:1px 3px;color:inherit}</style></head><body><main><h1>Highlighter</h1><p class=\"sub2\">Type a word — every match lights up as you type.</p><div class=\"stage\"><div class=\"hlbox\"><input id=\"hlInput\" placeholder=\"Highlight word… try “silent”\"><p id=\"hlText\"></p></div></div></main><script>var orig='Silent springs are not always peaceful. A silent library, a silent night, a silent debugger at 3 AM — silence solves half of load errors and creates the other half.';function paintHl(){var kw=hlInput.value.trim();if(!kw){hlText.textContent=orig;return;}var lower=orig.toLowerCase(),k=kw.toLowerCase(),out='',idx=0,pos=0;while(true){var f=lower.indexOf(k,pos);if(f<0)break;out+=orig.slice(pos,f)+'<mark>'+orig.slice(f,f+k.length)+'</mark>';pos=f+k.length;idx++;}out+=orig.slice(pos);hlText.innerHTML=out;}hlInput.addEventListener('input',paintHl);paintHl();</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Highlighter</h1><p class=\"sub2\">Type a word — every match lights up as you type.</p><div class=\"stage\"><div class=\"hlbox\"><input id=\"hlInput\" placeholder=\"Highlight word… try “silent”\"><p id=\"hlText\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.hlbox{width:min(540px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.hlbox input{width:100%;padding:14px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1.05rem;margin-bottom:16px}.hlbox p{line-height:1.85;color:#334155;font-size:1.02rem}.hlbox mark{background:#fde68a;border-radius:5px;padding:1px 3px;color:inherit}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var orig='Silent springs are not always peaceful. A silent library, a silent night, a silent debugger at 3 AM — silence solves half of load errors and creates the other half.';function paintHl(){var kw=hlInput.value.trim();if(!kw){hlText.textContent=orig;return;}var lower=orig.toLowerCase(),k=kw.toLowerCase(),out='',idx=0,pos=0;while(true){var f=lower.indexOf(k,pos);if(f<0)break;out+=orig.slice(pos,f)+'<mark>'+orig.slice(f,f+k.length)+'</mark>';pos=f+k.length;idx++;}out+=orig.slice(pos);hlText.innerHTML=out;}hlInput.addEventListener('input',paintHl);paintHl();"
+   }
+  ],
+  "howto": "Manual indexOf loop avoids regex-escaping pitfalls entirely.",
+  "featured": false
+ },
+ {
+  "id": "comp-custom-select",
+  "title": "Custom Select Dropdown",
+  "category": "Forms & Inputs",
+  "desc": "Button + listbox select with outside-click close.",
+  "icon": "⬇️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "select",
+   "dropdown",
+   "custom",
+   "listbox"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pickwrap{position:relative;width:min(340px,94vw);text-align:left}.pickin{width:100%;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1rem;font-weight:700;background:#fff;cursor:pointer;text-align:left}.pickpop{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:15px;z-index:6;display:none}.pickwrap.open .pickpop{display:block}#csList button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 13px;border-radius:10px;font-weight:800;cursor:pointer;font-size:1rem}#csList button:hover{background:#eff6ff}#csList button.on{background:#dbeafe}</style></head><body><main><h1>Custom Select</h1><p class=\"sub2\">Click to open, pick a country — outside click closes.</p><div class=\"stage\"><div class=\"pickwrap\" id=\"csWrap\"><button class=\"pickin\" id=\"csBtn\" type=\"button\">🇮🇳 India ▾</button><div class=\"pickpop\" style=\"width:100%\"><div id=\"csList\"></div></div></div></div></main><script>var countries=[['🇮🇳','India'],['🇺🇸','United States'],['🇬🇧','United Kingdom'],['🇦🇪','UAE'],['🇸🇬','Singapore']];csList.innerHTML=countries.map(function(c,i){return '<button class=\"'+(i===0?'on':'')+'\" data-v=\"'+c[0]+' '+c[1]+'\">'+c[0]+' '+c[1]+'</button>'}).join('');csBtn.onclick=function(e){e.stopPropagation();csWrap.classList.toggle('open');};document.addEventListener('click',function(e){if(!csWrap.contains(e.target))csWrap.classList.remove('open');});csList.querySelectorAll('button').forEach(function(b){b.onclick=function(){csBtn.textContent=b.dataset.v+' ▾';csList.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');csWrap.classList.remove('open');};});</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Custom Select</h1><p class=\"sub2\">Click to open, pick a country — outside click closes.</p><div class=\"stage\"><div class=\"pickwrap\" id=\"csWrap\"><button class=\"pickin\" id=\"csBtn\" type=\"button\">🇮🇳 India ▾</button><div class=\"pickpop\" style=\"width:100%\"><div id=\"csList\"></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pickwrap{position:relative;width:min(340px,94vw);text-align:left}.pickin{width:100%;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1rem;font-weight:700;background:#fff;cursor:pointer;text-align:left}.pickpop{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:15px;z-index:6;display:none}.pickwrap.open .pickpop{display:block}#csList button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 13px;border-radius:10px;font-weight:800;cursor:pointer;font-size:1rem}#csList button:hover{background:#eff6ff}#csList button.on{background:#dbeafe}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var countries=[['🇮🇳','India'],['🇺🇸','United States'],['🇬🇧','United Kingdom'],['🇦🇪','UAE'],['🇸🇬','Singapore']];csList.innerHTML=countries.map(function(c,i){return '<button class=\"'+(i===0?'on':'')+'\" data-v=\"'+c[0]+' '+c[1]+'\">'+c[0]+' '+c[1]+'</button>'}).join('');csBtn.onclick=function(e){e.stopPropagation();csWrap.classList.toggle('open');};document.addEventListener('click',function(e){if(!csWrap.contains(e.target))csWrap.classList.remove('open');});csList.querySelectorAll('button').forEach(function(b){b.onclick=function(){csBtn.textContent=b.dataset.v+' ▾';csList.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');csWrap.classList.remove('open');};});"
+   }
+  ],
+  "howto": "Build custom selects only when native styling falls short.",
+  "featured": false
+ },
+ {
+  "id": "comp-combobox",
+  "title": "Combobox with Filter",
+  "category": "Forms & Inputs",
+  "desc": "Autocomplete input: typing filters suggestions, click fills.",
+  "icon": "🔎",
+  "difficulty": "Intermediate",
+  "tags": [
+   "combobox",
+   "autocomplete",
+   "filter",
+   "select"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pickwrap{position:relative;width:min(340px,94vw);text-align:left}.pickin{width:100%;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1rem;font-weight:700;background:#fff;cursor:pointer;text-align:left}.pickpop{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:15px;z-index:6;display:none}.pickwrap.open .pickpop{display:block}#cbList button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 13px;border-radius:10px;font-weight:700;cursor:pointer}#cbList button:hover{background:#eff6ff}</style></head><body><main><h1>Combobox</h1><p class=\"sub2\">Type “ja” — Jaipur and Jalandhar surface.</p><div class=\"stage\"><div class=\"pickwrap\" id=\"cbWrap\"><input class=\"pickin\" id=\"cbInput\" placeholder=\"Type a city…\" autocomplete=\"off\"><div class=\"pickpop\" style=\"width:100%\"><div id=\"cbList\"></div></div></div></div></main><script>var cities=['Pune','Mumbai','Delhi','Jaipur','Jalandhar','Indore','Goa','Kochi','Nagpur','Surat'];function paintCb(){var v=cbInput.value.toLowerCase();var hits=cities.filter(function(c){return c.toLowerCase().indexOf(v)>=0;});cbList.innerHTML=hits.length?hits.map(function(c){return '<button>'+c+'</button>'}).join(''):'<p style=\"padding:10px;color:#94a3b8;font-weight:700\">No matches</p>';if(cbInput.value)cbWrap.classList.add('open');cbList.querySelectorAll('button').forEach(function(b){b.onclick=function(){cbInput.value=b.textContent;cbWrap.classList.remove('open');};});}cbInput.addEventListener('input',paintCb);cbInput.addEventListener('focus',paintCb);document.addEventListener('click',function(e){if(!cbWrap.contains(e.target))cbWrap.classList.remove('open');});</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Combobox</h1><p class=\"sub2\">Type “ja” — Jaipur and Jalandhar surface.</p><div class=\"stage\"><div class=\"pickwrap\" id=\"cbWrap\"><input class=\"pickin\" id=\"cbInput\" placeholder=\"Type a city…\" autocomplete=\"off\"><div class=\"pickpop\" style=\"width:100%\"><div id=\"cbList\"></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pickwrap{position:relative;width:min(340px,94vw);text-align:left}.pickin{width:100%;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1rem;font-weight:700;background:#fff;cursor:pointer;text-align:left}.pickpop{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:15px;z-index:6;display:none}.pickwrap.open .pickpop{display:block}#cbList button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 13px;border-radius:10px;font-weight:700;cursor:pointer}#cbList button:hover{background:#eff6ff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cities=['Pune','Mumbai','Delhi','Jaipur','Jalandhar','Indore','Goa','Kochi','Nagpur','Surat'];function paintCb(){var v=cbInput.value.toLowerCase();var hits=cities.filter(function(c){return c.toLowerCase().indexOf(v)>=0;});cbList.innerHTML=hits.length?hits.map(function(c){return '<button>'+c+'</button>'}).join(''):'<p style=\"padding:10px;color:#94a3b8;font-weight:700\">No matches</p>';if(cbInput.value)cbWrap.classList.add('open');cbList.querySelectorAll('button').forEach(function(b){b.onclick=function(){cbInput.value=b.textContent;cbWrap.classList.remove('open');};});}cbInput.addEventListener('input',paintCb);cbInput.addEventListener('focus',paintCb);document.addEventListener('click',function(e){if(!cbWrap.contains(e.target))cbWrap.classList.remove('open');});"
+   }
+  ],
+  "howto": "Filter on input, commit on click — the autocomplete contract.",
+  "featured": false
+ },
+ {
+  "id": "comp-dual-range",
+  "title": "Dual Range Price Filter",
+  "category": "Forms & Inputs",
+  "desc": "Min/max price sliders that keep each other honest.",
+  "icon": "💸",
+  "difficulty": "Intermediate",
+  "tags": [
+   "range",
+   "price",
+   "filter",
+   "dual"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.drgen{width:min(460px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.drlabels{display:flex;justify-content:space-between;font-weight:900;margin-bottom:16px}.drlabels span{background:#eff6ff;border-radius:999px;padding:7px 14px}.drgen label{display:grid;gap:7px;font-weight:800;font-size:.85rem;margin-bottom:13px}.drtrack{height:10px;background:#e2e8f0;border-radius:99px;position:relative;margin-top:8px}.drtrack i{position:absolute;top:0;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb);border-radius:99px}</style></head><body><main><h1>Dual Range</h1><p class=\"sub2\">Drag both — min can never pass max.</p><div class=\"stage\"><div class=\"drgen\"><div class=\"drlabels\"><span id=\"drMin\">₹1,000</span><b>to</b><span id=\"drMax\">₹8,000</span></div><label>Minimum <input type=\"range\" id=\"drLo\" min=\"0\" max=\"10000\" step=\"100\" value=\"1000\"></label><label>Maximum <input type=\"range\" id=\"drHi\" min=\"0\" max=\"10000\" step=\"100\" value=\"8000\"></label><div class=\"drtrack\"><i id=\"drFill\"></i></div></div></div></main><script>function paintDr(){var lo=Number(drLo.value),hi=Number(drHi.value);if(lo>hi-500){if(document.activeElement===drLo){lo=hi-500;drLo.value=lo;}else{hi=lo+500;drHi.value=hi;}}drMin.textContent='₹'+lo.toLocaleString('en-IN');drMax.textContent='₹'+hi.toLocaleString('en-IN');drFill.style.left=(lo/100)+'%';drFill.style.width=((hi-lo)/100)+'%';}['drLo','drHi'].forEach(function(id){document.getElementById(id).addEventListener('input',paintDr);});paintDr();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Dual Range</h1><p class=\"sub2\">Drag both — min can never pass max.</p><div class=\"stage\"><div class=\"drgen\"><div class=\"drlabels\"><span id=\"drMin\">₹1,000</span><b>to</b><span id=\"drMax\">₹8,000</span></div><label>Minimum <input type=\"range\" id=\"drLo\" min=\"0\" max=\"10000\" step=\"100\" value=\"1000\"></label><label>Maximum <input type=\"range\" id=\"drHi\" min=\"0\" max=\"10000\" step=\"100\" value=\"8000\"></label><div class=\"drtrack\"><i id=\"drFill\"></i></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.drgen{width:min(460px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.drlabels{display:flex;justify-content:space-between;font-weight:900;margin-bottom:16px}.drlabels span{background:#eff6ff;border-radius:999px;padding:7px 14px}.drgen label{display:grid;gap:7px;font-weight:800;font-size:.85rem;margin-bottom:13px}.drtrack{height:10px;background:#e2e8f0;border-radius:99px;position:relative;margin-top:8px}.drtrack i{position:absolute;top:0;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb);border-radius:99px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintDr(){var lo=Number(drLo.value),hi=Number(drHi.value);if(lo>hi-500){if(document.activeElement===drLo){lo=hi-500;drLo.value=lo;}else{hi=lo+500;drHi.value=hi;}}drMin.textContent='₹'+lo.toLocaleString('en-IN');drMax.textContent='₹'+hi.toLocaleString('en-IN');drFill.style.left=(lo/100)+'%';drFill.style.width=((hi-lo)/100)+'%';}['drLo','drHi'].forEach(function(id){document.getElementById(id).addEventListener('input',paintDr);});paintDr();"
+   }
+  ],
+  "howto": "Clamp on paint using the active slider — values can never cross.",
+  "featured": false
+ },
+ {
+  "id": "comp-tree-select",
+  "title": "Tree Checkbox Select",
+  "category": "UI Components",
+  "desc": "Folder checkboxes that select their children, with live summary.",
+  "icon": "🌳",
+  "difficulty": "Intermediate",
+  "tags": [
+   "tree",
+   "checkbox",
+   "select",
+   "files"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0fdf4;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tsgen{width:min(420px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.tsfolder{font-weight:900;padding:9px 8px;display:flex;gap:9px;align-items:center}.tschild{display:flex;gap:9px;align-items:center;padding:7px 8px 7px 34px;font-weight:700;color:#475569}.tsgen input{width:18px;height:18px;accent-color:#16a34a}</style></head><body><main><h1>Tree Select</h1><p class=\"sub2\">Toggle a folder — its files follow. Watch the summary.</p><div class=\"stage\"><div class=\"tsgen\"><div id=\"tsTree\"></div><p id=\"tsSummary\" style=\"font-weight:900;color:#166534\"></p></div></div></main><script>var groups=[['📄 Documents',['resume.pdf','notes.md']],['🖼️ Photos',['goa.jpg','portrait.png']],['🎵 Music',['mix1.mp3','mix2.mp3']]];tsTree.innerHTML=groups.map(function(g,gi){return '<div class=\"tsfolder\"><input type=\"checkbox\" class=\"folderbox\" data-g=\"'+gi+'\"> '+g[0]+'</div>'+g[1].map(function(f){return '<label class=\"tschild\"><input type=\"checkbox\" class=\"filebox\" data-g=\"'+gi+'\" value=\"'+f+'\"> '+f+'</label>'}).join('')}).join('');function paintTs(){var sel=[];tsTree.querySelectorAll('.filebox').forEach(function(b){if(b.checked)sel.push(b.value);});tsTree.querySelectorAll('.folderbox').forEach(function(fb){var kids=tsTree.querySelectorAll('.filebox[data-g=\"'+fb.dataset.g+'\"]');var all=true,any=false;kids.forEach(function(k){if(k.checked)any=true;else all=false;});fb.checked=all;fb.indeterminate=any&&!all;});tsSummary.textContent=sel.length?('Selected '+sel.length+': '+sel.join(', ')):'Nothing selected yet.';}tsTree.querySelectorAll('.folderbox').forEach(function(fb){fb.addEventListener('change',function(){tsTree.querySelectorAll('.filebox[data-g=\"'+fb.dataset.g+'\"]').forEach(function(k){k.checked=fb.checked;});paintTs();});});tsTree.querySelectorAll('.filebox').forEach(function(b){b.addEventListener('change',paintTs);});paintTs();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Tree Select</h1><p class=\"sub2\">Toggle a folder — its files follow. Watch the summary.</p><div class=\"stage\"><div class=\"tsgen\"><div id=\"tsTree\"></div><p id=\"tsSummary\" style=\"font-weight:900;color:#166534\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0fdf4;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tsgen{width:min(420px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.tsfolder{font-weight:900;padding:9px 8px;display:flex;gap:9px;align-items:center}.tschild{display:flex;gap:9px;align-items:center;padding:7px 8px 7px 34px;font-weight:700;color:#475569}.tsgen input{width:18px;height:18px;accent-color:#16a34a}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var groups=[['📄 Documents',['resume.pdf','notes.md']],['🖼️ Photos',['goa.jpg','portrait.png']],['🎵 Music',['mix1.mp3','mix2.mp3']]];tsTree.innerHTML=groups.map(function(g,gi){return '<div class=\"tsfolder\"><input type=\"checkbox\" class=\"folderbox\" data-g=\"'+gi+'\"> '+g[0]+'</div>'+g[1].map(function(f){return '<label class=\"tschild\"><input type=\"checkbox\" class=\"filebox\" data-g=\"'+gi+'\" value=\"'+f+'\"> '+f+'</label>'}).join('')}).join('');function paintTs(){var sel=[];tsTree.querySelectorAll('.filebox').forEach(function(b){if(b.checked)sel.push(b.value);});tsTree.querySelectorAll('.folderbox').forEach(function(fb){var kids=tsTree.querySelectorAll('.filebox[data-g=\"'+fb.dataset.g+'\"]');var all=true,any=false;kids.forEach(function(k){if(k.checked)any=true;else all=false;});fb.checked=all;fb.indeterminate=any&&!all;});tsSummary.textContent=sel.length?('Selected '+sel.length+': '+sel.join(', ')):'Nothing selected yet.';}tsTree.querySelectorAll('.folderbox').forEach(function(fb){fb.addEventListener('change',function(){tsTree.querySelectorAll('.filebox[data-g=\"'+fb.dataset.g+'\"]').forEach(function(k){k.checked=fb.checked;});paintTs();});});tsTree.querySelectorAll('.filebox').forEach(function(b){b.addEventListener('change',paintTs);});paintTs();"
+   }
+  ],
+  "howto": "Indeterminate state paints the half-selected dash automatically.",
+  "featured": false
+ },
+ {
+  "id": "icons-essential",
+  "title": "SVG Icons: Essential UI",
+  "category": "UI Components",
+  "desc": "Twelve stroke icons (Feather-style) as inline SVG — copy any cell.",
+  "icon": "🔷",
+  "difficulty": "Beginner",
+  "tags": [
+   "icons",
+   "svg",
+   "essential",
+   "stroke"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.iconpack{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(560px,96vw)}.iconcell{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 8px 11px;width:86px;text-align:center;color:#0f172a}.iconcell svg{width:27px;height:27px}.iconcell small{display:block;margin-top:8px;font-weight:800;color:#64748b;font-size:.74rem}</style></head><body><main><h1>Essential Icons</h1><p class=\"sub2\">Stroke-linecap round, 24px grid — recolor with CSS color.</p><div class=\"stage\"><div class=\"iconpack\"><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg><small>home</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg><small>user</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg><small>search</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1\"/></svg><small>settings</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z\"/></svg><small>heart</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><small>star</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg><small>check</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg><small>close</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg><small>trash</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z\"/></svg><small>edit</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9\"/><path d=\"M13.7 21a2 2 0 0 1-3.4 0\"/></svg><small>bell</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><polyline points=\"22,6 12,13 2,6\"/></svg><small>mail</small></div></div></div></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Essential Icons</h1><p class=\"sub2\">Stroke-linecap round, 24px grid — recolor with CSS color.</p><div class=\"stage\"><div class=\"iconpack\"><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg><small>home</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg><small>user</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg><small>search</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1\"/></svg><small>settings</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z\"/></svg><small>heart</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><small>star</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg><small>check</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg><small>close</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg><small>trash</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z\"/></svg><small>edit</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9\"/><path d=\"M13.7 21a2 2 0 0 1-3.4 0\"/></svg><small>bell</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><polyline points=\"22,6 12,13 2,6\"/></svg><small>mail</small></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.iconpack{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(560px,96vw)}.iconcell{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 8px 11px;width:86px;text-align:center;color:#0f172a}.iconcell svg{width:27px;height:27px}.iconcell small{display:block;margin-top:8px;font-weight:800;color:#64748b;font-size:.74rem}"
+   }
+  ],
+  "howto": "Stroke icons inherit text color: set color on the parent to retheme.",
+  "featured": false
+ },
+ {
+  "id": "icons-arrows",
+  "title": "SVG Icons: Arrows & Direction",
+  "category": "UI Components",
+  "desc": "Ten direction icons — arrows, chevrons, corners and rotation.",
+  "icon": "➡️",
+  "difficulty": "Beginner",
+  "tags": [
+   "icons",
+   "svg",
+   "arrows",
+   "direction"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.iconpack{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(560px,96vw)}.iconcell{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 8px 11px;width:86px;text-align:center;color:#0f172a}.iconcell svg{width:27px;height:27px}.iconcell small{display:block;margin-top:8px;font-weight:800;color:#64748b;font-size:.74rem}</style></head><body><main><h1>Arrow Icons</h1><p class=\"sub2\">Every direction a UI can point, on a 24px grid.</p><div class=\"stage\"><div class=\"iconpack\"><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg><small>arrow-right</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"/><polyline points=\"12 19 5 12 12 5\"/></svg><small>arrow-left</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"5\"/><polyline points=\"5 12 12 5 19 12\"/></svg><small>arrow-up</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><polyline points=\"19 12 12 19 5 12\"/></svg><small>arrow-down</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"13 17 18 12 13 7\"/><polyline points=\"6 17 11 12 6 7\"/></svg><small>chevrons</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 14 20 9 15 4\"/><path d=\"M4 20v-7a4 4 0 0 1 4-4h12\"/></svg><small>corner-up</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg><small>external</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"/></svg><small>expand</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"/><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"/></svg><small>refresh</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"1 4 1 10 7 10\"/><path d=\"M3.51 15a9 9 0 1 0 2.13-9.36L1 10\"/></svg><small>rotate</small></div></div></div></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Arrow Icons</h1><p class=\"sub2\">Every direction a UI can point, on a 24px grid.</p><div class=\"stage\"><div class=\"iconpack\"><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg><small>arrow-right</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"/><polyline points=\"12 19 5 12 12 5\"/></svg><small>arrow-left</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"5\"/><polyline points=\"5 12 12 5 19 12\"/></svg><small>arrow-up</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><polyline points=\"19 12 12 19 5 12\"/></svg><small>arrow-down</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"13 17 18 12 13 7\"/><polyline points=\"6 17 11 12 6 7\"/></svg><small>chevrons</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 14 20 9 15 4\"/><path d=\"M4 20v-7a4 4 0 0 1 4-4h12\"/></svg><small>corner-up</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg><small>external</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"/></svg><small>expand</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"/><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"/></svg><small>refresh</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"1 4 1 10 7 10\"/><path d=\"M3.51 15a9 9 0 1 0 2.13-9.36L1 10\"/></svg><small>rotate</small></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.iconpack{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(560px,96vw)}.iconcell{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 8px 11px;width:86px;text-align:center;color:#0f172a}.iconcell svg{width:27px;height:27px}.iconcell small{display:block;margin-top:8px;font-weight:800;color:#64748b;font-size:.74rem}"
+   }
+  ],
+  "howto": "Flip any icon with scaleX(-1) in incident CSS to mirror it.",
+  "featured": false
+ },
+ {
+  "id": "icons-media",
+  "title": "SVG Icons: Media & Commerce",
+  "category": "UI Components",
+  "desc": "Play, cart, bag, camera, mic and transfer icons for shops and players.",
+  "icon": "🛒",
+  "difficulty": "Beginner",
+  "tags": [
+   "icons",
+   "svg",
+   "media",
+   "commerce"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.iconpack{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(560px,96vw)}.iconcell{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 8px 11px;width:86px;text-align:center;color:#0f172a}.iconcell svg{width:27px;height:27px}.iconcell small{display:block;margin-top:8px;font-weight:800;color:#64748b;font-size:.74rem}</style></head><body><main><h1>Media Icons</h1><p class=\"sub2\">Everything a storefront or player menu reaches for.</p><div class=\"stage\"><div class=\"iconpack\"><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg><small>play</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\"/></svg><small>pause</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg><small>bag</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"21\" r=\"1\"/><circle cx=\"20\" cy=\"21\" r=\"1\"/><path d=\"M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6\"/></svg><small>cart</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg><small>music</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg><small>camera</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/></svg><small>image</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/></svg><small>mic</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg><small>download</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg><small>upload</small></div></div></div></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Media Icons</h1><p class=\"sub2\">Everything a storefront or player menu reaches for.</p><div class=\"stage\"><div class=\"iconpack\"><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg><small>play</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\"/></svg><small>pause</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg><small>bag</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"21\" r=\"1\"/><circle cx=\"20\" cy=\"21\" r=\"1\"/><path d=\"M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6\"/></svg><small>cart</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg><small>music</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg><small>camera</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/></svg><small>image</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/></svg><small>mic</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg><small>download</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg><small>upload</small></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.iconpack{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(560px,96vw)}.iconcell{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 8px 11px;width:86px;text-align:center;color:#0f172a}.iconcell svg{width:27px;height:27px}.iconcell small{display:block;margin-top:8px;font-weight:800;color:#64748b;font-size:.74rem}"
+   }
+  ],
+  "howto": "Use fill=currentColor variants for solid play/pause states.",
+  "featured": false
+ },
+ {
+  "id": "icons-shapes",
+  "title": "SVG Icons: Geometric Shapes",
+  "category": "UI Components",
+  "desc": "Primitive shapes and patterns — chart markers, bullets, diagrams.",
+  "icon": "🔷",
+  "difficulty": "Beginner",
+  "tags": [
+   "icons",
+   "svg",
+   "shapes",
+   "geometric"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.iconpack{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(560px,96vw)}.iconcell{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 8px 11px;width:86px;text-align:center;color:#0f172a}.iconcell svg{width:27px;height:27px}.iconcell small{display:block;margin-top:8px;font-weight:800;color:#64748b;font-size:.74rem}</style></head><body><main><h1>Shape Icons</h1><p class=\"sub2\">Primitives with consistent stroke — build diagrams from these.</p><div class=\"stage\"><div class=\"iconpack\"><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg><small>circle</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/></svg><small>square</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 3 22 20 2 20\"/></svg><small>triangle</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 21 7 21 17 12 22 3 17 3 7\"/></svg><small>hexagon</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 22 12 12 22 2 12\"/></svg><small>diamond</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 4 20 4 18 20 4 20\"/></svg><small>parallelogram</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg><small>plus</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"22\"/><line x1=\"3.4\" y1=\"7\" x2=\"20.6\" y2=\"17\"/><line x1=\"20.6\" y1=\"7\" x2=\"3.4\" y2=\"17\"/></svg><small>asterisk</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"9\" y1=\"3\" x2=\"9\" y2=\"21\"/><line x1=\"15\" y1=\"3\" x2=\"15\" y2=\"21\"/><line x1=\"3\" y1=\"9\" x2=\"21\" y2=\"9\"/><line x1=\"3\" y1=\"15\" x2=\"21\" y2=\"15\"/></svg><small>grid</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 2 7 12 12 22 7 12 2\"/><polyline points=\"2 17 12 22 22 17\"/><polyline points=\"2 12 12 17 22 12\"/></svg><small>layers</small></div></div></div></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Shape Icons</h1><p class=\"sub2\">Primitives with consistent stroke — build diagrams from these.</p><div class=\"stage\"><div class=\"iconpack\"><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg><small>circle</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/></svg><small>square</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 3 22 20 2 20\"/></svg><small>triangle</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 21 7 21 17 12 22 3 17 3 7\"/></svg><small>hexagon</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 22 12 12 22 2 12\"/></svg><small>diamond</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 4 20 4 18 20 4 20\"/></svg><small>parallelogram</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg><small>plus</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"22\"/><line x1=\"3.4\" y1=\"7\" x2=\"20.6\" y2=\"17\"/><line x1=\"20.6\" y1=\"7\" x2=\"3.4\" y2=\"17\"/></svg><small>asterisk</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"9\" y1=\"3\" x2=\"9\" y2=\"21\"/><line x1=\"15\" y1=\"3\" x2=\"15\" y2=\"21\"/><line x1=\"3\" y1=\"9\" x2=\"21\" y2=\"9\"/><line x1=\"3\" y1=\"15\" x2=\"21\" y2=\"15\"/></svg><small>grid</small></div><div class=\"iconcell\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 2 7 12 12 22 7 12 2\"/><polyline points=\"2 17 12 22 22 17\"/><polyline points=\"2 12 12 17 22 12\"/></svg><small>layers</small></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.iconpack{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(560px,96vw)}.iconcell{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 8px 11px;width:86px;text-align:center;color:#0f172a}.iconcell svg{width:27px;height:27px}.iconcell small{display:block;margin-top:8px;font-weight:800;color:#64748b;font-size:.74rem}"
+   }
+  ],
+  "howto": "Fill these for chart legends; stroke them for line diagrams.",
+  "featured": false
+ },
+ {
+  "id": "anim-horizontal-scroll",
+  "title": "Horizontal Scroll Section",
+  "category": "Animations & Effects",
+  "desc": "Vertical scroll drives a horizontal gallery — pinned-section magic, no library.",
+  "icon": "↔️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "horizontal",
+   "scroll",
+   "pinned",
+   "gallery"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0812;color:#fff;overflow-x:hidden}.hz-wrap{height:320vh;position:relative}.hz-sticky{position:sticky;top:0;height:100vh;display:grid;place-items:center;align-content:center;gap:22px;overflow:hidden}.hz-kick{letter-spacing:.14em;font-weight:900;color:#f59e0b;font-size:.8rem;padding:0 20px;text-align:center}.hz-track{display:flex;gap:16px;padding:0 8vw;will-change:transform}.hz-card{flex:none;width:250px;height:290px;border-radius:24px;display:grid;place-items:center;align-content:center;gap:10px;font-size:3.4rem;font-weight:900}.hz-card small{font-size:.82rem;letter-spacing:.12em}.hz-end{text-align:center;padding:60px 20px;font-weight:900;color:#a79fc0}</style></head><body><div class=\"hz-wrap\" id=\"hzWrap\"><div class=\"hz-sticky\"><p class=\"hz-kick\">KEEP SCROLLING ↓ THE GALLERY MOVES SIDEWAYS</p><div class=\"hz-track\" id=\"hzTrack\"></div></div></div><p class=\"hz-end\">End of the runway 🏁</p><script>var scenes=[['🌅','SUNRISE','#c2410c'],['🌊','OCEAN','#0369a1'],['🌸','BLOSSOM','#be185d'],['🏔️','PEAKS','#4338ca'],['🌵','DESERT','#a16207']];hzTrack.innerHTML=scenes.map(function(s){return '<div class=\"hz-card\" style=\"background:linear-gradient(150deg,'+s[2]+',#17102b)\">'+s[0]+'<small>'+s[1]+'</small></div>'}).join('');function updHz(){var r=hzWrap.getBoundingClientRect();var total=hzWrap.offsetHeight-innerHeight;var p=Math.max(0,Math.min(1,-r.top/total));var shift=hzTrack.scrollWidth-innerWidth+40;hzTrack.style.transform='translateX('+(-p*shift)+'px)';}addEventListener('scroll',updHz,{passive:true});updHz();</script></body></html>",
+  "previewHeight": 700,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"hz-wrap\" id=\"hzWrap\"><div class=\"hz-sticky\"><p class=\"hz-kick\">KEEP SCROLLING ↓ THE GALLERY MOVES SIDEWAYS</p><div class=\"hz-track\" id=\"hzTrack\"></div></div></div><p class=\"hz-end\">End of the runway 🏁</p>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0812;color:#fff;overflow-x:hidden}.hz-wrap{height:320vh;position:relative}.hz-sticky{position:sticky;top:0;height:100vh;display:grid;place-items:center;align-content:center;gap:22px;overflow:hidden}.hz-kick{letter-spacing:.14em;font-weight:900;color:#f59e0b;font-size:.8rem;padding:0 20px;text-align:center}.hz-track{display:flex;gap:16px;padding:0 8vw;will-change:transform}.hz-card{flex:none;width:250px;height:290px;border-radius:24px;display:grid;place-items:center;align-content:center;gap:10px;font-size:3.4rem;font-weight:900}.hz-card small{font-size:.82rem;letter-spacing:.12em}.hz-end{text-align:center;padding:60px 20px;font-weight:900;color:#a79fc0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var scenes=[['🌅','SUNRISE','#c2410c'],['🌊','OCEAN','#0369a1'],['🌸','BLOSSOM','#be185d'],['🏔️','PEAKS','#4338ca'],['🌵','DESERT','#a16207']];hzTrack.innerHTML=scenes.map(function(s){return '<div class=\"hz-card\" style=\"background:linear-gradient(150deg,'+s[2]+',#17102b)\">'+s[0]+'<small>'+s[1]+'</small></div>'}).join('');function updHz(){var r=hzWrap.getBoundingClientRect();var total=hzWrap.offsetHeight-innerHeight;var p=Math.max(0,Math.min(1,-r.top/total));var shift=hzTrack.scrollWidth-innerWidth+40;hzTrack.style.transform='translateX('+(-p*shift)+'px)';}addEventListener('scroll',updHz,{passive:true});updHz();"
+   }
+  ],
+  "howto": "Sticky viewport + progress-mapped translateX = horizontal story sections. Scroll down inside the preview to drive it.",
+  "featured": false
+ },
+ {
+  "id": "anim-text-fill-scroll",
+  "title": "Text Fill on Scroll",
+  "category": "Animations & Effects",
+  "desc": "Headline fills with color as you scroll — progress you can read.",
+  "icon": "🖌️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "text",
+   "fill",
+   "scroll",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}main{min-height:220vh;max-width:760px;margin:auto;padding:70px 22px}.tf-hint{text-align:center;color:#94a3b8;font-weight:800}.tf-head{font-size:clamp(1.9rem,5.4vw,3.2rem);line-height:1.3;background:linear-gradient(90deg,#db2777 0%,#e2e8f0 0%);-webkit-background-clip:text;background-clip:text;color:transparent}.tf-block{height:260px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin:20px 0}</style></head><body><main><p class=\"tf-hint\">Scroll ↓ — the words fill as you read</p><h1 class=\"tf-head\" id=\"tfHead\">Design is intelligence made visible — scroll to watch this sentence fill with color, word by word.</h1><div class=\"tf-block\">Section one</div><div class=\"tf-block\">Section two</div><div class=\"tf-block\">Section three</div></main><script>function updTf(){var max=document.documentElement.scrollHeight-innerHeight;var p=max>0?scrollY/max*100:0;tfHead.style.background='linear-gradient(90deg,#db2777 '+p+'%,#e2e8f0 '+p+'%)';}addEventListener('scroll',updTf,{passive:true});updTf();</script></body></html>",
+  "previewHeight": 680,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"tf-hint\">Scroll ↓ — the words fill as you read</p><h1 class=\"tf-head\" id=\"tfHead\">Design is intelligence made visible — scroll to watch this sentence fill with color, word by word.</h1><div class=\"tf-block\">Section one</div><div class=\"tf-block\">Section two</div><div class=\"tf-block\">Section three</div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}main{min-height:220vh;max-width:760px;margin:auto;padding:70px 22px}.tf-hint{text-align:center;color:#94a3b8;font-weight:800}.tf-head{font-size:clamp(1.9rem,5.4vw,3.2rem);line-height:1.3;background:linear-gradient(90deg,#db2777 0%,#e2e8f0 0%);-webkit-background-clip:text;background-clip:text;color:transparent}.tf-block{height:260px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin:20px 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function updTf(){var max=document.documentElement.scrollHeight-innerHeight;var p=max>0?scrollY/max*100:0;tfHead.style.background='linear-gradient(90deg,#db2777 '+p+'%,#e2e8f0 '+p+'%)';}addEventListener('scroll',updTf,{passive:true});updTf();"
+   }
+  ],
+  "howto": "Gradient stop % doubles as reading progress — clip to text. Scroll inside the preview repeatedly.",
+  "featured": false
+ },
+ {
+  "id": "anim-svg-text-draw",
+  "title": "SVG Text Stroke Draw",
+  "category": "Animations & Effects",
+  "desc": "Outlined SVG letters draw themselves, then fill fades in.",
+  "icon": "✍️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "svg",
+   "text",
+   "stroke",
+   "draw"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#020617;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.drawsvg{width:min(520px,96vw)}.drawtext{font-size:76px;font-weight:900;letter-spacing:.08em;font-family:Inter,system-ui,sans-serif;fill:rgba(125,211,252,0);stroke:#38bdf8;stroke-width:1.6;stroke-dasharray:340;stroke-dashoffset:340;animation:drawt 4.5s ease forwards,fillt 1.2s ease 3.4s forwards}@keyframes drawt{to{stroke-dashoffset:0}}@keyframes fillt{to{fill:rgba(125,211,252,.16)}}</style></head><body><main><h1>Text Draw</h1><p class=\"sub2\">Watch the outline trace, then the fill arrive.</p><div class=\"stage\"><svg viewBox=\"0 0 520 150\" class=\"drawsvg\"><text x=\"50%\" y=\"58%\" text-anchor=\"middle\" class=\"drawtext\">KHAZANA</text></svg></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Text Draw</h1><p class=\"sub2\">Watch the outline trace, then the fill arrive.</p><div class=\"stage\"><svg viewBox=\"0 0 520 150\" class=\"drawsvg\"><text x=\"50%\" y=\"58%\" text-anchor=\"middle\" class=\"drawtext\">KHAZANA</text></svg></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#020617;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.drawsvg{width:min(520px,96vw)}.drawtext{font-size:76px;font-weight:900;letter-spacing:.08em;font-family:Inter,system-ui,sans-serif;fill:rgba(125,211,252,0);stroke:#38bdf8;stroke-width:1.6;stroke-dasharray:340;stroke-dashoffset:340;animation:drawt 4.5s ease forwards,fillt 1.2s ease 3.4s forwards}@keyframes drawt{to{stroke-dashoffset:0}}@keyframes fillt{to{fill:rgba(125,211,252,.16)}}"
+   }
+  ],
+  "howto": "Tune dasharray to roughly the glyph path length for your word.",
+  "featured": false
+ },
+ {
+  "id": "anim-fireworks-click",
+  "title": "Click Fireworks",
+  "category": "Animations & Effects",
+  "desc": "Canvas fireworks — click anywhere to launch a burst.",
+  "icon": "🎆",
+  "difficulty": "Intermediate",
+  "tags": [
+   "fireworks",
+   "canvas",
+   "particles",
+   "click"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050510;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(480px,96vw);height:auto;background:radial-gradient(500px 260px at 50% 0%,#312e81,transparent 65%),#050510;border-radius:20px;cursor:pointer;box-shadow:0 20px 50px rgba(15,23,42,.3)}</style></head><body><main><h1>Fireworks</h1><p class=\"sub2\">Click the sky. Then click it again.</p><div class=\"stage\"><canvas id=\"fw\" width=\"480\" height=\"290\"></canvas></div></main><script>var fc2=document.getElementById('fw'),fx2=fc2.getContext('2d');var parts=[];var cols=['#f59e0b','#ec4899','#38bdf8','#4ade80','#a78bfa','#fff'];function burst(x,y){for(var i=0;i<70;i++){var a=Math.random()*Math.PI*2,sp=1+Math.random()*4.2;parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.008+Math.random()*0.014,c:cols[i%cols.length],r:1.5+Math.random()*2});}}fc2.addEventListener('pointerdown',function(e){var r=fc2.getBoundingClientRect();burst((e.clientX-r.left)*(480/r.width),(e.clientY-r.top)*(290/r.height));});burst(140,110);setTimeout(function(){burst(330,90);},500);(function loopFw(){fx2.clearRect(0,0,480,290);parts=parts.filter(function(p){return p.life>0});parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.045;p.vx*=0.99;p.life-=p.decay;fx2.globalAlpha=Math.max(0,p.life);fx2.fillStyle=p.c;fx2.beginPath();fx2.arc(p.x,p.y,p.r,0,7);fx2.fill();});fx2.globalAlpha=1;requestAnimationFrame(loopFw);})();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Fireworks</h1><p class=\"sub2\">Click the sky. Then click it again.</p><div class=\"stage\"><canvas id=\"fw\" width=\"480\" height=\"290\"></canvas></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050510;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(480px,96vw);height:auto;background:radial-gradient(500px 260px at 50% 0%,#312e81,transparent 65%),#050510;border-radius:20px;cursor:pointer;box-shadow:0 20px 50px rgba(15,23,42,.3)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var fc2=document.getElementById('fw'),fx2=fc2.getContext('2d');var parts=[];var cols=['#f59e0b','#ec4899','#38bdf8','#4ade80','#a78bfa','#fff'];function burst(x,y){for(var i=0;i<70;i++){var a=Math.random()*Math.PI*2,sp=1+Math.random()*4.2;parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.008+Math.random()*0.014,c:cols[i%cols.length],r:1.5+Math.random()*2});}}fc2.addEventListener('pointerdown',function(e){var r=fc2.getBoundingClientRect();burst((e.clientX-r.left)*(480/r.width),(e.clientY-r.top)*(290/r.height));});burst(140,110);setTimeout(function(){burst(330,90);},500);(function loopFw(){fx2.clearRect(0,0,480,290);parts=parts.filter(function(p){return p.life>0});parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.045;p.vx*=0.99;p.life-=p.decay;fx2.globalAlpha=Math.max(0,p.life);fx2.fillStyle=p.c;fx2.beginPath();fx2.arc(p.x,p.y,p.r,0,7);fx2.fill();});fx2.globalAlpha=1;requestAnimationFrame(loopFw);})();"
+   }
+  ],
+  "howto": "Particle array + gravity + alpha decay — fireworks in 20 lines.",
+  "featured": false
+ },
+ {
+  "id": "anim-confetti-cannon",
+  "title": "Confetti Cannon",
+  "category": "Animations & Effects",
+  "desc": "Corner cannons that blast confetti inward on demand.",
+  "icon": "🎉",
+  "difficulty": "Intermediate",
+  "tags": [
+   "confetti",
+   "cannon",
+   "celebration",
+   "canvas"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(480px,96vw);height:auto;background:#fff7ed;border:1px solid #fed7aa;border-radius:20px}.ccbtn{border:0;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:14px 26px;font-weight:900;cursor:pointer;box-shadow:0 14px 32px rgba(236,72,153,.35)}</style></head><body><main><h1>Confetti Cannon</h1><p class=\"sub2\">Fire both cannons — or mash it, we will not judge.</p><div class=\"stage\"><canvas id=\"cc\" width=\"480\" height=\"290\"></canvas><button class=\"ccbtn\" id=\"ccBtn\">🎉 Fire!</button></div></main><script>var cc=document.getElementById('cc'),cx3=cc.getContext('2d');var ps=[];var cols=['#f59e0b','#ec4899','#8b5cf6','#06b6d4','#22c55e'];function fire(){for(var side=0;side<2;side++){var ox=side?470:10;for(var i=0;i<55;i++){ps.push({x:ox,y:270,vx:(side?-1:1)*(2+Math.random()*6),vy:-(6+Math.random()*7),g:0.24,w:5+Math.random()*6,h:7+Math.random()*8,r:Math.random()*7,vr:(Math.random()-0.5)*0.3,c:cols[Math.floor(Math.random()*cols.length)]});}}}ccBtn.onclick=fire;(function loopCc(){cx3.clearRect(0,0,480,290);ps=ps.filter(function(p){return p.y<320});ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;cx3.save();cx3.translate(p.x,p.y);cx3.rotate(p.r);cx3.fillStyle=p.c;cx3.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx3.restore();});requestAnimationFrame(loopCc);})();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Confetti Cannon</h1><p class=\"sub2\">Fire both cannons — or mash it, we will not judge.</p><div class=\"stage\"><canvas id=\"cc\" width=\"480\" height=\"290\"></canvas><button class=\"ccbtn\" id=\"ccBtn\">🎉 Fire!</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(480px,96vw);height:auto;background:#fff7ed;border:1px solid #fed7aa;border-radius:20px}.ccbtn{border:0;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:14px 26px;font-weight:900;cursor:pointer;box-shadow:0 14px 32px rgba(236,72,153,.35)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cc=document.getElementById('cc'),cx3=cc.getContext('2d');var ps=[];var cols=['#f59e0b','#ec4899','#8b5cf6','#06b6d4','#22c55e'];function fire(){for(var side=0;side<2;side++){var ox=side?470:10;for(var i=0;i<55;i++){ps.push({x:ox,y:270,vx:(side?-1:1)*(2+Math.random()*6),vy:-(6+Math.random()*7),g:0.24,w:5+Math.random()*6,h:7+Math.random()*8,r:Math.random()*7,vr:(Math.random()-0.5)*0.3,c:cols[Math.floor(Math.random()*cols.length)]});}}}ccBtn.onclick=fire;(function loopCc(){cx3.clearRect(0,0,480,290);ps=ps.filter(function(p){return p.y<320});ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;cx3.save();cx3.translate(p.x,p.y);cx3.rotate(p.r);cx3.fillStyle=p.c;cx3.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx3.restore();});requestAnimationFrame(loopCc);})();"
+   }
+  ],
+  "howto": "Corner origins with inward velocity cones blast confetti across the stage.",
+  "featured": false
+ },
+ {
+  "id": "anim-blob-cursor",
+  "title": "Morphing Blob Cursor",
+  "category": "Animations & Effects",
+  "desc": "A gooey blob chases your pointer and swells over interactive chips.",
+  "icon": "🫧",
+  "difficulty": "Intermediate",
+  "tags": [
+   "cursor",
+   "blob",
+   "follow",
+   "mouse"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.blobstage{position:relative;width:min(520px,96vw);height:270px;border-radius:24px;background:#0b0812;color:#fff;display:grid;place-items:center;align-content:center;gap:18px;overflow:hidden}.blobstage h3{margin:0;font-size:1.6rem}.blobc{position:absolute;width:56px;height:56px;border-radius:58% 42% 55% 45%/55% 48% 52% 45%;background:linear-gradient(135deg,#f59e0b,#ec4899);opacity:.9;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s;z-index:1}.blobc.big{width:104px;height:104px}.blobrow{display:flex;gap:10px}.blobrow button{border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Blob Cursor</h1><p class=\"sub2\">Hover the chips — the blob stretches to hug them.</p><div class=\"stage\"><div class=\"blobstage\" id=\"blobStage\"><div class=\"blobc\" id=\"blobC\"></div><h3 style=\"position:relative;z-index:2\">Chase me</h3><div class=\"blobrow\" style=\"position:relative;z-index:2\"><button data-blob>🚀 Launch</button><button data-blob>🎨 Design</button><button data-blob>🎵 Listen</button></div></div></div></main><script>var bx=260,by=135,tx2=260,ty2=135;blobStage.addEventListener('pointermove',function(e){var r=blobStage.getBoundingClientRect();tx2=e.clientX-r.left;ty2=e.clientY-r.top;});blobStage.addEventListener('pointerover',function(e){blobC.classList.toggle('big',!!e.target.closest('[data-blob]'));});(function loopB(){bx+=(tx2-bx)*0.16;by+=(ty2-by)*0.16;blobC.style.left=bx+'px';blobC.style.top=by+'px';requestAnimationFrame(loopB);})();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Blob Cursor</h1><p class=\"sub2\">Hover the chips — the blob stretches to hug them.</p><div class=\"stage\"><div class=\"blobstage\" id=\"blobStage\"><div class=\"blobc\" id=\"blobC\"></div><h3 style=\"position:relative;z-index:2\">Chase me</h3><div class=\"blobrow\" style=\"position:relative;z-index:2\"><button data-blob>🚀 Launch</button><button data-blob>🎨 Design</button><button data-blob>🎵 Listen</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.blobstage{position:relative;width:min(520px,96vw);height:270px;border-radius:24px;background:#0b0812;color:#fff;display:grid;place-items:center;align-content:center;gap:18px;overflow:hidden}.blobstage h3{margin:0;font-size:1.6rem}.blobc{position:absolute;width:56px;height:56px;border-radius:58% 42% 55% 45%/55% 48% 52% 45%;background:linear-gradient(135deg,#f59e0b,#ec4899);opacity:.9;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s;z-index:1}.blobc.big{width:104px;height:104px}.blobrow{display:flex;gap:10px}.blobrow button{border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var bx=260,by=135,tx2=260,ty2=135;blobStage.addEventListener('pointermove',function(e){var r=blobStage.getBoundingClientRect();tx2=e.clientX-r.left;ty2=e.clientY-r.top;});blobStage.addEventListener('pointerover',function(e){blobC.classList.toggle('big',!!e.target.closest('[data-blob]'));});(function loopB(){bx+=(tx2-bx)*0.16;by+=(ty2-by)*0.16;blobC.style.left=bx+'px';blobC.style.top=by+'px';requestAnimationFrame(loopB);})();"
+   }
+  ],
+  "howto": "Lerp 0.16 gives the gooey lag; size transition swells over targets.",
+  "featured": false
+ },
+ {
+  "id": "anim-reveal-clip",
+  "title": "Clip-Path Reveal on Scroll",
+  "category": "Animations & Effects",
+  "desc": "Scene uncovered by an animated clip-path when scrolled into view.",
+  "icon": "🎬",
+  "difficulty": "Intermediate",
+  "tags": [
+   "clip-path",
+   "reveal",
+   "scroll",
+   "observer"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}main{min-height:190vh;max-width:680px;margin:auto;padding:60px 22px;text-align:center}.rc-hint{color:#94a3b8;font-weight:800}.rc-panel{height:340px;border-radius:24px;display:grid;place-items:center;align-content:center;gap:10px;font-size:4.5rem;color:#fff;background:linear-gradient(150deg,#334155,#7c3aed 70%);clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1);margin:26px 0}.rc-panel.in{clip-path:inset(0 0 0 0)}.rc-panel b{font-size:1.3rem}.rc-spacer{height:44vh}.rc-btn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}</style></head><body><main><p class=\"rc-hint\">Scroll ↓ the mountains uncover themselves</p><div class=\"rc-panel\" id=\"rcPanel\"><span>🏔️</span><b>Clip-Path Peaks</b></div><div class=\"rc-spacer\"></div><p class=\"rc-hint\">That is the reveal — replay it:</p><button class=\"rc-btn\" id=\"rcBtn\">↻ Replay reveal</button></main><script>var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)en.target.classList.add('in');});},{threshold:0.35});io.observe(rcPanel);rcBtn.onclick=function(){rcPanel.classList.remove('in');void rcPanel.offsetWidth;setTimeout(function(){rcPanel.classList.add('in');},80);};</script></body></html>",
+  "previewHeight": 700,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"rc-hint\">Scroll ↓ the mountains uncover themselves</p><div class=\"rc-panel\" id=\"rcPanel\"><span>🏔️</span><b>Clip-Path Peaks</b></div><div class=\"rc-spacer\"></div><p class=\"rc-hint\">That is the reveal — replay it:</p><button class=\"rc-btn\" id=\"rcBtn\">↻ Replay reveal</button></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}main{min-height:190vh;max-width:680px;margin:auto;padding:60px 22px;text-align:center}.rc-hint{color:#94a3b8;font-weight:800}.rc-panel{height:340px;border-radius:24px;display:grid;place-items:center;align-content:center;gap:10px;font-size:4.5rem;color:#fff;background:linear-gradient(150deg,#334155,#7c3aed 70%);clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1);margin:26px 0}.rc-panel.in{clip-path:inset(0 0 0 0)}.rc-panel b{font-size:1.3rem}.rc-spacer{height:44vh}.rc-btn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)en.target.classList.add('in');});},{threshold:0.35});io.observe(rcPanel);rcBtn.onclick=function(){rcPanel.classList.remove('in');void rcPanel.offsetWidth;setTimeout(function(){rcPanel.classList.add('in');},80);};"
+   }
+  ],
+  "howto": "transition clip-path from inset(0 100% 0 0) to inset(0 0 0 0). Scroll inside the preview, then replay.",
+  "featured": false
+ },
+ {
+  "id": "anim-marquee-3d",
+  "title": "3D Tilted Marquee",
+  "category": "Animations & Effects",
+  "desc": "Infinite ribbon tilted in perspective, floating over the page.",
+  "icon": "🎞️",
+  "difficulty": "Beginner",
+  "tags": [
+   "marquee",
+   "3d",
+   "perspective",
+   "ribbon"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.m3d{width:min(560px,96vw);overflow:hidden;perspective:600px;padding:26px 0}.m3dseq{display:flex;width:max-content;background:linear-gradient(90deg,#7c3aed,#db2777);border-radius:16px;padding:17px 0;transform:rotateX(14deg) rotateZ(-3deg);box-shadow:0 26px 50px rgba(124,58,237,.35);animation:m3dscroll 16s linear infinite}.m3dseq span{color:#fff;font-weight:900;letter-spacing:.14em;padding:0 20px;white-space:nowrap}@keyframes m3dscroll{to{transform:rotateX(14deg) rotateZ(-3deg) translateX(-50%)}}</style></head><body><main><h1>3D Marquee</h1><p class=\"sub2\">Same −50% trick, tilted into space.</p><div class=\"stage\"><div class=\"m3d\"><div class=\"m3dseq\" id=\"m3dSeq\"></div></div></div></main><script>var words=['HTML','CSS','JAVASCRIPT','REACT','NODE','PYTHON','THREE.JS'];var one=words.map(function(w){return '<span>'+w+' ✦</span>'}).join('');m3dSeq.innerHTML=one+one;</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>3D Marquee</h1><p class=\"sub2\">Same −50% trick, tilted into space.</p><div class=\"stage\"><div class=\"m3d\"><div class=\"m3dseq\" id=\"m3dSeq\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.m3d{width:min(560px,96vw);overflow:hidden;perspective:600px;padding:26px 0}.m3dseq{display:flex;width:max-content;background:linear-gradient(90deg,#7c3aed,#db2777);border-radius:16px;padding:17px 0;transform:rotateX(14deg) rotateZ(-3deg);box-shadow:0 26px 50px rgba(124,58,237,.35);animation:m3dscroll 16s linear infinite}.m3dseq span{color:#fff;font-weight:900;letter-spacing:.14em;padding:0 20px;white-space:nowrap}@keyframes m3dscroll{to{transform:rotateX(14deg) rotateZ(-3deg) translateX(-50%)}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var words=['HTML','CSS','JAVASCRIPT','REACT','NODE','PYTHON','THREE.JS'];var one=words.map(function(w){return '<span>'+w+' ✦</span>'}).join('');m3dSeq.innerHTML=one+one;"
+   }
+  ],
+  "howto": "Keep the tilt inside the keyframes so −50% loops clean.",
+  "featured": false
+ },
+ {
+  "id": "section-process-steps",
+  "title": "Process Steps Section",
+  "category": "Landing Sections",
+  "desc": "Four numbered steps joined by a connector line.",
+  "icon": "👣",
+  "difficulty": "Beginner",
+  "tags": [
+   "process",
+   "steps",
+   "how-it-works"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;width:min(760px,96vw);position:relative}.steps4>div{text-align:center;padding:0 8px}.steps4 i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 13px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font-style:normal;font-weight:900;font-size:1.25rem;box-shadow:0 12px 26px rgba(236,72,153,.3);position:relative;z-index:1}.steps4 p{color:#64748b;line-height:1.6;margin:7px 0 0}@media(min-width:700px){.steps4:before{content:\"\";position:absolute;top:27px;left:12%;right:12%;border-top:2.5px dashed #fbcfe8}}</style></head><body><main><h1>Our Process</h1><p class=\"sub2\">Numbers, titles, one honest line each.</p><div class=\"stage\"><div class=\"steps4\"><div><i>1</i><b>Discover</b><p>We map goals, users and constraints in one sharp workshop.</p></div><div><i>2</i><b>Design</b><p>Interfaces prototyped in days, not decks.</p></div><div><i>3</i><b>Build</b><p>Weekly demos you can click, not screenshots.</p></div><div><i>4</i><b>Ship</b><p>Launch, measure, iterate — then celebrate.</p></div></div></div></main></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Our Process</h1><p class=\"sub2\">Numbers, titles, one honest line each.</p><div class=\"stage\"><div class=\"steps4\"><div><i>1</i><b>Discover</b><p>We map goals, users and constraints in one sharp workshop.</p></div><div><i>2</i><b>Design</b><p>Interfaces prototyped in days, not decks.</p></div><div><i>3</i><b>Build</b><p>Weekly demos you can click, not screenshots.</p></div><div><i>4</i><b>Ship</b><p>Launch, measure, iterate — then celebrate.</p></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;width:min(760px,96vw);position:relative}.steps4>div{text-align:center;padding:0 8px}.steps4 i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 13px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font-style:normal;font-weight:900;font-size:1.25rem;box-shadow:0 12px 26px rgba(236,72,153,.3);position:relative;z-index:1}.steps4 p{color:#64748b;line-height:1.6;margin:7px 0 0}@media(min-width:700px){.steps4:before{content:\"\";position:absolute;top:27px;left:12%;right:12%;border-top:2.5px dashed #fbcfe8}}"
+   }
+  ],
+  "howto": "Dashed connector behind number badges ties the journey together.",
+  "featured": false
+ },
+ {
+  "id": "section-masonry-gallery",
+  "title": "Masonry Gallery Section",
+  "category": "Landing Sections",
+  "desc": "CSS columns masonry with mixed-height photo cards.",
+  "icon": "🖼️",
+  "difficulty": "Beginner",
+  "tags": [
+   "masonry",
+   "gallery",
+   "columns",
+   "photos"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.masonry{columns:3;column-gap:13px;width:min(640px,96vw)}@media(max-width:560px){.masonry{columns:2}}.mcard2{break-inside:avoid;border-radius:18px;display:grid;place-items:center;align-content:center;gap:8px;color:#fff;font-size:2.6rem;margin-bottom:13px}.mcard2 small{font-size:.78rem;font-weight:900;letter-spacing:.1em}</style></head><body><main><h1>Masonry</h1><p class=\"sub2\">Columns pack cards of different heights with zero JS.</p><div class=\"stage\"><div class=\"masonry\"><div class=\"mcard2\" style=\"height:210px;background:linear-gradient(150deg,#f59e0b,#dc2626)\">🌅<small>Sunrise</small></div><div class=\"mcard2\" style=\"height:140px;background:linear-gradient(150deg,#38bdf8,#2563eb)\">🌊<small>Ocean</small></div><div class=\"mcard2\" style=\"height:250px;background:linear-gradient(150deg,#a78bfa,#6d28d9)\">🌸<small>Bloom</small></div><div class=\"mcard2\" style=\"height:160px;background:linear-gradient(150deg,#4ade80,#059669)\">🌴<small>Groves</small></div><div class=\"mcard2\" style=\"height:190px;background:linear-gradient(150deg,#64748b,#1e293b)\">🏔️<small>Peaks</small></div><div class=\"mcard2\" style=\"height:135px;background:linear-gradient(150deg,#f472b6,#9333ea)\">🦋<small>Wings</small></div></div></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Masonry</h1><p class=\"sub2\">Columns pack cards of different heights with zero JS.</p><div class=\"stage\"><div class=\"masonry\"><div class=\"mcard2\" style=\"height:210px;background:linear-gradient(150deg,#f59e0b,#dc2626)\">🌅<small>Sunrise</small></div><div class=\"mcard2\" style=\"height:140px;background:linear-gradient(150deg,#38bdf8,#2563eb)\">🌊<small>Ocean</small></div><div class=\"mcard2\" style=\"height:250px;background:linear-gradient(150deg,#a78bfa,#6d28d9)\">🌸<small>Bloom</small></div><div class=\"mcard2\" style=\"height:160px;background:linear-gradient(150deg,#4ade80,#059669)\">🌴<small>Groves</small></div><div class=\"mcard2\" style=\"height:190px;background:linear-gradient(150deg,#64748b,#1e293b)\">🏔️<small>Peaks</small></div><div class=\"mcard2\" style=\"height:135px;background:linear-gradient(150deg,#f472b6,#9333ea)\">🦋<small>Wings</small></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.masonry{columns:3;column-gap:13px;width:min(640px,96vw)}@media(max-width:560px){.masonry{columns:2}}.mcard2{break-inside:avoid;border-radius:18px;display:grid;place-items:center;align-content:center;gap:8px;color:#fff;font-size:2.6rem;margin-bottom:13px}.mcard2 small{font-size:.78rem;font-weight:900;letter-spacing:.1em}"
+   }
+  ],
+  "howto": "columns + break-inside:avoid — masonry without a library.",
+  "featured": false
+ },
+ {
+  "id": "section-testimonials-grid",
+  "title": "Testimonials Grid Section",
+  "category": "Landing Sections",
+  "desc": "Three-up testimonial cards with stars and role lines.",
+  "icon": "💬",
+  "difficulty": "Beginner",
+  "tags": [
+   "testimonials",
+   "grid",
+   "reviews"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:min(760px,96vw);text-align:left}.tcard3{background:#fff;border:1px solid #fde68a;border-radius:20px;padding:22px}.tcard3 .stars3{color:#f59e0b;letter-spacing:.12em}.tcard3 p{color:#57534e;line-height:1.65;margin:11px 0 15px}.tcard3 .who3{display:flex;gap:10px;align-items:center}.tcard3 .ava3{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}</style></head><body><main><h1>Testimonials</h1><p class=\"sub2\">Static grid sibling of the marquee version.</p><div class=\"stage\"><div class=\"tgrid\" id=\"tgrid\"></div></div></main><script>var ts=[['PS','Priya Sharma','Frontend Dev','#db2777','The OTP flows alone saved my project deadline.'],['RV','Rahul Verma','Backend Engineer','#059669','JWT snippet worked first try — finally, honest code.'],['SP','Sneha Patel','Student','#d97706','Live previews mean zero surprises when I copy.']];tgrid.innerHTML=ts.map(function(t){return '<div class=\"tcard3\"><div class=\"stars3\">★★★★★</div><p>“'+t[4]+'”</p><div class=\"who3\"><span class=\"ava3\" style=\"background:'+t[3]+'\">'+t[0]+'</span><span><b>'+t[1]+'</b><br><small style=\"color:#94a3b8;font-weight:800\">'+t[2]+'</small></span></div></div>'}).join('');</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Testimonials</h1><p class=\"sub2\">Static grid sibling of the marquee version.</p><div class=\"stage\"><div class=\"tgrid\" id=\"tgrid\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:min(760px,96vw);text-align:left}.tcard3{background:#fff;border:1px solid #fde68a;border-radius:20px;padding:22px}.tcard3 .stars3{color:#f59e0b;letter-spacing:.12em}.tcard3 p{color:#57534e;line-height:1.65;margin:11px 0 15px}.tcard3 .who3{display:flex;gap:10px;align-items:center}.tcard3 .ava3{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var ts=[['PS','Priya Sharma','Frontend Dev','#db2777','The OTP flows alone saved my project deadline.'],['RV','Rahul Verma','Backend Engineer','#059669','JWT snippet worked first try — finally, honest code.'],['SP','Sneha Patel','Student','#d97706','Live previews mean zero surprises when I copy.']];tgrid.innerHTML=ts.map(function(t){return '<div class=\"tcard3\"><div class=\"stars3\">★★★★★</div><p>“'+t[4]+'”</p><div class=\"who3\"><span class=\"ava3\" style=\"background:'+t[3]+'\">'+t[0]+'</span><span><b>'+t[1]+'</b><br><small style=\"color:#94a3b8;font-weight:800\">'+t[2]+'</small></span></div></div>'}).join('');"
+   }
+  ],
+  "howto": "Grid for credibility blocks; marquee for motion.",
+  "featured": false
+ },
+ {
+  "id": "section-app-download",
+  "title": "App Download Section",
+  "category": "Landing Sections",
+  "desc": "Phone mock beside store badges — app promo pattern.",
+  "icon": "📱",
+  "difficulty": "Beginner",
+  "tags": [
+   "app",
+   "download",
+   "phone",
+   "promo"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.appdl{display:flex;gap:34px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(640px,96vw);text-align:left}.phonemock{width:190px;height:360px;border:9px solid #0f172a;border-radius:38px;background:#f8fafc;padding:16px 12px;position:relative;box-shadow:0 26px 55px rgba(15,23,42,.25)}.phnotch{width:76px;height:18px;background:#0f172a;border-radius:0 0 12px 12px;margin:-16px auto 16px}.phui{display:grid;gap:12px}.phui span{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:13px;display:flex;justify-content:space-between;align-items:center}.phui i{display:block;width:44px;height:8px;border-radius:99px;background:#e2e8f0}.adltext{max-width:340px}.adltext h3{font-size:1.7rem;margin:0 0 9px}.adltext p{color:#64748b;line-height:1.65}.stores{display:flex;gap:10px;flex-wrap:wrap}.stores button{border:0;background:#0f172a;color:#fff;border-radius:13px;padding:14px 18px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Get the App</h1><p class=\"sub2\">Phone mock left, store buttons right.</p><div class=\"stage\"><div class=\"appdl\"><div class=\"phonemock\"><div class=\"phnotch\"></div><div class=\"phui\"><b>Good morning</b><span>🏠<i></i></span><span>📊<i></i></span><span>👤<i></i></span></div></div><div class=\"adltext\"><h3>Your pocket studio</h3><p>Dashboards, chat and notes — in one calm app. Free for students.</p><div class=\"stores\"><button>🍎 App Store</button><button>▶ Google Play</button></div></div></div></div></main></body></html>",
+  "previewHeight": 580,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Get the App</h1><p class=\"sub2\">Phone mock left, store buttons right.</p><div class=\"stage\"><div class=\"appdl\"><div class=\"phonemock\"><div class=\"phnotch\"></div><div class=\"phui\"><b>Good morning</b><span>🏠<i></i></span><span>📊<i></i></span><span>👤<i></i></span></div></div><div class=\"adltext\"><h3>Your pocket studio</h3><p>Dashboards, chat and notes — in one calm app. Free for students.</p><div class=\"stores\"><button>🍎 App Store</button><button>▶ Google Play</button></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.appdl{display:flex;gap:34px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(640px,96vw);text-align:left}.phonemock{width:190px;height:360px;border:9px solid #0f172a;border-radius:38px;background:#f8fafc;padding:16px 12px;position:relative;box-shadow:0 26px 55px rgba(15,23,42,.25)}.phnotch{width:76px;height:18px;background:#0f172a;border-radius:0 0 12px 12px;margin:-16px auto 16px}.phui{display:grid;gap:12px}.phui span{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:13px;display:flex;justify-content:space-between;align-items:center}.phui i{display:block;width:44px;height:8px;border-radius:99px;background:#e2e8f0}.adltext{max-width:340px}.adltext h3{font-size:1.7rem;margin:0 0 9px}.adltext p{color:#64748b;line-height:1.65}.stores{display:flex;gap:10px;flex-wrap:wrap}.stores button{border:0;background:#0f172a;color:#fff;border-radius:13px;padding:14px 18px;font-weight:900;cursor:pointer}"
+   }
+  ],
+  "howto": "CSS phone frame sells the app before screenshots do.",
+  "featured": false
+ },
+ {
+  "id": "section-features-tabs",
+  "title": "Tabbed Features Section",
+  "category": "Landing Sections",
+  "desc": "Feature tabs with emoji panels — interactive product tour.",
+  "icon": "📑",
+  "difficulty": "Beginner",
+  "tags": [
+   "features",
+   "tabs",
+   "tour",
+   "interactive"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ftabs{width:min(620px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;text-align:left}.ftablist{display:flex;gap:7px;padding:13px;border-bottom:1px solid #f1f5f9;flex-wrap:wrap}.ftablist button{border:0;background:#f1f5f9;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer;color:#475569}.ftablist button.on{background:#0f172a;color:#fff}.fpanel{padding:28px;display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}@media(max-width:560px){.fpanel{grid-template-columns:1fr;text-align:center}}</style></head><body><main><h1>Features Tabs</h1><p class=\"sub2\">Click each tab — the panel swaps content and art.</p><div class=\"stage\"><div class=\"ftabs\"><div class=\"ftablist\" id=\"ftabList\"><button class=\"on\" data-k=\"design\">🎨 Design</button><button data-k=\"code\">💻 Code</button><button data-k=\"ship\">🚀 Ship</button></div><div class=\"fpanel\" id=\"fPanel\"></div></div></div></main><script>var feats={design:['🎨','Design kits','Tokens, grids and components that stay consistent at scale.'],code:['💻','Clean code','Semantic HTML, modern CSS, and JS that reads like prose.'],ship:['🚀','Ship fast','CI, previews and rollbacks baked into every release.']};function showF(k){var f=feats[k];fPanel.innerHTML='<span style=\"font-size:4rem\">'+f[0]+'</span><div><h3 style=\"margin:0 0 8px\">'+f[1]+'</h3><p style=\"color:#64748b;line-height:1.65;margin:0\">'+f[2]+'</p></div>';}ftabList.querySelectorAll('button').forEach(function(b){b.onclick=function(){ftabList.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showF(b.dataset.k);};});showF('design');</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Features Tabs</h1><p class=\"sub2\">Click each tab — the panel swaps content and art.</p><div class=\"stage\"><div class=\"ftabs\"><div class=\"ftablist\" id=\"ftabList\"><button class=\"on\" data-k=\"design\">🎨 Design</button><button data-k=\"code\">💻 Code</button><button data-k=\"ship\">🚀 Ship</button></div><div class=\"fpanel\" id=\"fPanel\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ftabs{width:min(620px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;text-align:left}.ftablist{display:flex;gap:7px;padding:13px;border-bottom:1px solid #f1f5f9;flex-wrap:wrap}.ftablist button{border:0;background:#f1f5f9;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer;color:#475569}.ftablist button.on{background:#0f172a;color:#fff}.fpanel{padding:28px;display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}@media(max-width:560px){.fpanel{grid-template-columns:1fr;text-align:center}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var feats={design:['🎨','Design kits','Tokens, grids and components that stay consistent at scale.'],code:['💻','Clean code','Semantic HTML, modern CSS, and JS that reads like prose.'],ship:['🚀','Ship fast','CI, previews and rollbacks baked into every release.']};function showF(k){var f=feats[k];fPanel.innerHTML='<span style=\"font-size:4rem\">'+f[0]+'</span><div><h3 style=\"margin:0 0 8px\">'+f[1]+'</h3><p style=\"color:#64748b;line-height:1.65;margin:0\">'+f[2]+'</p></div>';}ftabList.querySelectorAll('button').forEach(function(b){b.onclick=function(){ftabList.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showF(b.dataset.k);};});showF('design');"
+   }
+  ],
+  "howto": "Tabs = one panel, keyed content — the feature-tour standard.",
+  "featured": false
+ },
+ {
+  "id": "section-video-modal",
+  "title": "Video Feature Modal",
+  "category": "Landing Sections",
+  "desc": "Thumbnail with play button opening a fake player modal.",
+  "icon": "▶️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "video",
+   "modal",
+   "player",
+   "feature"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vthumb{position:relative;width:min(520px,94vw);height:260px;border-radius:24px;background:linear-gradient(140deg,#312e81,#7c3aed);color:#fff;display:grid;place-items:center;align-content:center;gap:14px;cursor:pointer;box-shadow:0 24px 55px rgba(76,29,149,.35)}.vplay{width:74px;height:74px;border-radius:50%;background:#fff;color:#6d28d9;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:.2s}.vthumb:hover .vplay{transform:scale(1.12)}.vback{position:fixed;inset:0;background:rgba(8,4,24,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.vback.show{opacity:1;pointer-events:auto}.vbox{position:relative;background:#120b22;color:#fff;border-radius:24px;padding:36px;width:min(440px,100%);text-align:center;transform:scale(.94);transition:.25s}.vback.show .vbox{transform:none}.vbox>button{position:absolute;top:12px;right:12px;border:0;background:#2c2145;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-weight:900}.vdisc{font-size:4rem;margin-bottom:14px}.veq{display:flex;gap:6px;justify-content:center;align-items:flex-end;height:44px;margin:20px 0}.veq i{width:10px;border-radius:6px;background:linear-gradient(180deg,#f59e0b,#ec4899);animation:veqan .8s ease-in-out infinite alternate}.veq i:nth-child(1){height:22px}.veq i:nth-child(2){height:40px;animation-delay:.15s}.veq i:nth-child(3){height:30px;animation-delay:.3s}.veq i:nth-child(4){height:44px;animation-delay:.45s}.veq i:nth-child(5){height:26px;animation-delay:.6s}@keyframes veqan{to{transform:scaleY(.35)}}.vbar{height:8px;background:#2c2145;border-radius:99px;overflow:hidden}.vbar i{display:block;height:100%;width:38%;background:linear-gradient(90deg,#f59e0b,#ec4899)}</style></head><body><main><h1>Video Modal</h1><p class=\"sub2\">Press play — a modal player with a dancing equalizer opens.</p><div class=\"stage\"><div class=\"vthumb\" id=\"vThumb\"><span class=\"vplay\">▶</span><b>Watch the 60-second tour</b></div><div class=\"vback\" id=\"vBack\"><div class=\"vbox\"><button id=\"vClose\" aria-label=\"Close\">✕</button><div class=\"vdisc\">🎬</div><b>Now playing — tour.mp4</b><div class=\"veq\"><i></i><i></i><i></i><i></i><i></i></div><div class=\"vbar\"><i></i></div></div></div></div></main><script>vThumb.onclick=function(){vBack.classList.add('show');};vClose.onclick=function(){vBack.classList.remove('show');};vBack.addEventListener('click',function(e){if(e.target===vBack)vBack.classList.remove('show');});</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Video Modal</h1><p class=\"sub2\">Press play — a modal player with a dancing equalizer opens.</p><div class=\"stage\"><div class=\"vthumb\" id=\"vThumb\"><span class=\"vplay\">▶</span><b>Watch the 60-second tour</b></div><div class=\"vback\" id=\"vBack\"><div class=\"vbox\"><button id=\"vClose\" aria-label=\"Close\">✕</button><div class=\"vdisc\">🎬</div><b>Now playing — tour.mp4</b><div class=\"veq\"><i></i><i></i><i></i><i></i><i></i></div><div class=\"vbar\"><i></i></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vthumb{position:relative;width:min(520px,94vw);height:260px;border-radius:24px;background:linear-gradient(140deg,#312e81,#7c3aed);color:#fff;display:grid;place-items:center;align-content:center;gap:14px;cursor:pointer;box-shadow:0 24px 55px rgba(76,29,149,.35)}.vplay{width:74px;height:74px;border-radius:50%;background:#fff;color:#6d28d9;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:.2s}.vthumb:hover .vplay{transform:scale(1.12)}.vback{position:fixed;inset:0;background:rgba(8,4,24,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.vback.show{opacity:1;pointer-events:auto}.vbox{position:relative;background:#120b22;color:#fff;border-radius:24px;padding:36px;width:min(440px,100%);text-align:center;transform:scale(.94);transition:.25s}.vback.show .vbox{transform:none}.vbox>button{position:absolute;top:12px;right:12px;border:0;background:#2c2145;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-weight:900}.vdisc{font-size:4rem;margin-bottom:14px}.veq{display:flex;gap:6px;justify-content:center;align-items:flex-end;height:44px;margin:20px 0}.veq i{width:10px;border-radius:6px;background:linear-gradient(180deg,#f59e0b,#ec4899);animation:veqan .8s ease-in-out infinite alternate}.veq i:nth-child(1){height:22px}.veq i:nth-child(2){height:40px;animation-delay:.15s}.veq i:nth-child(3){height:30px;animation-delay:.3s}.veq i:nth-child(4){height:44px;animation-delay:.45s}.veq i:nth-child(5){height:26px;animation-delay:.6s}@keyframes veqan{to{transform:scaleY(.35)}}.vbar{height:8px;background:#2c2145;border-radius:99px;overflow:hidden}.vbar i{display:block;height:100%;width:38%;background:linear-gradient(90deg,#f59e0b,#ec4899)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "vThumb.onclick=function(){vBack.classList.add('show');};vClose.onclick=function(){vBack.classList.remove('show');};vBack.addEventListener('click',function(e){if(e.target===vBack)vBack.classList.remove('show');});"
+   }
+  ],
+  "howto": "Swap the disc area for a real <video> or YouTube embed iframe.",
+  "featured": false
+ },
+ {
+  "id": "section-services-rows",
+  "title": "Services List Rows",
+  "category": "Landing Sections",
+  "desc": "Editorial service rows with hover slide and arrows.",
+  "icon": "🧭",
+  "difficulty": "Beginner",
+  "tags": [
+   "services",
+   "list",
+   "rows",
+   "editorial"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.svcrows{width:min(620px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left}.svcrow{display:flex;gap:16px;align-items:center;padding:20px 22px;border-bottom:1px solid #f1f5f9;transition:.22s;cursor:pointer}.svcrow:last-child{border:0}.svcrow:hover{background:#fff7ed;padding-left:30px}.svcrow .sic{font-size:1.6rem}.svcrow b{display:block}.svcrow small{color:#94a3b8;font-weight:700}.svcrow .sarr{margin-left:auto;font-weight:900;color:#d97706;opacity:0;transition:.22s}.svcrow:hover .sarr{opacity:1}</style></head><body><main><h1>Services</h1><p class=\"sub2\">Hover a row — it slides and the arrow wakes up.</p><div class=\"stage\"><div class=\"svcrows\" id=\"svcRows\"></div></div></main><script>var svcs=[['🌐','Websites that convert','Landing pages and product sites'],['📱','App interfaces','Mobile-first product UI'],['🎬','Motion & micro-interaction','Delight, measured in milliseconds'],['🔍','SEO foundations','Fast, semantic, discoverable']];svcRows.innerHTML=svcs.map(function(s){return '<div class=\"svcrow\"><span class=\"sic\">'+s[0]+'</span><div><b>'+s[1]+'</b><small>'+s[2]+'</small></div><span class=\"sarr\">→</span></div>'}).join('');</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Services</h1><p class=\"sub2\">Hover a row — it slides and the arrow wakes up.</p><div class=\"stage\"><div class=\"svcrows\" id=\"svcRows\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.svcrows{width:min(620px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left}.svcrow{display:flex;gap:16px;align-items:center;padding:20px 22px;border-bottom:1px solid #f1f5f9;transition:.22s;cursor:pointer}.svcrow:last-child{border:0}.svcrow:hover{background:#fff7ed;padding-left:30px}.svcrow .sic{font-size:1.6rem}.svcrow b{display:block}.svcrow small{color:#94a3b8;font-weight:700}.svcrow .sarr{margin-left:auto;font-weight:900;color:#d97706;opacity:0;transition:.22s}.svcrow:hover .sarr{opacity:1}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var svcs=[['🌐','Websites that convert','Landing pages and product sites'],['📱','App interfaces','Mobile-first product UI'],['🎬','Motion & micro-interaction','Delight, measured in milliseconds'],['🔍','SEO foundations','Fast, semantic, discoverable']];svcRows.innerHTML=svcs.map(function(s){return '<div class=\"svcrow\"><span class=\"sic\">'+s[0]+'</span><div><b>'+s[1]+'</b><small>'+s[2]+'</small></div><span class=\"sarr\">→</span></div>'}).join('');"
+   }
+  ],
+  "howto": "Padding-shift hover is the editorial row signature.",
+  "featured": false
+ },
+ {
+  "id": "section-newsletter-band",
+  "title": "Newsletter Band Section",
+  "category": "Landing Sections",
+  "desc": "Full-width gradient band with inline email capture.",
+  "icon": "📬",
+  "difficulty": "Beginner",
+  "tags": [
+   "newsletter",
+   "band",
+   "cta",
+   "email"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.nlband{width:min(640px,96vw);border-radius:24px;padding:36px 28px;text-align:center;color:#fff;background:linear-gradient(120deg,#312e81,#7c3aed 55%,#db2777);box-shadow:0 24px 55px rgba(124,58,237,.35)}.nlband h3{margin:0 0 8px;font-size:1.7rem}.nlband p{color:#ddd6fe;line-height:1.6}.nlband form{display:flex;gap:9px;max-width:460px;margin:18px auto 0}.nlband input{flex:1;min-width:0;border:0;border-radius:999px;padding:14px 18px;font-size:1rem}.nlband button{border:0;background:#fff;color:#7c3aed;border-radius:999px;padding:0 21px;font-weight:900;cursor:pointer}#nlbMsg{min-height:22px;font-weight:800;margin-bottom:0}</style></head><body><main><h1>Newsletter Band</h1><p class=\"sub2\">Valid email → subscribed state.</p><div class=\"stage\"><div class=\"nlband\"><h3>📬 Sunday Ship</h3><p>One practical coding tip every week. Join 12,000+ builders.</p><form id=\"nlbForm\"><input id=\"nlbEmail\" type=\"email\" placeholder=\"you@example.com\"><button>Subscribe free</button></form><p id=\"nlbMsg\"></p></div></div></main><script>nlbForm.addEventListener('submit',function(e){e.preventDefault();if(nlbEmail.value.indexOf('@')<1){nlbMsg.textContent='Enter a valid email to join.';return;}nlbMsg.textContent='✓ You are in — first issue lands Sunday.';nlbEmail.value='';});</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Newsletter Band</h1><p class=\"sub2\">Valid email → subscribed state.</p><div class=\"stage\"><div class=\"nlband\"><h3>📬 Sunday Ship</h3><p>One practical coding tip every week. Join 12,000+ builders.</p><form id=\"nlbForm\"><input id=\"nlbEmail\" type=\"email\" placeholder=\"you@example.com\"><button>Subscribe free</button></form><p id=\"nlbMsg\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.nlband{width:min(640px,96vw);border-radius:24px;padding:36px 28px;text-align:center;color:#fff;background:linear-gradient(120deg,#312e81,#7c3aed 55%,#db2777);box-shadow:0 24px 55px rgba(124,58,237,.35)}.nlband h3{margin:0 0 8px;font-size:1.7rem}.nlband p{color:#ddd6fe;line-height:1.6}.nlband form{display:flex;gap:9px;max-width:460px;margin:18px auto 0}.nlband input{flex:1;min-width:0;border:0;border-radius:999px;padding:14px 18px;font-size:1rem}.nlband button{border:0;background:#fff;color:#7c3aed;border-radius:999px;padding:0 21px;font-weight:900;cursor:pointer}#nlbMsg{min-height:22px;font-weight:800;margin-bottom:0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "nlbForm.addEventListener('submit',function(e){e.preventDefault();if(nlbEmail.value.indexOf('@')<1){nlbMsg.textContent='Enter a valid email to join.';return;}nlbMsg.textContent='✓ You are in — first issue lands Sunday.';nlbEmail.value='';});"
+   }
+  ],
+  "howto": "Band variant of the footer form — reuse above any footer.",
+  "featured": false
+ },
+ {
+  "id": "widget-revenue-range",
+  "title": "Revenue Chart with Range",
+  "category": "Dashboards & Layouts",
+  "desc": "7D / 30D / 90D buttons swapping chart data and totals.",
+  "icon": "📈",
+  "difficulty": "Intermediate",
+  "tags": [
+   "revenue",
+   "chart",
+   "range",
+   "dashboard"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.revcard{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left}.revhead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}.revhead small{color:#94a3b8;font-weight:900;letter-spacing:.08em}.revhead b{display:block;font-size:1.8rem;margin-top:4px}.revbtns{display:flex;gap:6px;background:#f1f5f9;border-radius:999px;padding:4px}.revbtns button{border:0;background:none;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;color:#64748b}.revbtns button.on{background:#0f172a;color:#fff}.revbars{display:flex;gap:8px;align-items:flex-end;height:150px;border-bottom:2px solid #e2e8f0}.revbars i{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb);transition:height .5s}</style></head><body><main><h1>Revenue Range</h1><p class=\"sub2\">Switch ranges — bars and total follow.</p><div class=\"stage\"><div class=\"revcard\"><div class=\"revhead\"><div><small>REVENUE</small><b id=\"revTotal\">₹42,180</b></div><div class=\"revbtns\" id=\"revBtns\"><button data-k=\"7\">7D</button><button data-k=\"30\" class=\"on\">30D</button><button data-k=\"90\">90D</button></div></div><div class=\"revbars\" id=\"revBars\"></div></div></div></main><script>var ranges={'7':{total:'₹42,180',bars:[40,65,52,80,58,92,74]},'30':{total:'₹1,84,900',bars:[30,44,38,56,48,70,62,84,58,76]},'90':{total:'₹5,12,300',bars:[26,38,34,48,42,60,54,72,66,88,76,95]}};function paintRev(k){var d=ranges[k];revTotal.textContent=d.total;revBars.innerHTML=d.bars.map(function(h){return '<i style=\"height:'+h+'%\"></i>'}).join('');}revBtns.querySelectorAll('button').forEach(function(b){b.onclick=function(){revBtns.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');paintRev(b.dataset.k);};});paintRev('30');</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Revenue Range</h1><p class=\"sub2\">Switch ranges — bars and total follow.</p><div class=\"stage\"><div class=\"revcard\"><div class=\"revhead\"><div><small>REVENUE</small><b id=\"revTotal\">₹42,180</b></div><div class=\"revbtns\" id=\"revBtns\"><button data-k=\"7\">7D</button><button data-k=\"30\" class=\"on\">30D</button><button data-k=\"90\">90D</button></div></div><div class=\"revbars\" id=\"revBars\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.revcard{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left}.revhead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}.revhead small{color:#94a3b8;font-weight:900;letter-spacing:.08em}.revhead b{display:block;font-size:1.8rem;margin-top:4px}.revbtns{display:flex;gap:6px;background:#f1f5f9;border-radius:999px;padding:4px}.revbtns button{border:0;background:none;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;color:#64748b}.revbtns button.on{background:#0f172a;color:#fff}.revbars{display:flex;gap:8px;align-items:flex-end;height:150px;border-bottom:2px solid #e2e8f0}.revbars i{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb);transition:height .5s}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var ranges={'7':{total:'₹42,180',bars:[40,65,52,80,58,92,74]},'30':{total:'₹1,84,900',bars:[30,44,38,56,48,70,62,84,58,76]},'90':{total:'₹5,12,300',bars:[26,38,34,48,42,60,54,72,66,88,76,95]}};function paintRev(k){var d=ranges[k];revTotal.textContent=d.total;revBars.innerHTML=d.bars.map(function(h){return '<i style=\"height:'+h+'%\"></i>'}).join('');}revBtns.querySelectorAll('button').forEach(function(b){b.onclick=function(){revBtns.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');paintRev(b.dataset.k);};});paintRev('30');"
+   }
+  ],
+  "howto": "Data object keyed by range — swap in your analytics API shape.",
+  "featured": false
+ },
+ {
+  "id": "widget-table-pagination",
+  "title": "Paginated Table Widget",
+  "category": "Dashboards & Layouts",
+  "desc": "Client-side pagination slicing a 12-row dataset, 4 per page.",
+  "icon": "📄",
+  "difficulty": "Intermediate",
+  "tags": [
+   "table",
+   "pagination",
+   "widget",
+   "data"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left;overflow-x:auto}.ptcard table{width:100%;border-collapse:collapse;min-width:400px}.ptcard th,.ptcard td{padding:12px 10px;border-bottom:1px solid #f1f5f9;text-align:left}.ptcard th{color:#94a3b8;font-size:.74rem;letter-spacing:.07em}.ptfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.ptfoot button{border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:9px 15px;font-weight:900;cursor:pointer}.ptfoot button:disabled{opacity:.4;cursor:default}.ptfoot span{font-weight:800;color:#64748b}</style></head><body><main><h1>Paginated Table</h1><p class=\"sub2\">Next and Prev slice the dataset — indicator tracks pages.</p><div class=\"stage\"><div class=\"ptcard\"><table><thead><tr><th>Order</th><th>Customer</th><th>Amount</th></tr></thead><tbody id=\"ptBody\"></tbody></table><div class=\"ptfoot\"><button id=\"ptPrev\">‹ Prev</button><span id=\"ptInfo\"></span><button id=\"ptNext\">Next ›</button></div></div></div></main><script>var allRows=[];var names=['Priya','Rahul','Sneha','Arjun','Kavya','Dev','Meera','Vikram','Ananya','Kabir','Isha','Nikhil'];for(var i=0;i<12;i++)allRows.push(['#10'+(42+i),names[i],'₹'+((i*613)%7000+599).toLocaleString('en-IN')]);var page2=1,per=4;function paintPt(){var pages=Math.ceil(allRows.length/per);ptBody.innerHTML=allRows.slice((page2-1)*per,page2*per).map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');ptInfo.textContent='Page '+page2+' of '+pages;ptPrev.disabled=page2<=1;ptNext.disabled=page2>=pages;}ptPrev.onclick=function(){if(page2>1){page2--;paintPt();}};ptNext.onclick=function(){page2++;paintPt();};paintPt();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Paginated Table</h1><p class=\"sub2\">Next and Prev slice the dataset — indicator tracks pages.</p><div class=\"stage\"><div class=\"ptcard\"><table><thead><tr><th>Order</th><th>Customer</th><th>Amount</th></tr></thead><tbody id=\"ptBody\"></tbody></table><div class=\"ptfoot\"><button id=\"ptPrev\">‹ Prev</button><span id=\"ptInfo\"></span><button id=\"ptNext\">Next ›</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left;overflow-x:auto}.ptcard table{width:100%;border-collapse:collapse;min-width:400px}.ptcard th,.ptcard td{padding:12px 10px;border-bottom:1px solid #f1f5f9;text-align:left}.ptcard th{color:#94a3b8;font-size:.74rem;letter-spacing:.07em}.ptfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.ptfoot button{border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:9px 15px;font-weight:900;cursor:pointer}.ptfoot button:disabled{opacity:.4;cursor:default}.ptfoot span{font-weight:800;color:#64748b}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var allRows=[];var names=['Priya','Rahul','Sneha','Arjun','Kavya','Dev','Meera','Vikram','Ananya','Kabir','Isha','Nikhil'];for(var i=0;i<12;i++)allRows.push(['#10'+(42+i),names[i],'₹'+((i*613)%7000+599).toLocaleString('en-IN')]);var page2=1,per=4;function paintPt(){var pages=Math.ceil(allRows.length/per);ptBody.innerHTML=allRows.slice((page2-1)*per,page2*per).map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');ptInfo.textContent='Page '+page2+' of '+pages;ptPrev.disabled=page2<=1;ptNext.disabled=page2>=pages;}ptPrev.onclick=function(){if(page2>1){page2--;paintPt();}};ptNext.onclick=function(){page2++;paintPt();};paintPt();"
+   }
+  ],
+  "howto": "Slice (page-1)*size : page*size — works for API pages too.",
+  "featured": false
+ },
+ {
+  "id": "widget-user-search",
+  "title": "Live User Search Table",
+  "category": "Dashboards & Layouts",
+  "desc": "Search box filtering member rows by name or role.",
+  "icon": "🔎",
+  "difficulty": "Beginner",
+  "tags": [
+   "search",
+   "users",
+   "filter",
+   "table"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.uscard{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.uscard input{width:100%;padding:13px 16px;border:1.5px solid #cbd5e1;border-radius:999px;font-size:1rem;margin-bottom:12px}.urow2{display:flex;gap:12px;align-items:center;padding:11px 8px;border-bottom:1px solid #f1f5f9}.urow2:last-of-type{border:0}.uava2{width:44px;height:44px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:900;flex:none}.urow2 small{color:#94a3b8;font-weight:700;display:block}</style></head><body><main><h1>User Search</h1><p class=\"sub2\">Type “dev” or “pri” — rows filter instantly.</p><div class=\"stage\"><div class=\"uscard\"><input id=\"usInput\" placeholder=\"Search members…\"><div id=\"usList\"></div><p id=\"usInfo\" style=\"font-weight:800;color:#64748b\"></p></div></div></main><script>var members=[['AS','Atharva Suryawanshi','Founder · Dev','#2563eb'],['PS','Priya Sharma','Design Lead','#db2777'],['RV','Rahul Verma','Backend Dev','#059669'],['SP','Sneha Patel','Data Scientist','#d97706'],['AK','Arjun Kapoor','DevOps','#7c3aed']];function paintUs(){var v=usInput.value.toLowerCase();var hits=members.filter(function(m){return (m[1]+' '+m[2]).toLowerCase().indexOf(v)>=0;});usList.innerHTML=hits.map(function(m){return '<div class=\"urow2\"><span class=\"uava2\" style=\"background:'+m[3]+'\">'+m[0]+'</span><span><b>'+m[1]+'</b><small>'+m[2]+'</small></span></div>'}).join('')||'<p style=\"color:#94a3b8;font-weight:700;padding:8px\">No members match.</p>';usInfo.textContent=hits.length+' member(s)';}usInput.addEventListener('input',paintUs);paintUs();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>User Search</h1><p class=\"sub2\">Type “dev” or “pri” — rows filter instantly.</p><div class=\"stage\"><div class=\"uscard\"><input id=\"usInput\" placeholder=\"Search members…\"><div id=\"usList\"></div><p id=\"usInfo\" style=\"font-weight:800;color:#64748b\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.uscard{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.uscard input{width:100%;padding:13px 16px;border:1.5px solid #cbd5e1;border-radius:999px;font-size:1rem;margin-bottom:12px}.urow2{display:flex;gap:12px;align-items:center;padding:11px 8px;border-bottom:1px solid #f1f5f9}.urow2:last-of-type{border:0}.uava2{width:44px;height:44px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:900;flex:none}.urow2 small{color:#94a3b8;font-weight:700;display:block}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var members=[['AS','Atharva Suryawanshi','Founder · Dev','#2563eb'],['PS','Priya Sharma','Design Lead','#db2777'],['RV','Rahul Verma','Backend Dev','#059669'],['SP','Sneha Patel','Data Scientist','#d97706'],['AK','Arjun Kapoor','DevOps','#7c3aed']];function paintUs(){var v=usInput.value.toLowerCase();var hits=members.filter(function(m){return (m[1]+' '+m[2]).toLowerCase().indexOf(v)>=0;});usList.innerHTML=hits.map(function(m){return '<div class=\"urow2\"><span class=\"uava2\" style=\"background:'+m[3]+'\">'+m[0]+'</span><span><b>'+m[1]+'</b><small>'+m[2]+'</small></span></div>'}).join('')||'<p style=\"color:#94a3b8;font-weight:700;padding:8px\">No members match.</p>';usInfo.textContent=hits.length+' member(s)';}usInput.addEventListener('input',paintUs);paintUs();"
+   }
+  ],
+  "howto": "Same filter pattern as job board — join the searchable fields.",
+  "featured": false
+ },
+ {
+  "id": "widget-notification-dropdown",
+  "title": "Notification Center Dropdown",
+  "category": "Dashboards & Layouts",
+  "desc": "Bell dropdown with badge, unread dots and Mark-all-read.",
+  "icon": "🔔",
+  "difficulty": "Intermediate",
+  "tags": [
+   "notifications",
+   "dropdown",
+   "bell",
+   "badge"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ndwrap{position:relative}.ndbell{position:relative;width:58px;height:58px;border-radius:50%;border:1.5px solid #e2e8f0;background:#fff;font-size:1.5rem;cursor:pointer;box-shadow:0 14px 34px rgba(15,23,42,.1)}.ndbell i{position:absolute;top:-4px;right:-4px;background:#dc2626;color:#fff;border-radius:999px;font-style:normal;font-size:.72rem;font-weight:900;padding:3px 8px}.ndpanel{position:absolute;top:calc(100% + 12px);right:0;width:320px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 28px 65px rgba(15,23,42,.18);padding:15px;text-align:left;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;z-index:5}.ndpanel.show{opacity:1;visibility:visible;transform:none}.ndhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ndhead button{border:0;background:#eff6ff;color:#2563eb;border-radius:999px;padding:7px 12px;font-weight:900;cursor:pointer;font-size:.8rem}.nditem{display:flex;gap:11px;padding:11px 8px;border-radius:12px;align-items:flex-start}.nditem.unread{background:#eff6ff}.nditem p{margin:0;line-height:1.45}.nditem small{color:#94a3b8;font-weight:700}.nddot{width:9px;height:9px;border-radius:50%;background:#2563eb;margin-left:auto;margin-top:6px;flex:none}</style></head><body><main><h1>Notifications</h1><p class=\"sub2\">Bell opens the panel; Mark all read clears the badge.</p><div class=\"stage\"><div class=\"ndwrap\"><button class=\"ndbell\" id=\"ndBell\" aria-label=\"Notifications\">🔔<i id=\"ndBadge\">3</i></button><div class=\"ndpanel\" id=\"ndPanel\"><div class=\"ndhead\"><b>Notifications</b><button id=\"ndRead\">Mark all read</button></div><div id=\"ndList\"></div></div></div></div></main><script>var notes2=[['💬','<b>Priya</b> replied to your comment','2m',1],['⭐','New star on <b>JWT Auth</b>','18m',1],['🚀','Deploy succeeded','1h',1],['🧾','Invoice #2041 ready','Yesterday',0]];function paintNd(){ndList.innerHTML=notes2.map(function(n){return '<div class=\"nditem'+(n[3]?' unread':'')+'\"><span style=\"font-size:1.3rem\">'+n[0]+'</span><p>'+n[1]+'<br><small>'+n[2]+' ago</small></p>'+(n[3]?'<span class=\"nddot\"></span>':'')+'</div>'}).join('');var c=notes2.filter(function(n){return n[3]}).length;ndBadge.textContent=c;ndBadge.style.display=c?'':'none';}ndBell.onclick=function(e){e.stopPropagation();ndPanel.classList.toggle('show');};document.addEventListener('click',function(e){if(!ndPanel.contains(e.target))ndPanel.classList.remove('show');});ndRead.onclick=function(){notes2.forEach(function(n){n[3]=0;});paintNd();};paintNd();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Notifications</h1><p class=\"sub2\">Bell opens the panel; Mark all read clears the badge.</p><div class=\"stage\"><div class=\"ndwrap\"><button class=\"ndbell\" id=\"ndBell\" aria-label=\"Notifications\">🔔<i id=\"ndBadge\">3</i></button><div class=\"ndpanel\" id=\"ndPanel\"><div class=\"ndhead\"><b>Notifications</b><button id=\"ndRead\">Mark all read</button></div><div id=\"ndList\"></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ndwrap{position:relative}.ndbell{position:relative;width:58px;height:58px;border-radius:50%;border:1.5px solid #e2e8f0;background:#fff;font-size:1.5rem;cursor:pointer;box-shadow:0 14px 34px rgba(15,23,42,.1)}.ndbell i{position:absolute;top:-4px;right:-4px;background:#dc2626;color:#fff;border-radius:999px;font-style:normal;font-size:.72rem;font-weight:900;padding:3px 8px}.ndpanel{position:absolute;top:calc(100% + 12px);right:0;width:320px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 28px 65px rgba(15,23,42,.18);padding:15px;text-align:left;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;z-index:5}.ndpanel.show{opacity:1;visibility:visible;transform:none}.ndhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ndhead button{border:0;background:#eff6ff;color:#2563eb;border-radius:999px;padding:7px 12px;font-weight:900;cursor:pointer;font-size:.8rem}.nditem{display:flex;gap:11px;padding:11px 8px;border-radius:12px;align-items:flex-start}.nditem.unread{background:#eff6ff}.nditem p{margin:0;line-height:1.45}.nditem small{color:#94a3b8;font-weight:700}.nddot{width:9px;height:9px;border-radius:50%;background:#2563eb;margin-left:auto;margin-top:6px;flex:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var notes2=[['💬','<b>Priya</b> replied to your comment','2m',1],['⭐','New star on <b>JWT Auth</b>','18m',1],['🚀','Deploy succeeded','1h',1],['🧾','Invoice #2041 ready','Yesterday',0]];function paintNd(){ndList.innerHTML=notes2.map(function(n){return '<div class=\"nditem'+(n[3]?' unread':'')+'\"><span style=\"font-size:1.3rem\">'+n[0]+'</span><p>'+n[1]+'<br><small>'+n[2]+' ago</small></p>'+(n[3]?'<span class=\"nddot\"></span>':'')+'</div>'}).join('');var c=notes2.filter(function(n){return n[3]}).length;ndBadge.textContent=c;ndBadge.style.display=c?'':'none';}ndBell.onclick=function(e){e.stopPropagation();ndPanel.classList.toggle('show');};document.addEventListener('click',function(e){if(!ndPanel.contains(e.target))ndPanel.classList.remove('show');});ndRead.onclick=function(){notes2.forEach(function(n){n[3]=0;});paintNd();};paintNd();"
+   }
+  ],
+  "howto": "stopPropagation on the bell; outside click closes the panel.",
+  "featured": false
+ },
+ {
+  "id": "widget-profile-dropdown",
+  "title": "Profile Dropdown Menu",
+  "category": "Dashboards & Layouts",
+  "desc": "Avatar dropdown with account links and a sign-out action.",
+  "icon": "👤",
+  "difficulty": "Beginner",
+  "tags": [
+   "profile",
+   "dropdown",
+   "menu",
+   "avatar"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pdwrap{position:relative}.pdava{position:relative;width:64px;height:64px;border-radius:50%;border:3px solid #2563eb;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;font-size:1.5rem;font-weight:900;cursor:pointer}.pdmenu{position:absolute;top:calc(100% + 12px);right:0;width:230px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:8px;text-align:left;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;z-index:5;color:#0f172a}.pdmenu.show{opacity:1;visibility:visible;transform:none}.pdhead{display:block;padding:11px 12px;border-bottom:1px solid #f1f5f9;margin-bottom:6px}.pdhead small{display:block;color:#94a3b8;font-weight:700}.pdmenu a{display:block;padding:11px 12px;border-radius:10px;color:#334155;text-decoration:none;font-weight:800}.pdmenu a:hover{background:#f1f5f9}.pdmenu>button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:10px;font-weight:900;color:#dc2626;cursor:pointer;font-size:1rem}.pdmenu>button:hover{background:#fef2f2}</style></head><body><main><h1>Profile Menu</h1><p class=\"sub2\">Click the avatar — links, then Sign out confirms.</p><div class=\"stage\"><div class=\"pdwrap\"><button class=\"pdava\" id=\"pdBtn\" aria-label=\"Open profile menu\">A<span class=\"pdmenu\" id=\"pdMenu\"><span class=\"pdhead\"><b>Atharva S</b><small>atharva@codekhazana.dev</small></span><a href=\"#\">👤 Profile</a><a href=\"#\">⭐ Favorites</a><a href=\"#\">⚙️ Settings</a><button id=\"pdOut\">Sign out</button></span></button><p id=\"pdMsg\" style=\"font-weight:800;color:#64748b\"></p></div></div></main><script>pdBtn.onclick=function(e){e.stopPropagation();pdMenu.classList.toggle('show');};document.addEventListener('click',function(e){if(!pdMenu.contains(e.target))pdMenu.classList.remove('show');});pdOut.onclick=function(){pdMenu.classList.remove('show');pdMsg.textContent='Signed out (demo) — see you soon 👋';};pdMenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pdMsg.textContent='Opening: '+a.textContent.trim()+' (demo)';pdMenu.classList.remove('show');});});</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Profile Menu</h1><p class=\"sub2\">Click the avatar — links, then Sign out confirms.</p><div class=\"stage\"><div class=\"pdwrap\"><button class=\"pdava\" id=\"pdBtn\" aria-label=\"Open profile menu\">A<span class=\"pdmenu\" id=\"pdMenu\"><span class=\"pdhead\"><b>Atharva S</b><small>atharva@codekhazana.dev</small></span><a href=\"#\">👤 Profile</a><a href=\"#\">⭐ Favorites</a><a href=\"#\">⚙️ Settings</a><button id=\"pdOut\">Sign out</button></span></button><p id=\"pdMsg\" style=\"font-weight:800;color:#64748b\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pdwrap{position:relative}.pdava{position:relative;width:64px;height:64px;border-radius:50%;border:3px solid #2563eb;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;font-size:1.5rem;font-weight:900;cursor:pointer}.pdmenu{position:absolute;top:calc(100% + 12px);right:0;width:230px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:8px;text-align:left;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;z-index:5;color:#0f172a}.pdmenu.show{opacity:1;visibility:visible;transform:none}.pdhead{display:block;padding:11px 12px;border-bottom:1px solid #f1f5f9;margin-bottom:6px}.pdhead small{display:block;color:#94a3b8;font-weight:700}.pdmenu a{display:block;padding:11px 12px;border-radius:10px;color:#334155;text-decoration:none;font-weight:800}.pdmenu a:hover{background:#f1f5f9}.pdmenu>button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:10px;font-weight:900;color:#dc2626;cursor:pointer;font-size:1rem}.pdmenu>button:hover{background:#fef2f2}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "pdBtn.onclick=function(e){e.stopPropagation();pdMenu.classList.toggle('show');};document.addEventListener('click',function(e){if(!pdMenu.contains(e.target))pdMenu.classList.remove('show');});pdOut.onclick=function(){pdMenu.classList.remove('show');pdMsg.textContent='Signed out (demo) — see you soon 👋';};pdMenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pdMsg.textContent='Opening: '+a.textContent.trim()+' (demo)';pdMenu.classList.remove('show');});});"
+   }
+  ],
+  "howto": "Menu inside the button keeps anchoring trivial; clicks bubble carefully.",
+  "featured": false
+ },
+ {
+  "id": "widget-page-header",
+  "title": "Dashboard Page Header",
+  "category": "Dashboards & Layouts",
+  "desc": "Breadcrumb, title, search and action buttons — every admin top.",
+  "icon": "🧭",
+  "difficulty": "Beginner",
+  "tags": [
+   "header",
+   "breadcrumb",
+   "actions",
+   "dashboard"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.phcard{width:min(620px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:20px;text-align:left}.phcrumbs{color:#94a3b8;font-weight:800;font-size:.86rem;margin-bottom:12px}.phcrumbs a{color:#2563eb;text-decoration:none}.phmain{display:flex;gap:11px;align-items:center;flex-wrap:wrap}.phmain h3{margin:0;font-size:1.35rem}.phmain p{margin:4px 0 0;color:#94a3b8;font-weight:700;font-size:.86rem}.phmain input{flex:1;min-width:150px;margin-left:auto;padding:12px 15px;border:1.5px solid #cbd5e1;border-radius:999px}.phbtn{border:0;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff}.phbtn.ghost{background:#fff;border:1.5px solid #cbd5e1;color:#334155}#phMsg{font-weight:800;color:#059669;min-height:22px;margin:12px 0 0}</style></head><body><main><h1>Page Header</h1><p class=\"sub2\">Share copies feedback; New works like a real button should.</p><div class=\"stage\"><div class=\"phcard\"><div class=\"phcrumbs\"><a href=\"#\">Home</a> › <a href=\"#\">Projects</a> › <b>Website Redesign</b></div><div class=\"phmain\"><div><h3>Website Redesign</h3><p>Updated 2h ago · 6 collaborators</p></div><input id=\"phSearch\" placeholder=\"Search tasks…\"><button class=\"phbtn ghost\" id=\"phShare\">Share</button><button class=\"phbtn\" id=\"phNew\">+ New task</button></div><p id=\"phMsg\"></p></div></div></main><script>phShare.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href);phMsg.textContent='✓ Link copied — share it anywhere';};phNew.onclick=function(){phMsg.textContent='✓ New task started (demo)';};phSearch.addEventListener('input',function(){phMsg.textContent=phSearch.value?'Filtering tasks for “'+phSearch.value+'”…':'';});</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Page Header</h1><p class=\"sub2\">Share copies feedback; New works like a real button should.</p><div class=\"stage\"><div class=\"phcard\"><div class=\"phcrumbs\"><a href=\"#\">Home</a> › <a href=\"#\">Projects</a> › <b>Website Redesign</b></div><div class=\"phmain\"><div><h3>Website Redesign</h3><p>Updated 2h ago · 6 collaborators</p></div><input id=\"phSearch\" placeholder=\"Search tasks…\"><button class=\"phbtn ghost\" id=\"phShare\">Share</button><button class=\"phbtn\" id=\"phNew\">+ New task</button></div><p id=\"phMsg\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.phcard{width:min(620px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:20px;text-align:left}.phcrumbs{color:#94a3b8;font-weight:800;font-size:.86rem;margin-bottom:12px}.phcrumbs a{color:#2563eb;text-decoration:none}.phmain{display:flex;gap:11px;align-items:center;flex-wrap:wrap}.phmain h3{margin:0;font-size:1.35rem}.phmain p{margin:4px 0 0;color:#94a3b8;font-weight:700;font-size:.86rem}.phmain input{flex:1;min-width:150px;margin-left:auto;padding:12px 15px;border:1.5px solid #cbd5e1;border-radius:999px}.phbtn{border:0;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff}.phbtn.ghost{background:#fff;border:1.5px solid #cbd5e1;color:#334155}#phMsg{font-weight:800;color:#059669;min-height:22px;margin:12px 0 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "phShare.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href);phMsg.textContent='✓ Link copied — share it anywhere';};phNew.onclick=function(){phMsg.textContent='✓ New task started (demo)';};phSearch.addEventListener('input',function(){phMsg.textContent=phSearch.value?'Filtering tasks for “'+phSearch.value+'”…':'';});"
+   }
+  ],
+  "howto": "Breadcrumb + title + search + actions: the admin page header kit.",
+  "featured": false
+ },
+ {
+  "id": "shop-cart-dropdown",
+  "title": "Mini Cart Dropdown",
+  "category": "Commerce UI",
+  "desc": "Cart icon revealing a hover/click mini-cart panel.",
+  "icon": "🛒",
+  "difficulty": "Intermediate",
+  "tags": [
+   "cart",
+   "dropdown",
+   "mini-cart",
+   "hover"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mcdwrap{position:relative}.mcdbtn{position:relative;border:0;background:#0f172a;color:#fff;border-radius:14px;padding:15px 20px;font-weight:900;cursor:pointer;font-size:1.05rem}.mcdbtn i{background:#dc2626;color:#fff;border-radius:999px;font-style:normal;font-size:.72rem;padding:2px 8px;margin-left:5px}.mcdpanel{position:absolute;top:calc(100% + 12px);right:0;width:290px;background:#fff;border:1px solid #e2e8f0;border-radius:19px;box-shadow:0 28px 65px rgba(15,23,42,.18);padding:18px;text-align:left;color:#0f172a;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;z-index:5}.mcdpanel.show{opacity:1;visibility:visible;transform:none}.mcdpanel>b{display:block;margin-bottom:10px}.mcdrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9;font-weight:700}.mcdtotal{display:flex;justify-content:space-between;padding:12px 0 4px;font-weight:900}.mcdpanel em{display:block;text-align:center;background:#dc2626;color:#fff;border-radius:999px;padding:12px;font-style:normal;font-weight:900;margin-top:10px}</style></head><body><main><h1>Mini Cart</h1><p class=\"sub2\">Click the cart — line items and total inside.</p><div class=\"stage\"><div class=\"mcdwrap\"><button class=\"mcdbtn\" id=\"mcdBtn\">🛒 <i id=\"mcdN\">2</i><span class=\"mcdpanel\" id=\"mcdPanel\"><b>Your cart</b><span class=\"mcdrow\"><span>🎧 Headphones</span><b>₹2,799</b></span><span class=\"mcdrow\"><span>⌚ Smartwatch ×1</span><b>₹4,999</b></span><span class=\"mcdtotal\">Total <b>₹7,798</b></span><em>Checkout →</em></span></button></div></div></main><script>mcdBtn.onclick=function(e){e.stopPropagation();mcdPanel.classList.toggle('show');};document.addEventListener('click',function(e){if(!mcdPanel.contains(e.target))mcdPanel.classList.remove('show');});</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Mini Cart</h1><p class=\"sub2\">Click the cart — line items and total inside.</p><div class=\"stage\"><div class=\"mcdwrap\"><button class=\"mcdbtn\" id=\"mcdBtn\">🛒 <i id=\"mcdN\">2</i><span class=\"mcdpanel\" id=\"mcdPanel\"><b>Your cart</b><span class=\"mcdrow\"><span>🎧 Headphones</span><b>₹2,799</b></span><span class=\"mcdrow\"><span>⌚ Smartwatch ×1</span><b>₹4,999</b></span><span class=\"mcdtotal\">Total <b>₹7,798</b></span><em>Checkout →</em></span></button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mcdwrap{position:relative}.mcdbtn{position:relative;border:0;background:#0f172a;color:#fff;border-radius:14px;padding:15px 20px;font-weight:900;cursor:pointer;font-size:1.05rem}.mcdbtn i{background:#dc2626;color:#fff;border-radius:999px;font-style:normal;font-size:.72rem;padding:2px 8px;margin-left:5px}.mcdpanel{position:absolute;top:calc(100% + 12px);right:0;width:290px;background:#fff;border:1px solid #e2e8f0;border-radius:19px;box-shadow:0 28px 65px rgba(15,23,42,.18);padding:18px;text-align:left;color:#0f172a;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;z-index:5}.mcdpanel.show{opacity:1;visibility:visible;transform:none}.mcdpanel>b{display:block;margin-bottom:10px}.mcdrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9;font-weight:700}.mcdtotal{display:flex;justify-content:space-between;padding:12px 0 4px;font-weight:900}.mcdpanel em{display:block;text-align:center;background:#dc2626;color:#fff;border-radius:999px;padding:12px;font-style:normal;font-weight:900;margin-top:10px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "mcdBtn.onclick=function(e){e.stopPropagation();mcdPanel.classList.toggle('show');};document.addEventListener('click',function(e){if(!mcdPanel.contains(e.target))mcdPanel.classList.remove('show');});"
+   }
+  ],
+  "howto": "Hover on desktop, click on touch — toggle both paths.",
+  "featured": false
+ },
+ {
+  "id": "shop-quick-view",
+  "title": "Product Quick View Modal",
+  "category": "Commerce UI",
+  "desc": "Tile click opens a detail modal with size pick and Add action.",
+  "icon": "👁️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "quick-view",
+   "modal",
+   "product",
+   "commerce"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.qvgrid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.qvitem{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px;width:140px;text-align:center;cursor:pointer;transition:.18s}.qvitem:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,23,42,.1)}.qvitem span{font-size:2.4rem;display:block}.qvitem b{display:block;margin:9px 0 3px}.qvitem small{color:#64748b;font-weight:800}.qvback{position:fixed;inset:0;background:rgba(10,6,24,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.qvback.show{opacity:1;pointer-events:auto}.qvbox{position:relative;background:#fff;border-radius:24px;padding:26px;width:min(520px,100%);display:grid;grid-template-columns:170px 1fr;gap:20px;text-align:left;color:#0f172a}@media(max-width:520px){.qvbox{grid-template-columns:1fr}}.qvbox>button{position:absolute;top:12px;right:12px;border:0;background:#f1f5f9;width:38px;height:38px;border-radius:50%;cursor:pointer;font-weight:900}.qvimg{height:190px;border-radius:18px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(140deg,#dbeafe,#fae8ff)}.qvsizes{display:flex;gap:8px;margin:14px 0}.qvsizes button{border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:9px 14px;font-weight:900;cursor:pointer}.qvsizes button.on{background:#0f172a;color:#fff}.qvadd{width:100%;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:14px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Quick View</h1><p class=\"sub2\">Click a tile — details modal with sizes opens.</p><div class=\"stage\"><div class=\"qvgrid\" id=\"qvGrid\"></div><div class=\"qvback\" id=\"qvBack\"><div class=\"qvbox\"><button id=\"qvClose\" aria-label=\"Close\">✕</button><div class=\"qvimg\" id=\"qvImg\">👟</div><div><h3 id=\"qvName\"></h3><p id=\"qvDesc\" style=\"color:#64748b;line-height:1.6\"></p><b id=\"qvPrice\" style=\"font-size:1.4rem\"></b><div class=\"qvsizes\" id=\"qvSizes\"><button>8</button><button class=\"on\">9</button><button>10</button></div><button class=\"qvadd\" id=\"qvAdd\">Add to cart</button><p id=\"qvMsg\" style=\"font-weight:800;color:#059669;min-height:22px\"></p></div></div></div></div></main><script>var prods2=[['👟','Velocity Runner','Featherlight knit, responsive foam.','₹4,999'],['🎧','Echo Headphones','40h battery, ANC, warm sound.','₹2,799'],['⌚','Pulse Watch','Sleep, steps and stress scoring.','₹4,999']];qvGrid.innerHTML=prods2.map(function(p,i){return '<div class=\"qvitem\" data-i=\"'+i+'\"><span>'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[3]+'</small></div>'}).join('');qvGrid.querySelectorAll('.qvitem').forEach(function(el){el.onclick=function(){var p=prods2[Number(el.dataset.i)];qvImg.textContent=p[0];qvName.textContent=p[1];qvDesc.textContent=p[2];qvPrice.textContent=p[3];qvMsg.textContent='';qvBack.classList.add('show');};});qvClose.onclick=function(){qvBack.classList.remove('show');};qvBack.addEventListener('click',function(e){if(e.target===qvBack)qvBack.classList.remove('show');});qvSizes.querySelectorAll('button').forEach(function(b){b.onclick=function(){qvSizes.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');};});qvAdd.onclick=function(){qvMsg.textContent='✓ Added size '+qvSizes.querySelector('.on').textContent+' to cart';};</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Quick View</h1><p class=\"sub2\">Click a tile — details modal with sizes opens.</p><div class=\"stage\"><div class=\"qvgrid\" id=\"qvGrid\"></div><div class=\"qvback\" id=\"qvBack\"><div class=\"qvbox\"><button id=\"qvClose\" aria-label=\"Close\">✕</button><div class=\"qvimg\" id=\"qvImg\">👟</div><div><h3 id=\"qvName\"></h3><p id=\"qvDesc\" style=\"color:#64748b;line-height:1.6\"></p><b id=\"qvPrice\" style=\"font-size:1.4rem\"></b><div class=\"qvsizes\" id=\"qvSizes\"><button>8</button><button class=\"on\">9</button><button>10</button></div><button class=\"qvadd\" id=\"qvAdd\">Add to cart</button><p id=\"qvMsg\" style=\"font-weight:800;color:#059669;min-height:22px\"></p></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.qvgrid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.qvitem{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px;width:140px;text-align:center;cursor:pointer;transition:.18s}.qvitem:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,23,42,.1)}.qvitem span{font-size:2.4rem;display:block}.qvitem b{display:block;margin:9px 0 3px}.qvitem small{color:#64748b;font-weight:800}.qvback{position:fixed;inset:0;background:rgba(10,6,24,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.qvback.show{opacity:1;pointer-events:auto}.qvbox{position:relative;background:#fff;border-radius:24px;padding:26px;width:min(520px,100%);display:grid;grid-template-columns:170px 1fr;gap:20px;text-align:left;color:#0f172a}@media(max-width:520px){.qvbox{grid-template-columns:1fr}}.qvbox>button{position:absolute;top:12px;right:12px;border:0;background:#f1f5f9;width:38px;height:38px;border-radius:50%;cursor:pointer;font-weight:900}.qvimg{height:190px;border-radius:18px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(140deg,#dbeafe,#fae8ff)}.qvsizes{display:flex;gap:8px;margin:14px 0}.qvsizes button{border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:9px 14px;font-weight:900;cursor:pointer}.qvsizes button.on{background:#0f172a;color:#fff}.qvadd{width:100%;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:14px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var prods2=[['👟','Velocity Runner','Featherlight knit, responsive foam.','₹4,999'],['🎧','Echo Headphones','40h battery, ANC, warm sound.','₹2,799'],['⌚','Pulse Watch','Sleep, steps and stress scoring.','₹4,999']];qvGrid.innerHTML=prods2.map(function(p,i){return '<div class=\"qvitem\" data-i=\"'+i+'\"><span>'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[3]+'</small></div>'}).join('');qvGrid.querySelectorAll('.qvitem').forEach(function(el){el.onclick=function(){var p=prods2[Number(el.dataset.i)];qvImg.textContent=p[0];qvName.textContent=p[1];qvDesc.textContent=p[2];qvPrice.textContent=p[3];qvMsg.textContent='';qvBack.classList.add('show');};});qvClose.onclick=function(){qvBack.classList.remove('show');};qvBack.addEventListener('click',function(e){if(e.target===qvBack)qvBack.classList.remove('show');});qvSizes.querySelectorAll('button').forEach(function(b){b.onclick=function(){qvSizes.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');};});qvAdd.onclick=function(){qvMsg.textContent='✓ Added size '+qvSizes.querySelector('.on').textContent+' to cart';};"
+   }
+  ],
+  "howto": "Data-driven modal: one template, every product.",
+  "featured": false
+ },
+ {
+  "id": "shop-flash-deal",
+  "title": "Flash Deal Countdown",
+  "category": "Commerce UI",
+  "desc": "Deal card with a live countdown and claimed-stock bar.",
+  "icon": "⚡",
+  "difficulty": "Beginner",
+  "tags": [
+   "flash",
+   "deal",
+   "countdown",
+   "sale"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff1f2;color:#881337;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.flashcard{width:min(500px,96vw);background:#fff;border:2px solid #fecaca;border-radius:22px;overflow:hidden;text-align:left}.flashtop{display:block;background:linear-gradient(90deg,#dc2626,#f97316);color:#fff;font-weight:900;padding:12px 18px;letter-spacing:.04em}.flashtop b{font-family:Consolas,monospace;background:rgba(0,0,0,.25);border-radius:8px;padding:3px 9px}.flashbody{display:flex;gap:17px;align-items:center;padding:20px}.flashimg{font-size:3.6rem;width:92px;height:92px;border-radius:18px;background:linear-gradient(140deg,#dbeafe,#fae8ff);display:grid;place-items:center;flex:none}.claimed{height:10px;background:#fee2e2;border-radius:99px;overflow:hidden;margin:11px 0 7px}.claimed i{display:block;height:100%;width:68%;background:linear-gradient(90deg,#f97316,#dc2626);transition:width 1s}.flashcard small{color:#991b1b;font-weight:800}</style></head><body><main><h1>Flash Deal</h1><p class=\"sub2\">Countdown ticks to zero, claimed bar creeps up.</p><div class=\"stage\"><div class=\"flashcard\"><span class=\"flashtop\">⚡ FLASH DEAL ends in <b id=\"flashTimer\">02:59:41</b></span><div class=\"flashbody\"><span class=\"flashimg\">🎧</span><div style=\"flex:1\"><h3>Echo Headphones Pro</h3><p><s style=\"color:#94a3b8\">₹5,999</s> <b style=\"font-size:1.35rem\">₹2,799</b></p><div class=\"claimed\"><i id=\"claimedFill\"></i></div><small id=\"claimedTxt\">Claimed 68% · 41 left</small></div></div></div></div></main><script>var secs=2*3600+59*60+41,claimed=68;function pad2(n){return String(n).padStart(2,'0')}setInterval(function(){secs=Math.max(0,secs-1);flashTimer.textContent=pad2(Math.floor(secs/3600))+':'+pad2(Math.floor(secs/60)%60)+':'+pad2(secs%60);if(Math.random()<0.25&&claimed<96){claimed++;claimedFill.style.width=claimed+'%';claimedTxt.textContent='Claimed '+claimed+'% · '+(100-claimed)+' left';}},1000);</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Flash Deal</h1><p class=\"sub2\">Countdown ticks to zero, claimed bar creeps up.</p><div class=\"stage\"><div class=\"flashcard\"><span class=\"flashtop\">⚡ FLASH DEAL ends in <b id=\"flashTimer\">02:59:41</b></span><div class=\"flashbody\"><span class=\"flashimg\">🎧</span><div style=\"flex:1\"><h3>Echo Headphones Pro</h3><p><s style=\"color:#94a3b8\">₹5,999</s> <b style=\"font-size:1.35rem\">₹2,799</b></p><div class=\"claimed\"><i id=\"claimedFill\"></i></div><small id=\"claimedTxt\">Claimed 68% · 41 left</small></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff1f2;color:#881337;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.flashcard{width:min(500px,96vw);background:#fff;border:2px solid #fecaca;border-radius:22px;overflow:hidden;text-align:left}.flashtop{display:block;background:linear-gradient(90deg,#dc2626,#f97316);color:#fff;font-weight:900;padding:12px 18px;letter-spacing:.04em}.flashtop b{font-family:Consolas,monospace;background:rgba(0,0,0,.25);border-radius:8px;padding:3px 9px}.flashbody{display:flex;gap:17px;align-items:center;padding:20px}.flashimg{font-size:3.6rem;width:92px;height:92px;border-radius:18px;background:linear-gradient(140deg,#dbeafe,#fae8ff);display:grid;place-items:center;flex:none}.claimed{height:10px;background:#fee2e2;border-radius:99px;overflow:hidden;margin:11px 0 7px}.claimed i{display:block;height:100%;width:68%;background:linear-gradient(90deg,#f97316,#dc2626);transition:width 1s}.flashcard small{color:#991b1b;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var secs=2*3600+59*60+41,claimed=68;function pad2(n){return String(n).padStart(2,'0')}setInterval(function(){secs=Math.max(0,secs-1);flashTimer.textContent=pad2(Math.floor(secs/3600))+':'+pad2(Math.floor(secs/60)%60)+':'+pad2(secs%60);if(Math.random()<0.25&&claimed<96){claimed++;claimedFill.style.width=claimed+'%';claimedTxt.textContent='Claimed '+claimed+'% · '+(100-claimed)+' left';}},1000);"
+   }
+  ],
+  "howto": "Countdown to a fixed end time; claimed bar sells urgency honestly.",
+  "featured": false
+ },
+ {
+  "id": "shop-related-products",
+  "title": "Related Products Row",
+  "category": "Commerce UI",
+  "desc": "You-may-also-like rail with per-item add feedback.",
+  "icon": "🧩",
+  "difficulty": "Beginner",
+  "tags": [
+   "related",
+   "products",
+   "rail",
+   "commerce"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.relwrap{display:grid;gap:13px;justify-items:center}.relrow{display:flex;gap:12px;overflow-x:auto;width:min(640px,96vw);padding:6px 2px 12px}.relitem{flex:none;width:168px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:15px;text-align:center}.relitem span{font-size:2.3rem;display:block}.relitem b{display:block;margin:9px 0 3px;font-size:.92rem}.relitem small{color:#64748b;font-weight:800}.relitem button{margin-top:10px;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:9px 15px;font-weight:900;cursor:pointer;font-size:.84rem}.relitem button.done{background:#059669}</style></head><body><main><h1>Related Products</h1><p class=\"sub2\">Add buttons confirm individually.</p><div class=\"stage\"><div class=\"relwrap\"><b style=\"align-self:flex-start\">You may also like</b><div class=\"relrow\" id=\"relRow\"></div></div></div></main><script>var rel=[['⌨️','Mech Keyboard','₹2,199'],['🖱️','Ergo Mouse','₹899'],['🔊','Desk Speaker','₹3,999'],['💡','Desk Lamp','₹1,299']];relRow.innerHTML=rel.map(function(p){return '<div class=\"relitem\"><span>'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small><button>Add</button></div>'}).join('');relRow.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.classList.contains('done'))return;b.textContent='Added ✓';b.classList.add('done');};});</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Related Products</h1><p class=\"sub2\">Add buttons confirm individually.</p><div class=\"stage\"><div class=\"relwrap\"><b style=\"align-self:flex-start\">You may also like</b><div class=\"relrow\" id=\"relRow\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.relwrap{display:grid;gap:13px;justify-items:center}.relrow{display:flex;gap:12px;overflow-x:auto;width:min(640px,96vw);padding:6px 2px 12px}.relitem{flex:none;width:168px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:15px;text-align:center}.relitem span{font-size:2.3rem;display:block}.relitem b{display:block;margin:9px 0 3px;font-size:.92rem}.relitem small{color:#64748b;font-weight:800}.relitem button{margin-top:10px;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:9px 15px;font-weight:900;cursor:pointer;font-size:.84rem}.relitem button.done{background:#059669}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var rel=[['⌨️','Mech Keyboard','₹2,199'],['🖱️','Ergo Mouse','₹899'],['🔊','Desk Speaker','₹3,999'],['💡','Desk Lamp','₹1,299']];relRow.innerHTML=rel.map(function(p){return '<div class=\"relitem\"><span>'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small><button>Add</button></div>'}).join('');relRow.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(b.classList.contains('done'))return;b.textContent='Added ✓';b.classList.add('done');};});"
+   }
+  ],
+  "howto": "Scroll-snap rail of mini cards — standard PDP footer.",
+  "featured": false
+ },
+ {
+  "id": "shop-gift-options",
+  "title": "Gift Wrap Options",
+  "category": "Commerce UI",
+  "desc": "Radio gift options that move the order total live.",
+  "icon": "🎁",
+  "difficulty": "Beginner",
+  "tags": [
+   "gift",
+   "wrap",
+   "checkout",
+   "options"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#831843;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.giftcard{width:min(420px,94vw);background:#fff;border:1px solid #fbcfe8;border-radius:22px;padding:24px;text-align:left}.giftcard label{display:block;margin-bottom:10px}.giftcard input{display:none}.giftcard span{display:flex;justify-content:space-between;border:1.5px solid #e2e8f0;border-radius:14px;padding:14px 16px;font-weight:800;cursor:pointer}.giftcard input:checked+span{border-color:#db2777;background:#fdf2f8}.giftrow{display:flex;justify-content:space-between;border-top:1.5px solid #f1f5f9;padding-top:15px;margin-top:8px;font-weight:900;font-size:1.1rem}</style></head><body><main><h1>Gift Options</h1><p class=\"sub2\">Pick a wrap — the total updates instantly.</p><div class=\"stage\"><div class=\"giftcard\"><h3 style=\"margin:0 0 14px\">Gift options</h3><div id=\"giftOpts\"><label><input type=\"radio\" name=\"gift\" value=\"0\" checked><span>📦 No wrap <b>Free</b></span></label><label><input type=\"radio\" name=\"gift\" value=\"99\"><span>🎀 Classic wrap <b>+ ₹99</b></span></label><label><input type=\"radio\" name=\"gift\" value=\"249\"><span>👑 Premium box + note <b>+ ₹249</b></span></label></div><div class=\"giftrow\"><span>Order total</span><b id=\"giftTotal\">₹2,799</b></div></div></div></main><script>var base2=2799;giftOpts.querySelectorAll('input').forEach(function(r){r.addEventListener('change',function(){giftTotal.textContent='₹'+(base2+Number(r.value)).toLocaleString('en-IN');});});</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Gift Options</h1><p class=\"sub2\">Pick a wrap — the total updates instantly.</p><div class=\"stage\"><div class=\"giftcard\"><h3 style=\"margin:0 0 14px\">Gift options</h3><div id=\"giftOpts\"><label><input type=\"radio\" name=\"gift\" value=\"0\" checked><span>📦 No wrap <b>Free</b></span></label><label><input type=\"radio\" name=\"gift\" value=\"99\"><span>🎀 Classic wrap <b>+ ₹99</b></span></label><label><input type=\"radio\" name=\"gift\" value=\"249\"><span>👑 Premium box + note <b>+ ₹249</b></span></label></div><div class=\"giftrow\"><span>Order total</span><b id=\"giftTotal\">₹2,799</b></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#831843;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.giftcard{width:min(420px,94vw);background:#fff;border:1px solid #fbcfe8;border-radius:22px;padding:24px;text-align:left}.giftcard label{display:block;margin-bottom:10px}.giftcard input{display:none}.giftcard span{display:flex;justify-content:space-between;border:1.5px solid #e2e8f0;border-radius:14px;padding:14px 16px;font-weight:800;cursor:pointer}.giftcard input:checked+span{border-color:#db2777;background:#fdf2f8}.giftrow{display:flex;justify-content:space-between;border-top:1.5px solid #f1f5f9;padding-top:15px;margin-top:8px;font-weight:900;font-size:1.1rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var base2=2799;giftOpts.querySelectorAll('input').forEach(function(r){r.addEventListener('change',function(){giftTotal.textContent='₹'+(base2+Number(r.value)).toLocaleString('en-IN');});});"
+   }
+  ],
+  "howto": "Radio cards + derived total — checkout upsell without the guilt.",
+  "featured": false
+ },
+ {
+  "id": "shop-pincode-check",
+  "title": "Delivery Pincode Checker",
+  "category": "Commerce UI",
+  "desc": "6-digit PIN validation with an estimated delivery date.",
+  "icon": "📍",
+  "difficulty": "Beginner",
+  "tags": [
+   "pincode",
+   "delivery",
+   "zipcode",
+   "check"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pincard{width:min(420px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.pinrow{display:flex;gap:9px}.pinrow input{flex:1;min-width:0;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1.05rem;letter-spacing:.08em}.pinrow button{border:0;background:#2563eb;color:#fff;border-radius:13px;padding:0 21px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Check Delivery</h1><p class=\"sub2\">Enter any 6 digits — invalid ones teach quickly.</p><div class=\"stage\"><div class=\"pincard\"><h3 style=\"margin:0 0 7px\">Check delivery date</h3><p style=\"color:#64748b;line-height:1.6;margin:0 0 15px\">Enter your PIN code for an exact estimate.</p><div class=\"pinrow\"><input id=\"pinInput\" placeholder=\"e.g. 411001\" maxlength=\"6\"><button id=\"pinBtn\">Check</button></div><p id=\"pinMsg\" style=\"font-weight:800;min-height:24px\"></p></div></div></main><script>pinBtn.onclick=function(){var v=pinInput.value.trim();if(!/^[0-9]{6}$/.test(v)){pinMsg.style.color='#dc2626';pinMsg.textContent='PIN must be exactly 6 digits.';return;}var d=new Date(Date.now()+2*86400000);pinMsg.style.color='#059669';pinMsg.textContent='✓ Delivering to '+v+' by '+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+' · Free';};pinInput.addEventListener('keydown',function(e){if(e.key==='Enter')pinBtn.click();});</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Check Delivery</h1><p class=\"sub2\">Enter any 6 digits — invalid ones teach quickly.</p><div class=\"stage\"><div class=\"pincard\"><h3 style=\"margin:0 0 7px\">Check delivery date</h3><p style=\"color:#64748b;line-height:1.6;margin:0 0 15px\">Enter your PIN code for an exact estimate.</p><div class=\"pinrow\"><input id=\"pinInput\" placeholder=\"e.g. 411001\" maxlength=\"6\"><button id=\"pinBtn\">Check</button></div><p id=\"pinMsg\" style=\"font-weight:800;min-height:24px\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pincard{width:min(420px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.pinrow{display:flex;gap:9px}.pinrow input{flex:1;min-width:0;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1.05rem;letter-spacing:.08em}.pinrow button{border:0;background:#2563eb;color:#fff;border-radius:13px;padding:0 21px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "pinBtn.onclick=function(){var v=pinInput.value.trim();if(!/^[0-9]{6}$/.test(v)){pinMsg.style.color='#dc2626';pinMsg.textContent='PIN must be exactly 6 digits.';return;}var d=new Date(Date.now()+2*86400000);pinMsg.style.color='#059669';pinMsg.textContent='✓ Delivering to '+v+' by '+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+' · Free';};pinInput.addEventListener('keydown',function(e){if(e.key==='Enter')pinBtn.click();});"
+   }
+  ],
+  "howto": "Date math from Date.now()+offset — replace with courier API.",
+  "featured": false
+ },
+ {
+  "id": "ui-review-form",
+  "title": "Review Form + Live List",
+  "category": "UI Components",
+  "desc": "Write a review with stars — it appears in the list instantly.",
+  "icon": "⭐",
+  "difficulty": "Intermediate",
+  "tags": [
+   "reviews",
+   "form",
+   "stars",
+   "list"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rvwrap{width:min(500px,96vw);display:grid;gap:13px;text-align:left}.rvform{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:19px;display:grid;gap:10px}.rvstars{display:flex;gap:4px}.rvstars button{border:0;background:none;font-size:1.9rem;cursor:pointer;color:#cbd5e1;padding:0}.rvstars button.lit{color:#f59e0b}.rvform input,.rvform textarea{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-family:inherit;font-size:1rem}.rvform>button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px;font-weight:900;cursor:pointer}.rvitem{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:15px 17px}.rvitem .rvmeta{color:#f59e0b;font-weight:900}.rvitem p{margin:7px 0 0;color:#475569;line-height:1.6}</style></head><body><main><h1>Reviews</h1><p class=\"sub2\">Rate, write, submit — your review lands on top.</p><div class=\"stage\"><div class=\"rvwrap\"><div class=\"rvform\"><div class=\"rvstars\" id=\"rvStars\"></div><input id=\"rvName\" placeholder=\"Your name\"><textarea id=\"rvText\" rows=\"2\" placeholder=\"What did you think?\"></textarea><button id=\"rvBtn\">Post review</button></div><div id=\"rvList\"></div></div></div></main><script>var myRating=5;rvStars.innerHTML='';for(var i=1;i<=5;i++){(function(n){var b=document.createElement('button');b.textContent='★';b.className=n<=myRating?'lit':'';b.onclick=function(){myRating=n;paintRv();};rvStars.appendChild(b);})(i);}function paintRv(){rvStars.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('lit',i<myRating);});}var reviews=[{n:'Priya',r:5,t:'Clean, tested, copy-paste friendly. Rare combination.'},{n:'Rahul',r:4,t:'The playground tools alone are bookmark-worthy.'}];function paintReviews(){rvList.innerHTML=reviews.map(function(r){return '<div class=\"rvitem\"><span class=\"rvmeta\">'+'★'.repeat(r.r)+'☆'.repeat(5-r.r)+'</span> <b>'+r.n+'</b><p>'+r.t+'</p></div>'}).join('');}rvBtn.onclick=function(){var name=rvName.value.trim()||'Anonymous';var text=rvText.value.trim();if(!text){rvText.focus();return;}reviews.unshift({n:name,r:myRating,t:text});rvText.value='';paintReviews();};paintReviews();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Reviews</h1><p class=\"sub2\">Rate, write, submit — your review lands on top.</p><div class=\"stage\"><div class=\"rvwrap\"><div class=\"rvform\"><div class=\"rvstars\" id=\"rvStars\"></div><input id=\"rvName\" placeholder=\"Your name\"><textarea id=\"rvText\" rows=\"2\" placeholder=\"What did you think?\"></textarea><button id=\"rvBtn\">Post review</button></div><div id=\"rvList\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rvwrap{width:min(500px,96vw);display:grid;gap:13px;text-align:left}.rvform{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:19px;display:grid;gap:10px}.rvstars{display:flex;gap:4px}.rvstars button{border:0;background:none;font-size:1.9rem;cursor:pointer;color:#cbd5e1;padding:0}.rvstars button.lit{color:#f59e0b}.rvform input,.rvform textarea{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-family:inherit;font-size:1rem}.rvform>button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px;font-weight:900;cursor:pointer}.rvitem{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:15px 17px}.rvitem .rvmeta{color:#f59e0b;font-weight:900}.rvitem p{margin:7px 0 0;color:#475569;line-height:1.6}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var myRating=5;rvStars.innerHTML='';for(var i=1;i<=5;i++){(function(n){var b=document.createElement('button');b.textContent='★';b.className=n<=myRating?'lit':'';b.onclick=function(){myRating=n;paintRv();};rvStars.appendChild(b);})(i);}function paintRv(){rvStars.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('lit',i<myRating);});}var reviews=[{n:'Priya',r:5,t:'Clean, tested, copy-paste friendly. Rare combination.'},{n:'Rahul',r:4,t:'The playground tools alone are bookmark-worthy.'}];function paintReviews(){rvList.innerHTML=reviews.map(function(r){return '<div class=\"rvitem\"><span class=\"rvmeta\">'+'★'.repeat(r.r)+'☆'.repeat(5-r.r)+'</span> <b>'+r.n+'</b><p>'+r.t+'</p></div>'}).join('');}rvBtn.onclick=function(){var name=rvName.value.trim()||'Anonymous';var text=rvText.value.trim();if(!text){rvText.focus();return;}reviews.unshift({n:name,r:myRating,t:text});rvText.value='';paintReviews();};paintReviews();"
+   }
+  ],
+  "howto": "Prepend new review to array and re-render.",
+  "featured": false
+ },
+ {
+  "id": "ui-live-poll",
+  "title": "Live Poll Voting",
+  "category": "UI Components",
+  "desc": "Vote once, watch percentages — changing your vote moves it.",
+  "icon": "📊",
+  "difficulty": "Intermediate",
+  "tags": [
+   "poll",
+   "voting",
+   "percent",
+   "live"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pollcard{width:min(460px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.pollopt{position:relative;margin-bottom:11px}.pollopt button{position:relative;width:100%;border:1.5px solid #e2e8f0;background:#fff;border-radius:14px;padding:14px 16px;font-weight:800;cursor:pointer;text-align:left;overflow:hidden;font-size:1rem}.pollopt button i{position:absolute;inset:0;width:0;background:#ede9fe;transition:width .6s}.pollopt button span{position:relative}.pollopt button.mine{border-color:#7c3aed}.pollopt button.mine i{background:#ede9fe}</style></head><body><main><h1>Live Poll</h1><p class=\"sub2\">Vote for a framework — bars show the crowd. Change anytime.</p><div class=\"stage\"><div class=\"pollcard\"><h3 style=\"margin:0 0 4px\">Best way to learn CSS?</h3><p id=\"pollInfo\" style=\"color:#94a3b8;font-weight:800;margin:0 0 15px\"></p><div id=\"pollOpts\"></div></div></div></main><script>var opts=[['Building projects 🚀',342],['Video courses 🎬',268],['Reading docs 📚',154],['Daily challenges ⚡',236]];var myVote=-1;function paintPoll(){var total=opts.reduce(function(s,o){return s+o[1]},0);pollInfo.textContent=total.toLocaleString('en-IN')+' votes · '+(myVote<0?'tap to vote':'you voted — tap another to change');pollOpts.innerHTML=opts.map(function(o,i){var pct=Math.round(o[1]/total*100);return '<div class=\"pollopt\"><button data-i=\"'+i+'\" class=\"'+(i===myVote?'mine':'')+'\"><i style=\"width:'+(myVote<0?0:pct)+'%\"></i><span>'+o[0]+' '+(myVote<0?'':'· '+pct+'%')+'</span></button></div>'}).join('');pollOpts.querySelectorAll('button').forEach(function(b){b.onclick=function(){var i=Number(b.dataset.i);if(myVote===i)return;if(myVote>=0)opts[myVote][1]--;opts[i][1]++;myVote=i;paintPoll();};});}paintPoll();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Live Poll</h1><p class=\"sub2\">Vote for a framework — bars show the crowd. Change anytime.</p><div class=\"stage\"><div class=\"pollcard\"><h3 style=\"margin:0 0 4px\">Best way to learn CSS?</h3><p id=\"pollInfo\" style=\"color:#94a3b8;font-weight:800;margin:0 0 15px\"></p><div id=\"pollOpts\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pollcard{width:min(460px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.pollopt{position:relative;margin-bottom:11px}.pollopt button{position:relative;width:100%;border:1.5px solid #e2e8f0;background:#fff;border-radius:14px;padding:14px 16px;font-weight:800;cursor:pointer;text-align:left;overflow:hidden;font-size:1rem}.pollopt button i{position:absolute;inset:0;width:0;background:#ede9fe;transition:width .6s}.pollopt button span{position:relative}.pollopt button.mine{border-color:#7c3aed}.pollopt button.mine i{background:#ede9fe}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var opts=[['Building projects 🚀',342],['Video courses 🎬',268],['Reading docs 📚',154],['Daily challenges ⚡',236]];var myVote=-1;function paintPoll(){var total=opts.reduce(function(s,o){return s+o[1]},0);pollInfo.textContent=total.toLocaleString('en-IN')+' votes · '+(myVote<0?'tap to vote':'you voted — tap another to change');pollOpts.innerHTML=opts.map(function(o,i){var pct=Math.round(o[1]/total*100);return '<div class=\"pollopt\"><button data-i=\"'+i+'\" class=\"'+(i===myVote?'mine':'')+'\"><i style=\"width:'+(myVote<0?0:pct)+'%\"></i><span>'+o[0]+' '+(myVote<0?'':'· '+pct+'%')+'</span></button></div>'}).join('');pollOpts.querySelectorAll('button').forEach(function(b){b.onclick=function(){var i=Number(b.dataset.i);if(myVote===i)return;if(myVote>=0)opts[myVote][1]--;opts[i][1]++;myVote=i;paintPoll();};});}paintPoll();"
+   }
+  ],
+  "howto": "Vote state = one index; percentages derived from counts.",
+  "featured": false
+ },
+ {
+  "id": "ui-faq-search",
+  "title": "Searchable FAQ",
+  "category": "UI Components",
+  "desc": "FAQ accordion filtered by a live search box.",
+  "icon": "❓",
+  "difficulty": "Beginner",
+  "tags": [
+   "faq",
+   "search",
+   "filter",
+   "accordion"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.faqsearch{width:min(520px,96vw);text-align:left}.faqsearch input{width:100%;padding:15px 17px;border:1.5px solid #cbd5e1;border-radius:999px;font-size:1rem;margin-bottom:14px}.fsitem{background:#fff;border:1px solid #e2e8f0;border-radius:16px;margin-bottom:10px;overflow:hidden}.fsq{width:100%;display:flex;justify-content:space-between;background:none;border:0;padding:16px 18px;font-weight:900;cursor:pointer;text-align:left;font-size:1rem}.fsa{max-height:0;overflow:hidden;transition:max-height .3s}.fsa p{margin:0;padding:0 18px 16px;color:#64748b;line-height:1.6}</style></head><body><main><h1>FAQ Search</h1><p class=\"sub2\">Filter questions by keyword — try “refund”.</p><div class=\"stage\"><div class=\"faqsearch\"><input id=\"fsInput\" placeholder=\"Search questions…\"><div id=\"fsList\"></div></div></div></main><script>var faqs=[['How do refunds work?','Full refund within 7 days, no questions. Money returns in 3–5 days.'],['Is there a student discount?','Yes — 50% off Pro with a valid college email, forever.'],['Can I cancel anytime?','Two clicks in Settings. Access continues until period end.'],['Do you offer invoices?','GST invoices are emailed monthly for every paid plan.']];function paintFs(){var v=fsInput.value.toLowerCase();var hits=faqs.filter(function(f){return (f[0]+' '+f[1]).toLowerCase().indexOf(v)>=0;});fsList.innerHTML=hits.map(function(f,i){return '<div class=\"fsitem\"><button class=\"fsq\">'+f[0]+'<span>⌄</span></button><div class=\"fsa\"><p>'+f[1]+'</p></div></div>'}).join('')||'<p style=\"color:#94a3b8;font-weight:800\">No questions match — try “refund”.</p>';fsList.querySelectorAll('.fsitem').forEach(function(item){var b=item.querySelector('.fsq'),a=item.querySelector('.fsa');b.onclick=function(){var open=a.style.maxHeight&&a.style.maxHeight!=='0px';fsList.querySelectorAll('.fsa').forEach(function(x){x.style.maxHeight='0px'});if(!open)a.style.maxHeight=a.scrollHeight+'px';};});}fsInput.addEventListener('input',paintFs);paintFs();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>FAQ Search</h1><p class=\"sub2\">Filter questions by keyword — try “refund”.</p><div class=\"stage\"><div class=\"faqsearch\"><input id=\"fsInput\" placeholder=\"Search questions…\"><div id=\"fsList\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.faqsearch{width:min(520px,96vw);text-align:left}.faqsearch input{width:100%;padding:15px 17px;border:1.5px solid #cbd5e1;border-radius:999px;font-size:1rem;margin-bottom:14px}.fsitem{background:#fff;border:1px solid #e2e8f0;border-radius:16px;margin-bottom:10px;overflow:hidden}.fsq{width:100%;display:flex;justify-content:space-between;background:none;border:0;padding:16px 18px;font-weight:900;cursor:pointer;text-align:left;font-size:1rem}.fsa{max-height:0;overflow:hidden;transition:max-height .3s}.fsa p{margin:0;padding:0 18px 16px;color:#64748b;line-height:1.6}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var faqs=[['How do refunds work?','Full refund within 7 days, no questions. Money returns in 3–5 days.'],['Is there a student discount?','Yes — 50% off Pro with a valid college email, forever.'],['Can I cancel anytime?','Two clicks in Settings. Access continues until period end.'],['Do you offer invoices?','GST invoices are emailed monthly for every paid plan.']];function paintFs(){var v=fsInput.value.toLowerCase();var hits=faqs.filter(function(f){return (f[0]+' '+f[1]).toLowerCase().indexOf(v)>=0;});fsList.innerHTML=hits.map(function(f,i){return '<div class=\"fsitem\"><button class=\"fsq\">'+f[0]+'<span>⌄</span></button><div class=\"fsa\"><p>'+f[1]+'</p></div></div>'}).join('')||'<p style=\"color:#94a3b8;font-weight:800\">No questions match — try “refund”.</p>';fsList.querySelectorAll('.fsitem').forEach(function(item){var b=item.querySelector('.fsq'),a=item.querySelector('.fsa');b.onclick=function(){var open=a.style.maxHeight&&a.style.maxHeight!=='0px';fsList.querySelectorAll('.fsa').forEach(function(x){x.style.maxHeight='0px'});if(!open)a.style.maxHeight=a.scrollHeight+'px';};});}fsInput.addEventListener('input',paintFs);paintFs();"
+   }
+  ],
+  "howto": "Filter first, then bind accordions on the rendered subset.",
+  "featured": false
+ },
+ {
+  "id": "ui-sitemap-links",
+  "title": "Sitemap Links Section",
+  "category": "Landing Sections",
+  "desc": "Full site map in tidy columns — SEO-friendly footer material.",
+  "icon": "🗺️",
+  "difficulty": "Beginner",
+  "tags": [
+   "sitemap",
+   "links",
+   "footer",
+   "navigation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sitemap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;width:min(680px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px;text-align:left}.sitemap h4{margin:0 0 11px}.sitemap a{display:block;color:#64748b;text-decoration:none;font-weight:700;padding:5px 0}.sitemap a:hover{color:#2563eb}</style></head><body><main><h1>Sitemap</h1><p class=\"sub2\">Every important page, four tidy columns.</p><div class=\"stage\"><div class=\"sitemap\" id=\"sitemap\"></div></div></main><script>var cols=[['Product',['Features','Pricing','Changelog','Roadmap']],['Company',['About','Careers','Blog','Press']],['Resources',['Docs','Community','Support','Status']],['Legal',['Privacy','Terms','Refunds','Security']]];sitemap.innerHTML=cols.map(function(c){return '<div><h4>'+c[0]+'</h4>'+c[1].map(function(l){return '<a href=\"#\">'+l+'</a>'}).join('')+'</div>'}).join('');</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Sitemap</h1><p class=\"sub2\">Every important page, four tidy columns.</p><div class=\"stage\"><div class=\"sitemap\" id=\"sitemap\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sitemap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;width:min(680px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px;text-align:left}.sitemap h4{margin:0 0 11px}.sitemap a{display:block;color:#64748b;text-decoration:none;font-weight:700;padding:5px 0}.sitemap a:hover{color:#2563eb}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cols=[['Product',['Features','Pricing','Changelog','Roadmap']],['Company',['About','Careers','Blog','Press']],['Resources',['Docs','Community','Support','Status']],['Legal',['Privacy','Terms','Refunds','Security']]];sitemap.innerHTML=cols.map(function(c){return '<div><h4>'+c[0]+'</h4>'+c[1].map(function(l){return '<a href=\"#\">'+l+'</a>'}).join('')+'</div>'}).join('');"
+   }
+  ],
+  "howto": "Render columns from data — one array keeps footer and sitemap in sync.",
+  "featured": false
+ },
+ {
+  "id": "ui-uptime-status",
+  "title": "Uptime Status Bars",
+  "category": "Dashboards & Layouts",
+  "desc": "90-day uptime strip with status-colored bars and scores.",
+  "icon": "🟢",
+  "difficulty": "Beginner",
+  "tags": [
+   "uptime",
+   "status",
+   "monitoring",
+   "bars"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0fdf4;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.upcard{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left}.uphead{display:flex;gap:10px;align-items:center;margin-bottom:16px}.updot{width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px #dcfce7}.upscore{margin-left:auto;color:#059669;font-weight:900}.upbars{display:flex;gap:3px}.upbars i{flex:1;height:34px;border-radius:4px;background:#22c55e}.upbars i.deg{background:#f59e0b}.upbars i.down{background:#ef4444}.upfoot{display:flex;justify-content:space-between;color:#94a3b8;font-size:.8rem;font-weight:800;margin-top:9px}</style></head><body><main><h1>System Status</h1><p class=\"sub2\">Every bar is a day — hover for the day and score.</p><div class=\"stage\"><div class=\"upcard\"><div class=\"uphead\"><span class=\"updot\"></span><b>All systems operational</b><span class=\"upscore\">99.98% uptime</span></div><div class=\"upbars\" id=\"upBars\"></div><div class=\"upfoot\"><span>90 days ago</span><span>Today</span></div></div></div></main><script>var ub=document.getElementById('upBars');for(var i=0;i<90;i++){var b=document.createElement('i');var r=(i*7+13)%31;if(r===0){b.className='down';b.title='Day '+(i+1)+': outage 22m';}else if(r<3){b.className='deg';b.title='Day '+(i+1)+': degraded 8m';}else{b.title='Day '+(i+1)+': 100% operational';}ub.appendChild(b);}</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>System Status</h1><p class=\"sub2\">Every bar is a day — hover for the day and score.</p><div class=\"stage\"><div class=\"upcard\"><div class=\"uphead\"><span class=\"updot\"></span><b>All systems operational</b><span class=\"upscore\">99.98% uptime</span></div><div class=\"upbars\" id=\"upBars\"></div><div class=\"upfoot\"><span>90 days ago</span><span>Today</span></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0fdf4;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.upcard{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left}.uphead{display:flex;gap:10px;align-items:center;margin-bottom:16px}.updot{width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px #dcfce7}.upscore{margin-left:auto;color:#059669;font-weight:900}.upbars{display:flex;gap:3px}.upbars i{flex:1;height:34px;border-radius:4px;background:#22c55e}.upbars i.deg{background:#f59e0b}.upbars i.down{background:#ef4444}.upfoot{display:flex;justify-content:space-between;color:#94a3b8;font-size:.8rem;font-weight:800;margin-top:9px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var ub=document.getElementById('upBars');for(var i=0;i<90;i++){var b=document.createElement('i');var r=(i*7+13)%31;if(r===0){b.className='down';b.title='Day '+(i+1)+': outage 22m';}else if(r<3){b.className='deg';b.title='Day '+(i+1)+': degraded 8m';}else{b.title='Day '+(i+1)+': 100% operational';}ub.appendChild(b);}"
+   }
+  ],
+  "howto": "Seeded pattern stands in for real monitoring data.",
+  "featured": false
+ },
+ {
+  "id": "ui-changelog-list",
+  "title": "Changelog Timeline",
+  "category": "Landing Sections",
+  "desc": "Versioned release notes with badges and dates.",
+  "icon": "📜",
+  "difficulty": "Beginner",
+  "tags": [
+   "changelog",
+   "versions",
+   "releases",
+   "timeline"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.changelog{width:min(520px,96vw);display:grid;gap:0;text-align:left;position:relative;padding-left:26px}.changelog:before{content:\"\";position:absolute;left:7px;top:8px;bottom:8px;width:2.5px;background:linear-gradient(#f59e0b,#ec4899)}.clitem{position:relative;padding:0 0 22px}.clitem:before{content:\"\";position:absolute;left:-24px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #ec4899}.clver{display:inline-block;border-radius:999px;padding:4px 12px;font-size:.76rem;font-weight:900;color:#fff}.clitem h4{margin:10px 0 5px}.clitem p{margin:0;color:#64748b;line-height:1.6}.clitem small{color:#94a3b8;font-weight:800}</style></head><body><main><h1>Changelog</h1><p class=\"sub2\">Semantic versions, newest first — exactly like real changelogs.</p><div class=\"stage\"><div class=\"changelog\" id=\"changelog\"></div></div></main><script>var releases=[['v6.0.0','#db2777','400 snippets milestone','Full-page templates, charts, playground tools and CSS art land together.','Today'],['v5.0.0','#2563eb','UI mega-expansion','112 frontend codes: logins, cards, commerce and loaders.','Last week'],['v4.0.0','#059669','Loading animations debut','14 loaders including the liquid fill and radar scan.','Last month']];changelog.innerHTML=releases.map(function(r){return '<div class=\"clitem\"><span class=\"clver\" style=\"background:'+r[1]+'\">'+r[0]+'</span><h4>'+r[2]+'</h4><p>'+r[3]+'</p><small>'+r[4]+'</small></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Changelog</h1><p class=\"sub2\">Semantic versions, newest first — exactly like real changelogs.</p><div class=\"stage\"><div class=\"changelog\" id=\"changelog\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.changelog{width:min(520px,96vw);display:grid;gap:0;text-align:left;position:relative;padding-left:26px}.changelog:before{content:\"\";position:absolute;left:7px;top:8px;bottom:8px;width:2.5px;background:linear-gradient(#f59e0b,#ec4899)}.clitem{position:relative;padding:0 0 22px}.clitem:before{content:\"\";position:absolute;left:-24px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #ec4899}.clver{display:inline-block;border-radius:999px;padding:4px 12px;font-size:.76rem;font-weight:900;color:#fff}.clitem h4{margin:10px 0 5px}.clitem p{margin:0;color:#64748b;line-height:1.6}.clitem small{color:#94a3b8;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var releases=[['v6.0.0','#db2777','400 snippets milestone','Full-page templates, charts, playground tools and CSS art land together.','Today'],['v5.0.0','#2563eb','UI mega-expansion','112 frontend codes: logins, cards, commerce and loaders.','Last week'],['v4.0.0','#059669','Loading animations debut','14 loaders including the liquid fill and radar scan.','Last month']];changelog.innerHTML=releases.map(function(r){return '<div class=\"clitem\"><span class=\"clver\" style=\"background:'+r[1]+'\">'+r[0]+'</span><h4>'+r[2]+'</h4><p>'+r[3]+'</p><small>'+r[4]+'</small></div>'}).join('');"
+   }
+  ],
+  "howto": "Rail + dots + version chips — changelog anatomy complete.",
+  "featured": false
+ },
+ {
+  "id": "login-coral",
+  "title": "Coral Login",
+  "category": "Login & Auth",
+  "desc": "Crimson-to-rose page gradient with a clean white card.",
+  "icon": "🪸",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "coral"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#7f1d1d,#be123c 55%,#fb7185);font-family:Inter,system-ui,sans-serif;padding:20px;color:#881337}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#e11d48}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#e11d48;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#e11d48;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#e11d48;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#7f1d1d,#be123c 55%,#fb7185);font-family:Inter,system-ui,sans-serif;padding:20px;color:#881337}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#e11d48}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#e11d48;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#e11d48;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#e11d48;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-mint",
+  "title": "Mint Login",
+  "category": "Login & Auth",
+  "desc": "Emerald-to-mint gradient, soft green card, calm energy.",
+  "icon": "🌿",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "mint"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#064e3b,#059669 60%,#34d399);font-family:Inter,system-ui,sans-serif;padding:20px;color:#022c22}.card{width:min(420px,100%);background:#ecfdf5;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#059669}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#059669;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#059669;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#059669;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#064e3b,#059669 60%,#34d399);font-family:Inter,system-ui,sans-serif;padding:20px;color:#022c22}.card{width:min(420px,100%);background:#ecfdf5;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#059669}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#059669;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#059669;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#059669;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-sky",
+  "title": "Sky Login",
+  "category": "Login & Auth",
+  "desc": "Bright sky-blue gradient over a white card.",
+  "icon": "☁️",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "sky"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#0c4a6e,#0284c7 55%,#38bdf8);font-family:Inter,system-ui,sans-serif;padding:20px;color:#082f49}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#0284c7}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#0284c7;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#0284c7;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#0284c7;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#0c4a6e,#0284c7 55%,#38bdf8);font-family:Inter,system-ui,sans-serif;padding:20px;color:#082f49}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#0284c7}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#0284c7;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#0284c7;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#0284c7;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-grape",
+  "title": "Grape Login",
+  "category": "Login & Auth",
+  "desc": "Purple gradient page, crisp white card, violet accent.",
+  "icon": "🍇",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "grape"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#4c1d95,#7c3aed 55%,#a78bfa);font-family:Inter,system-ui,sans-serif;padding:20px;color:#2e1065}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#7c3aed}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#7c3aed;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#7c3aed;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#7c3aed;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#4c1d95,#7c3aed 55%,#a78bfa);font-family:Inter,system-ui,sans-serif;padding:20px;color:#2e1065}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#7c3aed}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#7c3aed;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#7c3aed;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#7c3aed;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-sand",
+  "title": "Sand Login",
+  "category": "Login & Auth",
+  "desc": "Warm sand gradient with a cream card and amber accent.",
+  "icon": "🏖️",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "sand"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fef3c7,#fde68a 55%,#fcd34d);font-family:Inter,system-ui,sans-serif;padding:20px;color:#451a03}.card{width:min(420px,100%);background:#fffdf5;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#d97706}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#d97706;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#d97706;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#d97706;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fef3c7,#fde68a 55%,#fcd34d);font-family:Inter,system-ui,sans-serif;padding:20px;color:#451a03}.card{width:min(420px,100%);background:#fffdf5;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#d97706}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#d97706;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#d97706;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#d97706;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-ice",
+  "title": "Ice Login",
+  "category": "Login & Auth",
+  "desc": "Pale cyan wash, white card, glacier-blue accent.",
+  "icon": "🧊",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "ice"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#ecfeff,#cffafe 55%,#a5f3fc);font-family:Inter,system-ui,sans-serif;padding:20px;color:#164e63}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#0891b2}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#0891b2;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#0891b2;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#0891b2;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#ecfeff,#cffafe 55%,#a5f3fc);font-family:Inter,system-ui,sans-serif;padding:20px;color:#164e63}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#0891b2}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#0891b2;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#0891b2;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#0891b2;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-ember",
+  "title": "Ember Login",
+  "category": "Login & Auth",
+  "desc": "Dark ember theme: charcoal card, orange glow accent.",
+  "icon": "🔥",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "ember"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#431407,transparent 65%),#160a05;font-family:Inter,system-ui,sans-serif;padding:20px;color:#ffedd5}.card{width:min(420px,100%);background:#241610;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #57534e;background:#170d08;color:#ffedd5;font-size:1rem}input:focus{outline:3px solid rgba(249,115,22,.25);border-color:#f97316}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#f97316;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#f97316;color:#1c1206}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#f97316;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#431407,transparent 65%),#160a05;font-family:Inter,system-ui,sans-serif;padding:20px;color:#ffedd5}.card{width:min(420px,100%);background:#241610;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #57534e;background:#170d08;color:#ffedd5;font-size:1rem}input:focus{outline:3px solid rgba(249,115,22,.25);border-color:#f97316}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#f97316;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#f97316;color:#1c1206}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#f97316;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-slate",
+  "title": "Slate Login",
+  "category": "Login & Auth",
+  "desc": "Slate gradient page, white card, near-black button.",
+  "icon": "🪨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "slate"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#0f172a,#334155);font-family:Inter,system-ui,sans-serif;padding:20px;color:#0f172a}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#0f172a}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#0f172a;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#0f172a;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#0f172a;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#0f172a,#334155);font-family:Inter,system-ui,sans-serif;padding:20px;color:#0f172a}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#0f172a}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#0f172a;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#0f172a;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#0f172a;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-coral",
+  "title": "Hero Theme: Coral",
+  "category": "Landing Sections",
+  "desc": "Coral gradient hero — badge, headline, dual CTA.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "coral",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#7f1d1d,#be123c 55%,#fb7185);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fecdd3;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#fda4af;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fecdd3;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Coral theme</span><h1>Bold moves, warm welcome</h1><p>Crimson energy for launches that refuse to be quiet. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Coral theme</span><h1>Bold moves, warm welcome</h1><p>Crimson energy for launches that refuse to be quiet. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#7f1d1d,#be123c 55%,#fb7185);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fecdd3;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#fda4af;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fecdd3;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-mint",
+  "title": "Hero Theme: Mint",
+  "category": "Landing Sections",
+  "desc": "Mint gradient hero — badge, headline, dual CTA.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "mint",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#064e3b,#059669 60%,#34d399);color:#ecfdf5;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #a7f3d0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#6ee7b7;color:#022c22;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #a7f3d0;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Mint theme</span><h1>Fresh by default</h1><p>Calm greens for fintech, health and climate. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Mint theme</span><h1>Fresh by default</h1><p>Calm greens for fintech, health and climate. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#064e3b,#059669 60%,#34d399);color:#ecfdf5;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #a7f3d0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#6ee7b7;color:#022c22;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #a7f3d0;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-sky",
+  "title": "Hero Theme: Sky",
+  "category": "Landing Sections",
+  "desc": "Sky gradient hero — badge, headline, dual CTA.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "sky",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#0c4a6e,#0284c7 55%,#38bdf8);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #bae6fd;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#7dd3fc;color:#082f49;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #bae6fd;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Sky theme</span><h1>Head in the clouds, feet in prod</h1><p>Open-air blues for SaaS that loves daylight. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Sky theme</span><h1>Head in the clouds, feet in prod</h1><p>Open-air blues for SaaS that loves daylight. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#0c4a6e,#0284c7 55%,#38bdf8);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #bae6fd;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#7dd3fc;color:#082f49;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #bae6fd;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-grape",
+  "title": "Hero Theme: Grape",
+  "category": "Landing Sections",
+  "desc": "Grape gradient hero — badge, headline, dual CTA.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "grape",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#4c1d95,#7c3aed 55%,#a78bfa);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #ddd6fe;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#c4b5fd;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #ddd6fe;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Grape theme</span><h1>Rich, ripe, ready</h1><p>Purple depth for creative tools and AI products. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Grape theme</span><h1>Rich, ripe, ready</h1><p>Purple depth for creative tools and AI products. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#4c1d95,#7c3aed 55%,#a78bfa);color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #ddd6fe;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#c4b5fd;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #ddd6fe;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-sand",
+  "title": "Hero Theme: Sand",
+  "category": "Landing Sections",
+  "desc": "Sand gradient hero — badge, headline, dual CTA.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "sand",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fef3c7,#fde68a 55%,#fcd34d);color:#451a03;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fcd34d;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#d97706;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fcd34d;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Sand theme</span><h1>Warmth wins clicks</h1><p>Golden-hour tones for food, travel and craft brands. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Sand theme</span><h1>Warmth wins clicks</h1><p>Golden-hour tones for food, travel and craft brands. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fef3c7,#fde68a 55%,#fcd34d);color:#451a03;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fcd34d;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#d97706;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fcd34d;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-ice",
+  "title": "Hero Theme: Ice",
+  "category": "Landing Sections",
+  "desc": "Ice gradient hero — badge, headline, dual CTA.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "ice",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#ecfeff,#cffafe 55%,#a5f3fc);color:#164e63;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #67e8f9;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#0891b2;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #67e8f9;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Ice theme</span><h1>Cool, calm, collecting signups</h1><p>Glacier pastels for healthtech and remote work. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Ice theme</span><h1>Cool, calm, collecting signups</h1><p>Glacier pastels for healthtech and remote work. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#ecfeff,#cffafe 55%,#a5f3fc);color:#164e63;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #67e8f9;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#0891b2;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #67e8f9;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-ember",
+  "title": "Hero Theme: Ember",
+  "category": "Landing Sections",
+  "desc": "Ember gradient hero — badge, headline, dual CTA.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "ember",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#431407,#9a3412 55%,#ea580c);color:#ffedd5;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fed7aa;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#fdba74;color:#1c1206;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fed7aa;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Ember theme</span><h1>Spark the scroll-stop</h1><p>Ember oranges for energy, food and bold startups. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Ember theme</span><h1>Spark the scroll-stop</h1><p>Ember oranges for energy, food and bold startups. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#431407,#9a3412 55%,#ea580c);color:#ffedd5;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #fed7aa;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#fdba74;color:#1c1206;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #fed7aa;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-slate",
+  "title": "Hero Theme: Slate",
+  "category": "Landing Sections",
+  "desc": "Slate gradient hero — badge, headline, dual CTA.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "slate",
+   "theme",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#020617,#0f172a 55%,#334155);color:#f8fafc;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #475569;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#e2e8f0;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #475569;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Slate theme</span><h1>Serious software, styled</h1><p>Slate monochrome for dev tools and B2B. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Slate theme</span><h1>Serious software, styled</h1><p>Slate monochrome for dev tools and B2B. Copy this hero, swap the two gradient stops, ship.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#020617,#0f172a 55%,#334155);color:#f8fafc;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid #475569;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.25)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:#e2e8f0;color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid #475569;color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "card-product-ocean",
+  "title": "Product Card Theme: Ocean",
+  "category": "Commerce UI",
+  "desc": "Ocean themed product card — same anatomy, new palette.",
+  "icon": "👟",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "ocean",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#2563eb;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Ocean</h1><p class=\"sub2\">Ocean palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#2563eb,#38bdf8)\">👟<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Velocity Runner</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Velocity Runner added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Ocean</h1><p class=\"sub2\">Ocean palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#2563eb,#38bdf8)\">👟<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Velocity Runner</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#2563eb;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Velocity Runner added (demo)';};"
+   }
+  ],
+  "howto": "Accent hex drives badge and button — retheme in one swap.",
+  "featured": false
+ },
+ {
+  "id": "card-product-rose",
+  "title": "Product Card Theme: Rose",
+  "category": "Commerce UI",
+  "desc": "Rose themed product card — same anatomy, new palette.",
+  "icon": "🎒",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "rose",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff1f2;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#db2777;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#db2777;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Rose</h1><p class=\"sub2\">Rose palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#db2777,#f472b6)\">🎒<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Everyday Backpack</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,499</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Everyday Backpack added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Rose</h1><p class=\"sub2\">Rose palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#db2777,#f472b6)\">🎒<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Everyday Backpack</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,499</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff1f2;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#db2777;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#db2777;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Everyday Backpack added (demo)';};"
+   }
+  ],
+  "howto": "Accent hex drives badge and button — retheme in one swap.",
+  "featured": false
+ },
+ {
+  "id": "card-product-forest",
+  "title": "Product Card Theme: Forest",
+  "category": "Commerce UI",
+  "desc": "Forest themed product card — same anatomy, new palette.",
+  "icon": "💡",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "forest",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ecfdf5;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#059669;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#059669;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Forest</h1><p class=\"sub2\">Forest palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#059669,#34d399)\">💡<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Aura Desk Lamp</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,299</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Aura Desk Lamp added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Forest</h1><p class=\"sub2\">Forest palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#059669,#34d399)\">💡<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Aura Desk Lamp</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,299</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ecfdf5;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#059669;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#059669;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Aura Desk Lamp added (demo)';};"
+   }
+  ],
+  "howto": "Accent hex drives badge and button — retheme in one swap.",
+  "featured": false
+ },
+ {
+  "id": "card-product-mono",
+  "title": "Product Card Theme: Mono",
+  "category": "Commerce UI",
+  "desc": "Mono themed product card — same anatomy, new palette.",
+  "icon": "🔊",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "mono",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#0f172a;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Mono</h1><p class=\"sub2\">Mono palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#0f172a,#475569)\">🔊<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Echo Speaker Mini</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹3,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Echo Speaker Mini added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Mono</h1><p class=\"sub2\">Mono palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#0f172a,#475569)\">🔊<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Echo Speaker Mini</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹3,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#0f172a;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Echo Speaker Mini added (demo)';};"
+   }
+  ],
+  "howto": "Accent hex drives badge and button — retheme in one swap.",
+  "featured": false
+ },
+ {
+  "id": "card-product-gold",
+  "title": "Product Card Theme: Gold",
+  "category": "Commerce UI",
+  "desc": "Gold themed product card — same anatomy, new palette.",
+  "icon": "⌚",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "gold",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#d97706;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#d97706;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Gold</h1><p class=\"sub2\">Gold palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#d97706,#fbbf24)\">⌚<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Pulse Watch S</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Pulse Watch S added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Gold</h1><p class=\"sub2\">Gold palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#d97706,#fbbf24)\">⌚<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Pulse Watch S</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#d97706;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#d97706;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Pulse Watch S added (demo)';};"
+   }
+  ],
+  "howto": "Accent hex drives badge and button — retheme in one swap.",
+  "featured": false
+ },
+ {
+  "id": "card-product-violet",
+  "title": "Product Card Theme: Violet",
+  "category": "Commerce UI",
+  "desc": "Violet themed product card — same anatomy, new palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "violet",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#7c3aed;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#7c3aed;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Violet</h1><p class=\"sub2\">Violet palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#7c3aed,#a78bfa)\">⌨️<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Mech Keyboard 75</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹2,199</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Mech Keyboard 75 added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Violet</h1><p class=\"sub2\">Violet palette product card with working Add state.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,#7c3aed,#a78bfa)\">⌨️<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Mech Keyboard 75</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹2,199</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:#7c3aed;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:#7c3aed;color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Mech Keyboard 75 added (demo)';};"
+   }
+  ],
+  "howto": "Accent hex drives badge and button — retheme in one swap.",
   "featured": false
  }
 ];
