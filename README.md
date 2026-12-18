@@ -10,7 +10,7 @@
 
 **Live site:** https://atharva2565-glitch.github.io/codekhazana/
 
-## ✨ What's inside (500 snippets — and growing)
+## ✨ What's inside (704 snippets — and growing)
 
 | Category | Snippets |
 |---|---|
@@ -43,10 +43,16 @@
 | 🧩 Advanced Components | Date Picker · Time Picker · Drag Reorder · Chips Input · Combobox · Dual Range · Zoom Lens · Tree Select · Chat UI · Comment Threads · File Explorer · Live Poll |
 | 🔷 SVG Icon Packs | Essential UI · Arrows & Direction · Media & Commerce · Geometric Shapes (44 stroke icons) |
 | 🎆 Scroll & Particle FX | Horizontal Scroll Section · Text Fill on Scroll · SVG Text Draw · Click Fireworks · Confetti Cannon · Blob Cursor · Clip-Path Reveal · 3D Marquee |
+| 🎮 More Games | 2048 Lite · Tic-Tac-Toe vs AI · Hangman · Wordle Lite |
+| 📱 More Full Apps | CRM Pipeline · Finance Dashboard · Learning Platform · Travel Booking · Food Delivery · Events Platform · Video Browse · Job Board · Calendar Planner · Music Library |
+| 🧪 More Tools | Shades Generator · Clamp Calculator · Grid Playground · Regex Tester · Bezier Editor · Box Model · Lorem Generator · Transform Lab · Clip-Path Maker · Aspect Calculator |
+| 🧩 Advanced Components | Date Range Picker · Context Menu · Command Palette · Virtual List (1000 rows) · Form Builder · Split Pane · Live HTML Editor · CSS Variables Panel · Toast Stack · Drag Reorder |
+| 🔷 Icon Packs & Widgets | 44 SVG stroke icons · World Clock · Stock Ticker · Crypto Cards · 7-Day Weather · Inbox Preview · Live Poll · Uptime Bars |
+| 🎨 Themed Variants (124) | 24 Login Palettes · 24 Hero Themes · 24 Button Styles · 24 Product Cards · 16 Input Themes · 12 Pricing Sections |
 
 ## 🎯 Features built to be used *frequently*
 
-- **Live previews that actually run** — 476 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
+- **Live previews that actually run** — 680 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
 - **Search everywhere** — hero search with relevance ranking, quick-search pills, category chips, stack filter (HTML / Tailwind / React / Node / Python / C), sorting (featured, most copied, A–Z, newest, favorites-first), **Trending / Beginner Picks / Live-previews view modes**, and a **Ctrl+K command palette** with ↑↓+Enter keyboard navigation
 - **Daily!** — a date-seeded **Snippet of the Day**, a **🎲 Surprise me** random picker, and **More gems you may like** on every snippet page
 - **Copy your way** — quick-copy from any card (with a 🎉 confetti burst + button feedback), copy a single file, copy all files, or **download the whole snippet as a ZIP** (JSZip) with a HOW-TO-USE.txt
@@ -85,7 +91,7 @@ style.css       # bright aurora-glass theme (lavender + gold + pink), cursor glo
 script.js       # rendering + reveals, search/filters/sort/view-modes (incl. Beginner Picks),
                 # detail modal (device toggle, related gems), quick/full copy + confetti,
                 # ZIP download, favorites, Ctrl+K palette, PWA
-snippets.js     # the library data: 500 snippets with previews + files (generated)
+snippets.js     # the library data: 704 snippets with previews + files (generated)
 sw.js + manifest.webmanifest + icons/   # PWA offline support
 docs/           # screenshot.png, social-preview.png
 ```

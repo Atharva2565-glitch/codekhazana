@@ -18040,5 +18040,7247 @@ window.CODEKHAZANA_SNIPPETS = [
   ],
   "howto": "Accent hex drives badge and button — retheme in one swap.",
   "featured": false
+ },
+ {
+  "id": "game-2048",
+  "title": "2048 Lite",
+  "category": "Games & Fun",
+  "desc": "Slide-and-merge tile game with arrow buttons and keyboard support.",
+  "icon": "🔢",
+  "difficulty": "Advanced",
+  "tags": [
+   "game",
+   "2048",
+   "puzzle",
+   "merge"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf8ef;color:#776e65;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.b2048head{display:flex;gap:16px;align-items:center}.board2048{display:grid;grid-template-columns:repeat(4,64px);gap:9px;background:#bbada0;border-radius:16px;padding:12px}.tile2048{height:64px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:1.3rem;background:#cdc1b4;color:#776e65}.tile2048.t2{background:#eee4da}.tile2048.t4{background:#ede0c8}.tile2048.t8{background:#f2b179;color:#fff}.tile2048.t16{background:#f59563;color:#fff}.tile2048.t32{background:#f67c5f;color:#fff}.tile2048.big{background:#edcf72;color:#fff}.dirs{display:flex;gap:8px}.dirs button{width:52px;height:48px;border-radius:13px;border:0;background:#0f172a;color:#fff;font-size:1.2rem;font-weight:900;cursor:pointer}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>2048 Lite</h1><p class=\"sub2\">Use arrow keys or buttons — same numbers merge, score climbs.</p><div class=\"stage\"><div class=\"b2048head\"><b>Score <span id=\"g2048Score\">0</span></b><button class=\"gbtn\" id=\"g2048New\">New game</button></div><div class=\"board2048\" id=\"board2048\"></div><div class=\"dirs\"><button data-dir=\"left\">◀</button><button data-dir=\"up\">▲</button><button data-dir=\"down\">▼</button><button data-dir=\"right\">▶</button></div></div></main><script>var board=new Array(16).fill(0),score2048=0;function spawn2048(){var empty=[];board.forEach(function(v,i){if(!v)empty.push(i)});if(!empty.length)return;board[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<0.9?2:4;}function paint2048(){board2048.innerHTML=board.map(function(v){return '<div class=\"tile2048 '+(v>32?'big':'t'+v)+'\">'+(v||'')+'</div>'}).join('');g2048Score.textContent=score2048;}function slideLine(line){var arr=line.filter(Boolean);var out=[],gained=0;for(var i=0;i<arr.length;i++){if(arr[i]===arr[i+1]){out.push(arr[i]*2);gained+=arr[i]*2;i++;}else out.push(arr[i]);}while(out.length<4)out.push(0);return {line:out,gained:gained};}function move2048(dir){var before=board.join(','),gained=0;var lines=[];for(var i=0;i<4;i++){var idxs=[];for(var j=0;j<4;j++){var r=dir==='left'||dir==='right'?(dir==='left'?i:j):(dir==='up'?j:i);var c=dir==='left'||dir==='right'?(dir==='left'?j:3-j):(dir==='up'?i:3-i);idxs.push(r*4+c);}lines.push(idxs);}lines.forEach(function(idxs){var res=slideLine(idxs.map(function(k){return board[k]}));gained+=res.gained;res.line.forEach(function(v,k){board[idxs[k]]=v;});});if(board.join(',')!==before){score2048+=gained;spawn2048();paint2048();}}document.querySelectorAll('.dirs button').forEach(function(b){b.onclick=function(){move2048(b.dataset.dir)};});document.addEventListener('keydown',function(e){var map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};if(map[e.key]){e.preventDefault();move2048(map[e.key]);}});g2048New.onclick=function(){board=new Array(16).fill(0);score2048=0;spawn2048();spawn2048();paint2048();};spawn2048();spawn2048();paint2048();</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>2048 Lite</h1><p class=\"sub2\">Use arrow keys or buttons — same numbers merge, score climbs.</p><div class=\"stage\"><div class=\"b2048head\"><b>Score <span id=\"g2048Score\">0</span></b><button class=\"gbtn\" id=\"g2048New\">New game</button></div><div class=\"board2048\" id=\"board2048\"></div><div class=\"dirs\"><button data-dir=\"left\">◀</button><button data-dir=\"up\">▲</button><button data-dir=\"down\">▼</button><button data-dir=\"right\">▶</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf8ef;color:#776e65;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.b2048head{display:flex;gap:16px;align-items:center}.board2048{display:grid;grid-template-columns:repeat(4,64px);gap:9px;background:#bbada0;border-radius:16px;padding:12px}.tile2048{height:64px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:1.3rem;background:#cdc1b4;color:#776e65}.tile2048.t2{background:#eee4da}.tile2048.t4{background:#ede0c8}.tile2048.t8{background:#f2b179;color:#fff}.tile2048.t16{background:#f59563;color:#fff}.tile2048.t32{background:#f67c5f;color:#fff}.tile2048.big{background:#edcf72;color:#fff}.dirs{display:flex;gap:8px}.dirs button{width:52px;height:48px;border-radius:13px;border:0;background:#0f172a;color:#fff;font-size:1.2rem;font-weight:900;cursor:pointer}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var board=new Array(16).fill(0),score2048=0;function spawn2048(){var empty=[];board.forEach(function(v,i){if(!v)empty.push(i)});if(!empty.length)return;board[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<0.9?2:4;}function paint2048(){board2048.innerHTML=board.map(function(v){return '<div class=\"tile2048 '+(v>32?'big':'t'+v)+'\">'+(v||'')+'</div>'}).join('');g2048Score.textContent=score2048;}function slideLine(line){var arr=line.filter(Boolean);var out=[],gained=0;for(var i=0;i<arr.length;i++){if(arr[i]===arr[i+1]){out.push(arr[i]*2);gained+=arr[i]*2;i++;}else out.push(arr[i]);}while(out.length<4)out.push(0);return {line:out,gained:gained};}function move2048(dir){var before=board.join(','),gained=0;var lines=[];for(var i=0;i<4;i++){var idxs=[];for(var j=0;j<4;j++){var r=dir==='left'||dir==='right'?(dir==='left'?i:j):(dir==='up'?j:i);var c=dir==='left'||dir==='right'?(dir==='left'?j:3-j):(dir==='up'?i:3-i);idxs.push(r*4+c);}lines.push(idxs);}lines.forEach(function(idxs){var res=slideLine(idxs.map(function(k){return board[k]}));gained+=res.gained;res.line.forEach(function(v,k){board[idxs[k]]=v;});});if(board.join(',')!==before){score2048+=gained;spawn2048();paint2048();}}document.querySelectorAll('.dirs button').forEach(function(b){b.onclick=function(){move2048(b.dataset.dir)};});document.addEventListener('keydown',function(e){var map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};if(map[e.key]){e.preventDefault();move2048(map[e.key]);}});g2048New.onclick=function(){board=new Array(16).fill(0);score2048=0;spawn2048();spawn2048();paint2048();};spawn2048();spawn2048();paint2048();"
+   }
+  ],
+  "howto": "One slideLine() reused for all four directions by reindexing cells.",
+  "featured": false
+ },
+ {
+  "id": "game-ttt-ai",
+  "title": "Tic Tac Toe vs AI",
+  "category": "Games & Fun",
+  "desc": "You are X — a simple AI answers every move. Win detection included.",
+  "icon": "❌",
+  "difficulty": "Beginner",
+  "tags": [
+   "game",
+   "ttt",
+   "ai",
+   "board"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tttgrid{display:grid;grid-template-columns:repeat(3,88px);gap:10px}.tttgrid button{width:88px;height:88px;border-radius:18px;border:2px solid #cbd5e1;background:#fff;font-size:2.2rem;font-weight:900;cursor:pointer}.tttgrid button.x{color:#2563eb}.tttgrid button.o{color:#db2777}.tttgrid button.win{background:#dcfce7;border-color:#22c55e}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Tic Tac Toe</h1><p class=\"sub2\">Click a cell — the computer (O) answers instantly.</p><div class=\"stage\"><div class=\"tttgrid\" id=\"tttGrid\"></div><div style=\"display:flex;gap:10px;align-items:center\"><button class=\"gbtn\" id=\"tttReset\">↺ Restart</button><p class=\"gstat\" id=\"tttMsg\">Your turn (X)</p></div></div></main><script>var cells=Array(9).fill(''),over=false;var lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];function winnerOf(b){for(var i=0;i<lines.length;i++){var L=lines[i];if(b[L[0]]&&b[L[0]]===b[L[1]]&&b[L[1]]===b[L[2]])return {w:b[L[0]],line:L};}return null;}function paintTtt(winLine){tttGrid.innerHTML=cells.map(function(v,i){return '<button data-i=\"'+i+'\" class=\"'+(v?v.toLowerCase():'')+(winLine&&winLine.indexOf(i)>=0?' win':'')+'\">'+v+'</button>'}).join('');tttGrid.querySelectorAll('button').forEach(function(b){b.onclick=function(){playTtt(Number(b.dataset.i))};});}function playTtt(i){if(over||cells[i])return;cells[i]='X';var w=winnerOf(cells);if(w)return endTtt(w);if(cells.every(Boolean))return endTtt(null);paintTtt();tttMsg.textContent='Computer thinking…';setTimeout(function(){var empty=cells.map(function(v,k){return v?'':k}).filter(function(v){return v!==''});var pick=empty[Math.floor(Math.random()*empty.length)];cells[pick]='O';var w2=winnerOf(cells);if(w2)return endTtt(w2);if(cells.every(Boolean))return endTtt(null);paintTtt();tttMsg.textContent='Your turn (X)';},380);}function endTtt(w){over=true;if(w){paintTtt(w.line);tttMsg.textContent=w.w==='X'?'🎉 You win!':'Computer wins — rematch?';}else{paintTtt();tttMsg.textContent='Draw — nobody blinks.';}}tttReset.onclick=function(){cells=Array(9).fill('');over=false;tttMsg.textContent='Your turn (X)';paintTtt();};paintTtt();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Tic Tac Toe</h1><p class=\"sub2\">Click a cell — the computer (O) answers instantly.</p><div class=\"stage\"><div class=\"tttgrid\" id=\"tttGrid\"></div><div style=\"display:flex;gap:10px;align-items:center\"><button class=\"gbtn\" id=\"tttReset\">↺ Restart</button><p class=\"gstat\" id=\"tttMsg\">Your turn (X)</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tttgrid{display:grid;grid-template-columns:repeat(3,88px);gap:10px}.tttgrid button{width:88px;height:88px;border-radius:18px;border:2px solid #cbd5e1;background:#fff;font-size:2.2rem;font-weight:900;cursor:pointer}.tttgrid button.x{color:#2563eb}.tttgrid button.o{color:#db2777}.tttgrid button.win{background:#dcfce7;border-color:#22c55e}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cells=Array(9).fill(''),over=false;var lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];function winnerOf(b){for(var i=0;i<lines.length;i++){var L=lines[i];if(b[L[0]]&&b[L[0]]===b[L[1]]&&b[L[1]]===b[L[2]])return {w:b[L[0]],line:L};}return null;}function paintTtt(winLine){tttGrid.innerHTML=cells.map(function(v,i){return '<button data-i=\"'+i+'\" class=\"'+(v?v.toLowerCase():'')+(winLine&&winLine.indexOf(i)>=0?' win':'')+'\">'+v+'</button>'}).join('');tttGrid.querySelectorAll('button').forEach(function(b){b.onclick=function(){playTtt(Number(b.dataset.i))};});}function playTtt(i){if(over||cells[i])return;cells[i]='X';var w=winnerOf(cells);if(w)return endTtt(w);if(cells.every(Boolean))return endTtt(null);paintTtt();tttMsg.textContent='Computer thinking…';setTimeout(function(){var empty=cells.map(function(v,k){return v?'':k}).filter(function(v){return v!==''});var pick=empty[Math.floor(Math.random()*empty.length)];cells[pick]='O';var w2=winnerOf(cells);if(w2)return endTtt(w2);if(cells.every(Boolean))return endTtt(null);paintTtt();tttMsg.textContent='Your turn (X)';},380);}function endTtt(w){over=true;if(w){paintTtt(w.line);tttMsg.textContent=w.w==='X'?'🎉 You win!':'Computer wins — rematch?';}else{paintTtt();tttMsg.textContent='Draw — nobody blinks.';}}tttReset.onclick=function(){cells=Array(9).fill('');over=false;tttMsg.textContent='Your turn (X)';paintTtt();};paintTtt();"
+   }
+  ],
+  "howto": "Win lines are data — AI can be minimax with the same checker.",
+  "featured": false
+ },
+ {
+  "id": "game-hangman",
+  "title": "Hangman Word Game",
+  "category": "Games & Fun",
+  "desc": "Guess the word letter by letter — six misses and it is over.",
+  "icon": "🪢",
+  "difficulty": "Beginner",
+  "tags": [
+   "game",
+   "hangman",
+   "words",
+   "guessing"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.hang{display:grid;gap:14px;justify-items:center}.hangword{font-size:2rem;font-weight:900;letter-spacing:.34em;font-family:Consolas,monospace}.hangkeys{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:440px}.hangkeys button{width:40px;height:42px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-weight:900;cursor:pointer}.hangkeys button:disabled{opacity:.35;cursor:default}.hangkeys button.hit{background:#dcfce7;border-color:#22c55e}.hangkeys button.miss{background:#fee2e2;border-color:#f87171}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Hangman</h1><p class=\"sub2\">Tap letters — the word “codekhazana” hides below.</p><div class=\"stage\"><div class=\"hang\"><div class=\"hangword\" id=\"hangWord\"></div><p class=\"gstat\" id=\"hangMsg\">6 misses left</p><div class=\"hangkeys\" id=\"hangKeys\"></div><button class=\"gbtn\" id=\"hangReset\">↺ New word</button></div></div></main><script>var wordsH=['codekhazana','javascript','developer','treasure','keyboard'];var wordH='',guessed=new Set(),misses=6,overH=false;function newHang(){wordH=wordsH[Math.floor(Math.random()*wordsH.length)];guessed=new Set();misses=6;overH=false;hangKeys.querySelectorAll('button').forEach(function(b){b.disabled=false;b.className='';});paintHang('6 misses left');}function paintHang(msg){hangWord.textContent=wordH.split('').map(function(ch){return guessed.has(ch)?ch.toUpperCase():'_'}).join(' ');hangMsg.textContent=msg;}hangKeys.innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(ch){return '<button data-ch=\"'+ch.toLowerCase()+'\">'+ch+'</button>'}).join('');hangKeys.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(overH)return;var ch=b.dataset.ch;guessed.add(ch);b.disabled=true;if(wordH.indexOf(ch)>=0){b.classList.add('hit');if(wordH.split('').every(function(c){return guessed.has(c)})){overH=true;paintHang('🎉 You got it: '+wordH.toUpperCase());}else paintHang('Hit! '+misses+' misses left');}else{b.classList.add('miss');misses--;if(misses<=0){overH=true;paintHang('Out of misses — the word was '+wordH.toUpperCase());}else paintHang(misses+' misses left');}};});hangReset.onclick=newHang;newHang();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Hangman</h1><p class=\"sub2\">Tap letters — the word “codekhazana” hides below.</p><div class=\"stage\"><div class=\"hang\"><div class=\"hangword\" id=\"hangWord\"></div><p class=\"gstat\" id=\"hangMsg\">6 misses left</p><div class=\"hangkeys\" id=\"hangKeys\"></div><button class=\"gbtn\" id=\"hangReset\">↺ New word</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.hang{display:grid;gap:14px;justify-items:center}.hangword{font-size:2rem;font-weight:900;letter-spacing:.34em;font-family:Consolas,monospace}.hangkeys{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:440px}.hangkeys button{width:40px;height:42px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-weight:900;cursor:pointer}.hangkeys button:disabled{opacity:.35;cursor:default}.hangkeys button.hit{background:#dcfce7;border-color:#22c55e}.hangkeys button.miss{background:#fee2e2;border-color:#f87171}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var wordsH=['codekhazana','javascript','developer','treasure','keyboard'];var wordH='',guessed=new Set(),misses=6,overH=false;function newHang(){wordH=wordsH[Math.floor(Math.random()*wordsH.length)];guessed=new Set();misses=6;overH=false;hangKeys.querySelectorAll('button').forEach(function(b){b.disabled=false;b.className='';});paintHang('6 misses left');}function paintHang(msg){hangWord.textContent=wordH.split('').map(function(ch){return guessed.has(ch)?ch.toUpperCase():'_'}).join(' ');hangMsg.textContent=msg;}hangKeys.innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(ch){return '<button data-ch=\"'+ch.toLowerCase()+'\">'+ch+'</button>'}).join('');hangKeys.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(overH)return;var ch=b.dataset.ch;guessed.add(ch);b.disabled=true;if(wordH.indexOf(ch)>=0){b.classList.add('hit');if(wordH.split('').every(function(c){return guessed.has(c)})){overH=true;paintHang('🎉 You got it: '+wordH.toUpperCase());}else paintHang('Hit! '+misses+' misses left');}else{b.classList.add('miss');misses--;if(misses<=0){overH=true;paintHang('Out of misses — the word was '+wordH.toUpperCase());}else paintHang(misses+' misses left');}};});hangReset.onclick=newHang;newHang();"
+   }
+  ],
+  "howto": "Set membership decides reveals — duplicate letters glow for free.",
+  "featured": false
+ },
+ {
+  "id": "game-wordle",
+  "title": "Wordle Lite",
+  "category": "Games & Fun",
+  "desc": "Five-letter guessing with green/yellow feedback and six tries.",
+  "icon": "🟩",
+  "difficulty": "Intermediate",
+  "tags": [
+   "game",
+   "wordle",
+   "words",
+   "guessing"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wordle{display:grid;gap:12px;justify-items:center}.wrow{display:flex;gap:7px}.wcell{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;font-weight:900;border:2px solid #cbd5e1;background:#fff}.wcell.g{background:#22c55e;border-color:#22c55e;color:#fff}.wcell.y{background:#eab308;border-color:#eab308;color:#fff}.wcell.x{background:#e2e8f0;color:#64748b}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Wordle Lite</h1><p class=\"sub2\">The word is CRANE. Type a guess — colors judge every letter.</p><div class=\"stage\"><div class=\"wordle\"><div id=\"wRows\"></div><div style=\"display:flex;gap:9px\"><input id=\"wInput\" maxlength=\"5\" placeholder=\"5 letters\" style=\"text-transform:uppercase;padding:13px 16px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1.1rem;font-weight:900;letter-spacing:.2em;text-align:center;width:150px\"><button class=\"gbtn\" id=\"wGuess\">Guess</button></div><p class=\"gstat\" id=\"wMsg\">6 tries</p></div></div></main><script>var answer='crane',guesses=0,done=false;function judge(g){var res=Array(5).fill('x');var pool=answer.split('');for(var i=0;i<5;i++){if(g[i]===answer[i]){res[i]='g';pool[i]='*';}}for(var j=0;j<5;j++){if(res[j]!=='g'){var k=pool.indexOf(g[j]);if(k>=0){res[j]='y';pool[k]='*';}}}return res;}function renderRow(g,res){var row=document.createElement('div');row.className='wrow';row.innerHTML=g.split('').map(function(ch,i){return '<div class=\"wcell '+res[i]+'\">'+ch.toUpperCase()+'</div>'}).join('');wRows.appendChild(row);}wGuess.onclick=function(){if(done)return;var g=wInput.value.trim().toLowerCase();if(g.length!==5){wMsg.textContent='Enter exactly 5 letters.';return;}guesses++;var res=judge(g);renderRow(g,res);if(g===answer){done=true;wMsg.textContent='🎉 Solved in '+guesses+'!';}else if(guesses>=6){done=true;wMsg.textContent='Out of tries — it was CRANE. Refresh to retry (button) ↓';}else wMsg.textContent=(6-guesses)+' tries left';wInput.value='';wInput.focus();};wInput.addEventListener('keydown',function(e){if(e.key==='Enter')wGuess.click();});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Wordle Lite</h1><p class=\"sub2\">The word is CRANE. Type a guess — colors judge every letter.</p><div class=\"stage\"><div class=\"wordle\"><div id=\"wRows\"></div><div style=\"display:flex;gap:9px\"><input id=\"wInput\" maxlength=\"5\" placeholder=\"5 letters\" style=\"text-transform:uppercase;padding:13px 16px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1.1rem;font-weight:900;letter-spacing:.2em;text-align:center;width:150px\"><button class=\"gbtn\" id=\"wGuess\">Guess</button></div><p class=\"gstat\" id=\"wMsg\">6 tries</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wordle{display:grid;gap:12px;justify-items:center}.wrow{display:flex;gap:7px}.wcell{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;font-weight:900;border:2px solid #cbd5e1;background:#fff}.wcell.g{background:#22c55e;border-color:#22c55e;color:#fff}.wcell.y{background:#eab308;border-color:#eab308;color:#fff}.wcell.x{background:#e2e8f0;color:#64748b}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var answer='crane',guesses=0,done=false;function judge(g){var res=Array(5).fill('x');var pool=answer.split('');for(var i=0;i<5;i++){if(g[i]===answer[i]){res[i]='g';pool[i]='*';}}for(var j=0;j<5;j++){if(res[j]!=='g'){var k=pool.indexOf(g[j]);if(k>=0){res[j]='y';pool[k]='*';}}}return res;}function renderRow(g,res){var row=document.createElement('div');row.className='wrow';row.innerHTML=g.split('').map(function(ch,i){return '<div class=\"wcell '+res[i]+'\">'+ch.toUpperCase()+'</div>'}).join('');wRows.appendChild(row);}wGuess.onclick=function(){if(done)return;var g=wInput.value.trim().toLowerCase();if(g.length!==5){wMsg.textContent='Enter exactly 5 letters.';return;}guesses++;var res=judge(g);renderRow(g,res);if(g===answer){done=true;wMsg.textContent='🎉 Solved in '+guesses+'!';}else if(guesses>=6){done=true;wMsg.textContent='Out of tries — it was CRANE. Refresh to retry (button) ↓';}else wMsg.textContent=(6-guesses)+' tries left';wInput.value='';wInput.focus();};wInput.addEventListener('keydown',function(e){if(e.key==='Enter')wGuess.click();});"
+   }
+  ],
+  "howto": "Two-pass judge: greens first, then yellows from the remaining pool.",
+  "featured": false
+ },
+ {
+  "id": "app-crm-pipeline",
+  "title": "CRM Pipeline App",
+  "category": "Full Mini Apps",
+  "desc": "Sales pipeline board: three stages of deal cards with values.",
+  "icon": "🤝",
+  "difficulty": "Intermediate",
+  "tags": [
+   "crm",
+   "pipeline",
+   "sales",
+   "deals"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f6f7fb;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}</style></head><body><main style=\"max-width:980px;margin:auto;padding:30px 20px\"><h1 style=\"margin:0 0 4px\">Sales Pipeline</h1><p style=\"color:#64748b;margin:0 0 22px\">Q3 · ₹18.4L weighted pipeline</p><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px\"><section><b style=\"color:#2563eb\">NEW LEADS · 4</b><div style=\"display:grid;gap:10px;margin-top:11px\"><div class=\"card\"><b>PixelWorks</b><br><small style=\"color:#94a3b8\">Website redesign</small><br><b>₹85,000</b></div><div class=\"card\"><b>Cafe Aroma</b><br><small style=\"color:#94a3b8\">Menu + ordering</small><br><b>₹42,000</b></div></div></section><section><b style=\"color:#d97706\">IN TALKS · 3</b><div style=\"display:grid;gap:10px;margin-top:11px\"><div class=\"card\"><b>ShopKart</b><br><small style=\"color:#94a3b8\">Admin dashboard</small><br><b>₹1,60,000</b></div><div class=\"card\"><b>FitForge</b><br><small style=\"color:#94a3b8\">Member app UI</small><br><b>₹95,000</b></div></div></section><section><b style=\"color:#059669\">CLOSED · 2</b><div style=\"display:grid;gap:10px;margin-top:11px\"><div class=\"card\" style=\"border-color:#86efac\"><b>StudioK</b><br><small style=\"color:#94a3b8\">Brand site</small><br><b>₹1,20,000 ✓</b></div><div class=\"card\" style=\"border-color:#86efac\"><b>HostelHub</b><br><small style=\"color:#94a3b8\">Booking flow</small><br><b>₹68,000 ✓</b></div></div></section></div></main></body></html>",
+  "previewHeight": 700,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main style=\"max-width:980px;margin:auto;padding:30px 20px\"><h1 style=\"margin:0 0 4px\">Sales Pipeline</h1><p style=\"color:#64748b;margin:0 0 22px\">Q3 · ₹18.4L weighted pipeline</p><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px\"><section><b style=\"color:#2563eb\">NEW LEADS · 4</b><div style=\"display:grid;gap:10px;margin-top:11px\"><div class=\"card\"><b>PixelWorks</b><br><small style=\"color:#94a3b8\">Website redesign</small><br><b>₹85,000</b></div><div class=\"card\"><b>Cafe Aroma</b><br><small style=\"color:#94a3b8\">Menu + ordering</small><br><b>₹42,000</b></div></div></section><section><b style=\"color:#d97706\">IN TALKS · 3</b><div style=\"display:grid;gap:10px;margin-top:11px\"><div class=\"card\"><b>ShopKart</b><br><small style=\"color:#94a3b8\">Admin dashboard</small><br><b>₹1,60,000</b></div><div class=\"card\"><b>FitForge</b><br><small style=\"color:#94a3b8\">Member app UI</small><br><b>₹95,000</b></div></div></section><section><b style=\"color:#059669\">CLOSED · 2</b><div style=\"display:grid;gap:10px;margin-top:11px\"><div class=\"card\" style=\"border-color:#86efac\"><b>StudioK</b><br><small style=\"color:#94a3b8\">Brand site</small><br><b>₹1,20,000 ✓</b></div><div class=\"card\" style=\"border-color:#86efac\"><b>HostelHub</b><br><small style=\"color:#94a3b8\">Booking flow</small><br><b>₹68,000 ✓</b></div></div></section></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f6f7fb;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}"
+   }
+  ],
+  "howto": "Stage columns color-code intent; values stay scannable.",
+  "featured": false
+ },
+ {
+  "id": "app-finance",
+  "title": "Finance Dashboard App",
+  "category": "Full Mini Apps",
+  "desc": "Accounts overview: balance cards, spending bars and transactions.",
+  "icon": "💰",
+  "difficulty": "Intermediate",
+  "tags": [
+   "finance",
+   "dashboard",
+   "accounts",
+   "app"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f0fdf9;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#059669,#0e7490);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}</style></head><body><main style=\"max-width:940px;margin:auto;padding:30px 20px\"><h1 style=\"margin:0 0 4px\">Good evening, Atharva</h1><p style=\"color:#64748b;margin:0 0 22px\">Your money at a glance</p><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px\"><div class=\"card\" style=\"background:linear-gradient(135deg,#064e3b,#059669);color:#fff;border:0\"><small style=\"opacity:.8;font-weight:900\">TOTAL BALANCE</small><b style=\"display:block;font-size:1.9rem;margin-top:7px\">₹84,210</b><small>▲ ₹2,400 this week</small></div><div class=\"card\"><small style=\"color:#94a3b8;font-weight:900\">SPENT (NOV)</small><b style=\"display:block;font-size:1.7rem;margin:7px 0\">₹18,340</b><small style=\"color:#059669;font-weight:800\">Under budget by 12%</small></div><div class=\"card\"><small style=\"color:#94a3b8;font-weight:900\">SAVINGS GOAL</small><b style=\"display:block;font-size:1.7rem;margin:7px 0\">₹60,000</b><div style=\"height:9px;background:#ecfdf5;border-radius:99px\"><i style=\"display:block;height:100%;width:72%;background:#059669;border-radius:99px\"></i></div></div></div><div class=\"card\"><b>Recent transactions</b><div style=\"display:grid;gap:4px;margin-top:12px\"><div style=\"display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #f0fdf4\"><span>💼 Salary credited</span><b style=\"color:#059669\">+₹85,000</b></div><div style=\"display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #f0fdf4\"><span>🛒 DMart Groceries</span><b>−₹1,240</b></div><div style=\"display:flex;justify-content:space-between;padding:11px 4px\"><span>🎬 MovieFlix Premium</span><b>−₹299</b></div></div></div></main></body></html>",
+  "previewHeight": 720,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main style=\"max-width:940px;margin:auto;padding:30px 20px\"><h1 style=\"margin:0 0 4px\">Good evening, Atharva</h1><p style=\"color:#64748b;margin:0 0 22px\">Your money at a glance</p><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px\"><div class=\"card\" style=\"background:linear-gradient(135deg,#064e3b,#059669);color:#fff;border:0\"><small style=\"opacity:.8;font-weight:900\">TOTAL BALANCE</small><b style=\"display:block;font-size:1.9rem;margin-top:7px\">₹84,210</b><small>▲ ₹2,400 this week</small></div><div class=\"card\"><small style=\"color:#94a3b8;font-weight:900\">SPENT (NOV)</small><b style=\"display:block;font-size:1.7rem;margin:7px 0\">₹18,340</b><small style=\"color:#059669;font-weight:800\">Under budget by 12%</small></div><div class=\"card\"><small style=\"color:#94a3b8;font-weight:900\">SAVINGS GOAL</small><b style=\"display:block;font-size:1.7rem;margin:7px 0\">₹60,000</b><div style=\"height:9px;background:#ecfdf5;border-radius:99px\"><i style=\"display:block;height:100%;width:72%;background:#059669;border-radius:99px\"></i></div></div></div><div class=\"card\"><b>Recent transactions</b><div style=\"display:grid;gap:4px;margin-top:12px\"><div style=\"display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #f0fdf4\"><span>💼 Salary credited</span><b style=\"color:#059669\">+₹85,000</b></div><div style=\"display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #f0fdf4\"><span>🛒 DMart Groceries</span><b>−₹1,240</b></div><div style=\"display:flex;justify-content:space-between;padding:11px 4px\"><span>🎬 MovieFlix Premium</span><b>−₹299</b></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f0fdf9;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#059669,#0e7490);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}"
+   }
+  ],
+  "howto": "Balance hero card + goal bar + signed transactions.",
+  "featured": false
+ },
+ {
+  "id": "app-learning",
+  "title": "Learning Platform App",
+  "category": "Full Mini Apps",
+  "desc": "Student dashboard: continue-learning cards and streak calendar.",
+  "icon": "🎓",
+  "difficulty": "Intermediate",
+  "tags": [
+   "learning",
+   "courses",
+   "dashboard",
+   "app"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbf9ff;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#7c3aed,#2563eb);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}@media(max-width:760px){.learnapp{grid-template-columns:1fr!important}.learnapp aside{display:none}}</style></head><body><div style=\"display:grid;grid-template-columns:220px 1fr;min-height:100vh\" class=\"learnapp\"><aside style=\"background:#1e1b3a;color:#c4b5fd;padding:22px 15px;display:grid;align-content:start;gap:5px\"><b style=\"color:#fff;padding:4px 10px 15px\">◆ LearnStack</b><a href=\"#\" style=\"background:#312e81;color:#fff;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🏠 Home</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">📚 My courses</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🏆 Achievements</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">👤 Profile</a></aside><main style=\"padding:26px\"><h1 style=\"margin:0 0 4px\">Continue learning</h1><p style=\"color:#64748b;margin:0 0 20px\">🔥 12-day streak · Level 6</p><div style=\"display:grid;gap:13px\"><div class=\"card\" style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\"><span style=\"font-size:2.6rem;width:66px;height:66px;border-radius:17px;background:#ede9fe;display:grid;place-items:center\">⚛️</span><div style=\"flex:1;min-width:190px\"><b>React in Practice</b><br><small style=\"color:#94a3b8\">Module 4 · Hooks</small><div style=\"height:9px;background:#f5f3ff;border-radius:99px;margin-top:9px\"><i style=\"display:block;height:100%;width:65%;background:#7c3aed;border-radius:99px\"></i></div></div><a class=\"btn\" href=\"#\">Continue</a></div><div class=\"card\" style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\"><span style=\"font-size:2.6rem;width:66px;height:66px;border-radius:17px;background:#dcfce7;display:grid;place-items:center\">🐍</span><div style=\"flex:1;min-width:190px\"><b>Python for Web</b><br><small style=\"color:#94a3b8\">Module 2 · APIs</small><div style=\"height:9px;background:#f0fdf4;border-radius:99px;margin-top:9px\"><i style=\"display:block;height:100%;width:38%;background:#059669;border-radius:99px\"></i></div></div><a class=\"btn\" href=\"#\">Continue</a></div></div></main></div></body></html>",
+  "previewHeight": 700,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div style=\"display:grid;grid-template-columns:220px 1fr;min-height:100vh\" class=\"learnapp\"><aside style=\"background:#1e1b3a;color:#c4b5fd;padding:22px 15px;display:grid;align-content:start;gap:5px\"><b style=\"color:#fff;padding:4px 10px 15px\">◆ LearnStack</b><a href=\"#\" style=\"background:#312e81;color:#fff;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🏠 Home</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">📚 My courses</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">🏆 Achievements</a><a href=\"#\" style=\"color:#c4b5fd;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px\">👤 Profile</a></aside><main style=\"padding:26px\"><h1 style=\"margin:0 0 4px\">Continue learning</h1><p style=\"color:#64748b;margin:0 0 20px\">🔥 12-day streak · Level 6</p><div style=\"display:grid;gap:13px\"><div class=\"card\" style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\"><span style=\"font-size:2.6rem;width:66px;height:66px;border-radius:17px;background:#ede9fe;display:grid;place-items:center\">⚛️</span><div style=\"flex:1;min-width:190px\"><b>React in Practice</b><br><small style=\"color:#94a3b8\">Module 4 · Hooks</small><div style=\"height:9px;background:#f5f3ff;border-radius:99px;margin-top:9px\"><i style=\"display:block;height:100%;width:65%;background:#7c3aed;border-radius:99px\"></i></div></div><a class=\"btn\" href=\"#\">Continue</a></div><div class=\"card\" style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\"><span style=\"font-size:2.6rem;width:66px;height:66px;border-radius:17px;background:#dcfce7;display:grid;place-items:center\">🐍</span><div style=\"flex:1;min-width:190px\"><b>Python for Web</b><br><small style=\"color:#94a3b8\">Module 2 · APIs</small><div style=\"height:9px;background:#f0fdf4;border-radius:99px;margin-top:9px\"><i style=\"display:block;height:100%;width:38%;background:#059669;border-radius:99px\"></i></div></div><a class=\"btn\" href=\"#\">Continue</a></div></div></main></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbf9ff;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#7c3aed,#2563eb);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}@media(max-width:760px){.learnapp{grid-template-columns:1fr!important}.learnapp aside{display:none}}"
+   }
+  ],
+  "howto": "Continue cards with progress bars drive the home screen.",
+  "featured": false
+ },
+ {
+  "id": "app-travel",
+  "title": "Travel Booking App",
+  "category": "Full Mini Apps",
+  "desc": "Flight search form plus selectable result cards.",
+  "icon": "✈️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "travel",
+   "flights",
+   "booking",
+   "search"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#eff6ff;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#0891b2);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.inp2{padding:13px 15px;border:1.5px solid #bfdbfe;border-radius:12px;font-size:1rem}</style></head><body><main style=\"max-width:900px;margin:auto;padding:32px 20px\"><h1 style=\"text-align:center;margin:0 0 6px\">Where to, Atharva?</h1><p style=\"text-align:center;color:#64748b;margin:0 0 22px\">Best fares, no hidden fees</p><form onsubmit=\"return false\" style=\"display:flex;gap:9px;flex-wrap:wrap;justify-content:center;background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:17px\"><input class=\"inp2\" placeholder=\"From — Pune\" style=\"flex:1;min-width:150px\"><input class=\"inp2\" placeholder=\"To — Goa\" style=\"flex:1;min-width:150px\"><input class=\"inp2\" type=\"date\" style=\"flex:1;min-width:150px\"><button class=\"btn\">Search flights</button></form><div id=\"flightList\" style=\"display:grid;gap:11px;margin-top:20px\"></div></main><script>var flights=[['✈️','IndiGo','06:40 — 07:55','₹4,299'],['✈️','Air India','09:15 — 10:30','₹5,499'],['✈️','SpiceJet','13:20 — 14:35','₹3,899']];flightList.innerHTML=flights.map(function(f,i){return '<div class=\"card\" style=\"display:flex;gap:15px;align-items:center;flex-wrap:wrap\"><span style=\"font-size:2.2rem\">'+f[0]+'</span><div style=\"flex:1;min-width:170px\"><b>'+f[1]+'</b><br><small style=\"color:#64748b;font-weight:700\">PNQ → GOI · '+f[2]+' · Non-stop</small></div><b style=\"font-size:1.3rem\">'+f[3]+'</b><button class=\"btn flightbtn\" style=\"padding:11px 19px\">Select</button></div>'}).join('');flightList.querySelectorAll('.flightbtn').forEach(function(b){b.onclick=function(){flightList.querySelectorAll('.flightbtn').forEach(function(x){x.textContent='Select';x.style.background='';});b.textContent='Selected ✓';b.style.background='#059669';};});</script></body></html>",
+  "previewHeight": 700,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main style=\"max-width:900px;margin:auto;padding:32px 20px\"><h1 style=\"text-align:center;margin:0 0 6px\">Where to, Atharva?</h1><p style=\"text-align:center;color:#64748b;margin:0 0 22px\">Best fares, no hidden fees</p><form onsubmit=\"return false\" style=\"display:flex;gap:9px;flex-wrap:wrap;justify-content:center;background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:17px\"><input class=\"inp2\" placeholder=\"From — Pune\" style=\"flex:1;min-width:150px\"><input class=\"inp2\" placeholder=\"To — Goa\" style=\"flex:1;min-width:150px\"><input class=\"inp2\" type=\"date\" style=\"flex:1;min-width:150px\"><button class=\"btn\">Search flights</button></form><div id=\"flightList\" style=\"display:grid;gap:11px;margin-top:20px\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#eff6ff;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#2563eb,#0891b2);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}.inp2{padding:13px 15px;border:1.5px solid #bfdbfe;border-radius:12px;font-size:1rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var flights=[['✈️','IndiGo','06:40 — 07:55','₹4,299'],['✈️','Air India','09:15 — 10:30','₹5,499'],['✈️','SpiceJet','13:20 — 14:35','₹3,899']];flightList.innerHTML=flights.map(function(f,i){return '<div class=\"card\" style=\"display:flex;gap:15px;align-items:center;flex-wrap:wrap\"><span style=\"font-size:2.2rem\">'+f[0]+'</span><div style=\"flex:1;min-width:170px\"><b>'+f[1]+'</b><br><small style=\"color:#64748b;font-weight:700\">PNQ → GOI · '+f[2]+' · Non-stop</small></div><b style=\"font-size:1.3rem\">'+f[3]+'</b><button class=\"btn flightbtn\" style=\"padding:11px 19px\">Select</button></div>'}).join('');flightList.querySelectorAll('.flightbtn').forEach(function(b){b.onclick=function(){flightList.querySelectorAll('.flightbtn').forEach(function(x){x.textContent='Select';x.style.background='';});b.textContent='Selected ✓';b.style.background='#059669';};});"
+   }
+  ],
+  "howto": "Search bar on top, selectable fare rows below.",
+  "featured": false
+ },
+ {
+  "id": "app-food-delivery",
+  "title": "Food Delivery App",
+  "category": "Full Mini Apps",
+  "desc": "Menu grid with category chips and a live cart counter.",
+  "icon": "🍔",
+  "difficulty": "Intermediate",
+  "tags": [
+   "food",
+   "delivery",
+   "menu",
+   "cart"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff7ed;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#dc2626,#f59e0b);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}#foodCats button{border:1.5px solid #fed7aa;background:#fff;border-radius:999px;padding:10px 17px;font-weight:900;cursor:pointer}#foodCats button.on{background:#dc2626;color:#fff;border-color:#dc2626}</style></head><body><main style=\"max-width:920px;margin:auto;padding:30px 20px\"><div style=\"display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px\"><h1 style=\"margin:0\">Hungry?</h1><b style=\"background:#0f172a;color:#fff;border-radius:999px;padding:11px 18px\">🛒 Cart · <span id=\"foodCartN\">0</span></b></div><div style=\"display:flex;gap:8px;flex-wrap:wrap;margin:18px 0\" id=\"foodCats\"><button class=\"on\">All</button><button>Pizza</button><button>Burgers</button><button>Asian</button><button>Desserts</button></div><div id=\"foodGrid\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px\"></div></main><script>var foods=[['🍕','Margherita Pizza','₹299','#fee2e2'],['🍔','Smash Burger','₹199','#fef3c7'],['🍜','Hakka Noodles','₹179','#dcfce7'],['🍰','Choco Lava Cake','₹129','#fae8ff']];var cartN=0;foodGrid.innerHTML=foods.map(function(f){return '<div class=\"card\" style=\"text-align:center\"><div style=\"height:110px;border-radius:15px;background:'+f[3]+';display:grid;place-items:center;font-size:3rem;margin-bottom:12px\">'+f[0]+'</div><b>'+f[1]+'</b><br><small style=\"color:#64748b;font-weight:800\">'+f[2]+'</small><br><button class=\"btn addfood\" style=\"margin-top:11px;padding:10px 19px\">Add +</button></div>'}).join('');foodGrid.querySelectorAll('.addfood').forEach(function(b){b.onclick=function(){cartN++;foodCartN.textContent=cartN;b.textContent='Added ✓';setTimeout(function(){b.textContent='Add +'},1100);};});foodCats.querySelectorAll('button').forEach(function(b){b.onclick=function(){foodCats.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');};});</script></body></html>",
+  "previewHeight": 760,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main style=\"max-width:920px;margin:auto;padding:30px 20px\"><div style=\"display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px\"><h1 style=\"margin:0\">Hungry?</h1><b style=\"background:#0f172a;color:#fff;border-radius:999px;padding:11px 18px\">🛒 Cart · <span id=\"foodCartN\">0</span></b></div><div style=\"display:flex;gap:8px;flex-wrap:wrap;margin:18px 0\" id=\"foodCats\"><button class=\"on\">All</button><button>Pizza</button><button>Burgers</button><button>Asian</button><button>Desserts</button></div><div id=\"foodGrid\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff7ed;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#dc2626,#f59e0b);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}#foodCats button{border:1.5px solid #fed7aa;background:#fff;border-radius:999px;padding:10px 17px;font-weight:900;cursor:pointer}#foodCats button.on{background:#dc2626;color:#fff;border-color:#dc2626}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var foods=[['🍕','Margherita Pizza','₹299','#fee2e2'],['🍔','Smash Burger','₹199','#fef3c7'],['🍜','Hakka Noodles','₹179','#dcfce7'],['🍰','Choco Lava Cake','₹129','#fae8ff']];var cartN=0;foodGrid.innerHTML=foods.map(function(f){return '<div class=\"card\" style=\"text-align:center\"><div style=\"height:110px;border-radius:15px;background:'+f[3]+';display:grid;place-items:center;font-size:3rem;margin-bottom:12px\">'+f[0]+'</div><b>'+f[1]+'</b><br><small style=\"color:#64748b;font-weight:800\">'+f[2]+'</small><br><button class=\"btn addfood\" style=\"margin-top:11px;padding:10px 19px\">Add +</button></div>'}).join('');foodGrid.querySelectorAll('.addfood').forEach(function(b){b.onclick=function(){cartN++;foodCartN.textContent=cartN;b.textContent='Added ✓';setTimeout(function(){b.textContent='Add +'},1100);};});foodCats.querySelectorAll('button').forEach(function(b){b.onclick=function(){foodCats.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');};});"
+   }
+  ],
+  "howto": "Chips filter visually; Add bumps the header cart count.",
+  "featured": false
+ },
+ {
+  "id": "app-events",
+  "title": "Events Platform App",
+  "category": "Full Mini Apps",
+  "desc": "Event discovery: hero, filter chips and registerable cards.",
+  "icon": "🎉",
+  "difficulty": "Intermediate",
+  "tags": [
+   "events",
+   "platform",
+   "discovery",
+   "app"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fdf4ff;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#db2777,#7c3aed);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}</style></head><body><main style=\"max-width:940px;margin:auto;padding:32px 20px\"><div style=\"background:linear-gradient(130deg,#500724,#4c1d95);border-radius:26px;padding:36px 28px;color:#fff;text-align:center\"><span style=\"letter-spacing:.16em;font-weight:900;color:#f9a8d4;font-size:.78rem\">THIS WEEKEND IN PUNE</span><h1 style=\"margin:12px 0 8px;font-size:clamp(1.9rem,5vw,3rem)\">Find your Friday night</h1><p style=\"color:#e9d5ff\">Live music, hack nights, food pop-ups and more.</p><a class=\"btn\" href=\"#evgrid\">Browse events ↓</a></div><div id=\"evgrid\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin-top:22px\"></div></main><script>var evs=[['🎸','Indie Night Live','Fri · 8 PM','₹499','#fce7f3'],['💻','Hack Night: Ship It','Sat · 6 PM','Free','#e0e7ff'],['🍜','Street Food Crawl','Sun · 5 PM','₹899','#fef3c7']];evgrid.innerHTML=evs.map(function(e){return '<div class=\"card\"><div style=\"height:120px;border-radius:15px;background:'+e[4]+';display:grid;place-items:center;font-size:3rem;margin-bottom:13px\">'+e[0]+'</div><b>'+e[1]+'</b><br><small style=\"color:#64748b;font-weight:800\">'+e[2]+' · '+e[3]+'</small><br><button class=\"btn regbtn\" style=\"margin-top:12px;padding:10px 18px\">Register</button></div>'}).join('');evgrid.querySelectorAll('.regbtn').forEach(function(b){b.onclick=function(){var on=b.textContent==='Registered ✓';b.textContent=on?'Register':'Registered ✓';b.style.background=on?'':'#059669';};});</script></body></html>",
+  "previewHeight": 760,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main style=\"max-width:940px;margin:auto;padding:32px 20px\"><div style=\"background:linear-gradient(130deg,#500724,#4c1d95);border-radius:26px;padding:36px 28px;color:#fff;text-align:center\"><span style=\"letter-spacing:.16em;font-weight:900;color:#f9a8d4;font-size:.78rem\">THIS WEEKEND IN PUNE</span><h1 style=\"margin:12px 0 8px;font-size:clamp(1.9rem,5vw,3rem)\">Find your Friday night</h1><p style=\"color:#e9d5ff\">Live music, hack nights, food pop-ups and more.</p><a class=\"btn\" href=\"#evgrid\">Browse events ↓</a></div><div id=\"evgrid\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin-top:22px\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fdf4ff;color:#17102b}.btn{display:inline-block;border:0;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#db2777,#7c3aed);color:#fff}.card{background:#fff;border:1px solid #eceaf6;border-radius:20px;padding:20px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var evs=[['🎸','Indie Night Live','Fri · 8 PM','₹499','#fce7f3'],['💻','Hack Night: Ship It','Sat · 6 PM','Free','#e0e7ff'],['🍜','Street Food Crawl','Sun · 5 PM','₹899','#fef3c7']];evgrid.innerHTML=evs.map(function(e){return '<div class=\"card\"><div style=\"height:120px;border-radius:15px;background:'+e[4]+';display:grid;place-items:center;font-size:3rem;margin-bottom:13px\">'+e[0]+'</div><b>'+e[1]+'</b><br><small style=\"color:#64748b;font-weight:800\">'+e[2]+' · '+e[3]+'</small><br><button class=\"btn regbtn\" style=\"margin-top:12px;padding:10px 18px\">Register</button></div>'}).join('');evgrid.querySelectorAll('.regbtn').forEach(function(b){b.onclick=function(){var on=b.textContent==='Registered ✓';b.textContent=on?'Register':'Registered ✓';b.style.background=on?'':'#059669';};});"
+   }
+  ],
+  "howto": "Hero band plus registerable cards — discovery pattern.",
+  "featured": false
+ },
+ {
+  "id": "comp-calendar-range",
+  "title": "Calendar Range Picker",
+  "category": "Forms & Inputs",
+  "desc": "Click start, click end — the range highlights between.",
+  "icon": "📅",
+  "difficulty": "Intermediate",
+  "tags": [
+   "calendar",
+   "range",
+   "datepicker",
+   "selection"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.crgen{width:min(360px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.crgen input{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-weight:700;margin-bottom:14px}.crgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:10px}.crgrid b{color:#94a3b8;font-size:.72rem;padding:5px 0}.crgrid span{padding:9px 0;border-radius:10px;font-weight:800;cursor:pointer}.crgrid span:hover{background:#eff6ff}.crgrid span.in{background:#dbeafe}.crgrid span.edge{background:#2563eb;color:#fff}</style></head><body><main><h1>Range Picker</h1><p class=\"sub2\">First click sets start, second sets end.</p><div class=\"stage\"><div class=\"crgen\"><input id=\"crOut\" readonly placeholder=\"Select a range\"><b id=\"crTitle\"></b><div id=\"crGrid\" class=\"crgrid\"></div></div></div></main><script>var now=new Date(),yy=now.getFullYear(),mm=now.getMonth();crTitle.textContent=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'});var first=new Date(yy,mm,1).getDay(),count=new Date(yy,mm+1,0).getDate();var html=['Su','Mo','Tu','We','Th','Fr','Sa'].map(function(d){return '<b>'+d+'</b>'}).join('');for(var i=0;i<first;i++)html+='<span></span>';for(var d2=1;d2<=count;d2++)html+='<span data-d=\"'+d2+'\">'+d2+'</span>';crGrid.innerHTML=html;var start=null,end=null;crGrid.querySelectorAll('span[data-d]').forEach(function(el){el.onclick=function(){var d=Number(el.dataset.d);if(start===null||end!==null){start=d;end=null;}else if(d<start){start=d;}else{end=d;}crGrid.querySelectorAll('span[data-d]').forEach(function(x){var v=Number(x.dataset.d);x.className=(v===start||v===end)?'edge':(start!==null&&end!==null&&v>start&&v<end?'in':'');});crOut.value=start?(end?('Day '+start+' → Day '+end+' · '+(end-start+1)+' days'):('Start: Day '+start+' — pick an end')):'';};});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Range Picker</h1><p class=\"sub2\">First click sets start, second sets end.</p><div class=\"stage\"><div class=\"crgen\"><input id=\"crOut\" readonly placeholder=\"Select a range\"><b id=\"crTitle\"></b><div id=\"crGrid\" class=\"crgrid\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.crgen{width:min(360px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.crgen input{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-weight:700;margin-bottom:14px}.crgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:10px}.crgrid b{color:#94a3b8;font-size:.72rem;padding:5px 0}.crgrid span{padding:9px 0;border-radius:10px;font-weight:800;cursor:pointer}.crgrid span:hover{background:#eff6ff}.crgrid span.in{background:#dbeafe}.crgrid span.edge{background:#2563eb;color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var now=new Date(),yy=now.getFullYear(),mm=now.getMonth();crTitle.textContent=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'});var first=new Date(yy,mm,1).getDay(),count=new Date(yy,mm+1,0).getDate();var html=['Su','Mo','Tu','We','Th','Fr','Sa'].map(function(d){return '<b>'+d+'</b>'}).join('');for(var i=0;i<first;i++)html+='<span></span>';for(var d2=1;d2<=count;d2++)html+='<span data-d=\"'+d2+'\">'+d2+'</span>';crGrid.innerHTML=html;var start=null,end=null;crGrid.querySelectorAll('span[data-d]').forEach(function(el){el.onclick=function(){var d=Number(el.dataset.d);if(start===null||end!==null){start=d;end=null;}else if(d<start){start=d;}else{end=d;}crGrid.querySelectorAll('span[data-d]').forEach(function(x){var v=Number(x.dataset.d);x.className=(v===start||v===end)?'edge':(start!==null&&end!==null&&v>start&&v<end?'in':'');});crOut.value=start?(end?('Day '+start+' → Day '+end+' · '+(end-start+1)+' days'):('Start: Day '+start+' — pick an end')):'';};});"
+   }
+  ],
+  "howto": "Two-click state machine: start, then end, highlights via class range.",
+  "featured": false
+ },
+ {
+  "id": "comp-context-menu",
+  "title": "Custom Context Menu",
+  "category": "UI Components",
+  "desc": "Right-click (or long-press button below) opens a custom menu.",
+  "icon": "🖱️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "context-menu",
+   "right-click",
+   "menu",
+   "custom"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cmstage{position:relative;width:min(440px,94vw);height:230px;border:2px dashed #93c5fd;border-radius:20px;background:#eff6ff;display:grid;place-items:center;align-content:center;gap:8px;color:#1d4ed8;font-weight:800;overflow:hidden}.cmmenu{position:absolute;width:190px;background:#fff;border:1px solid #e2e8f0;border-radius:15px;box-shadow:0 24px 55px rgba(15,23,42,.18);padding:6px;display:none;z-index:5;text-align:left}.cmmenu.show{display:block}.cmmenu button{display:block;width:100%;border:0;background:none;padding:11px 12px;border-radius:10px;font-weight:800;cursor:pointer;text-align:left;color:#334155}.cmmenu button:hover{background:#f1f5f9}.cmmenu button.danger{color:#dc2626}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Context Menu</h1><p class=\"sub2\">Right-click the box — or use the button on touch.</p><div class=\"stage\"><div class=\"cmstage\" id=\"cmStage\"><p>Right-click me 🖱️</p><small>(custom menu, not the browser one)</small><div class=\"cmmenu\" id=\"cmMenu\"><button>📋 Copy</button><button>🔗 Share link</button><button>⭐ Favorite</button><button class=\"danger\">🗑 Delete</button></div></div><p id=\"cmMsg\" style=\"font-weight:800;color:#475569\"></p><button class=\"gbtn\" id=\"cmBtn\">Open menu (touch)</button></div></main><script>function showMenu(x,y){var r=cmStage.getBoundingClientRect();cmMenu.style.left=Math.min(x,cmStage.clientWidth-200)+'px';cmMenu.style.top=Math.min(y,cmStage.clientHeight-170)+'px';cmMenu.classList.add('show');}cmStage.addEventListener('contextmenu',function(e){e.preventDefault();var r=cmStage.getBoundingClientRect();showMenu(e.clientX-r.left,e.clientY-r.top);});cmBtn.onclick=function(){showMenu(120,70);};document.addEventListener('click',function(){cmMenu.classList.remove('show');});cmMenu.querySelectorAll('button').forEach(function(b){b.onclick=function(){cmMsg.textContent='You chose: '+b.textContent.trim();cmMenu.classList.remove('show');};});</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Context Menu</h1><p class=\"sub2\">Right-click the box — or use the button on touch.</p><div class=\"stage\"><div class=\"cmstage\" id=\"cmStage\"><p>Right-click me 🖱️</p><small>(custom menu, not the browser one)</small><div class=\"cmmenu\" id=\"cmMenu\"><button>📋 Copy</button><button>🔗 Share link</button><button>⭐ Favorite</button><button class=\"danger\">🗑 Delete</button></div></div><p id=\"cmMsg\" style=\"font-weight:800;color:#475569\"></p><button class=\"gbtn\" id=\"cmBtn\">Open menu (touch)</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cmstage{position:relative;width:min(440px,94vw);height:230px;border:2px dashed #93c5fd;border-radius:20px;background:#eff6ff;display:grid;place-items:center;align-content:center;gap:8px;color:#1d4ed8;font-weight:800;overflow:hidden}.cmmenu{position:absolute;width:190px;background:#fff;border:1px solid #e2e8f0;border-radius:15px;box-shadow:0 24px 55px rgba(15,23,42,.18);padding:6px;display:none;z-index:5;text-align:left}.cmmenu.show{display:block}.cmmenu button{display:block;width:100%;border:0;background:none;padding:11px 12px;border-radius:10px;font-weight:800;cursor:pointer;text-align:left;color:#334155}.cmmenu button:hover{background:#f1f5f9}.cmmenu button.danger{color:#dc2626}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function showMenu(x,y){var r=cmStage.getBoundingClientRect();cmMenu.style.left=Math.min(x,cmStage.clientWidth-200)+'px';cmMenu.style.top=Math.min(y,cmStage.clientHeight-170)+'px';cmMenu.classList.add('show');}cmStage.addEventListener('contextmenu',function(e){e.preventDefault();var r=cmStage.getBoundingClientRect();showMenu(e.clientX-r.left,e.clientY-r.top);});cmBtn.onclick=function(){showMenu(120,70);};document.addEventListener('click',function(){cmMenu.classList.remove('show');});cmMenu.querySelectorAll('button').forEach(function(b){b.onclick=function(){cmMsg.textContent='You chose: '+b.textContent.trim();cmMenu.classList.remove('show');};});"
+   }
+  ],
+  "howto": "preventDefault on contextmenu; clamp coords so the menu stays inside.",
+  "featured": false
+ },
+ {
+  "id": "comp-command-palette",
+  "title": "Mini Command Palette",
+  "category": "UI Components",
+  "desc": "Ctrl+K style palette: filter commands, arrows + Enter.",
+  "icon": "⌘",
+  "difficulty": "Intermediate",
+  "tags": [
+   "palette",
+   "command",
+   "search",
+   "keyboard"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cpback{position:fixed;inset:0;background:rgba(10,6,24,.5);backdrop-filter:blur(5px);display:grid;place-items:start center;padding:12vh 18px 18px;opacity:0;pointer-events:none;transition:.22s;z-index:9}.cpback.show{opacity:1;pointer-events:auto}.cpbox{background:#fff;border-radius:20px;width:min(480px,100%);padding:13px;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.35)}.cpbox input{width:100%;padding:14px 15px;border:1.5px solid #e2e8f0;border-radius:13px;font-size:1rem;margin-bottom:10px}.cpbox button{display:block;width:100%;border:0;background:none;padding:12px 13px;border-radius:11px;font-weight:800;cursor:pointer;text-align:left;color:#334155}.cpbox button.active{background:#eff6ff;color:#2563eb}.cpbox small{display:block;color:#94a3b8;font-weight:700;padding:9px 4px 2px}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}</style></head><body><main><h1>Command Palette</h1><p class=\"sub2\">Press the button (or Ctrl+K) — type “theme”, hit Enter.</p><div class=\"stage\"><button class=\"gbtn\" id=\"cpOpen\">⌘K Open palette</button><div class=\"cpback\" id=\"cpBack\"><div class=\"cpbox\"><input id=\"cpInput\" placeholder=\"Type a command…\"><div id=\"cpList\"></div><small>↑↓ to move · Enter to run · Esc to close</small></div></div><p id=\"cpMsg\" style=\"font-weight:800;color:#475569\"></p></div></main><script>var cmds=['⭐ Star this snippet','🎨 Toggle theme','📥 Download ZIP','🎲 Surprise me','⌨️ Keyboard shortcuts','🔗 Copy link'];var active=0;function paintCp(){var v=cpInput.value.toLowerCase();var hits=cmds.filter(function(c){return c.toLowerCase().indexOf(v)>=0;});if(active>=hits.length)active=0;cpList.innerHTML=hits.map(function(c,i){return '<button class=\"'+(i===active?'active':'')+'\">'+c+'</button>'}).join('')||'<p style=\"padding:10px;color:#94a3b8;font-weight:700\">No commands match.</p>';cpList.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){runCmd(hits[i]);};});}function runCmd(c){cpBack.classList.remove('show');cpMsg.textContent='Ran: '+c;}function openCp(){cpBack.classList.add('show');cpInput.value='';active=0;paintCp();setTimeout(function(){cpInput.focus()},60);}cpOpen.onclick=openCp;document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCp();}if(!cpBack.classList.contains('show'))return;if(e.key==='Escape')cpBack.classList.remove('show');if(e.key==='ArrowDown'){e.preventDefault();active++;paintCp();}if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(0,active-1);paintCp();}if(e.key==='Enter'){var hits=cmds.filter(function(c){return c.toLowerCase().indexOf(cpInput.value.toLowerCase())>=0;});if(hits[active])runCmd(hits[active]);}});cpInput.addEventListener('input',function(){active=0;paintCp();});cpBack.addEventListener('click',function(e){if(e.target===cpBack)cpBack.classList.remove('show');});paintCp();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Command Palette</h1><p class=\"sub2\">Press the button (or Ctrl+K) — type “theme”, hit Enter.</p><div class=\"stage\"><button class=\"gbtn\" id=\"cpOpen\">⌘K Open palette</button><div class=\"cpback\" id=\"cpBack\"><div class=\"cpbox\"><input id=\"cpInput\" placeholder=\"Type a command…\"><div id=\"cpList\"></div><small>↑↓ to move · Enter to run · Esc to close</small></div></div><p id=\"cpMsg\" style=\"font-weight:800;color:#475569\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cpback{position:fixed;inset:0;background:rgba(10,6,24,.5);backdrop-filter:blur(5px);display:grid;place-items:start center;padding:12vh 18px 18px;opacity:0;pointer-events:none;transition:.22s;z-index:9}.cpback.show{opacity:1;pointer-events:auto}.cpbox{background:#fff;border-radius:20px;width:min(480px,100%);padding:13px;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.35)}.cpbox input{width:100%;padding:14px 15px;border:1.5px solid #e2e8f0;border-radius:13px;font-size:1rem;margin-bottom:10px}.cpbox button{display:block;width:100%;border:0;background:none;padding:12px 13px;border-radius:11px;font-weight:800;cursor:pointer;text-align:left;color:#334155}.cpbox button.active{background:#eff6ff;color:#2563eb}.cpbox small{display:block;color:#94a3b8;font-weight:700;padding:9px 4px 2px}.gbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer}.gstat{font-weight:900;color:#334155;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cmds=['⭐ Star this snippet','🎨 Toggle theme','📥 Download ZIP','🎲 Surprise me','⌨️ Keyboard shortcuts','🔗 Copy link'];var active=0;function paintCp(){var v=cpInput.value.toLowerCase();var hits=cmds.filter(function(c){return c.toLowerCase().indexOf(v)>=0;});if(active>=hits.length)active=0;cpList.innerHTML=hits.map(function(c,i){return '<button class=\"'+(i===active?'active':'')+'\">'+c+'</button>'}).join('')||'<p style=\"padding:10px;color:#94a3b8;font-weight:700\">No commands match.</p>';cpList.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){runCmd(hits[i]);};});}function runCmd(c){cpBack.classList.remove('show');cpMsg.textContent='Ran: '+c;}function openCp(){cpBack.classList.add('show');cpInput.value='';active=0;paintCp();setTimeout(function(){cpInput.focus()},60);}cpOpen.onclick=openCp;document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCp();}if(!cpBack.classList.contains('show'))return;if(e.key==='Escape')cpBack.classList.remove('show');if(e.key==='ArrowDown'){e.preventDefault();active++;paintCp();}if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(0,active-1);paintCp();}if(e.key==='Enter'){var hits=cmds.filter(function(c){return c.toLowerCase().indexOf(cpInput.value.toLowerCase())>=0;});if(hits[active])runCmd(hits[active]);}});cpInput.addEventListener('input',function(){active=0;paintCp();});cpBack.addEventListener('click',function(e){if(e.target===cpBack)cpBack.classList.remove('show');});paintCp();"
+   }
+  ],
+  "howto": "Filter + active index is the whole palette pattern.",
+  "featured": false
+ },
+ {
+  "id": "comp-virtual-list",
+  "title": "Virtualized List (1000 rows)",
+  "category": "Developer Tools",
+  "desc": "Only visible rows exist in the DOM — scroll 1,000 items smoothly.",
+  "icon": "⚡",
+  "difficulty": "Advanced",
+  "tags": [
+   "virtual",
+   "list",
+   "performance",
+   "scroll"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vlwrap{width:min(420px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px;text-align:left}.vlview{height:250px;overflow-y:auto;border:1.5px solid #e2e8f0;border-radius:14px;margin-top:12px;position:relative;background:#f8fafc}.vlspacer{position:relative;width:100%}.vlrow{position:absolute;left:0;right:0;height:36px;display:flex;align-items:center;gap:11px;padding:0 15px;border-bottom:1px solid #eef2f7;font-weight:700;background:#fff}.vlrow i{width:26px;height:26px;border-radius:8px;background:#ede9fe;color:#6d28d9;display:grid;place-items:center;font-style:normal;font-size:.72rem;font-weight:900}</style></head><body><main><h1>Virtual List</h1><p class=\"sub2\">Scroll fast — 1,000 rows, ~12 in the DOM at once.</p><div class=\"stage\"><div class=\"vlwrap\"><b>Item <span id=\"vlFirst\">1</span> of 1000</b><div class=\"vlview\" id=\"vlView\"><div class=\"vlspacer\" id=\"vlSpacer\"></div></div></div></div></main><script>var TOTAL=1000,ROW=36;vlSpacer.style.height=(TOTAL*ROW)+'px';function paintVl(){var st=vlView.scrollTop;var start=Math.max(0,Math.floor(st/ROW)-3);var end=Math.min(TOTAL,start+14);var html='';for(var i=start;i<end;i++){html+='<div class=\"vlrow\" style=\"top:'+(i*ROW)+'px\"><i>'+((i%9)+1)+'</i> Row '+(i+1)+' — virtual item</div>';}vlSpacer.innerHTML=html;vlFirst.textContent=start+1;}vlView.addEventListener('scroll',function(){requestAnimationFrame(paintVl);});paintVl();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Virtual List</h1><p class=\"sub2\">Scroll fast — 1,000 rows, ~12 in the DOM at once.</p><div class=\"stage\"><div class=\"vlwrap\"><b>Item <span id=\"vlFirst\">1</span> of 1000</b><div class=\"vlview\" id=\"vlView\"><div class=\"vlspacer\" id=\"vlSpacer\"></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vlwrap{width:min(420px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px;text-align:left}.vlview{height:250px;overflow-y:auto;border:1.5px solid #e2e8f0;border-radius:14px;margin-top:12px;position:relative;background:#f8fafc}.vlspacer{position:relative;width:100%}.vlrow{position:absolute;left:0;right:0;height:36px;display:flex;align-items:center;gap:11px;padding:0 15px;border-bottom:1px solid #eef2f7;font-weight:700;background:#fff}.vlrow i{width:26px;height:26px;border-radius:8px;background:#ede9fe;color:#6d28d9;display:grid;place-items:center;font-style:normal;font-size:.72rem;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var TOTAL=1000,ROW=36;vlSpacer.style.height=(TOTAL*ROW)+'px';function paintVl(){var st=vlView.scrollTop;var start=Math.max(0,Math.floor(st/ROW)-3);var end=Math.min(TOTAL,start+14);var html='';for(var i=start;i<end;i++){html+='<div class=\"vlrow\" style=\"top:'+(i*ROW)+'px\"><i>'+((i%9)+1)+'</i> Row '+(i+1)+' — virtual item</div>';}vlSpacer.innerHTML=html;vlFirst.textContent=start+1;}vlView.addEventListener('scroll',function(){requestAnimationFrame(paintVl);});paintVl();"
+   }
+  ],
+  "howto": "Spacer preserves scrollbar truth; window renders ±3 overscan rows.",
+  "featured": false
+ },
+ {
+  "id": "comp-form-builder",
+  "title": "Mini Form Builder",
+  "category": "Developer Tools",
+  "desc": "Click field types to append them to a live form preview.",
+  "icon": "🧩",
+  "difficulty": "Intermediate",
+  "tags": [
+   "form-builder",
+   "fields",
+   "generator",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fbgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.fbtools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.fbtools button{border:1.5px solid #cbd5e1;background:#f8fafc;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer}.fbtools button:hover{border-color:#2563eb;color:#2563eb}.fbpreview{border:1.5px dashed #cbd5e1;border-radius:16px;padding:17px;display:grid;gap:11px}.fbpreview label{font-weight:800;font-size:.82rem;display:grid;gap:6px}.fbpreview input,.fbpreview select{padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:1rem}.fbpreview .chk{display:flex;gap:9px;align-items:center;font-weight:700}</style></head><body><main><h1>Form Builder</h1><p class=\"sub2\">Add fields — the form (and field count) builds itself.</p><div class=\"stage\"><div class=\"fbgen\"><div class=\"fbtools\"><button data-t=\"text\">＋ Text</button><button data-t=\"email\">＋ Email</button><button data-t=\"select\">＋ Select</button><button data-t=\"checkbox\">＋ Checkbox</button><button id=\"fbClear\">Clear</button></div><form class=\"fbpreview\" id=\"fbPreview\" onsubmit=\"return false\"><b>Preview form</b><p id=\"fbEmpty\" style=\"color:#94a3b8;font-weight:700\">No fields yet — add one above.</p></form><p id=\"fbMsg\" style=\"font-weight:800;color:#475569\"></p></div></div></main><script>var count=0;document.querySelectorAll('.fbtools button[data-t]').forEach(function(b){b.onclick=function(){count++;fbEmpty.style.display='none';var wrap=document.createElement('div');if(b.dataset.t==='checkbox'){wrap.innerHTML='<label class=\"chk\"><input type=\"checkbox\"> Checkbox field '+count+'</label>';}else if(b.dataset.t==='select'){wrap.innerHTML='<label>Select field '+count+'<select><option>Option A</option><option>Option B</option></select></label>';}else{wrap.innerHTML='<label>'+b.dataset.t+' field '+count+'<input type=\"'+b.dataset.t+'\" placeholder=\"Field '+count+'\"></label>';}fbPreview.appendChild(wrap);fbMsg.textContent=count+' field(s) in form';};});fbClear.onclick=function(){count=0;fbPreview.querySelectorAll('div').forEach(function(d){d.remove()});fbEmpty.style.display='block';fbMsg.textContent='Cleared';};</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Form Builder</h1><p class=\"sub2\">Add fields — the form (and field count) builds itself.</p><div class=\"stage\"><div class=\"fbgen\"><div class=\"fbtools\"><button data-t=\"text\">＋ Text</button><button data-t=\"email\">＋ Email</button><button data-t=\"select\">＋ Select</button><button data-t=\"checkbox\">＋ Checkbox</button><button id=\"fbClear\">Clear</button></div><form class=\"fbpreview\" id=\"fbPreview\" onsubmit=\"return false\"><b>Preview form</b><p id=\"fbEmpty\" style=\"color:#94a3b8;font-weight:700\">No fields yet — add one above.</p></form><p id=\"fbMsg\" style=\"font-weight:800;color:#475569\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fbgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.fbtools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.fbtools button{border:1.5px solid #cbd5e1;background:#f8fafc;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer}.fbtools button:hover{border-color:#2563eb;color:#2563eb}.fbpreview{border:1.5px dashed #cbd5e1;border-radius:16px;padding:17px;display:grid;gap:11px}.fbpreview label{font-weight:800;font-size:.82rem;display:grid;gap:6px}.fbpreview input,.fbpreview select{padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:1rem}.fbpreview .chk{display:flex;gap:9px;align-items:center;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var count=0;document.querySelectorAll('.fbtools button[data-t]').forEach(function(b){b.onclick=function(){count++;fbEmpty.style.display='none';var wrap=document.createElement('div');if(b.dataset.t==='checkbox'){wrap.innerHTML='<label class=\"chk\"><input type=\"checkbox\"> Checkbox field '+count+'</label>';}else if(b.dataset.t==='select'){wrap.innerHTML='<label>Select field '+count+'<select><option>Option A</option><option>Option B</option></select></label>';}else{wrap.innerHTML='<label>'+b.dataset.t+' field '+count+'<input type=\"'+b.dataset.t+'\" placeholder=\"Field '+count+'\"></label>';}fbPreview.appendChild(wrap);fbMsg.textContent=count+' field(s) in form';};});fbClear.onclick=function(){count=0;fbPreview.querySelectorAll('div').forEach(function(d){d.remove()});fbEmpty.style.display='block';fbMsg.textContent='Cleared';};"
+   }
+  ],
+  "howto": "Builder = palette buttons + appendChild + counter. Real ones add drag-sort.",
+  "featured": false
+ },
+ {
+  "id": "comp-image-crop-frame",
+  "title": "Image Crop Frame",
+  "category": "UI Components",
+  "desc": "Zoom and pan a scene inside a fixed crop frame.",
+  "icon": "🖼️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "crop",
+   "image",
+   "frame",
+   "zoom"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cropgen{display:grid;gap:12px;justify-items:center}.cropframe{width:min(380px,92vw);height:220px;border-radius:18px;overflow:hidden;background:linear-gradient(140deg,#f59e0b,#db2777);display:grid;place-items:center;cursor:grab;border:3px solid #0f172a}.cropframe span{font-size:110px;line-height:1;user-select:none}.cropgen label{font-weight:800;display:flex;gap:10px;align-items:center}</style></head><body><main><h1>Crop Frame</h1><p class=\"sub2\">Zoom slider + drag to pan inside the frame.</p><div class=\"stage\"><div class=\"cropgen\"><div class=\"cropframe\" id=\"cropFrame\"><span id=\"cropImg\">🌄</span></div><label>Zoom <input type=\"range\" id=\"cropZoom\" min=\"60\" max=\"220\" value=\"110\"></label><p style=\"color:#94a3b8;font-weight:700\">Drag the image to pan</p></div></div></main><script>var px2=0,py2=0,dragging=false,lastX=0,lastY=0;function paintCrop(){cropImg.style.transform='translate('+px2+'px,'+py2+'px) scale('+(cropZoom.value/110)+')';}cropZoom.addEventListener('input',paintCrop);cropFrame.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;cropFrame.setPointerCapture(e.pointerId);});cropFrame.addEventListener('pointermove',function(e){if(!dragging)return;px2+=e.clientX-lastX;py2+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;paintCrop();});cropFrame.addEventListener('pointerup',function(){dragging=false;});paintCrop();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Crop Frame</h1><p class=\"sub2\">Zoom slider + drag to pan inside the frame.</p><div class=\"stage\"><div class=\"cropgen\"><div class=\"cropframe\" id=\"cropFrame\"><span id=\"cropImg\">🌄</span></div><label>Zoom <input type=\"range\" id=\"cropZoom\" min=\"60\" max=\"220\" value=\"110\"></label><p style=\"color:#94a3b8;font-weight:700\">Drag the image to pan</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cropgen{display:grid;gap:12px;justify-items:center}.cropframe{width:min(380px,92vw);height:220px;border-radius:18px;overflow:hidden;background:linear-gradient(140deg,#f59e0b,#db2777);display:grid;place-items:center;cursor:grab;border:3px solid #0f172a}.cropframe span{font-size:110px;line-height:1;user-select:none}.cropgen label{font-weight:800;display:flex;gap:10px;align-items:center}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var px2=0,py2=0,dragging=false,lastX=0,lastY=0;function paintCrop(){cropImg.style.transform='translate('+px2+'px,'+py2+'px) scale('+(cropZoom.value/110)+')';}cropZoom.addEventListener('input',paintCrop);cropFrame.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;cropFrame.setPointerCapture(e.pointerId);});cropFrame.addEventListener('pointermove',function(e){if(!dragging)return;px2+=e.clientX-lastX;py2+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;paintCrop();});cropFrame.addEventListener('pointerup',function(){dragging=false;});paintCrop();"
+   }
+  ],
+  "howto": "Overflow hidden frame + transformed inner = every crop tool ever.",
+  "featured": false
+ },
+ {
+  "id": "comp-split-pane",
+  "title": "Resizable Split Pane",
+  "category": "UI Components",
+  "desc": "Drag the divider to resize editor and preview panes.",
+  "icon": "↔️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "split",
+   "resizable",
+   "panes",
+   "drag"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.splitpane{display:flex;width:min(560px,96vw);height:230px;border:1.5px solid #e2e8f0;border-radius:18px;overflow:hidden;background:#fff;text-align:left}.sp-left{background:#eff6ff;padding:19px;overflow:hidden;flex:none}.sp-right{background:#fefce8;padding:19px;flex:1;overflow:hidden}.sp-divider{width:14px;flex:none;background:#cbd5e1;cursor:ew-resize;display:grid;place-items:center;color:#64748b;font-weight:900;touch-action:none}.sp-divider:hover{background:#93c5fd}</style></head><body><main><h1>Split Pane</h1><p class=\"sub2\">Drag the divider — panes follow your pointer.</p><div class=\"stage\"><div class=\"splitpane\" id=\"splitPane\"><div class=\"sp-left\" id=\"spLeft\"><b>Editor</b><p>Left pane. Resize me with the handle.</p></div><div class=\"sp-divider\" id=\"spDiv\"></div><div class=\"sp-right\"><b>Preview</b><p id=\"spPct\">50%</p></div></div></div></main><script>var dragging2=false;spDiv.addEventListener('pointerdown',function(e){dragging2=true;spDiv.setPointerCapture(e.pointerId);});spDiv.addEventListener('pointermove',function(e){if(!dragging2)return;var r=splitPane.getBoundingClientRect();var pct=Math.max(18,Math.min(82,(e.clientX-r.left)/r.width*100));spLeft.style.width=pct+'%';spPct.textContent=Math.round(pct)+'% / '+(100-Math.round(pct))+'%';});spDiv.addEventListener('pointerup',function(){dragging2=false;});spLeft.style.width='50%';</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Split Pane</h1><p class=\"sub2\">Drag the divider — panes follow your pointer.</p><div class=\"stage\"><div class=\"splitpane\" id=\"splitPane\"><div class=\"sp-left\" id=\"spLeft\"><b>Editor</b><p>Left pane. Resize me with the handle.</p></div><div class=\"sp-divider\" id=\"spDiv\"></div><div class=\"sp-right\"><b>Preview</b><p id=\"spPct\">50%</p></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.splitpane{display:flex;width:min(560px,96vw);height:230px;border:1.5px solid #e2e8f0;border-radius:18px;overflow:hidden;background:#fff;text-align:left}.sp-left{background:#eff6ff;padding:19px;overflow:hidden;flex:none}.sp-right{background:#fefce8;padding:19px;flex:1;overflow:hidden}.sp-divider{width:14px;flex:none;background:#cbd5e1;cursor:ew-resize;display:grid;place-items:center;color:#64748b;font-weight:900;touch-action:none}.sp-divider:hover{background:#93c5fd}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var dragging2=false;spDiv.addEventListener('pointerdown',function(e){dragging2=true;spDiv.setPointerCapture(e.pointerId);});spDiv.addEventListener('pointermove',function(e){if(!dragging2)return;var r=splitPane.getBoundingClientRect();var pct=Math.max(18,Math.min(82,(e.clientX-r.left)/r.width*100));spLeft.style.width=pct+'%';spPct.textContent=Math.round(pct)+'% / '+(100-Math.round(pct))+'%';});spDiv.addEventListener('pointerup',function(){dragging2=false;});spLeft.style.width='50%';"
+   }
+  ],
+  "howto": "Percentage widths with min/max clamps keep panes usable.",
+  "featured": false
+ },
+ {
+  "id": "comp-vertical-steps",
+  "title": "Vertical Step Form",
+  "category": "Forms & Inputs",
+  "desc": "Multi-step form with a vertical progress rail on the left.",
+  "icon": "🪜",
+  "difficulty": "Intermediate",
+  "tags": [
+   "steps",
+   "wizard",
+   "vertical",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vsteps{display:flex;gap:20px;width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.vsrail{display:grid;align-content:start;gap:26px;position:relative;padding-top:4px}.vsrail:before{content:\"\";position:absolute;left:17px;top:14px;bottom:14px;width:3px;background:#e2e8f0}.vsdot{width:36px;height:36px;border-radius:50%;background:#fff;border:2.5px solid #cbd5e1;display:grid;place-items:center;font-weight:900;position:relative;z-index:1;color:#94a3b8}.vsdot.on{background:#2563eb;border-color:#2563eb;color:#fff}.vsdot.done{background:#16a34a;border-color:#16a34a;color:#fff}.vssec{display:none}.vssec.on{display:block}.vssec h3{margin:0 0 13px}.vssec label{display:block;font-weight:800;font-size:.82rem;margin:13px 0 6px}.vssec input:not([type=checkbox]),.vssec select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:1rem;margin-top:5px}.vschk{display:flex!important;gap:9px;align-items:center}.vsrev{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;line-height:1.8}#vsMsg{color:#dc2626;font-weight:800;min-height:22px}.vsbtns{display:flex;gap:9px;margin-top:18px}.vsbtns button{flex:1;border:0;border-radius:999px;padding:13px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff}.vsbtns button:first-child{background:#f1f5f9;color:#334155}</style></head><body><main><h1>Vertical Steps</h1><p class=\"sub2\">Next walks down the rail; Review collects everything.</p><div class=\"stage\"><div class=\"vsteps\"><div class=\"vsrail\"><div class=\"vsdot on\" data-s=\"1\">1</div><div class=\"vsdot\" data-s=\"2\">2</div><div class=\"vsdot\" data-s=\"3\">3</div></div><form id=\"vsForm\" style=\"flex:1;text-align:left\"><section class=\"vssec on\" data-s=\"1\"><h3>Contact</h3><label>Name<input id=\"vsName\" placeholder=\"Your name\"></label><label>Email<input id=\"vsEmail\" type=\"email\" placeholder=\"you@example.com\"></label></section><section class=\"vssec\" data-s=\"2\"><h3>Details</h3><label>Plan<select id=\"vsPlan\"><option>Starter</option><option>Pro</option><option>Team</option></select></label><label class=\"vschk\"><input type=\"checkbox\" id=\"vsNews\" checked> Weekly digest</label></section><section class=\"vssec\" data-s=\"3\"><h3>Review</h3><div id=\"vsReview\" class=\"vsrev\"></div></section><p id=\"vsMsg\"></p><div class=\"vsbtns\"><button type=\"button\" id=\"vsBack\">← Back</button><button type=\"button\" id=\"vsNext\">Continue →</button></div></form></div></div></main><script>var stepV=1;function paintVs(){document.querySelectorAll('.vssec').forEach(function(s){s.classList.toggle('on',Number(s.dataset.s)===stepV)});document.querySelectorAll('.vsdot').forEach(function(d){var n=Number(d.dataset.s);d.classList.toggle('on',n===stepV);d.classList.toggle('done',n<stepV);d.textContent=n<stepV?'✓':n;});vsBack.style.visibility=stepV===1?'hidden':'visible';vsNext.textContent=stepV===3?'Finish ✓':'Continue →';}vsNext.onclick=function(){vsMsg.textContent='';if(stepV===1){if(vsName.value.trim().length<2){vsMsg.textContent='Enter your name.';return;}if(vsEmail.value.indexOf('@')<1){vsMsg.textContent='Enter a valid email.';return;}}if(stepV===3){vsMsg.textContent='✓ Done — welcome aboard!';vsNext.textContent='Finished ✓';return;}stepV++;if(stepV===3)vsReview.innerHTML='👤 <b>'+vsName.value+'</b><br>✉️ '+vsEmail.value+'<br>📦 Plan: '+vsPlan.value+'<br>📰 Digest: '+(vsNews.checked?'yes':'no');paintVs();};vsBack.onclick=function(){stepV=Math.max(1,stepV-1);paintVs();};paintVs();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Vertical Steps</h1><p class=\"sub2\">Next walks down the rail; Review collects everything.</p><div class=\"stage\"><div class=\"vsteps\"><div class=\"vsrail\"><div class=\"vsdot on\" data-s=\"1\">1</div><div class=\"vsdot\" data-s=\"2\">2</div><div class=\"vsdot\" data-s=\"3\">3</div></div><form id=\"vsForm\" style=\"flex:1;text-align:left\"><section class=\"vssec on\" data-s=\"1\"><h3>Contact</h3><label>Name<input id=\"vsName\" placeholder=\"Your name\"></label><label>Email<input id=\"vsEmail\" type=\"email\" placeholder=\"you@example.com\"></label></section><section class=\"vssec\" data-s=\"2\"><h3>Details</h3><label>Plan<select id=\"vsPlan\"><option>Starter</option><option>Pro</option><option>Team</option></select></label><label class=\"vschk\"><input type=\"checkbox\" id=\"vsNews\" checked> Weekly digest</label></section><section class=\"vssec\" data-s=\"3\"><h3>Review</h3><div id=\"vsReview\" class=\"vsrev\"></div></section><p id=\"vsMsg\"></p><div class=\"vsbtns\"><button type=\"button\" id=\"vsBack\">← Back</button><button type=\"button\" id=\"vsNext\">Continue →</button></div></form></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vsteps{display:flex;gap:20px;width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.vsrail{display:grid;align-content:start;gap:26px;position:relative;padding-top:4px}.vsrail:before{content:\"\";position:absolute;left:17px;top:14px;bottom:14px;width:3px;background:#e2e8f0}.vsdot{width:36px;height:36px;border-radius:50%;background:#fff;border:2.5px solid #cbd5e1;display:grid;place-items:center;font-weight:900;position:relative;z-index:1;color:#94a3b8}.vsdot.on{background:#2563eb;border-color:#2563eb;color:#fff}.vsdot.done{background:#16a34a;border-color:#16a34a;color:#fff}.vssec{display:none}.vssec.on{display:block}.vssec h3{margin:0 0 13px}.vssec label{display:block;font-weight:800;font-size:.82rem;margin:13px 0 6px}.vssec input:not([type=checkbox]),.vssec select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:1rem;margin-top:5px}.vschk{display:flex!important;gap:9px;align-items:center}.vsrev{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;line-height:1.8}#vsMsg{color:#dc2626;font-weight:800;min-height:22px}.vsbtns{display:flex;gap:9px;margin-top:18px}.vsbtns button{flex:1;border:0;border-radius:999px;padding:13px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff}.vsbtns button:first-child{background:#f1f5f9;color:#334155}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var stepV=1;function paintVs(){document.querySelectorAll('.vssec').forEach(function(s){s.classList.toggle('on',Number(s.dataset.s)===stepV)});document.querySelectorAll('.vsdot').forEach(function(d){var n=Number(d.dataset.s);d.classList.toggle('on',n===stepV);d.classList.toggle('done',n<stepV);d.textContent=n<stepV?'✓':n;});vsBack.style.visibility=stepV===1?'hidden':'visible';vsNext.textContent=stepV===3?'Finish ✓':'Continue →';}vsNext.onclick=function(){vsMsg.textContent='';if(stepV===1){if(vsName.value.trim().length<2){vsMsg.textContent='Enter your name.';return;}if(vsEmail.value.indexOf('@')<1){vsMsg.textContent='Enter a valid email.';return;}}if(stepV===3){vsMsg.textContent='✓ Done — welcome aboard!';vsNext.textContent='Finished ✓';return;}stepV++;if(stepV===3)vsReview.innerHTML='👤 <b>'+vsName.value+'</b><br>✉️ '+vsEmail.value+'<br>📦 Plan: '+vsPlan.value+'<br>📰 Digest: '+(vsNews.checked?'yes':'no');paintVs();};vsBack.onclick=function(){stepV=Math.max(1,stepV-1);paintVs();};paintVs();"
+   }
+  ],
+  "howto": "Rail dots derive state from the same step counter as panels.",
+  "featured": false
+ },
+ {
+  "id": "comp-live-html-editor",
+  "title": "Live HTML Editor",
+  "category": "Developer Tools",
+  "desc": "Textarea on the left, rendered preview on the right — instant.",
+  "icon": "<html>",
+  "difficulty": "Intermediate",
+  "tags": [
+   "editor",
+   "live",
+   "preview",
+   "html"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.lhed{display:grid;grid-template-columns:1fr 1fr;gap:13px;width:min(640px,97vw)}@media(max-width:640px){.lhed{grid-template-columns:1fr}}.lhed textarea{min-height:250px;border:1.5px solid #cbd5e1;border-radius:16px;padding:15px;font-family:Consolas,monospace;font-size:.88rem;background:#0f172a;color:#e2e8f0}.lhed iframe{min-height:250px;border:1.5px solid #e2e8f0;border-radius:16px;background:#fff;width:100%}</style></head><body><main><h1>Live Editor</h1><p class=\"sub2\">Edit the HTML — the preview follows every keystroke.</p><div class=\"stage\"><div class=\"lhed\"><textarea id=\"lhSrc\" spellcheck=\"false\"></textarea><iframe id=\"lhPrev\" title=\"Live preview\" sandbox=\"allow-scripts\"></iframe></div></div></main><script>lhSrc.value='<h1 style=\"font-family:sans-serif;color:#db2777\">Hello Khazana</h1>\\n<p style=\"font-family:sans-serif\">Edit me on the left.</p>\\n<button style=\"background:#0f172a;color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:900\">A button</button>';function paintLh(){lhPrev.srcdoc=lhSrc.value;}lhSrc.addEventListener('input',paintLh);paintLh();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Live Editor</h1><p class=\"sub2\">Edit the HTML — the preview follows every keystroke.</p><div class=\"stage\"><div class=\"lhed\"><textarea id=\"lhSrc\" spellcheck=\"false\"></textarea><iframe id=\"lhPrev\" title=\"Live preview\" sandbox=\"allow-scripts\"></iframe></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.lhed{display:grid;grid-template-columns:1fr 1fr;gap:13px;width:min(640px,97vw)}@media(max-width:640px){.lhed{grid-template-columns:1fr}}.lhed textarea{min-height:250px;border:1.5px solid #cbd5e1;border-radius:16px;padding:15px;font-family:Consolas,monospace;font-size:.88rem;background:#0f172a;color:#e2e8f0}.lhed iframe{min-height:250px;border:1.5px solid #e2e8f0;border-radius:16px;background:#fff;width:100%}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "lhSrc.value='<h1 style=\"font-family:sans-serif;color:#db2777\">Hello Khazana</h1>\\n<p style=\"font-family:sans-serif\">Edit me on the left.</p>\\n<button style=\"background:#0f172a;color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:900\">A button</button>';function paintLh(){lhPrev.srcdoc=lhSrc.value;}lhSrc.addEventListener('input',paintLh);paintLh();"
+   }
+  ],
+  "howto": "srcdoc assignment on input — debounce in production for big pages.",
+  "featured": false
+ },
+ {
+  "id": "comp-css-variables",
+  "title": "CSS Variables Panel",
+  "category": "Developer Tools",
+  "desc": "Sliders drive real CSS custom properties on a live card.",
+  "icon": "🎛️",
+  "difficulty": "Beginner",
+  "tags": [
+   "css-variables",
+   "custom-properties",
+   "theme",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cvgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.cvcard{display:grid;justify-items:center;text-align:center;background:#f8fafc;border:2px solid var(--acc,#7c3aed);margin-bottom:20px}.cvcard span{font-size:2.2rem}.cvcard p{color:#64748b;margin:6px 0 12px}.cvcard button{background:var(--acc,#7c3aed);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:900;cursor:pointer}.cvcontrols{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}.cvcontrols label{font-weight:800;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;gap:9px}.cvcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:18px;font-size:.82rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>CSS Variables</h1><p class=\"sub2\">Slide — the card restyles through var() only.</p><div class=\"stage\"><div class=\"cvgen\"><div class=\"cvcard\" id=\"cvCard\"><span>🎨</span><b>Variable Card</b><p>Radius, padding, gap and accent — all from vars.</p><button>Action</button></div><div class=\"cvcontrols\"><label>Accent <input type=\"color\" id=\"cvAccent\" value=\"#7c3aed\"></label><label>Radius <input type=\"range\" id=\"cvRadius\" min=\"0\" max=\"36\" value=\"18\"></label><label>Padding <input type=\"range\" id=\"cvPad\" min=\"10\" max=\"40\" value=\"22\"></label><label>Gap <input type=\"range\" id=\"cvGap\" min=\"4\" max=\"24\" value=\"12\"></label></div><code class=\"cvcode\" id=\"cvCode\"></code></div></div></main><script>function paintCv(){cvCard.style.borderRadius=cvRadius.value+'px';cvCard.style.padding=cvPad.value+'px';cvCard.style.gap=cvGap.value+'px';cvCard.style.setProperty('--acc',cvAccent.value);cvCode.textContent='--acc: '+cvAccent.value+'; --radius: '+cvRadius.value+'px; --pad: '+cvPad.value+'px; --gap: '+cvGap.value+'px;';}['cvAccent','cvRadius','cvPad','cvGap'].forEach(function(id){document.getElementById(id).addEventListener('input',paintCv);});paintCv();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>CSS Variables</h1><p class=\"sub2\">Slide — the card restyles through var() only.</p><div class=\"stage\"><div class=\"cvgen\"><div class=\"cvcard\" id=\"cvCard\"><span>🎨</span><b>Variable Card</b><p>Radius, padding, gap and accent — all from vars.</p><button>Action</button></div><div class=\"cvcontrols\"><label>Accent <input type=\"color\" id=\"cvAccent\" value=\"#7c3aed\"></label><label>Radius <input type=\"range\" id=\"cvRadius\" min=\"0\" max=\"36\" value=\"18\"></label><label>Padding <input type=\"range\" id=\"cvPad\" min=\"10\" max=\"40\" value=\"22\"></label><label>Gap <input type=\"range\" id=\"cvGap\" min=\"4\" max=\"24\" value=\"12\"></label></div><code class=\"cvcode\" id=\"cvCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cvgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.cvcard{display:grid;justify-items:center;text-align:center;background:#f8fafc;border:2px solid var(--acc,#7c3aed);margin-bottom:20px}.cvcard span{font-size:2.2rem}.cvcard p{color:#64748b;margin:6px 0 12px}.cvcard button{background:var(--acc,#7c3aed);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:900;cursor:pointer}.cvcontrols{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}.cvcontrols label{font-weight:800;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;gap:9px}.cvcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:18px;font-size:.82rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintCv(){cvCard.style.borderRadius=cvRadius.value+'px';cvCard.style.padding=cvPad.value+'px';cvCard.style.gap=cvGap.value+'px';cvCard.style.setProperty('--acc',cvAccent.value);cvCode.textContent='--acc: '+cvAccent.value+'; --radius: '+cvRadius.value+'px; --pad: '+cvPad.value+'px; --gap: '+cvGap.value+'px;';}['cvAccent','cvRadius','cvPad','cvGap'].forEach(function(id){document.getElementById(id).addEventListener('input',paintCv);});paintCv();"
+   }
+  ],
+  "howto": "Card styles reference vars; JS only writes the vars — theming unlocked.",
+  "featured": false
+ },
+ {
+  "id": "comp-notification-stack",
+  "title": "Toast Notification Stack",
+  "category": "UI Components",
+  "desc": "Stackable toasts that pile up and auto-dismiss.",
+  "icon": "🔔",
+  "difficulty": "Intermediate",
+  "tags": [
+   "toast",
+   "notifications",
+   "stack",
+   "feedback"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.nsstage{position:relative;width:min(440px,94vw);height:250px;background:#0f172a;border-radius:22px;display:grid;place-items:center}.gbtn4{border:0;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:14px 24px;font-weight:900;cursor:pointer}.nsstack{position:absolute;top:14px;right:14px;display:grid;gap:9px;width:250px}.nstoast{background:#fff;border-radius:14px;padding:13px 15px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;gap:10px;align-items:flex-start;animation:nsslide .3s ease;text-align:left}.nstoast.out{opacity:0;transform:translateX(24px);transition:.3s}@keyframes nsslide{from{transform:translateX(40px);opacity:0}}.nstoast b{display:block;font-size:.92rem}.nstoast small{color:#94a3b8;font-weight:700}</style></head><body><main><h1>Toast Stack</h1><p class=\"sub2\">Fire three — they stack, then melt away one by one.</p><div class=\"stage\"><div class=\"nsstage\"><button class=\"gbtn4\" id=\"nsBtn\">Notify me</button><div class=\"nsstack\" id=\"nsStack\"></div></div></div></main><script>var msgs=[['✓ Saved','Your changes are live.'],['🚀 Deployed','v7 is on GitHub Pages.'],['⭐ Starred','Added to favorites.'],['🎉 Milestone','500 snippets reached!']];var mi=0;nsBtn.onclick=function(){var m=msgs[mi%msgs.length];mi++;var d=document.createElement('div');d.className='nstoast';d.innerHTML='<span style=\"font-size:1.3rem\">'+m[0].split(' ')[0]+'</span><div><b>'+m[0].split(' ').slice(1).join(' ')+'</b><small>'+m[1]+'</small></div>';nsStack.appendChild(d);while(nsStack.children.length>3)nsStack.firstChild.remove();setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();},320);},3200);};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Toast Stack</h1><p class=\"sub2\">Fire three — they stack, then melt away one by one.</p><div class=\"stage\"><div class=\"nsstage\"><button class=\"gbtn4\" id=\"nsBtn\">Notify me</button><div class=\"nsstack\" id=\"nsStack\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.nsstage{position:relative;width:min(440px,94vw);height:250px;background:#0f172a;border-radius:22px;display:grid;place-items:center}.gbtn4{border:0;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:14px 24px;font-weight:900;cursor:pointer}.nsstack{position:absolute;top:14px;right:14px;display:grid;gap:9px;width:250px}.nstoast{background:#fff;border-radius:14px;padding:13px 15px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;gap:10px;align-items:flex-start;animation:nsslide .3s ease;text-align:left}.nstoast.out{opacity:0;transform:translateX(24px);transition:.3s}@keyframes nsslide{from{transform:translateX(40px);opacity:0}}.nstoast b{display:block;font-size:.92rem}.nstoast small{color:#94a3b8;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var msgs=[['✓ Saved','Your changes are live.'],['🚀 Deployed','v7 is on GitHub Pages.'],['⭐ Starred','Added to favorites.'],['🎉 Milestone','500 snippets reached!']];var mi=0;nsBtn.onclick=function(){var m=msgs[mi%msgs.length];mi++;var d=document.createElement('div');d.className='nstoast';d.innerHTML='<span style=\"font-size:1.3rem\">'+m[0].split(' ')[0]+'</span><div><b>'+m[0].split(' ').slice(1).join(' ')+'</b><small>'+m[1]+'</small></div>';nsStack.appendChild(d);while(nsStack.children.length>3)nsStack.firstChild.remove();setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();},320);},3200);};"
+   }
+  ],
+  "howto": "Stack container caps at 3; exit class animates before removal.",
+  "featured": false
+ },
+ {
+  "id": "comp-color-converter",
+  "title": "Hex / RGB Converter",
+  "category": "Developer Tools",
+  "desc": "Hex and RGB sliders that keep each other in sync.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "color",
+   "hex",
+   "rgb",
+   "converter"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ccgen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.ccprev{height:120px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.2rem;margin-bottom:18px;transition:.15s}.cccontrols{display:grid;gap:11px;text-align:left}.cccontrols label{display:grid;grid-template-columns:52px 1fr;gap:11px;align-items:center;font-weight:800}.cccontrols input[type=number],.cccontrols input[type=text]{padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;font-family:Consolas,monospace;font-weight:900}.cccode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.85rem}</style></head><body><main><h1>Color Converter</h1><p class=\"sub2\">Type a hex or drag RGB — both update together.</p><div class=\"stage\"><div class=\"ccgen\"><div class=\"ccprev\" id=\"ccPrev\">Preview</div><div class=\"cccontrols\"><label>Hex <input id=\"ccHex\" value=\"#2563eb\" maxlength=\"7\"></label><label>R <input type=\"range\" id=\"ccR\" min=\"0\" max=\"255\" value=\"37\"></label><label>G <input type=\"range\" id=\"ccG\" min=\"0\" max=\"255\" value=\"99\"></label><label>B <input type=\"range\" id=\"ccB\" min=\"0\" max=\"255\" value=\"235\"></label></div><code class=\"cccode\" id=\"ccCode\"></code></div></div></main><script>function hexToRgb(hex){var h=hex.replace('#','');if(h.length!==6)return null;return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}function paintCc(fromHex){var r,g,b;if(fromHex){var rgb=hexToRgb(ccHex.value.trim());if(!rgb)return;ccR.value=rgb[0];ccG.value=rgb[1];ccB.value=rgb[2];}r=Number(ccR.value);g=Number(ccG.value);b=Number(ccB.value);var hex='#'+[r,g,b].map(function(v){return v.toString(16).padStart(2,'0')}).join('');if(!fromHex)ccHex.value=hex;ccPrev.style.background=hex;ccPrev.textContent=hex+' · rgb('+r+', '+g+', '+b+')';ccCode.textContent='hex: '+hex+' · rgb('+r+', '+g+', '+b+')';}ccHex.addEventListener('input',function(){paintCc(true);});['ccR','ccG','ccB'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){paintCc(false);});});paintCc(false);</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Color Converter</h1><p class=\"sub2\">Type a hex or drag RGB — both update together.</p><div class=\"stage\"><div class=\"ccgen\"><div class=\"ccprev\" id=\"ccPrev\">Preview</div><div class=\"cccontrols\"><label>Hex <input id=\"ccHex\" value=\"#2563eb\" maxlength=\"7\"></label><label>R <input type=\"range\" id=\"ccR\" min=\"0\" max=\"255\" value=\"37\"></label><label>G <input type=\"range\" id=\"ccG\" min=\"0\" max=\"255\" value=\"99\"></label><label>B <input type=\"range\" id=\"ccB\" min=\"0\" max=\"255\" value=\"235\"></label></div><code class=\"cccode\" id=\"ccCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ccgen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.ccprev{height:120px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.2rem;margin-bottom:18px;transition:.15s}.cccontrols{display:grid;gap:11px;text-align:left}.cccontrols label{display:grid;grid-template-columns:52px 1fr;gap:11px;align-items:center;font-weight:800}.cccontrols input[type=number],.cccontrols input[type=text]{padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;font-family:Consolas,monospace;font-weight:900}.cccode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.85rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function hexToRgb(hex){var h=hex.replace('#','');if(h.length!==6)return null;return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}function paintCc(fromHex){var r,g,b;if(fromHex){var rgb=hexToRgb(ccHex.value.trim());if(!rgb)return;ccR.value=rgb[0];ccG.value=rgb[1];ccB.value=rgb[2];}r=Number(ccR.value);g=Number(ccG.value);b=Number(ccB.value);var hex='#'+[r,g,b].map(function(v){return v.toString(16).padStart(2,'0')}).join('');if(!fromHex)ccHex.value=hex;ccPrev.style.background=hex;ccPrev.textContent=hex+' · rgb('+r+', '+g+', '+b+')';ccCode.textContent='hex: '+hex+' · rgb('+r+', '+g+', '+b+')';}ccHex.addEventListener('input',function(){paintCc(true);});['ccR','ccG','ccB'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){paintCc(false);});});paintCc(false);"
+   }
+  ],
+  "howto": "Two representations, one state — sync both ways on input.",
+  "featured": false
+ },
+ {
+  "id": "tool-tailwind-cheat",
+  "title": "Tailwind Classes Cheat Sheet",
+  "category": "Developer Tools",
+  "desc": "Searchable utility-class reference with live effect previews.",
+  "icon": "🌊",
+  "difficulty": "Beginner",
+  "tags": [
+   "tailwind",
+   "cheatsheet",
+   "utilities",
+   "reference"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ecfeff;color:#164e63;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.twgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.twgen input{width:100%;padding:13px 16px;border:1.5px solid #cbd5e1;border-radius:999px;font-size:1rem;margin-bottom:14px}.twrow{display:flex;justify-content:space-between;align-items:center;padding:11px 6px;border-bottom:1px solid #f1f5f9}.twrow code{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:5px 10px;font-size:.82rem}.twrow span{color:#64748b;font-weight:700}</style></head><body><main><h1>Tailwind Cheat Sheet</h1><p class=\"sub2\">Filter by effect — try “shadow” or “rounded”.</p><div class=\"stage\"><div class=\"twgen\"><input id=\"twSearch\" placeholder=\"Filter classes…\"><div id=\"twList\"></div></div></div></main><script>var classes=[['flex','display:flex'],['grid','display:grid'],['items-center','align-items:center'],['justify-between','justify-content:space-between'],['rounded-2xl','border-radius:1rem'],['shadow-lg','large soft shadow'],['font-black','font-weight:900'],['text-transparent + bg-clip-text','gradient text trick'],['hover:scale-105','scale on hover'],['bg-gradient-to-r','linear gradient'],['tracking-widest','letter-spacing:.1em'],['backdrop-blur','blurred glass'],['transition-all','animate all changes']];function paintTw(){var v=twSearch.value.toLowerCase();twList.innerHTML=classes.filter(function(c){return (c[0]+' '+c[1]).toLowerCase().indexOf(v)>=0}).map(function(c){return '<div class=\"twrow\"><code>'+c[0]+'</code><span>'+c[1]+'</span></div>'}).join('')||'<p style=\"color:#94a3b8;font-weight:700\">No classes match.</p>';}twSearch.addEventListener('input',paintTw);paintTw();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Tailwind Cheat Sheet</h1><p class=\"sub2\">Filter by effect — try “shadow” or “rounded”.</p><div class=\"stage\"><div class=\"twgen\"><input id=\"twSearch\" placeholder=\"Filter classes…\"><div id=\"twList\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ecfeff;color:#164e63;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.twgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.twgen input{width:100%;padding:13px 16px;border:1.5px solid #cbd5e1;border-radius:999px;font-size:1rem;margin-bottom:14px}.twrow{display:flex;justify-content:space-between;align-items:center;padding:11px 6px;border-bottom:1px solid #f1f5f9}.twrow code{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:5px 10px;font-size:.82rem}.twrow span{color:#64748b;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var classes=[['flex','display:flex'],['grid','display:grid'],['items-center','align-items:center'],['justify-between','justify-content:space-between'],['rounded-2xl','border-radius:1rem'],['shadow-lg','large soft shadow'],['font-black','font-weight:900'],['text-transparent + bg-clip-text','gradient text trick'],['hover:scale-105','scale on hover'],['bg-gradient-to-r','linear gradient'],['tracking-widest','letter-spacing:.1em'],['backdrop-blur','blurred glass'],['transition-all','animate all changes']];function paintTw(){var v=twSearch.value.toLowerCase();twList.innerHTML=classes.filter(function(c){return (c[0]+' '+c[1]).toLowerCase().indexOf(v)>=0}).map(function(c){return '<div class=\"twrow\"><code>'+c[0]+'</code><span>'+c[1]+'</span></div>'}).join('')||'<p style=\"color:#94a3b8;font-weight:700\">No classes match.</p>';}twSearch.addEventListener('input',paintTw);paintTw();"
+   }
+  ],
+  "howto": "Starter set — extend the array with your most-used utilities.",
+  "featured": false
+ },
+ {
+  "id": "tool-grid-areas",
+  "title": "Grid Areas Layout Maker",
+  "category": "Developer Tools",
+  "desc": "Named grid areas reshaping a page skeleton live.",
+  "icon": "▦",
+  "difficulty": "Intermediate",
+  "tags": [
+   "grid",
+   "areas",
+   "layout",
+   "maker"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.gagen{width:min(540px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px}.gagrid{display:grid;gap:9px;height:230px;margin-bottom:16px}.gagrid>div{border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff}.ga-head{background:#2563eb}.ga-side{background:#db2777}.ga-main{background:#059669}.ga-foot{background:#334155}.gabtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gabtns button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}.gabtns button.on{background:#0f172a;color:#fff}.gacode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.82rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Grid Areas</h1><p class=\"sub2\">Pick a page skeleton — areas rearrange instantly.</p><div class=\"stage\"><div class=\"gagen\"><div class=\"gagrid\" id=\"gaGrid\"><div class=\"ga-head\">Header</div><div class=\"ga-side\">Sidebar</div><div class=\"ga-main\">Main</div><div class=\"ga-foot\">Footer</div></div><div class=\"gabtns\" id=\"gaBtns\"><button data-k=\"holy\" class=\"on\">Holy Grail</button><button data-k=\"topnav\">Top Nav</button><button data-k=\"split\">Split</button></div><code class=\"gacode\" id=\"gaCode\"></code></div></div></main><script>var layouts={holy:{t:'\"head head\" \"side main\" \"foot foot\"',c:'grid-template-columns: 140px 1fr;'},topnav:{t:'\"head head\" \"main main\" \"foot foot\"',c:'grid-template-columns: 1fr 1fr;'},split:{t:'\"side head\" \"side main\" \"side foot\"',c:'grid-template-columns: 170px 1fr;'}};function paintGa(k){gaGrid.style.gridTemplateAreas=layouts[k].t;gaGrid.style.gridTemplateColumns=layouts[k].c.split(':')[1];gaCode.textContent='grid-template-areas: '+layouts[k].t+';';}gaBtns.querySelectorAll('button').forEach(function(b){b.onclick=function(){gaBtns.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');paintGa(b.dataset.k);};});paintGa('holy');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Grid Areas</h1><p class=\"sub2\">Pick a page skeleton — areas rearrange instantly.</p><div class=\"stage\"><div class=\"gagen\"><div class=\"gagrid\" id=\"gaGrid\"><div class=\"ga-head\">Header</div><div class=\"ga-side\">Sidebar</div><div class=\"ga-main\">Main</div><div class=\"ga-foot\">Footer</div></div><div class=\"gabtns\" id=\"gaBtns\"><button data-k=\"holy\" class=\"on\">Holy Grail</button><button data-k=\"topnav\">Top Nav</button><button data-k=\"split\">Split</button></div><code class=\"gacode\" id=\"gaCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.gagen{width:min(540px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px}.gagrid{display:grid;gap:9px;height:230px;margin-bottom:16px}.gagrid>div{border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff}.ga-head{background:#2563eb}.ga-side{background:#db2777}.ga-main{background:#059669}.ga-foot{background:#334155}.gabtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gabtns button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}.gabtns button.on{background:#0f172a;color:#fff}.gacode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.82rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var layouts={holy:{t:'\"head head\" \"side main\" \"foot foot\"',c:'grid-template-columns: 140px 1fr;'},topnav:{t:'\"head head\" \"main main\" \"foot foot\"',c:'grid-template-columns: 1fr 1fr;'},split:{t:'\"side head\" \"side main\" \"side foot\"',c:'grid-template-columns: 170px 1fr;'}};function paintGa(k){gaGrid.style.gridTemplateAreas=layouts[k].t;gaGrid.style.gridTemplateColumns=layouts[k].c.split(':')[1];gaCode.textContent='grid-template-areas: '+layouts[k].t+';';}gaBtns.querySelectorAll('button').forEach(function(b){b.onclick=function(){gaBtns.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');paintGa(b.dataset.k);};});paintGa('holy');"
+   }
+  ],
+  "howto": "Areas name the layout; children claim them with grid-area.",
+  "featured": false
+ },
+ {
+  "id": "tool-animation-timing",
+  "title": "Animation Timing Playground",
+  "category": "Developer Tools",
+  "desc": "Duration, delay and iteration sliders on a bouncing box.",
+  "icon": "⏱️",
+  "difficulty": "Beginner",
+  "tags": [
+   "animation",
+   "timing",
+   "duration",
+   "playground"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.atgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.atstage{height:170px;background:#fff7ed;border:1.5px dashed #fed7aa;border-radius:16px;display:grid;place-items:center;margin-bottom:18px}.atbox{font-size:2.6rem}.atcontrols{display:grid;gap:12px;text-align:left}.atcontrols label{display:grid;grid-template-columns:86px 1fr 52px;align-items:center;gap:10px;font-weight:800}.atcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.84rem;overflow-x:auto;white-space:nowrap}@keyframes tbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-52px)}}</style></head><body><main><h1>Timing Playground</h1><p class=\"sub2\">Tune duration, delay and repeats — the box obeys.</p><div class=\"stage\"><div class=\"atgen\"><div class=\"atstage\"><div class=\"atbox\" id=\"atBox\">🏀</div></div><div class=\"atcontrols\"><label>Duration <input type=\"range\" id=\"atDur\" min=\"0.3\" max=\"3\" step=\"0.1\" value=\"1\"><b id=\"atDurV\">1.0s</b></label><label>Delay <input type=\"range\" id=\"atDel\" min=\"0\" max=\"1.5\" step=\"0.1\" value=\"0\"><b id=\"atDelV\">0s</b></label><label>Repeats <input type=\"number\" id=\"atIter\" min=\"1\" max=\"12\" value=\"4\" style=\"width:64px;padding:8px;border:1.5px solid #cbd5e1;border-radius:9px\"></label></div><code class=\"atcode\" id=\"atCode\"></code></div></div></main><script>function paintAt(){atDurV.textContent=Number(atDur.value).toFixed(1)+'s';atDelV.textContent=Number(atDel.value).toFixed(1)+'s';var v='animation: tbounce '+atDur.value+'s ease '+atDel.value+'s '+atIter.value+';';atBox.style.animation='none';void atBox.offsetWidth;atBox.style.animation=v;atCode.textContent=v;}['atDur','atDel','atIter'].forEach(function(id){document.getElementById(id).addEventListener('input',paintAt);});paintAt();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Timing Playground</h1><p class=\"sub2\">Tune duration, delay and repeats — the box obeys.</p><div class=\"stage\"><div class=\"atgen\"><div class=\"atstage\"><div class=\"atbox\" id=\"atBox\">🏀</div></div><div class=\"atcontrols\"><label>Duration <input type=\"range\" id=\"atDur\" min=\"0.3\" max=\"3\" step=\"0.1\" value=\"1\"><b id=\"atDurV\">1.0s</b></label><label>Delay <input type=\"range\" id=\"atDel\" min=\"0\" max=\"1.5\" step=\"0.1\" value=\"0\"><b id=\"atDelV\">0s</b></label><label>Repeats <input type=\"number\" id=\"atIter\" min=\"1\" max=\"12\" value=\"4\" style=\"width:64px;padding:8px;border:1.5px solid #cbd5e1;border-radius:9px\"></label></div><code class=\"atcode\" id=\"atCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.atgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.atstage{height:170px;background:#fff7ed;border:1.5px dashed #fed7aa;border-radius:16px;display:grid;place-items:center;margin-bottom:18px}.atbox{font-size:2.6rem}.atcontrols{display:grid;gap:12px;text-align:left}.atcontrols label{display:grid;grid-template-columns:86px 1fr 52px;align-items:center;gap:10px;font-weight:800}.atcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.84rem;overflow-x:auto;white-space:nowrap}@keyframes tbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-52px)}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintAt(){atDurV.textContent=Number(atDur.value).toFixed(1)+'s';atDelV.textContent=Number(atDel.value).toFixed(1)+'s';var v='animation: tbounce '+atDur.value+'s ease '+atDel.value+'s '+atIter.value+';';atBox.style.animation='none';void atBox.offsetWidth;atBox.style.animation=v;atCode.textContent=v;}['atDur','atDel','atIter'].forEach(function(id){document.getElementById(id).addEventListener('input',paintAt);});paintAt();"
+   }
+  ],
+  "howto": "Reapplying the animation string restarts it — the playground trick.",
+  "featured": false
+ },
+ {
+  "id": "tool-transform-playground",
+  "title": "Transform Playground",
+  "category": "Developer Tools",
+  "desc": "Rotate, scale, skew and translate one box, code live.",
+  "icon": "🔄",
+  "difficulty": "Beginner",
+  "tags": [
+   "transform",
+   "rotate",
+   "scale",
+   "playground"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tfgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.tfstage{height:180px;display:grid;place-items:center;background:#f5f3ff;border-radius:16px;margin-bottom:18px;overflow:hidden}.tfbox{font-size:3.4rem;transition:transform .12s}.tfcontrols{display:grid;gap:11px;text-align:left}.tfcontrols label{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:10px;font-weight:800}.tfcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.84rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Transform Lab</h1><p class=\"sub2\">Four sliders, one box, endless weirdness.</p><div class=\"stage\"><div class=\"tfgen\"><div class=\"tfstage\"><div class=\"tfbox\" id=\"tfBox\">🚀</div></div><div class=\"tfcontrols\"><label>Rotate <input type=\"range\" id=\"tfRot\" min=\"-90\" max=\"90\" value=\"0\"></label><label>Scale <input type=\"range\" id=\"tfScale\" min=\"40\" max=\"180\" value=\"100\"></label><label>SkewX <input type=\"range\" id=\"tfSkew\" min=\"-40\" max=\"40\" value=\"0\"></label><label>MoveX <input type=\"range\" id=\"tfX\" min=\"-60\" max=\"60\" value=\"0\"></label></div><code class=\"tfcode\" id=\"tfCode\"></code></div></div></main><script>function paintTf(){var v='transform: rotate('+tfRot.value+'deg) scale('+(tfScale.value/100)+') skewX('+tfSkew.value+'deg) translateX('+tfX.value+'px);';tfBox.style.transform='rotate('+tfRot.value+'deg) scale('+(tfScale.value/100)+') skewX('+tfSkew.value+'deg) translateX('+tfX.value+'px)';tfCode.textContent=v;}['tfRot','tfScale','tfSkew','tfX'].forEach(function(id){document.getElementById(id).addEventListener('input',paintTf);});paintTf();</script></body></html>",
+  "previewHeight": 580,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Transform Lab</h1><p class=\"sub2\">Four sliders, one box, endless weirdness.</p><div class=\"stage\"><div class=\"tfgen\"><div class=\"tfstage\"><div class=\"tfbox\" id=\"tfBox\">🚀</div></div><div class=\"tfcontrols\"><label>Rotate <input type=\"range\" id=\"tfRot\" min=\"-90\" max=\"90\" value=\"0\"></label><label>Scale <input type=\"range\" id=\"tfScale\" min=\"40\" max=\"180\" value=\"100\"></label><label>SkewX <input type=\"range\" id=\"tfSkew\" min=\"-40\" max=\"40\" value=\"0\"></label><label>MoveX <input type=\"range\" id=\"tfX\" min=\"-60\" max=\"60\" value=\"0\"></label></div><code class=\"tfcode\" id=\"tfCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tfgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.tfstage{height:180px;display:grid;place-items:center;background:#f5f3ff;border-radius:16px;margin-bottom:18px;overflow:hidden}.tfbox{font-size:3.4rem;transition:transform .12s}.tfcontrols{display:grid;gap:11px;text-align:left}.tfcontrols label{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:10px;font-weight:800}.tfcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.84rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintTf(){var v='transform: rotate('+tfRot.value+'deg) scale('+(tfScale.value/100)+') skewX('+tfSkew.value+'deg) translateX('+tfX.value+'px);';tfBox.style.transform='rotate('+tfRot.value+'deg) scale('+(tfScale.value/100)+') skewX('+tfSkew.value+'deg) translateX('+tfX.value+'px)';tfCode.textContent=v;}['tfRot','tfScale','tfSkew','tfX'].forEach(function(id){document.getElementById(id).addEventListener('input',paintTf);});paintTf();"
+   }
+  ],
+  "howto": "Transforms compose left-to-right — order matters, experiment freely.",
+  "featured": false
+ },
+ {
+  "id": "tool-clip-path-maker",
+  "title": "Clip-Path Shape Maker",
+  "category": "Developer Tools",
+  "desc": "Preset polygon clips with copyable CSS output.",
+  "icon": "✂️",
+  "difficulty": "Beginner",
+  "tags": [
+   "clip-path",
+   "shapes",
+   "polygon",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cpmgen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.cpmprev{width:230px;height:190px;margin:0 auto 18px;background:linear-gradient(140deg,#f59e0b,#ec4899);display:grid;place-items:center;font-size:3rem;color:#fff;transition:.2s}.cpmbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.cpmbtns button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}.cpmbtns button.on{background:#0f172a;color:#fff}.cpmcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.82rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Clip-Path Maker</h1><p class=\"sub2\">Pick a shape — the gradient box clips to match.</p><div class=\"stage\"><div class=\"cpmgen\"><div class=\"cpmprev\" id=\"cpmPrev\">✦</div><div class=\"cpmbtns\" id=\"cpmBtns\"><button data-k=\"diamond\" class=\"on\">Diamond</button><button data-k=\"triangle\">Triangle</button><button data-k=\"ticket\">Ticket</button><button data-k=\"star\">Star-ish</button><button data-k=\"blob\">Blob</button></div><code class=\"cpmcode\" id=\"cpmCode\"></code></div></div></main><script>var shapes={'diamond':'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)','triangle':'polygon(50% 0%, 100% 100%, 0% 100%)','ticket':'polygon(0 0, 100% 0, 100% 62%, 88% 50%, 100% 38%, 100% 100%, 0 100%, 0 38%, 12% 50%, 0 62%)','star':'polygon(50% 0%, 62% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 38% 35%)','blob':'polygon(30% 0%, 70% 10%, 100% 40%, 90% 85%, 55% 100%, 15% 90%, 0% 55%, 8% 20%)'};function paintCpm(k){cpmPrev.style.clipPath=shapes[k];cpmCode.textContent='clip-path: '+shapes[k]+';';}cpmBtns.querySelectorAll('button').forEach(function(b){b.onclick=function(){cpmBtns.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');paintCpm(b.dataset.k);};});paintCpm('diamond');</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Clip-Path Maker</h1><p class=\"sub2\">Pick a shape — the gradient box clips to match.</p><div class=\"stage\"><div class=\"cpmgen\"><div class=\"cpmprev\" id=\"cpmPrev\">✦</div><div class=\"cpmbtns\" id=\"cpmBtns\"><button data-k=\"diamond\" class=\"on\">Diamond</button><button data-k=\"triangle\">Triangle</button><button data-k=\"ticket\">Ticket</button><button data-k=\"star\">Star-ish</button><button data-k=\"blob\">Blob</button></div><code class=\"cpmcode\" id=\"cpmCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cpmgen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.cpmprev{width:230px;height:190px;margin:0 auto 18px;background:linear-gradient(140deg,#f59e0b,#ec4899);display:grid;place-items:center;font-size:3rem;color:#fff;transition:.2s}.cpmbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.cpmbtns button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}.cpmbtns button.on{background:#0f172a;color:#fff}.cpmcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.82rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var shapes={'diamond':'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)','triangle':'polygon(50% 0%, 100% 100%, 0% 100%)','ticket':'polygon(0 0, 100% 0, 100% 62%, 88% 50%, 100% 38%, 100% 100%, 0 100%, 0 38%, 12% 50%, 0 62%)','star':'polygon(50% 0%, 62% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 38% 35%)','blob':'polygon(30% 0%, 70% 10%, 100% 40%, 90% 85%, 55% 100%, 15% 90%, 0% 55%, 8% 20%)'};function paintCpm(k){cpmPrev.style.clipPath=shapes[k];cpmCode.textContent='clip-path: '+shapes[k]+';';}cpmBtns.querySelectorAll('button').forEach(function(b){b.onclick=function(){cpmBtns.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');paintCpm(b.dataset.k);};});paintCpm('diamond');"
+   }
+  ],
+  "howto": "Polygon points are % of width/height — ticket notches included.",
+  "featured": false
+ },
+ {
+  "id": "tool-aspect-ratio-calc",
+  "title": "Aspect Ratio Calculator",
+  "category": "Developer Tools",
+  "desc": "Width × height in — reduced ratio and CSS out.",
+  "icon": "📐",
+  "difficulty": "Beginner",
+  "tags": [
+   "aspect-ratio",
+   "calculator",
+   "css",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.argen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.argen label{font-weight:900;display:flex;gap:8px;align-items:center}.argen input{width:110px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:1rem}.arprev{height:170px;background:linear-gradient(140deg,#f59e0b,#ec4899);border-radius:16px;margin:20px auto;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.2rem;transition:.2s}.arcade{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.85rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Aspect Calculator</h1><p class=\"sub2\">Enter dimensions — ratio reduces by GCD live.</p><div class=\"stage\"><div class=\"argen\"><div style=\"display:flex;gap:11px;justify-content:center;align-items:center;flex-wrap:wrap\"><label>W <input type=\"number\" id=\"arW\" value=\"1920\"></label>×<label>H <input type=\"number\" id=\"arH\" value=\"1080\"></label></div><div class=\"arprev\" id=\"arPrev\"></div><b id=\"arOut\" style=\"font-size:1.3rem\"></b><code class=\"arcade\" id=\"arCode\"></code></div></div></main><script>function gcd(a,b){return b?gcd(b,a%b):a;}function paintAr(){var w=Math.max(1,Number(arW.value)||1),h=Math.max(1,Number(arH.value)||1);var g=gcd(w,h);arOut.textContent=(w/g)+' : '+(h/g);arPrev.style.width='min(340px,80%)';arPrev.style.aspectRatio=w+' / '+h;arPrev.style.height='auto';arPrev.style.minHeight='120px';arPrev.textContent=(w/g)+' : '+(h/g);arCode.textContent='aspect-ratio: '+(w/g)+' / '+(h/g)+';';}['arW','arH'].forEach(function(id){document.getElementById(id).addEventListener('input',paintAr);});paintAr();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Aspect Calculator</h1><p class=\"sub2\">Enter dimensions — ratio reduces by GCD live.</p><div class=\"stage\"><div class=\"argen\"><div style=\"display:flex;gap:11px;justify-content:center;align-items:center;flex-wrap:wrap\"><label>W <input type=\"number\" id=\"arW\" value=\"1920\"></label>×<label>H <input type=\"number\" id=\"arH\" value=\"1080\"></label></div><div class=\"arprev\" id=\"arPrev\"></div><b id=\"arOut\" style=\"font-size:1.3rem\"></b><code class=\"arcade\" id=\"arCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.argen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.argen label{font-weight:900;display:flex;gap:8px;align-items:center}.argen input{width:110px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:1rem}.arprev{height:170px;background:linear-gradient(140deg,#f59e0b,#ec4899);border-radius:16px;margin:20px auto;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.2rem;transition:.2s}.arcade{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.85rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function gcd(a,b){return b?gcd(b,a%b):a;}function paintAr(){var w=Math.max(1,Number(arW.value)||1),h=Math.max(1,Number(arH.value)||1);var g=gcd(w,h);arOut.textContent=(w/g)+' : '+(h/g);arPrev.style.width='min(340px,80%)';arPrev.style.aspectRatio=w+' / '+h;arPrev.style.height='auto';arPrev.style.minHeight='120px';arPrev.textContent=(w/g)+' : '+(h/g);arCode.textContent='aspect-ratio: '+(w/g)+' / '+(h/g)+';';}['arW','arH'].forEach(function(id){document.getElementById(id).addEventListener('input',paintAr);});paintAr();"
+   }
+  ],
+  "howto": "GCD reduction turns 1920×1080 into the beloved 16:9.",
+  "featured": false
+ },
+ {
+  "id": "tool-font-pairing",
+  "title": "Font Pairing Preview",
+  "category": "Developer Tools",
+  "desc": "Heading/body font stacks with a live specimen.",
+  "icon": "🔤",
+  "difficulty": "Beginner",
+  "tags": [
+   "fonts",
+   "typography",
+   "pairing",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fpgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.fpcontrols{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px}.fpcontrols label{font-weight:800;display:grid;gap:6px}.fpcontrols select{padding:10px;border:1.5px solid #cbd5e1;border-radius:10px}.fpspec{background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:16px;padding:22px}.fpspec h3{margin:0 0 9px;font-size:1.8rem}.fpspec p{margin:0;color:#475569;line-height:1.7}.fpcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.82rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Font Pairing</h1><p class=\"sub2\">Swap heading and body stacks — specimen updates.</p><div class=\"stage\"><div class=\"fpgen\"><div class=\"fpcontrols\"><label>Heading <select id=\"fpH\"><option value=\"Georgia, serif\">Georgia Serif</option><option value=\"Inter, system-ui, sans-serif\" selected>Inter Sans</option><option value=\"Consolas, monospace\">Consolas Mono</option></select></label><label>Body <select id=\"fpB\"><option value=\"system-ui, sans-serif\" selected>System Sans</option><option value=\"Georgia, serif\">Georgia Serif</option><option value=\"Consolas, monospace\">Consolas Mono</option></select></label></div><div class=\"fpspec\" id=\"fpSpec\"><h3>The quick brown fox</h3><p>jumps over the lazy dog — a paragraph shows body legibility at reading size.</p></div><code class=\"fpcode\" id=\"fpCode\"></code></div></div></main><script>function paintFp(){fpSpec.querySelector('h3').style.fontFamily=fpH.value;fpSpec.querySelector('p').style.fontFamily=fpB.value;fpCode.textContent='h: '+fpH.value+' · body: '+fpB.value;}['fpH','fpB'].forEach(function(id){document.getElementById(id).addEventListener('change',paintFp);});paintFp();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Font Pairing</h1><p class=\"sub2\">Swap heading and body stacks — specimen updates.</p><div class=\"stage\"><div class=\"fpgen\"><div class=\"fpcontrols\"><label>Heading <select id=\"fpH\"><option value=\"Georgia, serif\">Georgia Serif</option><option value=\"Inter, system-ui, sans-serif\" selected>Inter Sans</option><option value=\"Consolas, monospace\">Consolas Mono</option></select></label><label>Body <select id=\"fpB\"><option value=\"system-ui, sans-serif\" selected>System Sans</option><option value=\"Georgia, serif\">Georgia Serif</option><option value=\"Consolas, monospace\">Consolas Mono</option></select></label></div><div class=\"fpspec\" id=\"fpSpec\"><h3>The quick brown fox</h3><p>jumps over the lazy dog — a paragraph shows body legibility at reading size.</p></div><code class=\"fpcode\" id=\"fpCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.fpgen{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left}.fpcontrols{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px}.fpcontrols label{font-weight:800;display:grid;gap:6px}.fpcontrols select{padding:10px;border:1.5px solid #cbd5e1;border-radius:10px}.fpspec{background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:16px;padding:22px}.fpspec h3{margin:0 0 9px;font-size:1.8rem}.fpspec p{margin:0;color:#475569;line-height:1.7}.fpcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.82rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintFp(){fpSpec.querySelector('h3').style.fontFamily=fpH.value;fpSpec.querySelector('p').style.fontFamily=fpB.value;fpCode.textContent='h: '+fpH.value+' · body: '+fpB.value;}['fpH','fpB'].forEach(function(id){document.getElementById(id).addEventListener('change',paintFp);});paintFp();"
+   }
+  ],
+  "howto": "Contrast serif headings with sans body (or go mono) for instant hierarchy.",
+  "featured": false
+ },
+ {
+  "id": "tool-object-position",
+  "title": "Object Position Playground",
+  "category": "Developer Tools",
+  "desc": "Pan a zoomed scene inside its frame with X/Y sliders.",
+  "icon": "🎯",
+  "difficulty": "Beginner",
+  "tags": [
+   "object-position",
+   "crop",
+   "pan",
+   "tool"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.opgen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.opframe{height:210px;border-radius:16px;overflow:hidden;background:#e2e8f0;margin-bottom:18px;position:relative}.opscene{position:absolute;inset:0;display:grid;place-items:center;font-size:5rem;background:linear-gradient(140deg,#f59e0b,#db2777);transition:transform .12s}.opcontrols{display:grid;gap:11px;text-align:left}.opcontrols label{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-weight:800}.opcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.84rem;overflow-x:auto;white-space:nowrap}</style></head><body><main><h1>Object Position</h1><p class=\"sub2\">Pan the oversized scene inside the frame.</p><div class=\"stage\"><div class=\"opgen\"><div class=\"opframe\"><div class=\"opscene\" id=\"opScene\">🌄</div></div><div class=\"opcontrols\"><label>X <input type=\"range\" id=\"opX\" min=\"0\" max=\"100\" value=\"50\"></label><label>Y <input type=\"range\" id=\"opY\" min=\"0\" max=\"100\" value=\"50\"></label><label>Zoom <input type=\"range\" id=\"opZ\" min=\"100\" max=\"220\" value=\"150\"></label></div><code class=\"opcode\" id=\"opCode\"></code></div></div></main><script>function paintOp(){opScene.style.transform='translate('+(-(opX.value-50)/4)+'%, '+(-(opY.value-50)/4)+'%) scale('+(opZ.value/100)+')';opCode.textContent='object-position: '+opX.value+'% '+opY.value+'%; (zoom '+(opZ.value/100)+'x)';}['opX','opY','opZ'].forEach(function(id){document.getElementById(id).addEventListener('input',paintOp);});paintOp();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Object Position</h1><p class=\"sub2\">Pan the oversized scene inside the frame.</p><div class=\"stage\"><div class=\"opgen\"><div class=\"opframe\"><div class=\"opscene\" id=\"opScene\">🌄</div></div><div class=\"opcontrols\"><label>X <input type=\"range\" id=\"opX\" min=\"0\" max=\"100\" value=\"50\"></label><label>Y <input type=\"range\" id=\"opY\" min=\"0\" max=\"100\" value=\"50\"></label><label>Zoom <input type=\"range\" id=\"opZ\" min=\"100\" max=\"220\" value=\"150\"></label></div><code class=\"opcode\" id=\"opCode\"></code></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.opgen{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px}.opframe{height:210px;border-radius:16px;overflow:hidden;background:#e2e8f0;margin-bottom:18px;position:relative}.opscene{position:absolute;inset:0;display:grid;place-items:center;font-size:5rem;background:linear-gradient(140deg,#f59e0b,#db2777);transition:transform .12s}.opcontrols{display:grid;gap:11px;text-align:left}.opcontrols label{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-weight:800}.opcode{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:.84rem;overflow-x:auto;white-space:nowrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintOp(){opScene.style.transform='translate('+(-(opX.value-50)/4)+'%, '+(-(opY.value-50)/4)+'%) scale('+(opZ.value/100)+')';opCode.textContent='object-position: '+opX.value+'% '+opY.value+'%; (zoom '+(opZ.value/100)+'x)';}['opX','opY','opZ'].forEach(function(id){document.getElementById(id).addEventListener('input',paintOp);});paintOp();"
+   }
+  ],
+  "howto": "Real object-position crops images the same way — this pans a scene div.",
+  "featured": false
+ },
+ {
+  "id": "card-flight-ticket",
+  "title": "Flight Ticket Card",
+  "category": "UI Components",
+  "desc": "Route, times, gate and seat with a Select toggle.",
+  "icon": "✈️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "flight",
+   "ticket",
+   "travel"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ftcard{width:min(430px,94vw);background:#fff;border:1px solid #bfdbfe;border-radius:20px;padding:21px;text-align:left;box-shadow:0 16px 40px rgba(2,132,199,.1)}.ftroute{display:flex;justify-content:space-between;align-items:center}.ftroute b{font-size:1.7rem;display:block}.ftroute small{color:#94a3b8;font-weight:800}.ftroute i{color:#38bdf8;font-style:normal;font-weight:900}.ftmeta{color:#64748b;font-weight:700;border-top:1.5px dashed #e2e8f0;padding-top:13px;margin:15px 0}.ftrow{display:flex;justify-content:space-between;align-items:center}.ftrow b{font-size:1.35rem}.ftrow button{border:0;background:#0284c7;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.ftrow button.done{background:#059669}</style></head><body><main><h1>Flight Card</h1><p class=\"sub2\">Select locks your fare choice.</p><div class=\"stage\"><div class=\"ftcard\"><div class=\"ftroute\"><span><b>PNQ</b><small>Pune · 06:40</small></span><i>✈ ── ✈</i><span><b>GOI</b><small>Goa · 07:55</small></span></div><p class=\"ftmeta\">IndiGo 6E-402 · Gate 14 · Seat 22A</p><div class=\"ftrow\"><b>₹4,299</b><button id=\"ftBtn\">Select</button></div></div></div></main><script>ftBtn.onclick=function(){var on=ftBtn.classList.toggle('done');ftBtn.textContent=on?'Selected ✓':'Select';};</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Flight Card</h1><p class=\"sub2\">Select locks your fare choice.</p><div class=\"stage\"><div class=\"ftcard\"><div class=\"ftroute\"><span><b>PNQ</b><small>Pune · 06:40</small></span><i>✈ ── ✈</i><span><b>GOI</b><small>Goa · 07:55</small></span></div><p class=\"ftmeta\">IndiGo 6E-402 · Gate 14 · Seat 22A</p><div class=\"ftrow\"><b>₹4,299</b><button id=\"ftBtn\">Select</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ftcard{width:min(430px,94vw);background:#fff;border:1px solid #bfdbfe;border-radius:20px;padding:21px;text-align:left;box-shadow:0 16px 40px rgba(2,132,199,.1)}.ftroute{display:flex;justify-content:space-between;align-items:center}.ftroute b{font-size:1.7rem;display:block}.ftroute small{color:#94a3b8;font-weight:800}.ftroute i{color:#38bdf8;font-style:normal;font-weight:900}.ftmeta{color:#64748b;font-weight:700;border-top:1.5px dashed #e2e8f0;padding-top:13px;margin:15px 0}.ftrow{display:flex;justify-content:space-between;align-items:center}.ftrow b{font-size:1.35rem}.ftrow button{border:0;background:#0284c7;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.ftrow button.done{background:#059669}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "ftBtn.onclick=function(){var on=ftBtn.classList.toggle('done');ftBtn.textContent=on?'Selected ✓':'Select';};"
+   }
+  ],
+  "howto": "Dashed divider mimics perforation — ticket language everyone reads.",
+  "featured": false
+ },
+ {
+  "id": "card-train-ticket",
+  "title": "Train Ticket Card",
+  "category": "UI Components",
+  "desc": "Railway ticket with PNR, class and coach details.",
+  "icon": "🚆",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "train",
+   "ticket",
+   "indian-railways"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.trcard{width:min(420px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:21px;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.trhead{display:flex;justify-content:space-between;font-weight:900;font-size:1.05rem}.trroute{color:#475569;font-weight:700}.trgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0}.trgrid span{background:#f8fafc;border:1px solid #eef2f7;border-radius:12px;padding:10px;font-size:.72rem;color:#94a3b8;font-weight:800;text-align:center}.trgrid b{display:block;color:#0f172a;font-size:.88rem;margin-top:4px}.trcard button{width:100%;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Train Card</h1><p class=\"sub2\">PNR-first layout Indian travellers know by heart.</p><div class=\"stage\"><div class=\"trcard\"><div class=\"trhead\"><span>🚆 Shatabdi Express</span><b>12028</b></div><p class=\"trroute\">Pune Jn <b>→</b> Mumbai CsmT · 06:15 — 09:45</p><div class=\"trgrid\"><span>PNR<b>8421 9073 55</b></span><span>Class<b>AC Chair</b></span><span>Coach<b>D4 · 22</b></span><span>Fare<b>₹1,145</b></span></div><button id=\"trBtn\">Chart status</button></div></div></main><script>trBtn.onclick=function(){trBtn.textContent='✓ Chart prepared — CNF';};</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Train Card</h1><p class=\"sub2\">PNR-first layout Indian travellers know by heart.</p><div class=\"stage\"><div class=\"trcard\"><div class=\"trhead\"><span>🚆 Shatabdi Express</span><b>12028</b></div><p class=\"trroute\">Pune Jn <b>→</b> Mumbai CsmT · 06:15 — 09:45</p><div class=\"trgrid\"><span>PNR<b>8421 9073 55</b></span><span>Class<b>AC Chair</b></span><span>Coach<b>D4 · 22</b></span><span>Fare<b>₹1,145</b></span></div><button id=\"trBtn\">Chart status</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.trcard{width:min(420px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:21px;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.trhead{display:flex;justify-content:space-between;font-weight:900;font-size:1.05rem}.trroute{color:#475569;font-weight:700}.trgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0}.trgrid span{background:#f8fafc;border:1px solid #eef2f7;border-radius:12px;padding:10px;font-size:.72rem;color:#94a3b8;font-weight:800;text-align:center}.trgrid b{display:block;color:#0f172a;font-size:.88rem;margin-top:4px}.trcard button{width:100%;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "trBtn.onclick=function(){trBtn.textContent='✓ Chart prepared — CNF';};"
+   }
+  ],
+  "howto": "Four-cell detail grid (PNR/class/coach/fare) is the IRCTC pattern.",
+  "featured": false
+ },
+ {
+  "id": "card-event-ticket",
+  "title": "Event Ticket Stub",
+  "category": "UI Components",
+  "desc": "Ticket with perforated stub and a CSS QR block.",
+  "icon": "🎟️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "ticket",
+   "event",
+   "qr"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#831843;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tstub{display:flex;width:min(480px,96vw);background:#fff;border:1.5px solid #e2e8f0;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 18px 45px rgba(15,23,42,.1)}.tmain{flex:1;padding:20px}.tlabel{color:#db2777;font-weight:900;font-size:.72rem;letter-spacing:.14em}.tmain h3{margin:8px 0 5px}.tmain p{margin:0;color:#64748b;font-weight:700}.tperf{width:0;border-left:2.5px dashed #cbd5e1;position:relative;margin:12px 0}.tqr{width:120px;flex:none;display:grid;place-items:center;align-content:center;gap:8px;padding:15px}.tqr small{font-weight:900;color:#94a3b8;font-size:.7rem;letter-spacing:.1em}.qrgrid{display:grid;grid-template-columns:repeat(7,11px);gap:2.5px}.qrgrid i{width:11px;height:11px;background:#0f172a;border-radius:2.5px}.qrgrid i.o{background:#fff;border:1.5px solid #e2e8f0}</style></head><body><main><h1>Ticket Stub</h1><p class=\"sub2\">Perforation circles punch the classic ticket silhouette.</p><div class=\"stage\"><div class=\"tstub\"><div class=\"tmain\"><span class=\"tlabel\">ADMIT ONE</span><h3>Indie Night Live</h3><p>Fri · 8 PM · The Orchid Hall</p></div><div class=\"tperf\"></div><div class=\"tqr\"><div class=\"qrgrid\" id=\"qrGrid\"></div><small>GATE 2</small></div></div></div></main><script>var qg=document.getElementById('qrGrid');for(var i=0;i<49;i++){var c=document.createElement('i');if(((i*5+Math.floor(i/7)*3)%4)===0)c.className='o';qg.appendChild(c);}</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Ticket Stub</h1><p class=\"sub2\">Perforation circles punch the classic ticket silhouette.</p><div class=\"stage\"><div class=\"tstub\"><div class=\"tmain\"><span class=\"tlabel\">ADMIT ONE</span><h3>Indie Night Live</h3><p>Fri · 8 PM · The Orchid Hall</p></div><div class=\"tperf\"></div><div class=\"tqr\"><div class=\"qrgrid\" id=\"qrGrid\"></div><small>GATE 2</small></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#831843;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tstub{display:flex;width:min(480px,96vw);background:#fff;border:1.5px solid #e2e8f0;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 18px 45px rgba(15,23,42,.1)}.tmain{flex:1;padding:20px}.tlabel{color:#db2777;font-weight:900;font-size:.72rem;letter-spacing:.14em}.tmain h3{margin:8px 0 5px}.tmain p{margin:0;color:#64748b;font-weight:700}.tperf{width:0;border-left:2.5px dashed #cbd5e1;position:relative;margin:12px 0}.tqr{width:120px;flex:none;display:grid;place-items:center;align-content:center;gap:8px;padding:15px}.tqr small{font-weight:900;color:#94a3b8;font-size:.7rem;letter-spacing:.1em}.qrgrid{display:grid;grid-template-columns:repeat(7,11px);gap:2.5px}.qrgrid i{width:11px;height:11px;background:#0f172a;border-radius:2.5px}.qrgrid i.o{background:#fff;border:1.5px solid #e2e8f0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var qg=document.getElementById('qrGrid');for(var i=0;i<49;i++){var c=document.createElement('i');if(((i*5+Math.floor(i/7)*3)%4)===0)c.className='o';qg.appendChild(c);}"
+   }
+  ],
+  "howto": "Dashed perforation + punched circles sell the ticket instantly.",
+  "featured": false
+ },
+ {
+  "id": "card-id-badge",
+  "title": "Employee ID Badge",
+  "category": "UI Components",
+  "desc": "Vertical ID card with photo block and CSS barcode.",
+  "icon": "🪪",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "id",
+   "badge",
+   "employee"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.idbadge{width:230px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.12);position:relative}.idbadge:before{content:\"\";position:absolute;top:-9px;left:50%;margin-left:-32px;width:64px;height:18px;border-radius:9px;background:#cbd5e1}.idtop{font-weight:900;font-size:.8rem;letter-spacing:.12em;color:#2563eb;margin:8px 0 14px}.idava{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.5rem;margin:0 auto 12px}.idbadge h3{margin:0 0 3px;font-size:1.02rem}.idbadge p{margin:0 0 11px;color:#64748b;font-weight:700}.idchip{background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:5px 12px;font-size:.74rem;font-weight:900}.barcode{display:flex;gap:2.5px;justify-content:center;height:38px;margin:16px 0 8px;align-items:stretch}.barcode i{background:#0f172a}.idbadge small{color:#94a3b8;font-weight:800}</style></head><body><main><h1>ID Badge</h1><p class=\"sub2\">Barcode bars are plain divs with varied widths.</p><div class=\"stage\"><div class=\"idbadge\"><div class=\"idtop\">◆ NOVATECH</div><div class=\"idava\">AS</div><h3>Atharva Suryawanshi</h3><p>Frontend Developer</p><span class=\"idchip\">EMP · 2041</span><div class=\"barcode\" id=\"barcode\"></div><small>Valid thru 2027</small></div></div></main><script>var bc=document.getElementById('barcode');var widths=[3,1,2,1,4,1,2,3,1,1,3,2,1,4,1,2,1,3];widths.forEach(function(w){var b=document.createElement('i');b.style.width=w+'px';bc.appendChild(b);});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>ID Badge</h1><p class=\"sub2\">Barcode bars are plain divs with varied widths.</p><div class=\"stage\"><div class=\"idbadge\"><div class=\"idtop\">◆ NOVATECH</div><div class=\"idava\">AS</div><h3>Atharva Suryawanshi</h3><p>Frontend Developer</p><span class=\"idchip\">EMP · 2041</span><div class=\"barcode\" id=\"barcode\"></div><small>Valid thru 2027</small></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.idbadge{width:230px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.12);position:relative}.idbadge:before{content:\"\";position:absolute;top:-9px;left:50%;margin-left:-32px;width:64px;height:18px;border-radius:9px;background:#cbd5e1}.idtop{font-weight:900;font-size:.8rem;letter-spacing:.12em;color:#2563eb;margin:8px 0 14px}.idava{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.5rem;margin:0 auto 12px}.idbadge h3{margin:0 0 3px;font-size:1.02rem}.idbadge p{margin:0 0 11px;color:#64748b;font-weight:700}.idchip{background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:5px 12px;font-size:.74rem;font-weight:900}.barcode{display:flex;gap:2.5px;justify-content:center;height:38px;margin:16px 0 8px;align-items:stretch}.barcode i{background:#0f172a}.idbadge small{color:#94a3b8;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var bc=document.getElementById('barcode');var widths=[3,1,2,1,4,1,2,3,1,1,3,2,1,4,1,2,1,3];widths.forEach(function(w){var b=document.createElement('i');b.style.width=w+'px';bc.appendChild(b);});"
+   }
+  ],
+  "howto": "Slot hole on top completes the lanyard illusion.",
+  "featured": false
+ },
+ {
+  "id": "card-music-album",
+  "title": "Vinyl Album Card",
+  "category": "UI Components",
+  "desc": "Spinning vinyl record with play/pause control.",
+  "icon": "💿",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "vinyl",
+   "album",
+   "music"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17102b;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vinylcard{display:flex;gap:19px;align-items:center;background:#17102b;border-radius:22px;padding:20px;width:min(430px,94vw);text-align:left;color:#fff}.vinyl{width:138px;height:138px;border-radius:50%;flex:none;background:repeating-radial-gradient(circle,#111 0 3px,#1e1b4b 3px 5px);display:grid;place-items:center;box-shadow:0 16px 38px rgba(0,0,0,.5)}.vinyl .vlabel{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center;font-size:1.3rem}.vinyl.spinning{animation:vinspin 3.2s linear infinite}@keyframes vinspin{to{transform:rotate(360deg)}}.vinfo h3{margin:0 0 4px}.vinfo p{color:#a79fc0;margin:0 0 13px;font-weight:700}.vinfo button{border:0;background:#fff;color:#17102b;border-radius:999px;padding:11px 19px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Vinyl Card</h1><p class=\"sub2\">Play spins the record; pause stops the groove.</p><div class=\"stage\"><div class=\"vinylcard\"><div class=\"vinyl\" id=\"vinylDisc\"><span class=\"vlabel\">🎵</span></div><div class=\"vinfo\"><h3>Midnight Drive</h3><p>VibeLab Ensemble · 2026</p><button id=\"vinylBtn\">▶ Play</button></div></div></div></main><script>vinylBtn.onclick=function(){var on=vinylDisc.classList.toggle('spinning');vinylBtn.textContent=on?'❚❚ Pause':'▶ Play';};</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Vinyl Card</h1><p class=\"sub2\">Play spins the record; pause stops the groove.</p><div class=\"stage\"><div class=\"vinylcard\"><div class=\"vinyl\" id=\"vinylDisc\"><span class=\"vlabel\">🎵</span></div><div class=\"vinfo\"><h3>Midnight Drive</h3><p>VibeLab Ensemble · 2026</p><button id=\"vinylBtn\">▶ Play</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17102b;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vinylcard{display:flex;gap:19px;align-items:center;background:#17102b;border-radius:22px;padding:20px;width:min(430px,94vw);text-align:left;color:#fff}.vinyl{width:138px;height:138px;border-radius:50%;flex:none;background:repeating-radial-gradient(circle,#111 0 3px,#1e1b4b 3px 5px);display:grid;place-items:center;box-shadow:0 16px 38px rgba(0,0,0,.5)}.vinyl .vlabel{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center;font-size:1.3rem}.vinyl.spinning{animation:vinspin 3.2s linear infinite}@keyframes vinspin{to{transform:rotate(360deg)}}.vinfo h3{margin:0 0 4px}.vinfo p{color:#a79fc0;margin:0 0 13px;font-weight:700}.vinfo button{border:0;background:#fff;color:#17102b;border-radius:999px;padding:11px 19px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "vinylBtn.onclick=function(){var on=vinylDisc.classList.toggle('spinning');vinylBtn.textContent=on?'❚❚ Pause':'▶ Play';};"
+   }
+  ],
+  "howto": "Repeating radial gradient fakes grooves; label spins with disc.",
+  "featured": false
+ },
+ {
+  "id": "card-book-review",
+  "title": "Book Review Card",
+  "category": "UI Components",
+  "desc": "Rating header with pros/cons two-column breakdown.",
+  "icon": "📖",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "book",
+   "review",
+   "rating"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.brcard{width:min(460px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:21px;text-align:left}.brhead{display:flex;gap:14px;align-items:center;margin-bottom:15px}.brcover{width:58px;height:58px;border-radius:14px;background:linear-gradient(140deg,#dbeafe,#bfdbfe);display:grid;place-items:center;font-size:1.7rem;flex:none}.brhead h3{margin:0 0 4px}.brhead p{margin:0;color:#d97706;font-weight:900}.brcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pros,.cons{border-radius:14px;padding:13px}.pros{background:#f0fdf4}.cons{background:#fffbeb}.pros b{color:#166534}.cons b{color:#92400e}.pros ul,.cons ul{margin:9px 0 0;padding-left:17px;color:#475569;line-height:1.7;font-weight:600}</style></head><body><main><h1>Book Review</h1><p class=\"sub2\">Pros green, cons amber — verdict at a glance.</p><div class=\"stage\"><div class=\"brcard\"><div class=\"brhead\"><span class=\"brcover\">⚛️</span><div><h3>React in Practice</h3><p>★★★★☆ <b>4.2</b> · 312 reviews</p></div></div><div class=\"brcols\"><div class=\"pros\"><b>👍 Pros</b><ul><li>Project-led chapters</li><li>Honest trade-offs</li></ul></div><div class=\"cons\"><b>👎 Cons</b><ul><li>Fast-paced chapter 9</li><li>No exercises</li></ul></div></div></div></div></main></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Book Review</h1><p class=\"sub2\">Pros green, cons amber — verdict at a glance.</p><div class=\"stage\"><div class=\"brcard\"><div class=\"brhead\"><span class=\"brcover\">⚛️</span><div><h3>React in Practice</h3><p>★★★★☆ <b>4.2</b> · 312 reviews</p></div></div><div class=\"brcols\"><div class=\"pros\"><b>👍 Pros</b><ul><li>Project-led chapters</li><li>Honest trade-offs</li></ul></div><div class=\"cons\"><b>👎 Cons</b><ul><li>Fast-paced chapter 9</li><li>No exercises</li></ul></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.brcard{width:min(460px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:21px;text-align:left}.brhead{display:flex;gap:14px;align-items:center;margin-bottom:15px}.brcover{width:58px;height:58px;border-radius:14px;background:linear-gradient(140deg,#dbeafe,#bfdbfe);display:grid;place-items:center;font-size:1.7rem;flex:none}.brhead h3{margin:0 0 4px}.brhead p{margin:0;color:#d97706;font-weight:900}.brcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pros,.cons{border-radius:14px;padding:13px}.pros{background:#f0fdf4}.cons{background:#fffbeb}.pros b{color:#166534}.cons b{color:#92400e}.pros ul,.cons ul{margin:9px 0 0;padding-left:17px;color:#475569;line-height:1.7;font-weight:600}"
+   }
+  ],
+  "howto": "Two-tint pros/cons columns are the review-card signature.",
+  "featured": false
+ },
+ {
+  "id": "card-instructor",
+  "title": "Instructor Profile Card",
+  "category": "UI Components",
+  "desc": "Teacher card with stats row and follow toggle.",
+  "icon": "🧑‍🏫",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "instructor",
+   "teacher",
+   "profile"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.icard2{width:min(340px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px;text-align:center;box-shadow:0 16px 40px rgba(15,23,42,.08)}.iava2{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#db2777,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin:0 auto 13px}.icard2 h3{margin:0 0 4px}.irole{color:#94a3b8;font-weight:800;margin:0 0 17px}.istats{display:flex;justify-content:space-around;margin-bottom:19px;color:#94a3b8;font-size:.8rem;font-weight:800}.istats b{display:block;color:#0f172a;font-size:1.25rem}.icard2 button{width:100%;border:0;background:#db2777;color:#fff;border-radius:999px;padding:13px;font-weight:900;cursor:pointer}.icard2 button.on{background:#e2e8f0;color:#334155}</style></head><body><main><h1>Instructor</h1><p class=\"sub2\">Follow the teacher — counts update.</p><div class=\"stage\"><div class=\"icard2\"><span class=\"iava2\">PS</span><h3>Priya Sharma</h3><p class=\"irole\">Design Systems · Ex-Flipkart</p><div class=\"istats\"><span><b>24</b>Courses</span><span><b>180k</b>Students</span><span><b>4.9</b>Rating</span></div><button id=\"iFollow\">Follow</button></div></div></main><script>iFollow.onclick=function(){var on=iFollow.classList.toggle('on');iFollow.textContent=on?'Following ✓':'Follow';};</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Instructor</h1><p class=\"sub2\">Follow the teacher — counts update.</p><div class=\"stage\"><div class=\"icard2\"><span class=\"iava2\">PS</span><h3>Priya Sharma</h3><p class=\"irole\">Design Systems · Ex-Flipkart</p><div class=\"istats\"><span><b>24</b>Courses</span><span><b>180k</b>Students</span><span><b>4.9</b>Rating</span></div><button id=\"iFollow\">Follow</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.icard2{width:min(340px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:26px;text-align:center;box-shadow:0 16px 40px rgba(15,23,42,.08)}.iava2{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#db2777,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin:0 auto 13px}.icard2 h3{margin:0 0 4px}.irole{color:#94a3b8;font-weight:800;margin:0 0 17px}.istats{display:flex;justify-content:space-around;margin-bottom:19px;color:#94a3b8;font-size:.8rem;font-weight:800}.istats b{display:block;color:#0f172a;font-size:1.25rem}.icard2 button{width:100%;border:0;background:#db2777;color:#fff;border-radius:999px;padding:13px;font-weight:900;cursor:pointer}.icard2 button.on{background:#e2e8f0;color:#334155}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "iFollow.onclick=function(){var on=iFollow.classList.toggle('on');iFollow.textContent=on?'Following ✓':'Follow';};"
+   }
+  ],
+  "howto": "Stats trio + single CTA — instructor cards in one pattern.",
+  "featured": false
+ },
+ {
+  "id": "card-menu-item",
+  "title": "Menu Item with Qty",
+  "category": "Commerce UI",
+  "desc": "Restaurant item: veg dot, spice note, quantity stepper.",
+  "icon": "🍛",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "menu",
+   "food",
+   "quantity"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mitem{display:flex;gap:15px;align-items:center;background:#fff;border:1px solid #fed7aa;border-radius:20px;padding:16px;width:min(460px,96vw);text-align:left;flex-wrap:wrap}.mimg{width:72px;height:72px;border-radius:16px;background:linear-gradient(140deg,#ffedd5,#fecdd3);display:grid;place-items:center;font-size:2.2rem;flex:none}.minfo3{flex:1;min-width:170px}.minfo3 h3{margin:0 0 4px;display:flex;gap:8px;align-items:center}.vegdot{width:16px;height:16px;border:2px solid #dc2626;border-radius:4px;position:relative;flex:none}.vegdot:before{content:\"\";position:absolute;inset:3px;border-radius:50%;background:#dc2626}.minfo3 p{margin:0 0 5px;color:#94a3b8;font-weight:800;font-size:.86rem}.mstep{display:flex;gap:9px;align-items:center}.mstep button{width:38px;height:38px;border-radius:50%;border:0;background:#431407;color:#fde68a;font-weight:900;font-size:1.15rem;cursor:pointer}.mstep span{font-weight:900;min-width:52px;text-align:right}</style></head><body><main><h1>Menu Item</h1><p class=\"sub2\">Stepper updates the line total live.</p><div class=\"stage\"><div class=\"mitem\"><span class=\"mimg\">🍛</span><div class=\"minfo3\"><h3>Butter Chicken <i class=\"vegdot\" title=\"Non-veg\"></i></h3><p>🌶 Medium · 320 kcal</p><b>₹349</b></div><div class=\"mstep\"><button id=\"mMinus\">−</button><b id=\"mQty\">1</b><button id=\"mPlus\">+</button><span id=\"mTotal\">₹349</span></div></div></div></main><script>var qty=1;mMinus.onclick=function(){qty=Math.max(1,qty-1);paintM();};mPlus.onclick=function(){qty=Math.min(9,qty+1);paintM();};function paintM(){mQty.textContent=qty;mTotal.textContent='₹'+(349*qty);}paintM();</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Menu Item</h1><p class=\"sub2\">Stepper updates the line total live.</p><div class=\"stage\"><div class=\"mitem\"><span class=\"mimg\">🍛</span><div class=\"minfo3\"><h3>Butter Chicken <i class=\"vegdot\" title=\"Non-veg\"></i></h3><p>🌶 Medium · 320 kcal</p><b>₹349</b></div><div class=\"mstep\"><button id=\"mMinus\">−</button><b id=\"mQty\">1</b><button id=\"mPlus\">+</button><span id=\"mTotal\">₹349</span></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mitem{display:flex;gap:15px;align-items:center;background:#fff;border:1px solid #fed7aa;border-radius:20px;padding:16px;width:min(460px,96vw);text-align:left;flex-wrap:wrap}.mimg{width:72px;height:72px;border-radius:16px;background:linear-gradient(140deg,#ffedd5,#fecdd3);display:grid;place-items:center;font-size:2.2rem;flex:none}.minfo3{flex:1;min-width:170px}.minfo3 h3{margin:0 0 4px;display:flex;gap:8px;align-items:center}.vegdot{width:16px;height:16px;border:2px solid #dc2626;border-radius:4px;position:relative;flex:none}.vegdot:before{content:\"\";position:absolute;inset:3px;border-radius:50%;background:#dc2626}.minfo3 p{margin:0 0 5px;color:#94a3b8;font-weight:800;font-size:.86rem}.mstep{display:flex;gap:9px;align-items:center}.mstep button{width:38px;height:38px;border-radius:50%;border:0;background:#431407;color:#fde68a;font-weight:900;font-size:1.15rem;cursor:pointer}.mstep span{font-weight:900;min-width:52px;text-align:right}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var qty=1;mMinus.onclick=function(){qty=Math.max(1,qty-1);paintM();};mPlus.onclick=function(){qty=Math.min(9,qty+1);paintM();};function paintM(){mQty.textContent=qty;mTotal.textContent='₹'+(349*qty);}paintM();"
+   }
+  ],
+  "howto": "Veg-mark square is the Indian menu tell — border + filled dot.",
+  "featured": false
+ },
+ {
+  "id": "card-github-repo",
+  "title": "GitHub Repo Card",
+  "category": "UI Components",
+  "desc": "Repo summary: language dot, stars, forks, star toggle.",
+  "icon": "🐙",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "github",
+   "repo",
+   "developer"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f8fa;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ghcard{width:min(440px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:19px;text-align:left;font-family:system-ui,sans-serif}.ghhead{display:flex;gap:9px;align-items:center;color:#2563eb}.ghpub{border:1.5px solid #cbd5e1;color:#64748b;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:900}.ghcard p{color:#475569;line-height:1.6}.ghfoot{display:flex;gap:17px;align-items:center;color:#64748b;font-weight:700;font-size:.9rem;flex-wrap:wrap}.langdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#f1e05a;margin-right:6px;border:1.5px solid #d4c94a}.ghfoot button{margin-left:auto;border:1.5px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:8px 14px;font-weight:900;cursor:pointer}.ghfoot button.on{background:#fffbeb;border-color:#f59e0b;color:#92400e}</style></head><body><main><h1>Repo Card</h1><p class=\"sub2\">Star it — the count ticks up.</p><div class=\"stage\"><div class=\"ghcard\"><div class=\"ghhead\"><span>📖</span><b>atharva / codekhazana</b><span class=\"ghpub\">Public</span></div><p>500 ready-to-copy frontend snippets with live previews.</p><div class=\"ghfoot\"><span><i class=\"langdot\"></i>JavaScript</span><span>⭐ <b id=\"ghStars\">128</b></span><span>⑂ 14</span><button id=\"ghStarBtn\">☆ Star</button></div></div></div></main><script>var stars=128,on2=false;ghStarBtn.onclick=function(){on2=!on2;stars+=on2?1:-1;ghStars.textContent=stars;ghStarBtn.textContent=on2?'★ Starred':'☆ Star';ghStarBtn.classList.toggle('on',on2);};</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Repo Card</h1><p class=\"sub2\">Star it — the count ticks up.</p><div class=\"stage\"><div class=\"ghcard\"><div class=\"ghhead\"><span>📖</span><b>atharva / codekhazana</b><span class=\"ghpub\">Public</span></div><p>500 ready-to-copy frontend snippets with live previews.</p><div class=\"ghfoot\"><span><i class=\"langdot\"></i>JavaScript</span><span>⭐ <b id=\"ghStars\">128</b></span><span>⑂ 14</span><button id=\"ghStarBtn\">☆ Star</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f8fa;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ghcard{width:min(440px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:19px;text-align:left;font-family:system-ui,sans-serif}.ghhead{display:flex;gap:9px;align-items:center;color:#2563eb}.ghpub{border:1.5px solid #cbd5e1;color:#64748b;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:900}.ghcard p{color:#475569;line-height:1.6}.ghfoot{display:flex;gap:17px;align-items:center;color:#64748b;font-weight:700;font-size:.9rem;flex-wrap:wrap}.langdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#f1e05a;margin-right:6px;border:1.5px solid #d4c94a}.ghfoot button{margin-left:auto;border:1.5px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:8px 14px;font-weight:900;cursor:pointer}.ghfoot button.on{background:#fffbeb;border-color:#f59e0b;color:#92400e}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var stars=128,on2=false;ghStarBtn.onclick=function(){on2=!on2;stars+=on2?1:-1;ghStars.textContent=stars;ghStarBtn.textContent=on2?'★ Starred':'☆ Star';ghStarBtn.classList.toggle('on',on2);};"
+   }
+  ],
+  "howto": "Language dot color is GitHub Linguist — yellow for JavaScript.",
+  "featured": false
+ },
+ {
+  "id": "card-podcast-episode",
+  "title": "Podcast Episode Card",
+  "category": "UI Components",
+  "desc": "Episode row with play toggle and animated progress.",
+  "icon": "🎙️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "podcast",
+   "audio",
+   "episode"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17102b;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.podcard{display:flex;gap:15px;align-items:center;background:#17102b;border-radius:20px;padding:18px;width:min(480px,94vw);text-align:left;color:#fff}.podimg{width:66px;height:66px;border-radius:17px;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center;font-size:1.9rem;flex:none}.podinfo{flex:1;min-width:180px}.podinfo h3{margin:0 0 4px;font-size:1.05rem}.podinfo p{margin:0 0 11px;color:#a79fc0;font-weight:700}.podbar{height:8px;background:#2c2145;border-radius:99px;overflow:hidden}.podbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899)}.podcard button{width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:#17102b;font-size:1.2rem;font-weight:900;cursor:pointer;flex:none}</style></head><body><main><h1>Podcast Card</h1><p class=\"sub2\">Play — progress crawls, pause freezes it.</p><div class=\"stage\"><div class=\"podcard\"><span class=\"podimg\">🎙️</span><div class=\"podinfo\"><h3>Ep. 42 — Shipping in Public</h3><p>The Weekbuild Podcast · 38 min</p><div class=\"podbar\"><i id=\"podFill\"></i></div></div><button id=\"podBtn\">▶</button></div></div></main><script>var playing2=false,prog=0,iv2=null;podBtn.onclick=function(){playing2=!playing2;podBtn.textContent=playing2?'❚❚':'▶';if(playing2){iv2=setInterval(function(){prog=Math.min(100,prog+0.7);podFill.style.width=prog+'%';if(prog>=100){clearInterval(iv2);playing2=false;podBtn.textContent='↺';}},120);}else{clearInterval(iv2);}};</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Podcast Card</h1><p class=\"sub2\">Play — progress crawls, pause freezes it.</p><div class=\"stage\"><div class=\"podcard\"><span class=\"podimg\">🎙️</span><div class=\"podinfo\"><h3>Ep. 42 — Shipping in Public</h3><p>The Weekbuild Podcast · 38 min</p><div class=\"podbar\"><i id=\"podFill\"></i></div></div><button id=\"podBtn\">▶</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17102b;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.podcard{display:flex;gap:15px;align-items:center;background:#17102b;border-radius:20px;padding:18px;width:min(480px,94vw);text-align:left;color:#fff}.podimg{width:66px;height:66px;border-radius:17px;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center;font-size:1.9rem;flex:none}.podinfo{flex:1;min-width:180px}.podinfo h3{margin:0 0 4px;font-size:1.05rem}.podinfo p{margin:0 0 11px;color:#a79fc0;font-weight:700}.podbar{height:8px;background:#2c2145;border-radius:99px;overflow:hidden}.podbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899)}.podcard button{width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:#17102b;font-size:1.2rem;font-weight:900;cursor:pointer;flex:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var playing2=false,prog=0,iv2=null;podBtn.onclick=function(){playing2=!playing2;podBtn.textContent=playing2?'❚❚':'▶';if(playing2){iv2=setInterval(function(){prog=Math.min(100,prog+0.7);podFill.style.width=prog+'%';if(prog>=100){clearInterval(iv2);playing2=false;podBtn.textContent='↺';}},120);}else{clearInterval(iv2);}};"
+   }
+  ],
+  "howto": "Progress resumes from stored value — pause is not reset.",
+  "featured": false
+ },
+ {
+  "id": "section-hero-video-bg",
+  "title": "Hero with Video-Style BG",
+  "category": "Landing Sections",
+  "desc": "Animated gradient backdrop with a pulsing play button.",
+  "icon": "🎬",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "video",
+   "background",
+   "play"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif}.hvhero{min-height:100vh;display:grid;place-items:center;align-content:center;text-align:center;color:#fff;padding:44px 22px;background:linear-gradient(130deg,#312e81,#7c3aed 45%,#db2777 80%);background-size:220% 220%;animation:hvbg 12s ease infinite}@keyframes hvbg{50%{background-position:90% 50%}}.hvbadge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem}.hvhero h1{font-size:clamp(2.1rem,6vw,3.8rem);max-width:720px;margin:22px 0 12px;line-height:1.14}.hvhero p{color:#e9d5ff;max-width:520px;line-height:1.65}.hvplay{width:92px;height:92px;border-radius:50%;border:0;background:#fff;color:#7c3aed;font-size:2rem;cursor:pointer;margin:24px 0 14px;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:hvpulse 1.8s ease-out infinite}@keyframes hvpulse{70%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}.hvhero small{color:#ddd6fe;font-weight:700}</style></head><body><section class=\"hvhero\"><span class=\"hvbadge\">● WATCH: 60-second tour</span><h1>See it move before you read about it</h1><p>Motion sells. This hero pairs a living gradient with one irresistible play button.</p><button class=\"hvplay\" aria-label=\"Play video\">▶</button><small>Press play (demo pulses the button)</small></section></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><section class=\"hvhero\"><span class=\"hvbadge\">● WATCH: 60-second tour</span><h1>See it move before you read about it</h1><p>Motion sells. This hero pairs a living gradient with one irresistible play button.</p><button class=\"hvplay\" aria-label=\"Play video\">▶</button><small>Press play (demo pulses the button)</small></section>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif}.hvhero{min-height:100vh;display:grid;place-items:center;align-content:center;text-align:center;color:#fff;padding:44px 22px;background:linear-gradient(130deg,#312e81,#7c3aed 45%,#db2777 80%);background-size:220% 220%;animation:hvbg 12s ease infinite}@keyframes hvbg{50%{background-position:90% 50%}}.hvbadge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem}.hvhero h1{font-size:clamp(2.1rem,6vw,3.8rem);max-width:720px;margin:22px 0 12px;line-height:1.14}.hvhero p{color:#e9d5ff;max-width:520px;line-height:1.65}.hvplay{width:92px;height:92px;border-radius:50%;border:0;background:#fff;color:#7c3aed;font-size:2rem;cursor:pointer;margin:24px 0 14px;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:hvpulse 1.8s ease-out infinite}@keyframes hvpulse{70%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}.hvhero small{color:#ddd6fe;font-weight:700}"
+   }
+  ],
+  "howto": "document.querySelector('.hvplay').onclick=function(e){e.target.textContent='❚❚';setTimeout(function(){e.target.textContent='▶';},1400);};",
+  "featured": "Animating background-position makes gradients feel like video."
+ },
+ {
+  "id": "section-stats-chart",
+  "title": "Stats + Mini Chart Section",
+  "category": "Landing Sections",
+  "desc": "Numbers left, self-growing bar chart right — proof section.",
+  "icon": "📊",
+  "difficulty": "Beginner",
+  "tags": [
+   "stats",
+   "chart",
+   "proof",
+   "section"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.stchart{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;width:min(680px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:left}@media(max-width:640px){.stchart{grid-template-columns:1fr}}.stchart h3{margin:0 0 9px;font-size:1.5rem}.stchart p{color:#64748b;line-height:1.65}.stbars{display:flex;gap:9px;align-items:flex-end;height:150px;border-bottom:2px solid #e2e8f0}.stbars i{flex:1;height:var(--h);border-radius:8px 8px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb);animation:stgrow 1s cubic-bezier(.2,.8,.2,1) both}.stbars i:nth-child(2){animation-delay:.1s}.stbars i:nth-child(3){animation-delay:.2s}.stbars i:nth-child(4){animation-delay:.3s}.stbars i:nth-child(5){animation-delay:.4s}.stbars i:nth-child(6){animation-delay:.5s}@keyframes stgrow{from{height:4%}}</style></head><body><main><h1>Stats + Chart</h1><p class=\"sub2\">Copy halves: claim left, evidence right.</p><div class=\"stage\"><div class=\"stchart\"><div><h3>Numbers developers trust</h3><p>12,400 monthly builders · 99.9% uptime · 4.9/5 rating.</p><a href=\"#\" style=\"color:#2563eb;font-weight:900;text-decoration:none\">Read the report →</a></div><div class=\"stbars\"><i style=\"--h:45%\"></i><i style=\"--h:62%\"></i><i style=\"--h:54%\"></i><i style=\"--h:78%\"></i><i style=\"--h:70%\"></i><i style=\"--h:95%\"></i></div></div></div></main></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Stats + Chart</h1><p class=\"sub2\">Copy halves: claim left, evidence right.</p><div class=\"stage\"><div class=\"stchart\"><div><h3>Numbers developers trust</h3><p>12,400 monthly builders · 99.9% uptime · 4.9/5 rating.</p><a href=\"#\" style=\"color:#2563eb;font-weight:900;text-decoration:none\">Read the report →</a></div><div class=\"stbars\"><i style=\"--h:45%\"></i><i style=\"--h:62%\"></i><i style=\"--h:54%\"></i><i style=\"--h:78%\"></i><i style=\"--h:70%\"></i><i style=\"--h:95%\"></i></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.stchart{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;width:min(680px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;text-align:left}@media(max-width:640px){.stchart{grid-template-columns:1fr}}.stchart h3{margin:0 0 9px;font-size:1.5rem}.stchart p{color:#64748b;line-height:1.65}.stbars{display:flex;gap:9px;align-items:flex-end;height:150px;border-bottom:2px solid #e2e8f0}.stbars i{flex:1;height:var(--h);border-radius:8px 8px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb);animation:stgrow 1s cubic-bezier(.2,.8,.2,1) both}.stbars i:nth-child(2){animation-delay:.1s}.stbars i:nth-child(3){animation-delay:.2s}.stbars i:nth-child(4){animation-delay:.3s}.stbars i:nth-child(5){animation-delay:.4s}.stbars i:nth-child(6){animation-delay:.5s}@keyframes stgrow{from{height:4%}}"
+   }
+  ],
+  "howto": "Bars grow on load; pair with real numbers for instant credibility.",
+  "featured": false
+ },
+ {
+  "id": "section-timeline-horizontal",
+  "title": "Horizontal Timeline",
+  "category": "Landing Sections",
+  "desc": "Side-scrolling milestone rail with a connector line.",
+  "icon": "↔️",
+  "difficulty": "Beginner",
+  "tags": [
+   "timeline",
+   "horizontal",
+   "milestones"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.htline{overflow-x:auto;width:min(620px,96vw);padding:14px 4px 20px}.htrack2{display:flex;gap:0;min-width:560px;position:relative;padding-top:8px}.htrack2:before{content:\"\";position:absolute;top:15px;left:30px;right:30px;height:3px;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6)}.hmile{flex:1;text-align:center;padding:0 12px;position:relative}.hmile i{width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid #ec4899;display:block;margin:0 auto 13px;position:relative;z-index:1}.hmile b{font-size:1.15rem}.hmile p{color:#64748b;line-height:1.55;margin:6px 0 0;font-size:.92rem}</style></head><body><main><h1>Timeline</h1><p class=\"sub2\">Scroll the rail sideways — milestones in order.</p><div class=\"stage\"><div class=\"htline\"><div class=\"htrack2\"><div class=\"hmile\"><i></i><b>2023</b><p>First commit, first hello-world site.</p></div><div class=\"hmile\"><i></i><b>2024</b><p>Full-stack apps with React and Node.</p></div><div class=\"hmile\"><i></i><b>2025</b><p>DSA grind hits 86 solved problems.</p></div><div class=\"hmile\"><i></i><b>2026</b><p>CodeKhazana grows to 500 snippets.</p></div></div></div></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Timeline</h1><p class=\"sub2\">Scroll the rail sideways — milestones in order.</p><div class=\"stage\"><div class=\"htline\"><div class=\"htrack2\"><div class=\"hmile\"><i></i><b>2023</b><p>First commit, first hello-world site.</p></div><div class=\"hmile\"><i></i><b>2024</b><p>Full-stack apps with React and Node.</p></div><div class=\"hmile\"><i></i><b>2025</b><p>DSA grind hits 86 solved problems.</p></div><div class=\"hmile\"><i></i><b>2026</b><p>CodeKhazana grows to 500 snippets.</p></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.htline{overflow-x:auto;width:min(620px,96vw);padding:14px 4px 20px}.htrack2{display:flex;gap:0;min-width:560px;position:relative;padding-top:8px}.htrack2:before{content:\"\";position:absolute;top:15px;left:30px;right:30px;height:3px;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6)}.hmile{flex:1;text-align:center;padding:0 12px;position:relative}.hmile i{width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid #ec4899;display:block;margin:0 auto 13px;position:relative;z-index:1}.hmile b{font-size:1.15rem}.hmile p{color:#64748b;line-height:1.55;margin:6px 0 0;font-size:.92rem}"
+   }
+  ],
+  "howto": "Overflow-x rail + centered dots on a gradient line.",
+  "featured": false
+ },
+ {
+  "id": "section-team-carousel",
+  "title": "Team Carousel Section",
+  "category": "Landing Sections",
+  "desc": "Manual carousel sliding team cards with dots and arrows.",
+  "icon": "👥",
+  "difficulty": "Intermediate",
+  "tags": [
+   "team",
+   "carousel",
+   "slider",
+   "people"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.teamcar{width:min(380px,94vw)}.tcview{overflow:hidden;border-radius:24px}.tctrack{display:flex;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.tcperson{flex:none;width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:30px 24px;text-align:center}.tcperson .tava4{width:84px;height:84px;border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;color:#fff;font-size:1.5rem;font-weight:900}.tcperson p{color:#64748b;line-height:1.6}.tcperson small{color:#2563eb;font-weight:900}.tcctrl{display:flex;gap:13px;align-items:center;justify-content:center;margin-top:15px}.tcctrl button{width:44px;height:44px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;font-size:1.3rem;font-weight:900;cursor:pointer}#tcDots{display:flex;gap:7px}#tcDots button{width:11px;height:11px;border-radius:50%;border:0;background:#cbd5e1;cursor:pointer;padding:0}#tcDots button.on{background:#2563eb;transform:scale(1.3)}</style></head><body><main><h1>Team Carousel</h1><p class=\"sub2\">Arrows or dots — one card centers at a time.</p><div class=\"stage\"><div class=\"teamcar\"><div class=\"tcview\"><div class=\"tctrack\" id=\"tcTrack\"></div></div><div class=\"tcctrl\"><button id=\"tcPrev\">‹</button><span id=\"tcDots\"></span><button id=\"tcNext\">›</button></div></div></div></main><script>var people=[['AS','Atharva Suryawanshi','Founder · Full-stack','#2563eb','Builds CodeKhazana and tools students love.'],['PS','Priya Sharma','Design Lead','#db2777','Turns rough ideas into polished interfaces.'],['RV','Rahul Verma','Backend Engineer','#059669','APIs, auth and everything that scales.']];tcTrack.innerHTML=people.map(function(p){return '<div class=\"tcperson\"><span class=\"tava4\" style=\"background:'+p[3]+'\">'+p[0]+'</span><h3 style=\"margin:0 0 3px\">'+p[1]+'</h3><small>'+p[2]+'</small><p>'+p[4]+'</p></div>'}).join('');var idx=0;function paintTc(){tcTrack.style.transform='translateX(-'+(idx*100)+'%)';tcDots.innerHTML=people.map(function(p,i){return '<button data-i=\"'+i+'\" class=\"'+(i===idx?'on':'')+'\" aria-label=\"Go to slide '+(i+1)+'\"></button>'}).join('');tcDots.querySelectorAll('button').forEach(function(b){b.onclick=function(){idx=Number(b.dataset.i);paintTc();};});}tcPrev.onclick=function(){idx=(idx-1+people.length)%people.length;paintTc();};tcNext.onclick=function(){idx=(idx+1)%people.length;paintTc();};paintTc();</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Team Carousel</h1><p class=\"sub2\">Arrows or dots — one card centers at a time.</p><div class=\"stage\"><div class=\"teamcar\"><div class=\"tcview\"><div class=\"tctrack\" id=\"tcTrack\"></div></div><div class=\"tcctrl\"><button id=\"tcPrev\">‹</button><span id=\"tcDots\"></span><button id=\"tcNext\">›</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.teamcar{width:min(380px,94vw)}.tcview{overflow:hidden;border-radius:24px}.tctrack{display:flex;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.tcperson{flex:none;width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:30px 24px;text-align:center}.tcperson .tava4{width:84px;height:84px;border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;color:#fff;font-size:1.5rem;font-weight:900}.tcperson p{color:#64748b;line-height:1.6}.tcperson small{color:#2563eb;font-weight:900}.tcctrl{display:flex;gap:13px;align-items:center;justify-content:center;margin-top:15px}.tcctrl button{width:44px;height:44px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;font-size:1.3rem;font-weight:900;cursor:pointer}#tcDots{display:flex;gap:7px}#tcDots button{width:11px;height:11px;border-radius:50%;border:0;background:#cbd5e1;cursor:pointer;padding:0}#tcDots button.on{background:#2563eb;transform:scale(1.3)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var people=[['AS','Atharva Suryawanshi','Founder · Full-stack','#2563eb','Builds CodeKhazana and tools students love.'],['PS','Priya Sharma','Design Lead','#db2777','Turns rough ideas into polished interfaces.'],['RV','Rahul Verma','Backend Engineer','#059669','APIs, auth and everything that scales.']];tcTrack.innerHTML=people.map(function(p){return '<div class=\"tcperson\"><span class=\"tava4\" style=\"background:'+p[3]+'\">'+p[0]+'</span><h3 style=\"margin:0 0 3px\">'+p[1]+'</h3><small>'+p[2]+'</small><p>'+p[4]+'</p></div>'}).join('');var idx=0;function paintTc(){tcTrack.style.transform='translateX(-'+(idx*100)+'%)';tcDots.innerHTML=people.map(function(p,i){return '<button data-i=\"'+i+'\" class=\"'+(i===idx?'on':'')+'\" aria-label=\"Go to slide '+(i+1)+'\"></button>'}).join('');tcDots.querySelectorAll('button').forEach(function(b){b.onclick=function(){idx=Number(b.dataset.i);paintTc();};});}tcPrev.onclick=function(){idx=(idx-1+people.length)%people.length;paintTc();};tcNext.onclick=function(){idx=(idx+1)%people.length;paintTc();};paintTc();"
+   }
+  ],
+  "howto": "Index state + translateX(−100% × i) is the whole carousel.",
+  "featured": false
+ },
+ {
+  "id": "section-faq-side-image",
+  "title": "FAQ with Side Visual",
+  "category": "Landing Sections",
+  "desc": "Accordion beside a gradient visual panel.",
+  "icon": "❓",
+  "difficulty": "Beginner",
+  "tags": [
+   "faq",
+   "split",
+   "visual",
+   "support"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#4c1d95;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.faqimg{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;width:min(720px,96vw);text-align:left}@media(max-width:680px){.faqimg{grid-template-columns:1fr}}.fivisual{border-radius:22px;background:linear-gradient(150deg,#7c3aed,#db2777);color:#fff;display:grid;place-items:center;align-content:center;gap:9px;font-size:3.4rem;text-align:center;padding:30px;min-height:220px}.fivisual small{color:#fbcfe8;font-weight:800}.fiitem{background:#fff;border:1px solid #e2e8f0;border-radius:16px;margin-bottom:10px;overflow:hidden}.fiq{width:100%;display:flex;justify-content:space-between;background:none;border:0;padding:16px 18px;font-weight:900;cursor:pointer;text-align:left}.fia{max-height:0;overflow:hidden;transition:max-height .3s}.fia p{margin:0;padding:0 18px 16px;color:#64748b;line-height:1.6}</style></head><body><main><h1>FAQ + Visual</h1><p class=\"sub2\">Accordion right, art panel left — stacks on mobile.</p><div class=\"stage\"><div class=\"faqimg\"><div class=\"fivisual\">💬<b>Still curious?</b><small>We answer within a day.</small></div><div id=\"fiList\"></div></div></div></main><script>var qs=[['How fast is delivery?','Same-day dispatch before 2pm; 2–4 days across India.'],['What is the return window?','7 days, no questions, free pickup.'],['Is support included?','Yes — chat replies within one business day.']];qs.forEach(function(q,i){var item=document.createElement('div');item.className='fiitem';var b=document.createElement('button');b.className='fiq';b.innerHTML='<span></span><span>⌄</span>';b.firstChild.textContent=q[0];var a=document.createElement('div');a.className='fia';a.innerHTML='<p>'+q[1]+'</p>';b.onclick=function(){var was=a.style.maxHeight&&a.style.maxHeight!=='0px';document.querySelectorAll('.fia').forEach(function(x){x.style.maxHeight='0px'});if(!was)a.style.maxHeight=a.scrollHeight+'px';};item.append(b,a);fiList.appendChild(item);});</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>FAQ + Visual</h1><p class=\"sub2\">Accordion right, art panel left — stacks on mobile.</p><div class=\"stage\"><div class=\"faqimg\"><div class=\"fivisual\">💬<b>Still curious?</b><small>We answer within a day.</small></div><div id=\"fiList\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf4ff;color:#4c1d95;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.faqimg{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;width:min(720px,96vw);text-align:left}@media(max-width:680px){.faqimg{grid-template-columns:1fr}}.fivisual{border-radius:22px;background:linear-gradient(150deg,#7c3aed,#db2777);color:#fff;display:grid;place-items:center;align-content:center;gap:9px;font-size:3.4rem;text-align:center;padding:30px;min-height:220px}.fivisual small{color:#fbcfe8;font-weight:800}.fiitem{background:#fff;border:1px solid #e2e8f0;border-radius:16px;margin-bottom:10px;overflow:hidden}.fiq{width:100%;display:flex;justify-content:space-between;background:none;border:0;padding:16px 18px;font-weight:900;cursor:pointer;text-align:left}.fia{max-height:0;overflow:hidden;transition:max-height .3s}.fia p{margin:0;padding:0 18px 16px;color:#64748b;line-height:1.6}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var qs=[['How fast is delivery?','Same-day dispatch before 2pm; 2–4 days across India.'],['What is the return window?','7 days, no questions, free pickup.'],['Is support included?','Yes — chat replies within one business day.']];qs.forEach(function(q,i){var item=document.createElement('div');item.className='fiitem';var b=document.createElement('button');b.className='fiq';b.innerHTML='<span></span><span>⌄</span>';b.firstChild.textContent=q[0];var a=document.createElement('div');a.className='fia';a.innerHTML='<p>'+q[1]+'</p>';b.onclick=function(){var was=a.style.maxHeight&&a.style.maxHeight!=='0px';document.querySelectorAll('.fia').forEach(function(x){x.style.maxHeight='0px'});if(!was)a.style.maxHeight=a.scrollHeight+'px';};item.append(b,a);fiList.appendChild(item);});"
+   }
+  ],
+  "howto": "Visual panel carries trust while accordion carries answers.",
+  "featured": false
+ },
+ {
+  "id": "section-cta-countdown",
+  "title": "Countdown CTA Band",
+  "category": "Landing Sections",
+  "desc": "Gradient band with live countdown and email capture.",
+  "icon": "⏳",
+  "difficulty": "Beginner",
+  "tags": [
+   "cta",
+   "countdown",
+   "band",
+   "launch"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ctband{width:min(560px,96vw);border-radius:26px;padding:32px 26px;text-align:center;color:#fff;background:linear-gradient(130deg,#1e1b4b,#7c3aed 60%,#db2777);box-shadow:0 24px 55px rgba(124,58,237,.35)}.ctband h3{margin:0 0 19px;font-size:1.5rem}.ctboxes{display:flex;gap:10px;justify-content:center;margin-bottom:20px}.ctboxes div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:15px;padding:13px 17px;min-width:66px}.ctboxes b{display:block;font-size:1.55rem;font-family:Consolas,monospace}.ctboxes span{font-size:.68rem;font-weight:900;letter-spacing:.1em;color:#ddd6fe}.ctband form{display:flex;gap:9px;max-width:440px;margin:auto}.ctband input{flex:1;min-width:0;border:0;border-radius:999px;padding:14px 17px}.ctband button{border:0;background:#f59e0b;color:#1c1206;border-radius:999px;padding:0 20px;font-weight:900;cursor:pointer}#ctMsg{min-height:22px;font-weight:800;margin-bottom:0}</style></head><body><main><h1>Countdown CTA</h1><p class=\"sub2\">Countdown runs to 3 days from now — edit the target for launches.</p><div class=\"stage\"><div class=\"ctband\"><h3>🚀 Launch offer ends soon</h3><div class=\"ctboxes\"><div><b id=\"ctD\">3</b><span>DAYS</span></div><div><b id=\"ctH\">00</b><span>HOURS</span></div><div><b id=\"ctM\">00</b><span>MINS</span></div><div><b id=\"ctS\">00</b><span>SECS</span></div></div><form id=\"ctForm\"><input id=\"ctEmail\" type=\"email\" placeholder=\"you@example.com\"><button>Claim offer</button></form><p id=\"ctMsg\"></p></div></div></main><script>var target=Date.now()+3*86400000;function pad3(n){return String(n).padStart(2,'0')}setInterval(function(){var d=Math.max(0,target-Date.now());ctD.textContent=Math.floor(d/86400000);ctH.textContent=pad3(Math.floor(d/3600000)%24);ctM.textContent=pad3(Math.floor(d/60000)%60);ctS.textContent=pad3(Math.floor(d/1000)%60);},1000);ctForm.addEventListener('submit',function(e){e.preventDefault();ctMsg.textContent=ctEmail.value.indexOf('@')>0?'✓ Offer reserved for '+ctEmail.value:'Enter a valid email to claim.';});</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Countdown CTA</h1><p class=\"sub2\">Countdown runs to 3 days from now — edit the target for launches.</p><div class=\"stage\"><div class=\"ctband\"><h3>🚀 Launch offer ends soon</h3><div class=\"ctboxes\"><div><b id=\"ctD\">3</b><span>DAYS</span></div><div><b id=\"ctH\">00</b><span>HOURS</span></div><div><b id=\"ctM\">00</b><span>MINS</span></div><div><b id=\"ctS\">00</b><span>SECS</span></div></div><form id=\"ctForm\"><input id=\"ctEmail\" type=\"email\" placeholder=\"you@example.com\"><button>Claim offer</button></form><p id=\"ctMsg\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ctband{width:min(560px,96vw);border-radius:26px;padding:32px 26px;text-align:center;color:#fff;background:linear-gradient(130deg,#1e1b4b,#7c3aed 60%,#db2777);box-shadow:0 24px 55px rgba(124,58,237,.35)}.ctband h3{margin:0 0 19px;font-size:1.5rem}.ctboxes{display:flex;gap:10px;justify-content:center;margin-bottom:20px}.ctboxes div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:15px;padding:13px 17px;min-width:66px}.ctboxes b{display:block;font-size:1.55rem;font-family:Consolas,monospace}.ctboxes span{font-size:.68rem;font-weight:900;letter-spacing:.1em;color:#ddd6fe}.ctband form{display:flex;gap:9px;max-width:440px;margin:auto}.ctband input{flex:1;min-width:0;border:0;border-radius:999px;padding:14px 17px}.ctband button{border:0;background:#f59e0b;color:#1c1206;border-radius:999px;padding:0 20px;font-weight:900;cursor:pointer}#ctMsg{min-height:22px;font-weight:800;margin-bottom:0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var target=Date.now()+3*86400000;function pad3(n){return String(n).padStart(2,'0')}setInterval(function(){var d=Math.max(0,target-Date.now());ctD.textContent=Math.floor(d/86400000);ctH.textContent=pad3(Math.floor(d/3600000)%24);ctM.textContent=pad3(Math.floor(d/60000)%60);ctS.textContent=pad3(Math.floor(d/1000)%60);},1000);ctForm.addEventListener('submit',function(e){e.preventDefault();ctMsg.textContent=ctEmail.value.indexOf('@')>0?'✓ Offer reserved for '+ctEmail.value:'Enter a valid email to claim.';});"
+   }
+  ],
+  "howto": "Target = now + offset in demo; hardcode your launch date in production.",
+  "featured": false
+ },
+ {
+  "id": "section-awards-list",
+  "title": "Awards & Recognition List",
+  "category": "Landing Sections",
+  "desc": "Award rows with trophy icons, years and categories.",
+  "icon": "🏆",
+  "difficulty": "Beginner",
+  "tags": [
+   "awards",
+   "recognition",
+   "list",
+   "achievements"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.awards{width:min(560px,96vw);background:#fff;border:1px solid #fde68a;border-radius:22px;padding:14px 20px;text-align:left}.awrow{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid #fef3c7}.awrow:last-child{border:0}.awrow .awic{font-size:1.7rem}.awrow b{display:block}.awrow small{color:#94a3b8;font-weight:800}.awyear{margin-left:auto;background:#fef3c7;color:#92400e;border-radius:999px;padding:6px 13px;font-weight:900;font-size:.8rem}</style></head><body><main><h1>Awards</h1><p class=\"sub2\">Rows that read like a trophy shelf.</p><div class=\"stage\"><div class=\"awards\" id=\"awards\"></div></div></main><script>var awards=[['🏆','Best Developer Tool','Product Hunt · CodeKhazana','2026'],['🥇','Smart India Hackathon Finalist','Team BitWizards','2025'],['⭐','Top 1% Contributor','DSA Grind Community','2025'],['🎨','Best UI Design','College Tech Fest','2024']];awardsEl=document.getElementById('awards');awardsEl.innerHTML=awards.map(function(a){return '<div class=\"awrow\"><span class=\"awic\">'+a[0]+'</span><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div><span class=\"awyear\">'+a[3]+'</span></div>'}).join('');</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Awards</h1><p class=\"sub2\">Rows that read like a trophy shelf.</p><div class=\"stage\"><div class=\"awards\" id=\"awards\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.awards{width:min(560px,96vw);background:#fff;border:1px solid #fde68a;border-radius:22px;padding:14px 20px;text-align:left}.awrow{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid #fef3c7}.awrow:last-child{border:0}.awrow .awic{font-size:1.7rem}.awrow b{display:block}.awrow small{color:#94a3b8;font-weight:800}.awyear{margin-left:auto;background:#fef3c7;color:#92400e;border-radius:999px;padding:6px 13px;font-weight:900;font-size:.8rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var awards=[['🏆','Best Developer Tool','Product Hunt · CodeKhazana','2026'],['🥇','Smart India Hackathon Finalist','Team BitWizards','2025'],['⭐','Top 1% Contributor','DSA Grind Community','2025'],['🎨','Best UI Design','College Tech Fest','2024']];awardsEl=document.getElementById('awards');awardsEl.innerHTML=awards.map(function(a){return '<div class=\"awrow\"><span class=\"awic\">'+a[0]+'</span><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div><span class=\"awyear\">'+a[3]+'</span></div>'}).join('');"
+   }
+  ],
+  "howto": "Year chips right-aligned: the award-row standard.",
+  "featured": false
+ },
+ {
+  "id": "section-offices-grid",
+  "title": "Offices Grid Section",
+  "category": "Landing Sections",
+  "desc": "City office cards with local time and hiring badges.",
+  "icon": "🌍",
+  "difficulty": "Beginner",
+  "tags": [
+   "offices",
+   "locations",
+   "cities",
+   "global"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.offices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;width:min(680px,96vw);text-align:left}.offcard{background:#fff;border:1px solid #e2e8f0;border-radius:19px;padding:19px}.offcard .ocity{font-size:1.8rem;display:block;margin-bottom:9px}.offcard h3{margin:0 0 4px}.offcard p{color:#64748b;margin:0 0 11px;font-weight:700}.offbadge{background:#dcfce7;color:#166534;border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:900}</style></head><body><main><h1>Offices</h1><p class=\"sub2\">Cards for each city with a hiring pill.</p><div class=\"stage\"><div class=\"offices\" id=\"offices\"></div></div></main><script>var offs=[['🏙️','Pune','HQ · Koregaon Park','Hiring'],['🌆','Bengaluru','Product studio','Hiring'],['🌉','Remote — India','76 teammates','Async first']];offices.innerHTML=offs.map(function(o){return '<div class=\"offcard\"><span class=\"ocity\">'+o[0]+'</span><h3>'+o[1]+'</h3><p>'+o[2]+'</p><span class=\"offbadge\">● '+o[3]+'</span></div>'}).join('');</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Offices</h1><p class=\"sub2\">Cards for each city with a hiring pill.</p><div class=\"stage\"><div class=\"offices\" id=\"offices\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.offices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;width:min(680px,96vw);text-align:left}.offcard{background:#fff;border:1px solid #e2e8f0;border-radius:19px;padding:19px}.offcard .ocity{font-size:1.8rem;display:block;margin-bottom:9px}.offcard h3{margin:0 0 4px}.offcard p{color:#64748b;margin:0 0 11px;font-weight:700}.offbadge{background:#dcfce7;color:#166534;border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var offs=[['🏙️','Pune','HQ · Koregaon Park','Hiring'],['🌆','Bengaluru','Product studio','Hiring'],['🌉','Remote — India','76 teammates','Async first']];offices.innerHTML=offs.map(function(o){return '<div class=\"offcard\"><span class=\"ocity\">'+o[0]+'</span><h3>'+o[1]+'</h3><p>'+o[2]+'</p><span class=\"offbadge\">● '+o[3]+'</span></div>'}).join('');"
+   }
+  ],
+  "howto": "Emoji skyline + locality + hiring pill — locations at a glance.",
+  "featured": false
+ },
+ {
+  "id": "widget-world-clock",
+  "title": "World Clock Widget",
+  "category": "Dashboards & Layouts",
+  "desc": "Three cities ticking live via Intl time zones.",
+  "icon": "🕐",
+  "difficulty": "Beginner",
+  "tags": [
+   "clock",
+   "world",
+   "timezones",
+   "live"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#020617;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wcities{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:min(620px,96vw)}.wcity{background:#0f172a;color:#fff;border-radius:19px;padding:18px;text-align:left}.wcity small{color:#94a3b8;font-weight:900;letter-spacing:.08em}.wcity b{display:block;font-size:1.45rem;font-family:Consolas,monospace;margin:7px 0 3px}.wcity span{color:#7dd3fc;font-weight:700;font-size:.85rem}</style></head><body><main><h1>World Clock</h1><p class=\"sub2\">Real times — Pune, New York, London — ticking now.</p><div class=\"stage\"><div class=\"wcities\" id=\"wcities\"></div></div></main><script>var zones=[['🇮🇳 Pune','Asia/Kolkata'],['🇺🇸 New York','America/New_York'],['🇬🇧 London','Europe/London']];wcities.innerHTML=zones.map(function(z,i){return '<div class=\"wcity\"><small>'+z[0]+'</small><b id=\"wc'+i+'\">--:--</b><span>'+z[1].split('/')[1].replace('_',' ')+'</span></div>'}).join('');function tickW(){zones.forEach(function(z,i){document.getElementById('wc'+i).textContent=new Date().toLocaleTimeString('en-IN',{timeZone:z[1],hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});});}tickW();setInterval(tickW,1000);</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>World Clock</h1><p class=\"sub2\">Real times — Pune, New York, London — ticking now.</p><div class=\"stage\"><div class=\"wcities\" id=\"wcities\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#020617;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wcities{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:min(620px,96vw)}.wcity{background:#0f172a;color:#fff;border-radius:19px;padding:18px;text-align:left}.wcity small{color:#94a3b8;font-weight:900;letter-spacing:.08em}.wcity b{display:block;font-size:1.45rem;font-family:Consolas,monospace;margin:7px 0 3px}.wcity span{color:#7dd3fc;font-weight:700;font-size:.85rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var zones=[['🇮🇳 Pune','Asia/Kolkata'],['🇺🇸 New York','America/New_York'],['🇬🇧 London','Europe/London']];wcities.innerHTML=zones.map(function(z,i){return '<div class=\"wcity\"><small>'+z[0]+'</small><b id=\"wc'+i+'\">--:--</b><span>'+z[1].split('/')[1].replace('_',' ')+'</span></div>'}).join('');function tickW(){zones.forEach(function(z,i){document.getElementById('wc'+i).textContent=new Date().toLocaleTimeString('en-IN',{timeZone:z[1],hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});});}tickW();setInterval(tickW,1000);"
+   }
+  ],
+  "howto": "Intl.DateTimeFormat with timeZone — no API, always correct.",
+  "featured": false
+ },
+ {
+  "id": "widget-stock-ticker",
+  "title": "Stock Ticker Widget",
+  "category": "Dashboards & Layouts",
+  "desc": "Prices random-walk every 1.5s with direction colors.",
+  "icon": "📈",
+  "difficulty": "Intermediate",
+  "tags": [
+   "stocks",
+   "ticker",
+   "prices",
+   "live"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#020617;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ticker{width:min(460px,94vw);background:#0b1020;border-radius:20px;padding:9px 17px;text-align:left;color:#e2e8f0}.srow5{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid #1e293b}.srow5:last-child{border:0}.srow5 b{font-family:Consolas,monospace}.sup3{color:#4ade80;font-weight:900}.sdn3{color:#f87171;font-weight:900}</style></head><body><main><h1>Stock Ticker</h1><p class=\"sub2\">Watch prices wander — green up, red down.</p><div class=\"stage\"><div class=\"ticker\" id=\"ticker\"></div></div></main><script>var stocks=[['TECH.X',2480.50],['BANK.NS',512.30],['PHARMA',1180.75],['AUTO.IN',942.10]];var prevs={};function paintStocks(){ticker.innerHTML=stocks.map(function(s,i){var prev=prevs[i]===undefined?s[1]:prevs[i];var up=s[1]>=prev;return '<div class=\"srow5\"><span><b>'+s[0]+'</b></span><span class=\"'+(up?'sup3':'sdn3')+'\">'+(up?'▲':'▼')+' ₹'+s[1].toFixed(2)+'</span></div>'}).join('');}stocks.forEach(function(s,i){prevs[i]=s[1];});paintStocks();setInterval(function(){stocks.forEach(function(s,i){prevs[i]=s[1];s[1]=Math.max(10,s[1]+(Math.random()-0.48)*8);});paintStocks();},1500);</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Stock Ticker</h1><p class=\"sub2\">Watch prices wander — green up, red down.</p><div class=\"stage\"><div class=\"ticker\" id=\"ticker\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#020617;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ticker{width:min(460px,94vw);background:#0b1020;border-radius:20px;padding:9px 17px;text-align:left;color:#e2e8f0}.srow5{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid #1e293b}.srow5:last-child{border:0}.srow5 b{font-family:Consolas,monospace}.sup3{color:#4ade80;font-weight:900}.sdn3{color:#f87171;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var stocks=[['TECH.X',2480.50],['BANK.NS',512.30],['PHARMA',1180.75],['AUTO.IN',942.10]];var prevs={};function paintStocks(){ticker.innerHTML=stocks.map(function(s,i){var prev=prevs[i]===undefined?s[1]:prevs[i];var up=s[1]>=prev;return '<div class=\"srow5\"><span><b>'+s[0]+'</b></span><span class=\"'+(up?'sup3':'sdn3')+'\">'+(up?'▲':'▼')+' ₹'+s[1].toFixed(2)+'</span></div>'}).join('');}stocks.forEach(function(s,i){prevs[i]=s[1];});paintStocks();setInterval(function(){stocks.forEach(function(s,i){prevs[i]=s[1];s[1]=Math.max(10,s[1]+(Math.random()-0.48)*8);});paintStocks();},1500);"
+   }
+  ],
+  "howto": "Random walk with slight upward bias — swap for a real quotes API.",
+  "featured": false
+ },
+ {
+  "id": "widget-crypto-cards",
+  "title": "Crypto Price Cards",
+  "category": "Dashboards & Layouts",
+  "desc": "Coin cards updating prices with 24h change chips.",
+  "icon": "₿",
+  "difficulty": "Intermediate",
+  "tags": [
+   "crypto",
+   "coins",
+   "prices",
+   "cards"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cryptos{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.coin{width:150px;background:#17102b;border:1px solid #2c2145;border-radius:18px;padding:17px;text-align:left;color:#fff}.coin small{color:#a79fc0;font-weight:900;letter-spacing:.06em}.coin b{display:block;font-size:1.3rem;margin:7px 0 3px;font-family:Consolas,monospace}.coin span{font-weight:900;font-size:.82rem}</style></head><body><main><h1>Crypto Cards</h1><p class=\"sub2\">Prices jitter every 1.4s — demo feed, real pattern.</p><div class=\"stage\"><div class=\"cryptos\" id=\"cryptos\"></div></div></main><script>var coins=[['₿ BTC',97400,2.4,'#f59e0b'],['Ξ ETH',3420,-1.2,'#818cf8'],['◎ SOL',214,5.1,'#34d399']];function paintCoins(){cryptos.innerHTML=coins.map(function(c){var up=c[2]>=0;return '<div class=\"coin\"><small style=\"color:'+c[3]+'\">'+c[0]+'</small><b>$'+c[1].toLocaleString('en-US')+'</b><span style=\"color:'+(up?'#4ade80':'#f87171')+'\">'+(up?'▲ +':'▼ ')+c[2].toFixed(1)+'% (24h)</span></div>'}).join('');}paintCoins();setInterval(function(){coins.forEach(function(c){c[1]=Math.max(10,c[1]*(1+(Math.random()-0.5)*0.004));});paintCoins();},1400);</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Crypto Cards</h1><p class=\"sub2\">Prices jitter every 1.4s — demo feed, real pattern.</p><div class=\"stage\"><div class=\"cryptos\" id=\"cryptos\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cryptos{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.coin{width:150px;background:#17102b;border:1px solid #2c2145;border-radius:18px;padding:17px;text-align:left;color:#fff}.coin small{color:#a79fc0;font-weight:900;letter-spacing:.06em}.coin b{display:block;font-size:1.3rem;margin:7px 0 3px;font-family:Consolas,monospace}.coin span{font-weight:900;font-size:.82rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var coins=[['₿ BTC',97400,2.4,'#f59e0b'],['Ξ ETH',3420,-1.2,'#818cf8'],['◎ SOL',214,5.1,'#34d399']];function paintCoins(){cryptos.innerHTML=coins.map(function(c){var up=c[2]>=0;return '<div class=\"coin\"><small style=\"color:'+c[3]+'\">'+c[0]+'</small><b>$'+c[1].toLocaleString('en-US')+'</b><span style=\"color:'+(up?'#4ade80':'#f87171')+'\">'+(up?'▲ +':'▼ ')+c[2].toFixed(1)+'% (24h)</span></div>'}).join('');}paintCoins();setInterval(function(){coins.forEach(function(c){c[1]=Math.max(10,c[1]*(1+(Math.random()-0.5)*0.004));});paintCoins();},1400);"
+   }
+  ],
+  "howto": "Single render function for a live-updating card row.",
+  "featured": false
+ },
+ {
+  "id": "widget-weather-7day",
+  "title": "7-Day Weather Strip",
+  "category": "Dashboards & Layouts",
+  "desc": "Week forecast strip with temperature range bars.",
+  "icon": "🌦️",
+  "difficulty": "Beginner",
+  "tags": [
+   "weather",
+   "forecast",
+   "week",
+   "strip"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#075985;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.w7{display:flex;gap:8px;width:min(620px,97vw);overflow-x:auto;padding-bottom:6px}.wday{flex:1;min-width:76px;background:#fff;border:1px solid #e0f2fe;border-radius:16px;padding:13px 8px;text-align:center}.wday.today{border-color:#0284c7;background:#f0f9ff}.wday b{display:block;font-size:.82rem}.wday .wic{font-size:1.6rem;display:block;margin:8px 0}.wday small{color:#64748b;font-weight:800}.wrange{height:6px;background:#e0f2fe;border-radius:99px;position:relative;margin-top:10px}.wrange i{position:absolute;top:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#f59e0b)}</style></head><body><main><h1>7-Day Weather</h1><p class=\"sub2\">Range bars show each day temperature spread.</p><div class=\"stage\"><div class=\"w7\" id=\"w7\"></div></div></main><script>var days=[['Today','☀️',19,31],['Tue','🌤️',20,32],['Wed','🌦️',21,29],['Thu','🌧️',20,27],['Fri','⛅',18,30],['Sat','☀️',19,33],['Sun','🌤️',20,31]];w7.innerHTML=days.map(function(d,i){var left=((d[2]-15)/20*100),width=((d[3]-d[2])/20*100);return '<div class=\"wday'+(i===0?' today':'')+'\"><b>'+d[0]+'</b><span class=\"wic\">'+d[1]+'</span><small>'+d[2]+'° – '+d[3]+'°</small><div class=\"wrange\"><i style=\"left:'+left+'%;width:'+width+'%\"></i></div></div>'}).join('');</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>7-Day Weather</h1><p class=\"sub2\">Range bars show each day temperature spread.</p><div class=\"stage\"><div class=\"w7\" id=\"w7\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#075985;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.w7{display:flex;gap:8px;width:min(620px,97vw);overflow-x:auto;padding-bottom:6px}.wday{flex:1;min-width:76px;background:#fff;border:1px solid #e0f2fe;border-radius:16px;padding:13px 8px;text-align:center}.wday.today{border-color:#0284c7;background:#f0f9ff}.wday b{display:block;font-size:.82rem}.wday .wic{font-size:1.6rem;display:block;margin:8px 0}.wday small{color:#64748b;font-weight:800}.wrange{height:6px;background:#e0f2fe;border-radius:99px;position:relative;margin-top:10px}.wrange i{position:absolute;top:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#f59e0b)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var days=[['Today','☀️',19,31],['Tue','🌤️',20,32],['Wed','🌦️',21,29],['Thu','🌧️',20,27],['Fri','⛅',18,30],['Sat','☀️',19,33],['Sun','🌤️',20,31]];w7.innerHTML=days.map(function(d,i){var left=((d[2]-15)/20*100),width=((d[3]-d[2])/20*100);return '<div class=\"wday'+(i===0?' today':'')+'\"><b>'+d[0]+'</b><span class=\"wic\">'+d[1]+'</span><small>'+d[2]+'° – '+d[3]+'°</small><div class=\"wrange\"><i style=\"left:'+left+'%;width:'+width+'%\"></i></div></div>'}).join('');"
+   }
+  ],
+  "howto": "Range bar positioned by (temp−min)/(span) math — honest visuals.",
+  "featured": false
+ },
+ {
+  "id": "widget-day-schedule",
+  "title": "Today Schedule Tracker",
+  "category": "Dashboards & Layouts",
+  "desc": "Timed agenda with checkboxes and day progress.",
+  "icon": "🗓️",
+  "difficulty": "Beginner",
+  "tags": [
+   "schedule",
+   "agenda",
+   "day",
+   "tasks"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sched{width:min(440px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.schedhead{display:flex;justify-content:space-between;margin-bottom:11px}.schedhead span{font-weight:900;color:#2563eb}.schedfill{height:10px;background:#eff6ff;border-radius:99px;overflow:hidden;margin-bottom:15px}.schedfill i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .4s;border-radius:99px}.schedrow{display:flex;gap:11px;align-items:center;padding:11px 8px;border-bottom:1px solid #f1f5f9}.schedrow:last-child{border:0}.schedrow time{font-family:Consolas,monospace;font-weight:900;color:#2563eb;min-width:52px}.schedrow input{width:19px;height:19px;accent-color:#2563eb}.schedrow.done span{text-decoration:line-through;color:#94a3b8}</style></head><body><main><h1>Today</h1><p class=\"sub2\">Check items off — progress ring text follows.</p><div class=\"stage\"><div class=\"sched\"><div class=\"schedhead\"><b>Today</b><span id=\"schedPct\">0%</span></div><div class=\"schedfill\"><i id=\"schedBar\"></i></div><div id=\"schedList\"></div></div></div></main><script>var tasks=[['09:00','Team standup'],['11:00','Design review'],['13:30','DSA practice — 3 problems'],['16:00','Ship v8 update'],['19:00','Demo recording']];schedList.innerHTML=tasks.map(function(t){return '<label class=\"schedrow\"><input type=\"checkbox\"><time>'+t[0]+'</time><span>'+t[1]+'</span></label>'}).join('');schedList.querySelectorAll('input').forEach(function(cb){cb.addEventListener('change',function(){cb.parentElement.classList.toggle('done',cb.checked);var done=schedList.querySelectorAll('input:checked').length;var pct=Math.round(done/tasks.length*100);schedBar.style.width=pct+'%';schedPct.textContent=pct+'%';});});</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Today</h1><p class=\"sub2\">Check items off — progress ring text follows.</p><div class=\"stage\"><div class=\"sched\"><div class=\"schedhead\"><b>Today</b><span id=\"schedPct\">0%</span></div><div class=\"schedfill\"><i id=\"schedBar\"></i></div><div id=\"schedList\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sched{width:min(440px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left}.schedhead{display:flex;justify-content:space-between;margin-bottom:11px}.schedhead span{font-weight:900;color:#2563eb}.schedfill{height:10px;background:#eff6ff;border-radius:99px;overflow:hidden;margin-bottom:15px}.schedfill i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .4s;border-radius:99px}.schedrow{display:flex;gap:11px;align-items:center;padding:11px 8px;border-bottom:1px solid #f1f5f9}.schedrow:last-child{border:0}.schedrow time{font-family:Consolas,monospace;font-weight:900;color:#2563eb;min-width:52px}.schedrow input{width:19px;height:19px;accent-color:#2563eb}.schedrow.done span{text-decoration:line-through;color:#94a3b8}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var tasks=[['09:00','Team standup'],['11:00','Design review'],['13:30','DSA practice — 3 problems'],['16:00','Ship v8 update'],['19:00','Demo recording']];schedList.innerHTML=tasks.map(function(t){return '<label class=\"schedrow\"><input type=\"checkbox\"><time>'+t[0]+'</time><span>'+t[1]+'</span></label>'}).join('');schedList.querySelectorAll('input').forEach(function(cb){cb.addEventListener('change',function(){cb.parentElement.classList.toggle('done',cb.checked);var done=schedList.querySelectorAll('input:checked').length;var pct=Math.round(done/tasks.length*100);schedBar.style.width=pct+'%';schedPct.textContent=pct+'%';});});"
+   }
+  ],
+  "howto": "Timed rows + one progress derivation — daily planner core.",
+  "featured": false
+ },
+ {
+  "id": "widget-inbox-preview",
+  "title": "Inbox Preview Widget",
+  "category": "Dashboards & Layouts",
+  "desc": "Mail list whose click loads the reading pane.",
+  "icon": "✉️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "inbox",
+   "email",
+   "preview",
+   "widget"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.inboxw{display:grid;grid-template-columns:1fr 1.25fr;width:min(600px,97vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left}@media(max-width:600px){.inboxw{grid-template-columns:1fr}}.inboxlist{border-right:1px solid #f1f5f9;display:grid;align-content:start}.inboxlist button{border:0;background:none;text-align:left;padding:15px 16px;cursor:pointer;border-bottom:1px solid #f8fafc}.inboxlist button.on{background:#eff6ff}.inboxlist small{color:#94a3b8;font-weight:700;display:block;margin-top:3px}.inboxprev{padding:21px;color:#475569;line-height:1.65}.inboxprev h4{margin:0 0 6px;color:#0f172a}</style></head><body><main><h1>Inbox</h1><p class=\"sub2\">Click a message — the preview pane loads it.</p><div class=\"stage\"><div class=\"inboxw\"><div class=\"inboxlist\" id=\"inboxList\"></div><div class=\"inboxprev\" id=\"inboxPrev\"></div></div></div></main><script>var mails=[['Priya','Design review','Mockups v2 attached — sidebar contrast needs eyes before Friday.'],['Rahul','Deploy green','Build #482 passed all checks. Prod updated at 14:02.'],['GitHub','You got a star','codekhazana received a new star from a visitor.']];inboxList.innerHTML=mails.map(function(m,i){return '<button data-i=\"'+i+'\" class=\"'+(i===0?'on':'')+'\"><b>'+m[0]+'</b><small>'+m[1]+'</small></button>'}).join('');function showMail(i){var m=mails[i];inboxPrev.innerHTML='<h4>'+m[1]+'</h4><small style=\"color:#94a3b8;font-weight:800\">From '+m[0]+'</small><p>'+m[2]+'</p>';inboxList.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i);});}inboxList.querySelectorAll('button').forEach(function(b){b.onclick=function(){showMail(Number(b.dataset.i))};});showMail(0);</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Inbox</h1><p class=\"sub2\">Click a message — the preview pane loads it.</p><div class=\"stage\"><div class=\"inboxw\"><div class=\"inboxlist\" id=\"inboxList\"></div><div class=\"inboxprev\" id=\"inboxPrev\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.inboxw{display:grid;grid-template-columns:1fr 1.25fr;width:min(600px,97vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left}@media(max-width:600px){.inboxw{grid-template-columns:1fr}}.inboxlist{border-right:1px solid #f1f5f9;display:grid;align-content:start}.inboxlist button{border:0;background:none;text-align:left;padding:15px 16px;cursor:pointer;border-bottom:1px solid #f8fafc}.inboxlist button.on{background:#eff6ff}.inboxlist small{color:#94a3b8;font-weight:700;display:block;margin-top:3px}.inboxprev{padding:21px;color:#475569;line-height:1.65}.inboxprev h4{margin:0 0 6px;color:#0f172a}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var mails=[['Priya','Design review','Mockups v2 attached — sidebar contrast needs eyes before Friday.'],['Rahul','Deploy green','Build #482 passed all checks. Prod updated at 14:02.'],['GitHub','You got a star','codekhazana received a new star from a visitor.']];inboxList.innerHTML=mails.map(function(m,i){return '<button data-i=\"'+i+'\" class=\"'+(i===0?'on':'')+'\"><b>'+m[0]+'</b><small>'+m[1]+'</small></button>'}).join('');function showMail(i){var m=mails[i];inboxPrev.innerHTML='<h4>'+m[1]+'</h4><small style=\"color:#94a3b8;font-weight:800\">From '+m[0]+'</small><p>'+m[2]+'</p>';inboxList.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i);});}inboxList.querySelectorAll('button').forEach(function(b){b.onclick=function(){showMail(Number(b.dataset.i))};});showMail(0);"
+   }
+  ],
+  "howto": "List selection drives pane — selection index is the state.",
+  "featured": false
+ },
+ {
+  "id": "widget-leaderboard-table",
+  "title": "Leaderboard Table Widget",
+  "category": "Dashboards & Layouts",
+  "desc": "Ranked contributors with movement arrows.",
+  "icon": "🏆",
+  "difficulty": "Beginner",
+  "tags": [
+   "leaderboard",
+   "ranking",
+   "table",
+   "scores"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.lbtable{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:14px 18px;overflow-x:auto;text-align:left}.lbtable table{width:100%;border-collapse:collapse;min-width:380px}.lbtable th{color:#94a3b8;font-size:.74rem;letter-spacing:.07em;padding:11px 8px;text-align:left}.lbtable td{padding:12px 8px;border-top:1px solid #f1f5f9;font-weight:700}.lbtop td{background:#fffbeb;font-weight:900}.mup{color:#059669;font-weight:900}.mdn{color:#dc2626;font-weight:900}.msame{color:#94a3b8;font-weight:900}</style></head><body><main><h1>Leaderboard</h1><p class=\"sub2\">Ranks, scores and week-over-week movement.</p><div class=\"stage\"><div class=\"lbtable\"><table><thead><tr><th>#</th><th>Contributor</th><th>Score</th><th>This week</th></tr></thead><tbody id=\"lbBody\"></tbody></table></div></div></main><script>var rows=[['Priya Sharma','10,240','▲ 2'],['Atharva S','9,980','▲ 1'],['Rahul Verma','9,410','▼ 2'],['Sneha Patel','8,870','▲ 4'],['Arjun Mehta','8,120','—']];lbBody.innerHTML=rows.map(function(r,i){var cls=r[2].charAt(0)==='▲'?'mup':r[2].charAt(0)==='▼'?'mdn':'msame';return '<tr class=\"'+(i===0?'lbtop':'')+'\"><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td class=\"'+cls+'\">'+r[2]+'</td></tr>'}).join('');</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Leaderboard</h1><p class=\"sub2\">Ranks, scores and week-over-week movement.</p><div class=\"stage\"><div class=\"lbtable\"><table><thead><tr><th>#</th><th>Contributor</th><th>Score</th><th>This week</th></tr></thead><tbody id=\"lbBody\"></tbody></table></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#451a03;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.lbtable{width:min(480px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:14px 18px;overflow-x:auto;text-align:left}.lbtable table{width:100%;border-collapse:collapse;min-width:380px}.lbtable th{color:#94a3b8;font-size:.74rem;letter-spacing:.07em;padding:11px 8px;text-align:left}.lbtable td{padding:12px 8px;border-top:1px solid #f1f5f9;font-weight:700}.lbtop td{background:#fffbeb;font-weight:900}.mup{color:#059669;font-weight:900}.mdn{color:#dc2626;font-weight:900}.msame{color:#94a3b8;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var rows=[['Priya Sharma','10,240','▲ 2'],['Atharva S','9,980','▲ 1'],['Rahul Verma','9,410','▼ 2'],['Sneha Patel','8,870','▲ 4'],['Arjun Mehta','8,120','—']];lbBody.innerHTML=rows.map(function(r,i){var cls=r[2].charAt(0)==='▲'?'mup':r[2].charAt(0)==='▼'?'mdn':'msame';return '<tr class=\"'+(i===0?'lbtop':'')+'\"><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td class=\"'+cls+'\">'+r[2]+'</td></tr>'}).join('');"
+   }
+  ],
+  "howto": "Movement arrows communicate change without extra columns.",
+  "featured": false
+ },
+ {
+  "id": "widget-quote-day",
+  "title": "Quote of the Day Widget",
+  "category": "Dashboards & Layouts",
+  "desc": "Random quote card with New Quote and Copy actions.",
+  "icon": "❝",
+  "difficulty": "Beginner",
+  "tags": [
+   "quote",
+   "daily",
+   "motivation",
+   "widget"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.quotecard{width:min(440px,94vw);background:linear-gradient(140deg,#1e1b4b,#4c1d95);border-radius:24px;padding:30px 26px;color:#fff;text-align:center;box-shadow:0 22px 55px rgba(76,29,149,.35)}.qmark{display:block;font-size:3rem;line-height:.6;color:#f59e0b}.quotecard p{font-size:1.25rem;line-height:1.65;font-style:italic;margin:14px 0 10px}.quotecard b{color:#c4b5fd}.qbtns{display:flex;gap:9px;justify-content:center;margin-top:19px}.qbtns button{border:0;border-radius:999px;padding:12px 19px;font-weight:900;cursor:pointer;background:#f59e0b;color:#1c1206}.qbtns button:last-child{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.4)}</style></head><body><main><h1>Quote of the Day</h1><p class=\"sub2\">Hit New Quote — authors rotate, copy grabs the text.</p><div class=\"stage\"><div class=\"quotecard\"><span class=\"qmark\">“</span><p id=\"quoteText\"></p><b id=\"quoteAuthor\"></b><div class=\"qbtns\"><button id=\"quoteNew\">🎲 New quote</button><button id=\"quoteCopy\">Copy</button></div></div></div></main><script>var quotes=[['Code is read far more often than it is written.','— Robert C. Martin'],['First, solve the problem. Then, write the code.','— John Johnson'],['Simplicity is the soul of efficiency.','— Austin Freeman'],['Make it work, make it right, make it fast.','— Kent Beck'],['Programs must be written for people to read.','— Harold Abelson']];var lastQ=-1;function newQuote(){var i;do{i=Math.floor(Math.random()*quotes.length)}while(i===lastQ);lastQ=i;quoteText.textContent=quotes[i][0];quoteAuthor.textContent=quotes[i][1];}quoteNew.onclick=newQuote;quoteCopy.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(quoteText.textContent+' '+quoteAuthor.textContent);quoteCopy.textContent='Copied ✓';setTimeout(function(){quoteCopy.textContent='Copy';},1200);};newQuote();</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Quote of the Day</h1><p class=\"sub2\">Hit New Quote — authors rotate, copy grabs the text.</p><div class=\"stage\"><div class=\"quotecard\"><span class=\"qmark\">“</span><p id=\"quoteText\"></p><b id=\"quoteAuthor\"></b><div class=\"qbtns\"><button id=\"quoteNew\">🎲 New quote</button><button id=\"quoteCopy\">Copy</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.quotecard{width:min(440px,94vw);background:linear-gradient(140deg,#1e1b4b,#4c1d95);border-radius:24px;padding:30px 26px;color:#fff;text-align:center;box-shadow:0 22px 55px rgba(76,29,149,.35)}.qmark{display:block;font-size:3rem;line-height:.6;color:#f59e0b}.quotecard p{font-size:1.25rem;line-height:1.65;font-style:italic;margin:14px 0 10px}.quotecard b{color:#c4b5fd}.qbtns{display:flex;gap:9px;justify-content:center;margin-top:19px}.qbtns button{border:0;border-radius:999px;padding:12px 19px;font-weight:900;cursor:pointer;background:#f59e0b;color:#1c1206}.qbtns button:last-child{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.4)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var quotes=[['Code is read far more often than it is written.','— Robert C. Martin'],['First, solve the problem. Then, write the code.','— John Johnson'],['Simplicity is the soul of efficiency.','— Austin Freeman'],['Make it work, make it right, make it fast.','— Kent Beck'],['Programs must be written for people to read.','— Harold Abelson']];var lastQ=-1;function newQuote(){var i;do{i=Math.floor(Math.random()*quotes.length)}while(i===lastQ);lastQ=i;quoteText.textContent=quotes[i][0];quoteAuthor.textContent=quotes[i][1];}quoteNew.onclick=newQuote;quoteCopy.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(quoteText.textContent+' '+quoteAuthor.textContent);quoteCopy.textContent='Copied ✓';setTimeout(function(){quoteCopy.textContent='Copy';},1200);};newQuote();"
+   }
+  ],
+  "howto": "No-repeat random keeps the button feeling alive.",
+  "featured": false
+ },
+ {
+  "id": "anim-io-bars",
+  "title": "Scroll-Triggered Bars",
+  "category": "Animations & Effects",
+  "desc": "Bars grow when scrolled into view (IntersectionObserver).",
+  "icon": "📊",
+  "difficulty": "Intermediate",
+  "tags": [
+   "scroll",
+   "bars",
+   "observer",
+   "grow"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f0fdf4;color:#14532d}main{min-height:200vh;max-width:620px;margin:auto;padding:56px 20px;text-align:center}.io-card{background:#fff;border:1px solid #bbf7d0;border-radius:22px;padding:24px;text-align:left;margin-bottom:20px}.io-spacer{height:52vh}.iobar-row{display:grid;grid-template-columns:84px 1fr 44px;gap:11px;align-items:center;margin-top:13px;font-weight:800}.iotrack{height:12px;background:#dcfce7;border-radius:99px;overflow:hidden}.iotrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#059669);border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}</style></head><body><main><p class=\"io-hint\">Scroll ↓ bars grow on entry</p><div class=\"io-card\"><b>Skill growth</b><div id=\"ioBars\"></div><small id=\"ioNote\">Bars animate once, when visible.</small></div><div class=\"io-spacer\"></div><div class=\"io-card\"><b>Second card</b><div id=\"ioBars2\"></div><small>Also reveals on view.</small></div></main><script>function fillBars(el,data){el.innerHTML=data.map(function(d){return '<div class=\"iobar-row\"><span>'+d[0]+'</span><span class=\"iotrack\"><i data-w=\"'+d[1]+'\"></i></span><span>'+d[1]+'%</span></div>'}).join('');}fillBars(ioBars,[['HTML',92],['CSS',85],['JS',78]]);fillBars(ioBars2,[['React',71],['Node',66],['Python',58]]);var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.querySelectorAll('.iotrack i').forEach(function(bar){bar.style.width=bar.dataset.w+'%';});io2.unobserve(en.target);}});},{threshold:0.35});document.querySelectorAll('.io-card').forEach(function(c){io2.observe(c);});</script></body></html>",
+  "previewHeight": 700,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"io-hint\">Scroll ↓ bars grow on entry</p><div class=\"io-card\"><b>Skill growth</b><div id=\"ioBars\"></div><small id=\"ioNote\">Bars animate once, when visible.</small></div><div class=\"io-spacer\"></div><div class=\"io-card\"><b>Second card</b><div id=\"ioBars2\"></div><small>Also reveals on view.</small></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f0fdf4;color:#14532d}main{min-height:200vh;max-width:620px;margin:auto;padding:56px 20px;text-align:center}.io-card{background:#fff;border:1px solid #bbf7d0;border-radius:22px;padding:24px;text-align:left;margin-bottom:20px}.io-spacer{height:52vh}.iobar-row{display:grid;grid-template-columns:84px 1fr 44px;gap:11px;align-items:center;margin-top:13px;font-weight:800}.iotrack{height:12px;background:#dcfce7;border-radius:99px;overflow:hidden}.iotrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#059669);border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function fillBars(el,data){el.innerHTML=data.map(function(d){return '<div class=\"iobar-row\"><span>'+d[0]+'</span><span class=\"iotrack\"><i data-w=\"'+d[1]+'\"></i></span><span>'+d[1]+'%</span></div>'}).join('');}fillBars(ioBars,[['HTML',92],['CSS',85],['JS',78]]);fillBars(ioBars2,[['React',71],['Node',66],['Python',58]]);var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.querySelectorAll('.iotrack i').forEach(function(bar){bar.style.width=bar.dataset.w+'%';});io2.unobserve(en.target);}});},{threshold:0.35});document.querySelectorAll('.io-card').forEach(function(c){io2.observe(c);});"
+   }
+  ],
+  "howto": "Observer adds width once at 35% visibility — unobserve after. Scroll inside the preview.",
+  "featured": false
+ },
+ {
+  "id": "anim-text-wave-3d",
+  "title": "3D Waving Text",
+  "category": "Animations & Effects",
+  "desc": "Letters flip in a rolling 3D wave across the headline.",
+  "icon": "🌊",
+  "difficulty": "Intermediate",
+  "tags": [
+   "text",
+   "wave",
+   "3d",
+   "letters"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#12061f;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wave3d{perspective:600px;font-size:clamp(2rem,7vw,3.6rem);font-weight:900;letter-spacing:.03em;margin:0;color:#fff;text-shadow:0 12px 28px rgba(219,39,119,.4)}.wave3d span{display:inline-block;animation:w3d 1.6s ease-in-out infinite}@keyframes w3d{0%,100%{transform:rotateX(0) translateY(0)}50%{transform:rotateX(58deg) translateY(-12px)}}</style></head><body><main><h1>3D Wave Text</h1><p class=\"sub2\">Letters ripple in perspective — pure CSS delays.</p><div class=\"stage\"><h2 class=\"wave3d\" id=\"wave3dH\"></h2></div></main><script>var t='MAKE WAVES';wave3dH.innerHTML=t.split('').map(function(ch,i){return '<span style=\"animation-delay:'+(i*0.09)+'s\">'+(ch===' '?'&nbsp;':ch)+'</span>'}).join('');</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>3D Wave Text</h1><p class=\"sub2\">Letters ripple in perspective — pure CSS delays.</p><div class=\"stage\"><h2 class=\"wave3d\" id=\"wave3dH\"></h2></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#12061f;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wave3d{perspective:600px;font-size:clamp(2rem,7vw,3.6rem);font-weight:900;letter-spacing:.03em;margin:0;color:#fff;text-shadow:0 12px 28px rgba(219,39,119,.4)}.wave3d span{display:inline-block;animation:w3d 1.6s ease-in-out infinite}@keyframes w3d{0%,100%{transform:rotateX(0) translateY(0)}50%{transform:rotateX(58deg) translateY(-12px)}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var t='MAKE WAVES';wave3dH.innerHTML=t.split('').map(function(ch,i){return '<span style=\"animation-delay:'+(i*0.09)+'s\">'+(ch===' '?'&nbsp;':ch)+'</span>'}).join('');"
+   }
+  ],
+  "howto": "rotateX needs perspective on the parent to read as 3D.",
+  "featured": false
+ },
+ {
+  "id": "anim-particle-network",
+  "title": "Particle Network Canvas",
+  "category": "Animations & Effects",
+  "desc": "Connected dots drift and link — the classic tech backdrop.",
+  "icon": "🕸️",
+  "difficulty": "Advanced",
+  "tags": [
+   "particles",
+   "network",
+   "canvas",
+   "background"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#020617;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(520px,96vw);height:auto;background:#020617;border-radius:20px;box-shadow:0 20px 50px rgba(15,23,42,.3)}</style></head><body><main><h1>Particles</h1><p class=\"sub2\">Move your pointer — nearby dots reach for it.</p><div class=\"stage\"><canvas id=\"net\" width=\"520\" height=\"300\"></canvas></div></main><script>var nc=document.getElementById('net'),nx=nc.getContext('2d');var dots=[],mouse={x:-999,y:-999};for(var i=0;i<48;i++)dots.push({x:Math.random()*520,y:Math.random()*300,vx:(Math.random()-0.5)*0.7,vy:(Math.random()-0.5)*0.7});nc.addEventListener('pointermove',function(e){var r=nc.getBoundingClientRect();mouse.x=(e.clientX-r.left)*(520/r.width);mouse.y=(e.clientY-r.top)*(300/r.height);});nc.addEventListener('pointerleave',function(){mouse.x=-999;});(function loopNet(){nx.clearRect(0,0,520,300);dots.forEach(function(d){d.x+=d.vx;d.y+=d.vy;if(d.x<0||d.x>520)d.vx*=-1;if(d.y<0||d.y>300)d.vy*=-1;});for(var a=0;a<dots.length;a++)for(var b=a+1;b<dots.length;b++){var dx=dots[a].x-dots[b].x,dy=dots[a].y-dots[b].y,dist=Math.hypot(dx,dy);if(dist<105){nx.strokeStyle='rgba(56,189,248,'+(0.32*(1-dist/105))+')';nx.beginPath();nx.moveTo(dots[a].x,dots[a].y);nx.lineTo(dots[b].x,dots[b].y);nx.stroke();}}dots.forEach(function(d){var md=Math.hypot(d.x-mouse.x,d.y-mouse.y);if(md<130){nx.strokeStyle='rgba(245,158,11,.55)';nx.beginPath();nx.moveTo(d.x,d.y);nx.lineTo(mouse.x,mouse.y);nx.stroke();}nx.fillStyle='#7dd3fc';nx.beginPath();nx.arc(d.x,d.y,2.2,0,7);nx.fill();});requestAnimationFrame(loopNet);})();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Particles</h1><p class=\"sub2\">Move your pointer — nearby dots reach for it.</p><div class=\"stage\"><canvas id=\"net\" width=\"520\" height=\"300\"></canvas></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#020617;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(520px,96vw);height:auto;background:#020617;border-radius:20px;box-shadow:0 20px 50px rgba(15,23,42,.3)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var nc=document.getElementById('net'),nx=nc.getContext('2d');var dots=[],mouse={x:-999,y:-999};for(var i=0;i<48;i++)dots.push({x:Math.random()*520,y:Math.random()*300,vx:(Math.random()-0.5)*0.7,vy:(Math.random()-0.5)*0.7});nc.addEventListener('pointermove',function(e){var r=nc.getBoundingClientRect();mouse.x=(e.clientX-r.left)*(520/r.width);mouse.y=(e.clientY-r.top)*(300/r.height);});nc.addEventListener('pointerleave',function(){mouse.x=-999;});(function loopNet(){nx.clearRect(0,0,520,300);dots.forEach(function(d){d.x+=d.vx;d.y+=d.vy;if(d.x<0||d.x>520)d.vx*=-1;if(d.y<0||d.y>300)d.vy*=-1;});for(var a=0;a<dots.length;a++)for(var b=a+1;b<dots.length;b++){var dx=dots[a].x-dots[b].x,dy=dots[a].y-dots[b].y,dist=Math.hypot(dx,dy);if(dist<105){nx.strokeStyle='rgba(56,189,248,'+(0.32*(1-dist/105))+')';nx.beginPath();nx.moveTo(dots[a].x,dots[a].y);nx.lineTo(dots[b].x,dots[b].y);nx.stroke();}}dots.forEach(function(d){var md=Math.hypot(d.x-mouse.x,d.y-mouse.y);if(md<130){nx.strokeStyle='rgba(245,158,11,.55)';nx.beginPath();nx.moveTo(d.x,d.y);nx.lineTo(mouse.x,mouse.y);nx.stroke();}nx.fillStyle='#7dd3fc';nx.beginPath();nx.arc(d.x,d.y,2.2,0,7);nx.fill();});requestAnimationFrame(loopNet);})();"
+   }
+  ],
+  "howto": "O(n²) pair check is fine under ~60 dots; spatial grids scale it.",
+  "featured": false
+ },
+ {
+  "id": "anim-gravity-balls",
+  "title": "Gravity Balls Canvas",
+  "category": "Animations & Effects",
+  "desc": "Click to drop balls — they bounce, stack and settle.",
+  "icon": "🔵",
+  "difficulty": "Intermediate",
+  "tags": [
+   "gravity",
+   "balls",
+   "physics",
+   "canvas"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(480px,96vw);height:auto;background:linear-gradient(180deg,#1e1b4b,#0b0812);border-radius:20px;cursor:pointer;box-shadow:0 20px 50px rgba(15,23,42,.3)}</style></head><body><main><h1>Gravity Balls</h1><p class=\"sub2\">Click anywhere — balls rain and bounce.</p><div class=\"stage\"><canvas id=\"grav\" width=\"480\" height=\"300\"></canvas></div></main><script>var gc=document.getElementById('grav'),gx=gc.getContext('2d');var balls=[];var cols=['#f59e0b','#ec4899','#38bdf8','#4ade80','#a78bfa'];function dropBall(x,y){balls.push({x:x,y:y,r:10+Math.random()*14,vy:0,vx:(Math.random()-0.5)*3,c:cols[Math.floor(Math.random()*cols.length)]});if(balls.length>48)balls.shift();}gc.addEventListener('pointerdown',function(e){var r=gc.getBoundingClientRect();dropBall((e.clientX-r.left)*(480/r.width),(e.clientY-r.top)*(300/r.height));});for(var i=0;i<7;i++)dropBall(60+i*60,20+i*12);(function loopGrav(){gx.clearRect(0,0,480,300);gx.fillStyle='#312e81';gx.fillRect(0,288,480,12);balls.forEach(function(b){b.vy+=0.35;b.x+=b.vx;b.y+=b.vy;if(b.y+b.r>288){b.y=288-b.r;b.vy*=-0.72;b.vx*=0.98;if(Math.abs(b.vy)<0.8)b.vy=0;}if(b.x-b.r<0||b.x+b.r>480)b.vx*=-1;gx.fillStyle=b.c;gx.beginPath();gx.arc(b.x,b.y,b.r,0,7);gx.fill();gx.fillStyle='rgba(255,255,255,.35)';gx.beginPath();gx.arc(b.x-b.r*0.35,b.y-b.r*0.35,b.r*0.28,0,7);gx.fill();});requestAnimationFrame(loopGrav);})();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Gravity Balls</h1><p class=\"sub2\">Click anywhere — balls rain and bounce.</p><div class=\"stage\"><canvas id=\"grav\" width=\"480\" height=\"300\"></canvas></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}canvas{width:min(480px,96vw);height:auto;background:linear-gradient(180deg,#1e1b4b,#0b0812);border-radius:20px;cursor:pointer;box-shadow:0 20px 50px rgba(15,23,42,.3)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var gc=document.getElementById('grav'),gx=gc.getContext('2d');var balls=[];var cols=['#f59e0b','#ec4899','#38bdf8','#4ade80','#a78bfa'];function dropBall(x,y){balls.push({x:x,y:y,r:10+Math.random()*14,vy:0,vx:(Math.random()-0.5)*3,c:cols[Math.floor(Math.random()*cols.length)]});if(balls.length>48)balls.shift();}gc.addEventListener('pointerdown',function(e){var r=gc.getBoundingClientRect();dropBall((e.clientX-r.left)*(480/r.width),(e.clientY-r.top)*(300/r.height));});for(var i=0;i<7;i++)dropBall(60+i*60,20+i*12);(function loopGrav(){gx.clearRect(0,0,480,300);gx.fillStyle='#312e81';gx.fillRect(0,288,480,12);balls.forEach(function(b){b.vy+=0.35;b.x+=b.vx;b.y+=b.vy;if(b.y+b.r>288){b.y=288-b.r;b.vy*=-0.72;b.vx*=0.98;if(Math.abs(b.vy)<0.8)b.vy=0;}if(b.x-b.r<0||b.x+b.r>480)b.vx*=-1;gx.fillStyle=b.c;gx.beginPath();gx.arc(b.x,b.y,b.r,0,7);gx.fill();gx.fillStyle='rgba(255,255,255,.35)';gx.beginPath();gx.arc(b.x-b.r*0.35,b.y-b.r*0.35,b.r*0.28,0,7);gx.fill();});requestAnimationFrame(loopGrav);})();"
+   }
+  ],
+  "howto": "Gravity += per frame; floor bounce multiplies velocity by −0.72.",
+  "featured": false
+ },
+ {
+  "id": "anim-liquid-button",
+  "title": "Liquid Fill Button",
+  "category": "Animations & Effects",
+  "desc": "Wave liquid rises into the button on hover.",
+  "icon": "🌊",
+  "difficulty": "Intermediate",
+  "tags": [
+   "button",
+   "liquid",
+   "wave",
+   "hover"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#075985;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.liqbtn{position:relative;overflow:hidden;border:0;border-radius:999px;padding:19px 42px;font-size:1.1rem;font-weight:900;background:#e0f2fe;color:#075985;cursor:pointer}.liqbtn span{position:relative;z-index:2;transition:color .3s}.liqbtn:before{content:\"\";position:absolute;left:50%;top:105%;width:230px;height:230px;background:#0284c7;border-radius:42% 58% 55% 45%/55% 48% 52% 45%;transform:translateX(-50%);transition:top .55s ease;animation:liqspin 7s linear infinite;z-index:1}@keyframes liqspin{to{transform:translateX(-50%) rotate(360deg)}}.liqbtn:hover:before{top:-30%}.liqbtn:hover span{color:#fff}</style></head><body><main><h1>Liquid Button</h1><p class=\"sub2\">Hover — the rotating wave floods the button.</p><div class=\"stage\"><button class=\"liqbtn\"><span>Hover me</span></button></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Liquid Button</h1><p class=\"sub2\">Hover — the rotating wave floods the button.</p><div class=\"stage\"><button class=\"liqbtn\"><span>Hover me</span></button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f9ff;color:#075985;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.liqbtn{position:relative;overflow:hidden;border:0;border-radius:999px;padding:19px 42px;font-size:1.1rem;font-weight:900;background:#e0f2fe;color:#075985;cursor:pointer}.liqbtn span{position:relative;z-index:2;transition:color .3s}.liqbtn:before{content:\"\";position:absolute;left:50%;top:105%;width:230px;height:230px;background:#0284c7;border-radius:42% 58% 55% 45%/55% 48% 52% 45%;transform:translateX(-50%);transition:top .55s ease;animation:liqspin 7s linear infinite;z-index:1}@keyframes liqspin{to{transform:translateX(-50%) rotate(360deg)}}.liqbtn:hover:before{top:-30%}.liqbtn:hover span{color:#fff}"
+   }
+  ],
+  "howto": "Oversized rotating blob rises on hover = liquid illusion.",
+  "featured": false
+ },
+ {
+  "id": "anim-flip-clock",
+  "title": "Flip Clock",
+  "category": "Animations & Effects",
+  "desc": "Live time on flipping digit cards.",
+  "icon": "🕐",
+  "difficulty": "Intermediate",
+  "tags": [
+   "clock",
+   "flip",
+   "digits",
+   "time"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.flipclock{display:flex;gap:10px;align-items:center}.flipclock>b{font-size:2rem;color:#64748b}.fcard{background:#0f172a;border-radius:16px;padding:18px 6px 12px;width:86px;text-align:center;box-shadow:0 16px 36px rgba(15,23,42,.25)}.fcard span{display:block;font-size:2.4rem;font-weight:900;color:#fff;font-family:Consolas,monospace}.fcard small{color:#94a3b8;font-weight:900;letter-spacing:.14em;font-size:.68rem}.fcard.flip span{animation:flipdigit .45s ease}@keyframes flipdigit{from{transform:rotateX(72deg);opacity:.3}to{transform:none;opacity:1}}</style></head><body><main><h1>Flip Clock</h1><p class=\"sub2\">Seconds flip every tick — pure CSS animation, JS time.</p><div class=\"stage\"><div class=\"flipclock\"><div class=\"fcard\"><span id=\"fcH\">00</span><small>HRS</small></div><b>:</b><div class=\"fcard\"><span id=\"fcM\">00</span><small>MIN</small></div><b>:</b><div class=\"fcard sec\"><span id=\"fcS\">00</span><small>SEC</small></div></div></div></main><script>function padf(n){return String(n).padStart(2,'0')}function tickFc(){var n=new Date();fcH.textContent=padf(n.getHours());fcM.textContent=padf(n.getMinutes());var s=padf(n.getSeconds());if(fcS.textContent!==s){fcS.textContent=s;fcS.parentElement.classList.remove('flip');void fcS.offsetWidth;fcS.parentElement.classList.add('flip');}}tickFc();setInterval(tickFc,1000);</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Flip Clock</h1><p class=\"sub2\">Seconds flip every tick — pure CSS animation, JS time.</p><div class=\"stage\"><div class=\"flipclock\"><div class=\"fcard\"><span id=\"fcH\">00</span><small>HRS</small></div><b>:</b><div class=\"fcard\"><span id=\"fcM\">00</span><small>MIN</small></div><b>:</b><div class=\"fcard sec\"><span id=\"fcS\">00</span><small>SEC</small></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.flipclock{display:flex;gap:10px;align-items:center}.flipclock>b{font-size:2rem;color:#64748b}.fcard{background:#0f172a;border-radius:16px;padding:18px 6px 12px;width:86px;text-align:center;box-shadow:0 16px 36px rgba(15,23,42,.25)}.fcard span{display:block;font-size:2.4rem;font-weight:900;color:#fff;font-family:Consolas,monospace}.fcard small{color:#94a3b8;font-weight:900;letter-spacing:.14em;font-size:.68rem}.fcard.flip span{animation:flipdigit .45s ease}@keyframes flipdigit{from{transform:rotateX(72deg);opacity:.3}to{transform:none;opacity:1}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function padf(n){return String(n).padStart(2,'0')}function tickFc(){var n=new Date();fcH.textContent=padf(n.getHours());fcM.textContent=padf(n.getMinutes());var s=padf(n.getSeconds());if(fcS.textContent!==s){fcS.textContent=s;fcS.parentElement.classList.remove('flip');void fcS.offsetWidth;fcS.parentElement.classList.add('flip');}}tickFc();setInterval(tickFc,1000);"
+   }
+  ],
+  "howto": "Re-trigger flip animation when the second value changes.",
+  "featured": false
+ },
+ {
+  "id": "anim-code-typer",
+  "title": "Code Typing Animation",
+  "category": "Animations & Effects",
+  "desc": "Lines type themselves into a code window, then loop.",
+  "icon": "⌨️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "typing",
+   "code",
+   "terminal",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.codetyper{width:min(480px,96vw);background:#0f172a;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 22px 55px rgba(15,23,42,.25)}.ctbar{display:flex;gap:7px;align-items:center;background:#1e293b;padding:12px 16px;color:#94a3b8;font-weight:800;font-size:.85rem}.ctbar i{width:12px;height:12px;border-radius:50%}.ctbar i:nth-child(1){background:#f87171}.ctbar i:nth-child(2){background:#fbbf24}.ctbar i:nth-child(3){background:#4ade80}.codetyper pre{margin:0;padding:20px;color:#e2e8f0;font-family:Consolas,monospace;line-height:1.75;font-size:.92rem;min-height:150px;white-space:pre-wrap}</style></head><body><main><h1>Code Typer</h1><p class=\"sub2\">Real code, typed live — then it rewrites itself.</p><div class=\"stage\"><div class=\"codetyper\"><div class=\"ctbar\"><i></i><i></i><i></i><span>app.js</span></div><pre id=\"ctPre\"></pre></div></div></main><script>var codeTxt='const app = express();\\napp.get(\"/hello\", (req, res) => {\\n  res.json({ msg: \"Hello, Khazana\" });\\n});\\napp.listen(5000);';var ci=0;setInterval(function(){ci++;ctPre.textContent=codeTxt.slice(0,ci);if(ci>=codeTxt.length){setTimeout(function(){ci=0;},2400);}},34);</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Code Typer</h1><p class=\"sub2\">Real code, typed live — then it rewrites itself.</p><div class=\"stage\"><div class=\"codetyper\"><div class=\"ctbar\"><i></i><i></i><i></i><span>app.js</span></div><pre id=\"ctPre\"></pre></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.codetyper{width:min(480px,96vw);background:#0f172a;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 22px 55px rgba(15,23,42,.25)}.ctbar{display:flex;gap:7px;align-items:center;background:#1e293b;padding:12px 16px;color:#94a3b8;font-weight:800;font-size:.85rem}.ctbar i{width:12px;height:12px;border-radius:50%}.ctbar i:nth-child(1){background:#f87171}.ctbar i:nth-child(2){background:#fbbf24}.ctbar i:nth-child(3){background:#4ade80}.codetyper pre{margin:0;padding:20px;color:#e2e8f0;font-family:Consolas,monospace;line-height:1.75;font-size:.92rem;min-height:150px;white-space:pre-wrap}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var codeTxt='const app = express();\\napp.get(\"/hello\", (req, res) => {\\n  res.json({ msg: \"Hello, Khazana\" });\\n});\\napp.listen(5000);';var ci=0;setInterval(function(){ci++;ctPre.textContent=codeTxt.slice(0,ci);if(ci>=codeTxt.length){setTimeout(function(){ci=0;},2400);}},34);"
+   }
+  ],
+  "howto": "Slice-by-counter on a timer; reset after a reading pause.",
+  "featured": false
+ },
+ {
+  "id": "anim-shine-loop",
+  "title": "Endless Shine Sweep Cards",
+  "category": "Animations & Effects",
+  "desc": "Light sweeps across cards on staggered loops.",
+  "icon": "✨",
+  "difficulty": "Beginner",
+  "tags": [
+   "shine",
+   "sweep",
+   "cards",
+   "loop"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.shinerow{display:flex;gap:13px;flex-wrap:wrap;justify-content:center}.shinecard{position:relative;overflow:hidden;width:140px;height:150px;border-radius:19px;background:linear-gradient(150deg,#1e293b,#0f172a);color:#fff;display:grid;place-items:center;align-content:center;gap:9px;font-size:2.4rem}.shinecard b{font-size:1rem}.shinecard:after{content:\"\";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.28) 48%,transparent 64%);transform:translateX(-130%);animation:shine9 2.6s ease-in-out infinite;animation-delay:var(--d)}@keyframes shine9{55%,100%{transform:translateX(130%)}}</style></head><body><main><h1>Shine Loop</h1><p class=\"sub2\">Three cards, one GLSL-free shine trick.</p><div class=\"stage\"><div class=\"shinerow\"><div class=\"shinecard\" style=\"--d:0s\">🚀<b>Rocket</b></div><div class=\"shinecard\" style=\"--d:.7s\">🌈<b>Rainbow</b></div><div class=\"shinecard\" style=\"--d:1.4s\">💎<b>Gem</b></div></div></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Shine Loop</h1><p class=\"sub2\">Three cards, one GLSL-free shine trick.</p><div class=\"stage\"><div class=\"shinerow\"><div class=\"shinecard\" style=\"--d:0s\">🚀<b>Rocket</b></div><div class=\"shinecard\" style=\"--d:.7s\">🌈<b>Rainbow</b></div><div class=\"shinecard\" style=\"--d:1.4s\">💎<b>Gem</b></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.shinerow{display:flex;gap:13px;flex-wrap:wrap;justify-content:center}.shinecard{position:relative;overflow:hidden;width:140px;height:150px;border-radius:19px;background:linear-gradient(150deg,#1e293b,#0f172a);color:#fff;display:grid;place-items:center;align-content:center;gap:9px;font-size:2.4rem}.shinecard b{font-size:1rem}.shinecard:after{content:\"\";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.28) 48%,transparent 64%);transform:translateX(-130%);animation:shine9 2.6s ease-in-out infinite;animation-delay:var(--d)}@keyframes shine9{55%,100%{transform:translateX(130%)}}"
+   }
+  ],
+  "howto": "Staggered delays turn one sweep into a travelling glint.",
+  "featured": false
+ },
+ {
+  "id": "anim-curtain-reveal",
+  "title": "Curtain Reveal Stage",
+  "category": "Animations & Effects",
+  "desc": "Two panels part like theatre curtains to reveal the star.",
+  "icon": "🎭",
+  "difficulty": "Intermediate",
+  "tags": [
+   "curtain",
+   "reveal",
+   "panels",
+   "stage"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf5ff;color:#581c87;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.curtainstage{position:relative;width:min(460px,94vw);height:240px;border-radius:20px;overflow:hidden}.curmain{position:absolute;inset:0;background:radial-gradient(300px 180px at 50% 40%,#fde68a,transparent 70%),#1e1b4b;color:#fff;display:grid;place-items:center;align-content:center;gap:9px;font-size:3.4rem}.curmain b{font-size:1.15rem}.curpanel{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#991b1b 0 18px,#7f1d1d 18px 36px);transition:transform .9s cubic-bezier(.7,0,.3,1);z-index:2}.curpanel.left{left:0}.curpanel.right{right:0}.curtainstage.open .curpanel.left{transform:translateX(-92%)}.curtainstage.open .curpanel.right{transform:translateX(92%)}.curbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Curtain Reveal</h1><p class=\"sub2\">Open the curtains — the star was there all along.</p><div class=\"stage\"><div class=\"curtainstage\"><div class=\"curmain\"><span>🌟</span><b>You found the star!</b></div><div class=\"curpanel left\"></div><div class=\"curpanel right\"></div></div><button class=\"curbtn\" id=\"curBtn\">Open curtains</button></div></main><script>curBtn.onclick=function(){var open=document.querySelector('.curtainstage').classList.toggle('open');curBtn.textContent=open?'Close curtains':'Open curtains';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Curtain Reveal</h1><p class=\"sub2\">Open the curtains — the star was there all along.</p><div class=\"stage\"><div class=\"curtainstage\"><div class=\"curmain\"><span>🌟</span><b>You found the star!</b></div><div class=\"curpanel left\"></div><div class=\"curpanel right\"></div></div><button class=\"curbtn\" id=\"curBtn\">Open curtains</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf5ff;color:#581c87;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.curtainstage{position:relative;width:min(460px,94vw);height:240px;border-radius:20px;overflow:hidden}.curmain{position:absolute;inset:0;background:radial-gradient(300px 180px at 50% 40%,#fde68a,transparent 70%),#1e1b4b;color:#fff;display:grid;place-items:center;align-content:center;gap:9px;font-size:3.4rem}.curmain b{font-size:1.15rem}.curpanel{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#991b1b 0 18px,#7f1d1d 18px 36px);transition:transform .9s cubic-bezier(.7,0,.3,1);z-index:2}.curpanel.left{left:0}.curpanel.right{right:0}.curtainstage.open .curpanel.left{transform:translateX(-92%)}.curtainstage.open .curpanel.right{transform:translateX(92%)}.curbtn{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "curBtn.onclick=function(){var open=document.querySelector('.curtainstage').classList.toggle('open');curBtn.textContent=open?'Close curtains':'Open curtains';};"
+   }
+  ],
+  "howto": "Striped gradients fake velvet folds; panels slide ±92%.",
+  "featured": false
+ },
+ {
+  "id": "anim-snap-vertical",
+  "title": "Vertical Snap Gallery",
+  "category": "Animations & Effects",
+  "desc": "Full-height cards that snap vertically like stories.",
+  "icon": "↕️",
+  "difficulty": "Beginner",
+  "tags": [
+   "snap",
+   "vertical",
+   "stories",
+   "scroll"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vsnap{height:300px;width:min(420px,94vw);overflow-y:auto;scroll-snap-type:y mandatory;border-radius:22px;scrollbar-width:none}.vsnap::-webkit-scrollbar{display:none}.vscene{height:300px;scroll-snap-align:center;display:grid;place-items:center;align-content:center;gap:10px;color:#fff;font-size:3.6rem;font-weight:900}.vscene small{font-size:.82rem;letter-spacing:.14em}</style></head><body><main><h1>Story Snap</h1><p class=\"sub2\">Scroll inside — each scene snaps to center.</p><div class=\"stage\"><div class=\"vsnap\" id=\"vsnap\"></div></div></main><script>var sc=[['🌅','SUNRISE','#c2410c'],['🌊','OCEAN','#0369a1'],['🌸','BLOSSOM','#be185d'],['🏔️','PEAKS','#4338ca']];vsnap.innerHTML=sc.map(function(s){return '<div class=\"vscene\" style=\"background:linear-gradient(150deg,'+s[2]+',#0f172a)\">'+s[0]+'<small>'+s[1]+'</small></div>'}).join('');</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Story Snap</h1><p class=\"sub2\">Scroll inside — each scene snaps to center.</p><div class=\"stage\"><div class=\"vsnap\" id=\"vsnap\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.vsnap{height:300px;width:min(420px,94vw);overflow-y:auto;scroll-snap-type:y mandatory;border-radius:22px;scrollbar-width:none}.vsnap::-webkit-scrollbar{display:none}.vscene{height:300px;scroll-snap-align:center;display:grid;place-items:center;align-content:center;gap:10px;color:#fff;font-size:3.6rem;font-weight:900}.vscene small{font-size:.82rem;letter-spacing:.14em}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var sc=[['🌅','SUNRISE','#c2410c'],['🌊','OCEAN','#0369a1'],['🌸','BLOSSOM','#be185d'],['🏔️','PEAKS','#4338ca']];vsnap.innerHTML=sc.map(function(s){return '<div class=\"vscene\" style=\"background:linear-gradient(150deg,'+s[2]+',#0f172a)\">'+s[0]+'<small>'+s[1]+'</small></div>'}).join('');"
+   }
+  ],
+  "howto": "scroll-snap-type:y mandatory + align center on children.",
+  "featured": false
+ },
+ {
+  "id": "loader-collide-balls",
+  "title": "Colliding Balls Loader",
+  "category": "Loading Animations",
+  "desc": "Two balls rush together, squash on impact, rebound.",
+  "icon": "💥",
+  "difficulty": "Beginner",
+  "tags": [
+   "balls",
+   "collide",
+   "bounce",
+   "loader"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.collide{position:relative;width:280px;height:70px}.cball{position:absolute;top:8px;width:54px;height:54px;border-radius:50%}.leftb{left:8px;background:#38bdf8;animation:colL 1.6s ease-in-out infinite}.rightb{right:8px;background:#ec4899;animation:colR 1.6s ease-in-out infinite}@keyframes colL{0%,100%{transform:translateX(0) scale(1,1)}42%{transform:translateX(96px) scale(1,1)}50%{transform:translateX(104px) scale(1.28,.72)}58%{transform:translateX(96px) scale(1,1)}}@keyframes colR{0%,100%{transform:translateX(0) scale(1,1)}42%{transform:translateX(-96px) scale(1,1)}50%{transform:translateX(-104px) scale(1.28,.72)}58%{transform:translateX(-96px) scale(1,1)}}</style></head><body><main><h1>Collide!</h1><p class=\"sub2\">They meet, squash, and part — every 1.6 seconds.</p><div class=\"stage\"><div class=\"collide\"><span class=\"cball leftb\"></span><span class=\"cball rightb\"></span></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Collide!</h1><p class=\"sub2\">They meet, squash, and part — every 1.6 seconds.</p><div class=\"stage\"><div class=\"collide\"><span class=\"cball leftb\"></span><span class=\"cball rightb\"></span></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.collide{position:relative;width:280px;height:70px}.cball{position:absolute;top:8px;width:54px;height:54px;border-radius:50%}.leftb{left:8px;background:#38bdf8;animation:colL 1.6s ease-in-out infinite}.rightb{right:8px;background:#ec4899;animation:colR 1.6s ease-in-out infinite}@keyframes colL{0%,100%{transform:translateX(0) scale(1,1)}42%{transform:translateX(96px) scale(1,1)}50%{transform:translateX(104px) scale(1.28,.72)}58%{transform:translateX(96px) scale(1,1)}}@keyframes colR{0%,100%{transform:translateX(0) scale(1,1)}42%{transform:translateX(-96px) scale(1,1)}50%{transform:translateX(-104px) scale(1.28,.72)}58%{transform:translateX(-96px) scale(1,1)}}"
+   }
+  ],
+  "howto": "Squash at 50% keyframe sells the impact.",
+  "featured": false
+ },
+ {
+  "id": "loader-circle-bars",
+  "title": "Circle Bars Loader",
+  "category": "Loading Animations",
+  "desc": "Twelve bars orbit a center, pulsing in sequence.",
+  "icon": "🎡",
+  "difficulty": "Beginner",
+  "tags": [
+   "bars",
+   "circle",
+   "orbit",
+   "loader"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.orbitbars{position:relative;width:120px;height:120px}.orbitbars i{position:absolute;left:50%;top:50%;width:6px;height:18px;margin-left:-3px;border-radius:99px;background:#f59e0b;transform-origin:0 0;animation:obpulse 1.2s ease-in-out infinite}@keyframes obpulse{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.25)}}</style></head><body><main><h1>Orbit Bars</h1><p class=\"sub2\">Each bar is a rotated, delayed copy of the first.</p><div class=\"stage\"><div class=\"orbitbars\" id=\"orbitBars\"></div></div></main><script>var ob=document.getElementById('orbitBars');for(var i=0;i<12;i++){var b=document.createElement('i');b.style.transform='rotate('+(i*30)+'deg) translateY(-46px)';b.style.animationDelay=(i*0.1)+'s';ob.appendChild(b);}</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Orbit Bars</h1><p class=\"sub2\">Each bar is a rotated, delayed copy of the first.</p><div class=\"stage\"><div class=\"orbitbars\" id=\"orbitBars\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.orbitbars{position:relative;width:120px;height:120px}.orbitbars i{position:absolute;left:50%;top:50%;width:6px;height:18px;margin-left:-3px;border-radius:99px;background:#f59e0b;transform-origin:0 0;animation:obpulse 1.2s ease-in-out infinite}@keyframes obpulse{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.25)}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var ob=document.getElementById('orbitBars');for(var i=0;i<12;i++){var b=document.createElement('i');b.style.transform='rotate('+(i*30)+'deg) translateY(-46px)';b.style.animationDelay=(i*0.1)+'s';ob.appendChild(b);}"
+   }
+  ],
+  "howto": "Rotate + translateY places each bar; delay spins the pulse.",
+  "featured": false
+ },
+ {
+  "id": "loader-pulse-grid-center",
+  "title": "Pulse Grid from Center",
+  "category": "Loading Animations",
+  "desc": "Ripple scales each dot by distance from the middle.",
+  "icon": "🎯",
+  "difficulty": "Intermediate",
+  "tags": [
+   "grid",
+   "pulse",
+   "ripple",
+   "delay"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pulsegrid{display:grid;grid-template-columns:repeat(5,26px);gap:11px}.pulsegrid i{width:26px;height:26px;border-radius:50%;background:#ec4899;animation:pgpulse 1.6s ease-in-out infinite}@keyframes pgpulse{0%,100%{transform:scale(.45);opacity:.4}50%{transform:scale(1.2);opacity:1}}</style></head><body><main><h1>Center Ripple</h1><p class=\"sub2\">Delay = distance × step. The wave is born in the middle.</p><div class=\"stage\"><div class=\"pulsegrid\" id=\"pulseGrid\"></div></div></main><script>var pg=document.getElementById('pulseGrid');for(var r=0;r<5;r++)for(var c=0;c<5;c++){var d=Math.hypot(r-2,c-2);var dot=document.createElement('i');dot.style.animationDelay=(d*0.14)+'s';if(d>2.4)dot.style.background='#8b5cf6';if(d>1.4&&d<=2.4)dot.style.background='#f59e0b';pg.appendChild(dot);}</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Center Ripple</h1><p class=\"sub2\">Delay = distance × step. The wave is born in the middle.</p><div class=\"stage\"><div class=\"pulsegrid\" id=\"pulseGrid\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pulsegrid{display:grid;grid-template-columns:repeat(5,26px);gap:11px}.pulsegrid i{width:26px;height:26px;border-radius:50%;background:#ec4899;animation:pgpulse 1.6s ease-in-out infinite}@keyframes pgpulse{0%,100%{transform:scale(.45);opacity:.4}50%{transform:scale(1.2);opacity:1}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var pg=document.getElementById('pulseGrid');for(var r=0;r<5;r++)for(var c=0;c<5;c++){var d=Math.hypot(r-2,c-2);var dot=document.createElement('i');dot.style.animationDelay=(d*0.14)+'s';if(d>2.4)dot.style.background='#8b5cf6';if(d>1.4&&d<=2.4)dot.style.background='#f59e0b';pg.appendChild(dot);}"
+   }
+  ],
+  "howto": "Euclidean distance from center becomes the delay — ripples for free.",
+  "featured": false
+ },
+ {
+  "id": "loader-motion-path-dot",
+  "title": "Motion Path Dot Loader",
+  "category": "Loading Animations",
+  "desc": "A dot travels a rounded-rectangle path (offset-path).",
+  "icon": "🛤️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "motion-path",
+   "offset-path",
+   "dot",
+   "loader"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mpstage{position:relative;width:280px;height:150px;border:2px dashed #3b2a63;border-radius:18px}.mpdot{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#f59e0b;box-shadow:0 0 18px rgba(245,158,11,.7);offset-path:path(\"M16,16 H264 V134 H16 Z\");animation:mpmove 4s linear infinite}@keyframes mpmove{to{offset-distance:100%}}</style></head><body><main><h1>Motion Path</h1><p class=\"sub2\">One CSS property drives the whole journey.</p><div class=\"stage\"><div class=\"mpstage\"><div class=\"mpdot\"></div></div></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Motion Path</h1><p class=\"sub2\">One CSS property drives the whole journey.</p><div class=\"stage\"><div class=\"mpstage\"><div class=\"mpdot\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mpstage{position:relative;width:280px;height:150px;border:2px dashed #3b2a63;border-radius:18px}.mpdot{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#f59e0b;box-shadow:0 0 18px rgba(245,158,11,.7);offset-path:path(\"M16,16 H264 V134 H16 Z\");animation:mpmove 4s linear infinite}@keyframes mpmove{to{offset-distance:100%}}"
+   }
+  ],
+  "howto": "offset-path + offset-distance animates along any SVG path.",
+  "featured": false
+ },
+ {
+  "id": "loader-ecg-line",
+  "title": "ECG Heartbeat Line Loader",
+  "category": "Loading Animations",
+  "desc": "Heartbeat trace drawing itself across the monitor.",
+  "icon": "💓",
+  "difficulty": "Intermediate",
+  "tags": [
+   "ecg",
+   "heartbeat",
+   "svg",
+   "line"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ecgsvg{width:min(420px,94vw)}.ecgpath{stroke-dasharray:100;animation:ecgdraw 2.8s linear infinite}@keyframes ecgdraw{0%{stroke-dashoffset:100}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}</style></head><body><main><h1>ECG Trace</h1><p class=\"sub2\">The trace draws, holds, erases — a hospital monitor loop.</p><div class=\"stage\"><svg viewBox=\"0 0 320 120\" class=\"ecgsvg\"><path class=\"ecgpath\" d=\"M0,60 L55,60 L68,60 L80,22 L94,98 L106,60 L165,60 L178,60 L188,34 L198,86 L208,60 L320,60\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"3\" stroke-linejoin=\"round\" pathLength=\"100\"/></svg></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>ECG Trace</h1><p class=\"sub2\">The trace draws, holds, erases — a hospital monitor loop.</p><div class=\"stage\"><svg viewBox=\"0 0 320 120\" class=\"ecgsvg\"><path class=\"ecgpath\" d=\"M0,60 L55,60 L68,60 L80,22 L94,98 L106,60 L165,60 L178,60 L188,34 L198,86 L208,60 L320,60\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"3\" stroke-linejoin=\"round\" pathLength=\"100\"/></svg></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ecgsvg{width:min(420px,94vw)}.ecgpath{stroke-dasharray:100;animation:ecgdraw 2.8s linear infinite}@keyframes ecgdraw{0%{stroke-dashoffset:100}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}"
+   }
+  ],
+  "howto": "Dashoffset from 100 to −100 draws then erases the trace.",
+  "featured": false
+ },
+ {
+  "id": "loader-upload-cloud",
+  "title": "Uploading Cloud Loader",
+  "category": "Loading Animations",
+  "desc": "Cloud with bouncing arrow and looping progress bar.",
+  "icon": "☁️",
+  "difficulty": "Beginner",
+  "tags": [
+   "upload",
+   "cloud",
+   "progress",
+   "loader"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.upcloud{display:grid;justify-items:center;gap:6px}.uarrow{font-size:1.6rem;color:#38bdf8;font-weight:900;animation:uparrow 1.1s ease-in-out infinite}@keyframes uparrow{0%,100%{transform:translateY(8px);opacity:.5}50%{transform:translateY(-4px);opacity:1}}.ucloud{font-size:4.4rem;line-height:1}.ubar{width:210px;height:10px;background:#2c2145;border-radius:99px;overflow:hidden;margin-top:8px}.ubar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);animation:upfill 2.4s ease-in-out infinite}@keyframes upfill{0%{width:4%}85%{width:92%}100%{width:92%}}</style></head><body><main><h1>Uploading…</h1><p class=\"sub2\">Arrow rides up while the bar fills and resets.</p><div class=\"stage\"><div class=\"upcloud\"><span class=\"uarrow\">⬆</span><span class=\"ucloud\">☁️</span><div class=\"ubar\"><i></i></div></div></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Uploading…</h1><p class=\"sub2\">Arrow rides up while the bar fills and resets.</p><div class=\"stage\"><div class=\"upcloud\"><span class=\"uarrow\">⬆</span><span class=\"ucloud\">☁️</span><div class=\"ubar\"><i></i></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.upcloud{display:grid;justify-items:center;gap:6px}.uarrow{font-size:1.6rem;color:#38bdf8;font-weight:900;animation:uparrow 1.1s ease-in-out infinite}@keyframes uparrow{0%,100%{transform:translateY(8px);opacity:.5}50%{transform:translateY(-4px);opacity:1}}.ucloud{font-size:4.4rem;line-height:1}.ubar{width:210px;height:10px;background:#2c2145;border-radius:99px;overflow:hidden;margin-top:8px}.ubar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);animation:upfill 2.4s ease-in-out infinite}@keyframes upfill{0%{width:4%}85%{width:92%}100%{width:92%}}"
+   }
+  ],
+  "howto": "Two loops synced by eye: arrow bounces, bar fills.",
+  "featured": false
+ },
+ {
+  "id": "form-loan-emi",
+  "title": "Loan EMI Calculator Form",
+  "category": "Forms & Inputs",
+  "desc": "Amount, rate and tenure sliders computing live EMI.",
+  "icon": "🏦",
+  "difficulty": "Intermediate",
+  "tags": [
+   "loan",
+   "emi",
+   "finance",
+   "calculator"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.loanout{background:#eff6ff;border-radius:16px;padding:17px;margin-top:18px;text-align:center}.loanout small{display:block;color:#64748b;font-weight:900;letter-spacing:.08em}.loanout b{display:block;font-size:1.8rem;margin:5px 0 3px}.loanout span{color:#64748b;font-weight:700;font-size:.88rem}</style></head><body><main><h1>Loan EMI</h1><p class=\"sub2\">Drag amount and rate — EMI follows instantly.</p><div class=\"stage\"><div class=\"acard2\"><h3 style=\"margin:0\">Loan calculator</h3><label class=\"fl3\">LOAN AMOUNT · <span id=\"loanAmtV\">₹1,00,000</span></label><input type=\"range\" id=\"loanAmt\" min=\"10000\" max=\"500000\" step=\"5000\" value=\"100000\"><label class=\"fl3\">INTEREST RATE · <span id=\"loanRateV\">10%</span></label><input type=\"range\" id=\"loanRate\" min=\"5\" max=\"16\" step=\"0.5\" value=\"10\"><label class=\"fl3\">TENURE</label><select class=\"in3\" id=\"loanYears\"><option value=\"1\">1 year</option><option value=\"3\" selected>3 years</option><option value=\"5\">5 years</option></select><div class=\"loanout\"><small>MONTHLY EMI</small><b id=\"loanEmi\">₹3,232</b><span id=\"loanTotal\"></span></div></div></div></main><script>function paintLoan(){var P=Number(loanAmt.value),annual=Number(loanRate.value),n=Number(loanYears.value)*12;var r=annual/1200;var emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);loanAmtV.textContent='₹'+P.toLocaleString('en-IN');loanRateV.textContent=annual+'%';loanEmi.textContent='₹'+Math.round(emi).toLocaleString('en-IN');loanTotal.textContent='Total interest ₹'+Math.round(emi*n-P).toLocaleString('en-IN');}['loanAmt','loanRate','loanYears'].forEach(function(id){document.getElementById(id).addEventListener('input',paintLoan);});paintLoan();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Loan EMI</h1><p class=\"sub2\">Drag amount and rate — EMI follows instantly.</p><div class=\"stage\"><div class=\"acard2\"><h3 style=\"margin:0\">Loan calculator</h3><label class=\"fl3\">LOAN AMOUNT · <span id=\"loanAmtV\">₹1,00,000</span></label><input type=\"range\" id=\"loanAmt\" min=\"10000\" max=\"500000\" step=\"5000\" value=\"100000\"><label class=\"fl3\">INTEREST RATE · <span id=\"loanRateV\">10%</span></label><input type=\"range\" id=\"loanRate\" min=\"5\" max=\"16\" step=\"0.5\" value=\"10\"><label class=\"fl3\">TENURE</label><select class=\"in3\" id=\"loanYears\"><option value=\"1\">1 year</option><option value=\"3\" selected>3 years</option><option value=\"5\">5 years</option></select><div class=\"loanout\"><small>MONTHLY EMI</small><b id=\"loanEmi\">₹3,232</b><span id=\"loanTotal\"></span></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.loanout{background:#eff6ff;border-radius:16px;padding:17px;margin-top:18px;text-align:center}.loanout small{display:block;color:#64748b;font-weight:900;letter-spacing:.08em}.loanout b{display:block;font-size:1.8rem;margin:5px 0 3px}.loanout span{color:#64748b;font-weight:700;font-size:.88rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintLoan(){var P=Number(loanAmt.value),annual=Number(loanRate.value),n=Number(loanYears.value)*12;var r=annual/1200;var emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);loanAmtV.textContent='₹'+P.toLocaleString('en-IN');loanRateV.textContent=annual+'%';loanEmi.textContent='₹'+Math.round(emi).toLocaleString('en-IN');loanTotal.textContent='Total interest ₹'+Math.round(emi*n-P).toLocaleString('en-IN');}['loanAmt','loanRate','loanYears'].forEach(function(id){document.getElementById(id).addEventListener('input',paintLoan);});paintLoan();"
+   }
+  ],
+  "howto": "Standard amortisation formula: P·r·(1+r)^n / ((1+r)^n − 1).",
+  "featured": false
+ },
+ {
+  "id": "form-insurance-quote",
+  "title": "Insurance Premium Quote",
+  "category": "Forms & Inputs",
+  "desc": "Age, cover and smoker toggle estimating a pretty honest premium.",
+  "icon": "🛡️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "insurance",
+   "quote",
+   "premium",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0fdf4;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.loanout{background:#f0fdf4;border-radius:16px;padding:17px;margin-top:18px;text-align:center}.loanout small{display:block;color:#64748b;font-weight:900;letter-spacing:.08em}.loanout b{display:block;font-size:1.8rem;margin:5px 0 3px}.loanout span{color:#64748b;font-weight:700;font-size:.88rem}</style></head><body><main><h1>Insurance Quote</h1><p class=\"sub2\">Age slider and smoker toggle move the premium live.</p><div class=\"stage\"><form class=\"acard2\" id=\"insForm\"><h3 style=\"margin:0\">Term insurance quote</h3><label class=\"fl3\">AGE · <span id=\"insAgeV\">30</span></label><input type=\"range\" id=\"insAge\" min=\"18\" max=\"70\" value=\"30\"><label class=\"fl3\">COVER AMOUNT</label><select class=\"in3\" id=\"insCover\"><option value=\"5\">₹5 Lakh</option><option value=\"10\" selected>₹10 Lakh</option><option value=\"25\">₹25 Lakh</option><option value=\"50\">₹50 Lakh</option></select><label style=\"display:flex;gap:10px;align-items:center;margin-top:15px;font-weight:800\"><input type=\"checkbox\" id=\"insSmoke\" style=\"width:19px;height:19px;accent-color:#2563eb\"> Smoker (+50%)</label><div class=\"loanout\" style=\"background:#f0fdf4\"><small>EST. MONTHLY PREMIUM</small><b id=\"insPrem\">₹1,117</b><span>Indicative demo pricing</span></div></form></div></main><script>function paintIns(){var age=Number(insAge.value),cover=Number(insCover.value);insAgeV.textContent=age;var perLakhYearly=900+age*22;var monthly=cover*perLakhYearly/12;if(insSmoke.checked)monthly*=1.5;insPrem.textContent='₹'+Math.round(monthly).toLocaleString('en-IN');}['insAge','insCover','insSmoke'].forEach(function(id){document.getElementById(id).addEventListener('input',paintIns);});paintIns();</script></body></html>",
+  "previewHeight": 580,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Insurance Quote</h1><p class=\"sub2\">Age slider and smoker toggle move the premium live.</p><div class=\"stage\"><form class=\"acard2\" id=\"insForm\"><h3 style=\"margin:0\">Term insurance quote</h3><label class=\"fl3\">AGE · <span id=\"insAgeV\">30</span></label><input type=\"range\" id=\"insAge\" min=\"18\" max=\"70\" value=\"30\"><label class=\"fl3\">COVER AMOUNT</label><select class=\"in3\" id=\"insCover\"><option value=\"5\">₹5 Lakh</option><option value=\"10\" selected>₹10 Lakh</option><option value=\"25\">₹25 Lakh</option><option value=\"50\">₹50 Lakh</option></select><label style=\"display:flex;gap:10px;align-items:center;margin-top:15px;font-weight:800\"><input type=\"checkbox\" id=\"insSmoke\" style=\"width:19px;height:19px;accent-color:#2563eb\"> Smoker (+50%)</label><div class=\"loanout\" style=\"background:#f0fdf4\"><small>EST. MONTHLY PREMIUM</small><b id=\"insPrem\">₹1,117</b><span>Indicative demo pricing</span></div></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0fdf4;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.loanout{background:#f0fdf4;border-radius:16px;padding:17px;margin-top:18px;text-align:center}.loanout small{display:block;color:#64748b;font-weight:900;letter-spacing:.08em}.loanout b{display:block;font-size:1.8rem;margin:5px 0 3px}.loanout span{color:#64748b;font-weight:700;font-size:.88rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function paintIns(){var age=Number(insAge.value),cover=Number(insCover.value);insAgeV.textContent=age;var perLakhYearly=900+age*22;var monthly=cover*perLakhYearly/12;if(insSmoke.checked)monthly*=1.5;insPrem.textContent='₹'+Math.round(monthly).toLocaleString('en-IN');}['insAge','insCover','insSmoke'].forEach(function(id){document.getElementById(id).addEventListener('input',paintIns);});paintIns();"
+   }
+  ],
+  "howto": "Age-banded per-lakh rates — real quotes need medical underwriting.",
+  "featured": false
+ },
+ {
+  "id": "form-survey-matrix",
+  "title": "Survey Matrix (Grid) Form",
+  "category": "Forms & Inputs",
+  "desc": "Rate three criteria on one shared 1–5 scale grid.",
+  "icon": "📋",
+  "difficulty": "Intermediate",
+  "tags": [
+   "survey",
+   "matrix",
+   "grid",
+   "ratings"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.mxTable{width:100%;border-collapse:collapse;margin-top:16px;min-width:360px}.mxTable th{color:#94a3b8;font-size:.8rem;padding:8px}.mxTable td{padding:11px 8px;border-top:1px solid #f1f5f9;text-align:center;font-weight:700}.mxTable td:first-child{text-align:left}.mxTable input{width:19px;height:19px;accent-color:#2563eb}</style></head><body><main><h1>Survey Matrix</h1><p class=\"sub2\">One tap per row, then submit for your average.</p><div class=\"stage\"><form class=\"acard2\" id=\"mxForm\" style=\"overflow-x:auto\"><h3 style=\"margin:0\">Rate your experience</h3><table class=\"mxTable\"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id=\"mxBody\"></tbody></table><p class=\"amsg2\" id=\"mxMsg\"></p><button class=\"abtn2\">Submit ratings</button></form></div></main><script>var rows=['Food quality','Speed of service','Staff friendliness'];mxBody.innerHTML=rows.map(function(r,ri){return '<tr><td>'+r+'</td>'+[1,2,3,4,5].map(function(v){return '<td><input type=\"radio\" name=\"row'+ri+'\" value=\"'+v+'\"></td>'}).join('')+'</tr>'}).join('');mxForm.addEventListener('submit',function(e){e.preventDefault();var vals=[];for(var i=0;i<3;i++){var sel=document.querySelector('input[name=row'+i+']:checked');if(!sel){mxMsg.style.color='#dc2626';mxMsg.textContent='Rate every row to continue.';return;}vals.push(Number(sel.value));}var avg=(vals.reduce(function(a,b){return a+b},0)/3).toFixed(1);mxMsg.style.color='#059669';mxMsg.textContent='✓ Average '+avg+' / 5 — thanks for rating!';});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Survey Matrix</h1><p class=\"sub2\">One tap per row, then submit for your average.</p><div class=\"stage\"><form class=\"acard2\" id=\"mxForm\" style=\"overflow-x:auto\"><h3 style=\"margin:0\">Rate your experience</h3><table class=\"mxTable\"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id=\"mxBody\"></tbody></table><p class=\"amsg2\" id=\"mxMsg\"></p><button class=\"abtn2\">Submit ratings</button></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.mxTable{width:100%;border-collapse:collapse;margin-top:16px;min-width:360px}.mxTable th{color:#94a3b8;font-size:.8rem;padding:8px}.mxTable td{padding:11px 8px;border-top:1px solid #f1f5f9;text-align:center;font-weight:700}.mxTable td:first-child{text-align:left}.mxTable input{width:19px;height:19px;accent-color:#2563eb}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var rows=['Food quality','Speed of service','Staff friendliness'];mxBody.innerHTML=rows.map(function(r,ri){return '<tr><td>'+r+'</td>'+[1,2,3,4,5].map(function(v){return '<td><input type=\"radio\" name=\"row'+ri+'\" value=\"'+v+'\"></td>'}).join('')+'</tr>'}).join('');mxForm.addEventListener('submit',function(e){e.preventDefault();var vals=[];for(var i=0;i<3;i++){var sel=document.querySelector('input[name=row'+i+']:checked');if(!sel){mxMsg.style.color='#dc2626';mxMsg.textContent='Rate every row to continue.';return;}vals.push(Number(sel.value));}var avg=(vals.reduce(function(a,b){return a+b},0)/3).toFixed(1);mxMsg.style.color='#059669';mxMsg.textContent='✓ Average '+avg+' / 5 — thanks for rating!';});"
+   }
+  ],
+  "howto": "Row-grouped radios (name per row) — the Likert scale pattern.",
+  "featured": false
+ },
+ {
+  "id": "form-order-tracking",
+  "title": "Order Tracking Form",
+  "category": "Forms & Inputs",
+  "desc": "Enter an order ID and watch the delivery timeline light up.",
+  "icon": "🚚",
+  "difficulty": "Beginner",
+  "tags": [
+   "tracking",
+   "delivery",
+   "timeline",
+   "orders"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.ottrack{display:grid;gap:0;margin-top:8px}.otstage{display:flex;gap:12px;align-items:flex-start;padding:0 0 20px;position:relative}.otstage:before{content:\"\";position:absolute;left:17px;top:36px;bottom:0;width:3px;background:#e2e8f0}.otstage:last-child:before{display:none}.otstage .otdot{width:36px;height:36px;border-radius:50%;background:#fff;border:2.5px solid #cbd5e1;display:grid;place-items:center;flex:none;z-index:1;font-size:1rem}.otstage.done .otdot{background:#059669;border-color:#059669;color:#fff}.otstage b{display:block}.otstage small{color:#94a3b8;font-weight:700}</style></head><body><main><h1>Track Order</h1><p class=\"sub2\">Any 4+ character ID works in this demo.</p><div class=\"stage\"><div class=\"acard2\"><h3 style=\"margin:0\">Track your order</h3><div style=\"display:flex;gap:9px;margin-top:15px\"><input class=\"in3\" id=\"otInput\" placeholder=\"Order ID — try KHZ4821\" style=\"flex:1\"><button class=\"abtn2\" id=\"otBtn\" style=\"width:auto;margin-top:0;padding:0 20px\">Track</button></div><p class=\"amsg2\" id=\"otMsg\"></p><div class=\"ottrack\" id=\"otTrack\"></div></div></div></main><script>var stages=[['🧾','Order placed','We have your order.'],['📦','Packed','Boxed and quality checked.'],['🚚','Out for delivery','Arriving today by 9 PM.'],['🏠','Delivered','Enjoy!']];otTrack.innerHTML=stages.map(function(s){return '<div class=\"otstage\"><span class=\"otdot\">·</span><div><b>'+s[0]+' '+s[1]+'</b><small>'+s[2]+'</small></div></div>'}).join('');otBtn.onclick=function(){var v=otInput.value.trim();if(v.length<4){otMsg.style.color='#dc2626';otMsg.textContent='Enter an order ID (4+ characters).';return;}otMsg.style.color='#2563eb';otMsg.textContent='Tracking '+v+'…';document.querySelectorAll('.otstage').forEach(function(x){x.classList.remove('done');x.querySelector('.otdot').textContent='·';});stages.forEach(function(s,i){setTimeout(function(){var el=otTrack.children[i];el.classList.add('done');el.querySelector('.otdot').textContent='✓';if(i===stages.length-1)otMsg.textContent='Delivered ✓ — enjoy your order!';},(i+1)*650);});};</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Track Order</h1><p class=\"sub2\">Any 4+ character ID works in this demo.</p><div class=\"stage\"><div class=\"acard2\"><h3 style=\"margin:0\">Track your order</h3><div style=\"display:flex;gap:9px;margin-top:15px\"><input class=\"in3\" id=\"otInput\" placeholder=\"Order ID — try KHZ4821\" style=\"flex:1\"><button class=\"abtn2\" id=\"otBtn\" style=\"width:auto;margin-top:0;padding:0 20px\">Track</button></div><p class=\"amsg2\" id=\"otMsg\"></p><div class=\"ottrack\" id=\"otTrack\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.ottrack{display:grid;gap:0;margin-top:8px}.otstage{display:flex;gap:12px;align-items:flex-start;padding:0 0 20px;position:relative}.otstage:before{content:\"\";position:absolute;left:17px;top:36px;bottom:0;width:3px;background:#e2e8f0}.otstage:last-child:before{display:none}.otstage .otdot{width:36px;height:36px;border-radius:50%;background:#fff;border:2.5px solid #cbd5e1;display:grid;place-items:center;flex:none;z-index:1;font-size:1rem}.otstage.done .otdot{background:#059669;border-color:#059669;color:#fff}.otstage b{display:block}.otstage small{color:#94a3b8;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var stages=[['🧾','Order placed','We have your order.'],['📦','Packed','Boxed and quality checked.'],['🚚','Out for delivery','Arriving today by 9 PM.'],['🏠','Delivered','Enjoy!']];otTrack.innerHTML=stages.map(function(s){return '<div class=\"otstage\"><span class=\"otdot\">·</span><div><b>'+s[0]+' '+s[1]+'</b><small>'+s[2]+'</small></div></div>'}).join('');otBtn.onclick=function(){var v=otInput.value.trim();if(v.length<4){otMsg.style.color='#dc2626';otMsg.textContent='Enter an order ID (4+ characters).';return;}otMsg.style.color='#2563eb';otMsg.textContent='Tracking '+v+'…';document.querySelectorAll('.otstage').forEach(function(x){x.classList.remove('done');x.querySelector('.otdot').textContent='·';});stages.forEach(function(s,i){setTimeout(function(){var el=otTrack.children[i];el.classList.add('done');el.querySelector('.otdot').textContent='✓';if(i===stages.length-1)otMsg.textContent='Delivered ✓ — enjoy your order!';},(i+1)*650);});};"
+   }
+  ],
+  "howto": "Stages light sequentially — swap timeouts for polling your API.",
+  "featured": false
+ },
+ {
+  "id": "auth-qr-login",
+  "title": "QR Code Login",
+  "category": "Login & Auth",
+  "desc": "Scan-to-login screen with a simulated phone confirmation.",
+  "icon": "📷",
+  "difficulty": "Intermediate",
+  "tags": [
+   "qr",
+   "login",
+   "scan",
+   "auth"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.qrbig{display:grid;grid-template-columns:repeat(11,22px);gap:3px;justify-content:center;margin:18px auto;background:#fff;padding:14px;border:1.5px solid #e2e8f0;border-radius:16px;width:max-content}.qrbig i{width:22px;height:22px;border-radius:4px;background:#0f172a}.qrbig i.o{background:#fff;border:1.5px solid #e2e8f0}</style></head><body><main><h1>QR Login</h1><p class=\"sub2\">Press Simulate scan — the phone approves, you are in.</p><div class=\"stage\"><div class=\"acard2\" style=\"text-align:center\"><h3 style=\"margin:0\">Sign in with QR</h3><p style=\"color:#64748b;line-height:1.6\">Open the app and scan this code. Demo only — no real auth happens.</p><div class=\"qrbig\" id=\"qrBig\"></div><button class=\"abtn2\" id=\"qrScanBtn\">📱 Simulate phone scan</button><p class=\"amsg2\" id=\"qrMsg\" style=\"text-align:center\"></p></div></div></main><script>var qb2=document.getElementById('qrBig');for(var i=0;i<121;i++){var c=document.createElement('i');if(((i*7+Math.floor(i/11)*3)%5)<2)c.className='o';qb2.appendChild(c);}qrScanBtn.onclick=function(){qrScanBtn.disabled=true;qrMsg.style.color='#2563eb';qrMsg.textContent='Waiting for phone confirmation…';setTimeout(function(){qrMsg.style.color='#059669';qrMsg.textContent='✓ Phone approved — signed in (demo)';qrScanBtn.textContent='Signed in ✓';},1300);};</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>QR Login</h1><p class=\"sub2\">Press Simulate scan — the phone approves, you are in.</p><div class=\"stage\"><div class=\"acard2\" style=\"text-align:center\"><h3 style=\"margin:0\">Sign in with QR</h3><p style=\"color:#64748b;line-height:1.6\">Open the app and scan this code. Demo only — no real auth happens.</p><div class=\"qrbig\" id=\"qrBig\"></div><button class=\"abtn2\" id=\"qrScanBtn\">📱 Simulate phone scan</button><p class=\"amsg2\" id=\"qrMsg\" style=\"text-align:center\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.qrbig{display:grid;grid-template-columns:repeat(11,22px);gap:3px;justify-content:center;margin:18px auto;background:#fff;padding:14px;border:1.5px solid #e2e8f0;border-radius:16px;width:max-content}.qrbig i{width:22px;height:22px;border-radius:4px;background:#0f172a}.qrbig i.o{background:#fff;border:1.5px solid #e2e8f0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var qb2=document.getElementById('qrBig');for(var i=0;i<121;i++){var c=document.createElement('i');if(((i*7+Math.floor(i/11)*3)%5)<2)c.className='o';qb2.appendChild(c);}qrScanBtn.onclick=function(){qrScanBtn.disabled=true;qrMsg.style.color='#2563eb';qrMsg.textContent='Waiting for phone confirmation…';setTimeout(function(){qrMsg.style.color='#059669';qrMsg.textContent='✓ Phone approved — signed in (demo)';qrScanBtn.textContent='Signed in ✓';},1300);};"
+   }
+  ],
+  "howto": "Real QR login needs short-lived tokens + websocket approval channel.",
+  "featured": false
+ },
+ {
+  "id": "auth-delete-confirm",
+  "title": "Delete Account Confirmation",
+  "category": "Login & Auth",
+  "desc": "Type-to-confirm destructive action pattern.",
+  "icon": "⚠️",
+  "difficulty": "Beginner",
+  "tags": [
+   "delete",
+   "confirm",
+   "danger",
+   "account"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fef2f2;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}</style></head><body><main><h1>Delete Account</h1><p class=\"sub2\">Dangerous actions demand typing, not just clicking.</p><div class=\"stage\"><div class=\"acard2\" style=\"border-color:#fecaca\"><span style=\"font-size:2.2rem\">⚠️</span><h3 style=\"margin:8px 0 6px;color:#991b1b\">Delete your account?</h3><p style=\"color:#64748b;line-height:1.6\">This permanently removes your snippets, favorites and history. Type <b>DELETE</b> to unlock the button.</p><input class=\"in3\" id=\"delInput\" placeholder=\"Type DELETE\"><button class=\"abtn2\" id=\"delBtn\" disabled style=\"background:#dc2626;opacity:.45\">Delete my account</button><p class=\"amsg2\" id=\"delMsg\"></p></div></div></main><script>delInput.addEventListener('input',function(){var ok=delInput.value.trim()==='DELETE';delBtn.disabled=!ok;delBtn.style.opacity=ok?'1':'0.45';});delBtn.onclick=function(){delMsg.style.color='#dc2626';delMsg.textContent='Account deleted (demo) — this is where the API call goes.';delBtn.disabled=true;};</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Delete Account</h1><p class=\"sub2\">Dangerous actions demand typing, not just clicking.</p><div class=\"stage\"><div class=\"acard2\" style=\"border-color:#fecaca\"><span style=\"font-size:2.2rem\">⚠️</span><h3 style=\"margin:8px 0 6px;color:#991b1b\">Delete your account?</h3><p style=\"color:#64748b;line-height:1.6\">This permanently removes your snippets, favorites and history. Type <b>DELETE</b> to unlock the button.</p><input class=\"in3\" id=\"delInput\" placeholder=\"Type DELETE\"><button class=\"abtn2\" id=\"delBtn\" disabled style=\"background:#dc2626;opacity:.45\">Delete my account</button><p class=\"amsg2\" id=\"delMsg\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fef2f2;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "delInput.addEventListener('input',function(){var ok=delInput.value.trim()==='DELETE';delBtn.disabled=!ok;delBtn.style.opacity=ok?'1':'0.45';});delBtn.onclick=function(){delMsg.style.color='#dc2626';delMsg.textContent='Account deleted (demo) — this is where the API call goes.';delBtn.disabled=true;};"
+   }
+  ],
+  "howto": "Typed confirmation stops accidental and misclicked deletions.",
+  "featured": false
+ },
+ {
+  "id": "auth-cancel-survey",
+  "title": "Cancellation Survey",
+  "category": "Login & Auth",
+  "desc": "Exit survey that pivots to a save offer on submit.",
+  "icon": "👋",
+  "difficulty": "Intermediate",
+  "tags": [
+   "cancel",
+   "survey",
+   "retention",
+   "churn"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fef2f2;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.cxopt{display:flex;gap:10px;align-items:center;border:1.5px solid #e2e8f0;border-radius:13px;padding:13px 15px;margin-top:9px;font-weight:700;cursor:pointer}.cxopt input{accent-color:#991b1b;width:18px;height:18px}</style></head><body><main><h1>Cancel Survey</h1><p class=\"sub2\">Pick a reason — we will counter politely.</p><div class=\"stage\"><form class=\"acard2\" id=\"cxForm\"><h3 style=\"margin:0\">Before you go…</h3><p style=\"color:#64748b;line-height:1.6\">Mind telling us why? It genuinely shapes the roadmap.</p><div id=\"cxReasons\"></div><textarea id=\"cxText\" rows=\"2\" placeholder=\"Anything else? (optional)\" style=\"width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-family:inherit;margin-top:12px\"></textarea><p class=\"amsg2\" id=\"cxMsg\"></p><button class=\"abtn2\" style=\"background:#991b1b\">Continue to cancel</button></form></div></main><script>var reasons=['Too expensive','Missing a feature I need','Switched to another tool','Not using it enough','Just browsing'];cxReasons.innerHTML=reasons.map(function(r,i){return '<label class=\"cxopt\"><input type=\"radio\" name=\"cxr\" value=\"'+r+'\"'+(i===0?' checked':'')+'> '+r+'</label>'}).join('');cxForm.addEventListener('submit',function(e){e.preventDefault();var sel=document.querySelector('input[name=cxr]:checked').value;cxMsg.style.color='#991b1b';cxMsg.innerHTML='“'+sel+'” — noted. Wait: <b>30% off for 3 months</b> to stay? <span style=\"color:#059669\">Claimed (demo)</span>';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Cancel Survey</h1><p class=\"sub2\">Pick a reason — we will counter politely.</p><div class=\"stage\"><form class=\"acard2\" id=\"cxForm\"><h3 style=\"margin:0\">Before you go…</h3><p style=\"color:#64748b;line-height:1.6\">Mind telling us why? It genuinely shapes the roadmap.</p><div id=\"cxReasons\"></div><textarea id=\"cxText\" rows=\"2\" placeholder=\"Anything else? (optional)\" style=\"width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-family:inherit;margin-top:12px\"></textarea><p class=\"amsg2\" id=\"cxMsg\"></p><button class=\"abtn2\" style=\"background:#991b1b\">Continue to cancel</button></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fef2f2;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}.cxopt{display:flex;gap:10px;align-items:center;border:1.5px solid #e2e8f0;border-radius:13px;padding:13px 15px;margin-top:9px;font-weight:700;cursor:pointer}.cxopt input{accent-color:#991b1b;width:18px;height:18px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var reasons=['Too expensive','Missing a feature I need','Switched to another tool','Not using it enough','Just browsing'];cxReasons.innerHTML=reasons.map(function(r,i){return '<label class=\"cxopt\"><input type=\"radio\" name=\"cxr\" value=\"'+r+'\"'+(i===0?' checked':'')+'> '+r+'</label>'}).join('');cxForm.addEventListener('submit',function(e){e.preventDefault();var sel=document.querySelector('input[name=cxr]:checked').value;cxMsg.style.color='#991b1b';cxMsg.innerHTML='“'+sel+'” — noted. Wait: <b>30% off for 3 months</b> to stay? <span style=\"color:#059669\">Claimed (demo)</span>';});"
+   }
+  ],
+  "howto": "Ask, listen, then one honest save offer — never dark patterns.",
+  "featured": false
+ },
+ {
+  "id": "form-scholarship",
+  "title": "Scholarship Eligibility Form",
+  "category": "Forms & Inputs",
+  "desc": "Marks and category combining into an eligibility verdict.",
+  "icon": "🎓",
+  "difficulty": "Beginner",
+  "tags": [
+   "scholarship",
+   "eligibility",
+   "form",
+   "education"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}</style></head><body><main><h1>Scholarship Check</h1><p class=\"sub2\">Marks ≥60 (≥75 General) unlocks eligibility.</p><div class=\"stage\"><form class=\"acard2\" id=\"scForm\"><h3 style=\"margin:0\">Merit scholarship check</h3><label class=\"fl3\">FULL NAME</label><input class=\"in3\" id=\"scName\" placeholder=\"Student name\"><label class=\"fl3\">LAST EXAM MARKS · <span id=\"scMarksV\">72%</span></label><input type=\"range\" id=\"scMarks\" min=\"0\" max=\"100\" value=\"72\"><label class=\"fl3\">CATEGORY</label><select class=\"in3\" id=\"scCat\"><option>General</option><option>OBC</option><option>SC/ST</option></select><p class=\"amsg2\" id=\"scMsg\"></p><button class=\"abtn2\">Check eligibility</button></form></div></main><script>scMarks.addEventListener('input',function(){scMarksV.textContent=scMarks.value+'%';});scForm.addEventListener('submit',function(e){e.preventDefault();var marks=Number(scMarks.value);var need=scCat.value==='General'?75:60;if(scName.value.trim().length<2){scMsg.style.color='#dc2626';scMsg.textContent='Enter the student name.';return;}if(marks>=need){scMsg.style.color='#059669';scMsg.textContent='✓ Eligible! '+scName.value.trim()+' meets the '+need+'% bar for '+scCat.value+'.';}else{scMsg.style.color='#d97706';scMsg.textContent='Needs '+need+'% — currently '+marks+'%. One more push!';}});</script></body></html>",
+  "previewHeight": 580,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Scholarship Check</h1><p class=\"sub2\">Marks ≥60 (≥75 General) unlocks eligibility.</p><div class=\"stage\"><form class=\"acard2\" id=\"scForm\"><h3 style=\"margin:0\">Merit scholarship check</h3><label class=\"fl3\">FULL NAME</label><input class=\"in3\" id=\"scName\" placeholder=\"Student name\"><label class=\"fl3\">LAST EXAM MARKS · <span id=\"scMarksV\">72%</span></label><input type=\"range\" id=\"scMarks\" min=\"0\" max=\"100\" value=\"72\"><label class=\"fl3\">CATEGORY</label><select class=\"in3\" id=\"scCat\"><option>General</option><option>OBC</option><option>SC/ST</option></select><p class=\"amsg2\" id=\"scMsg\"></p><button class=\"abtn2\">Check eligibility</button></form></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f3ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.acard2{width:min(450px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.09)}label.fl3{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:14px 0 6px;color:#475569}input.in3,select.in3{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem}input.in3:focus,select.in3:focus{outline:3px solid #dbeafe;border-color:#2563eb}.abtn2{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#fff;margin-top:16px}.amsg2{min-height:22px;font-weight:800;margin:12px 0 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "scMarks.addEventListener('input',function(){scMarksV.textContent=scMarks.value+'%';});scForm.addEventListener('submit',function(e){e.preventDefault();var marks=Number(scMarks.value);var need=scCat.value==='General'?75:60;if(scName.value.trim().length<2){scMsg.style.color='#dc2626';scMsg.textContent='Enter the student name.';return;}if(marks>=need){scMsg.style.color='#059669';scMsg.textContent='✓ Eligible! '+scName.value.trim()+' meets the '+need+'% bar for '+scCat.value+'.';}else{scMsg.style.color='#d97706';scMsg.textContent='Needs '+need+'% — currently '+marks+'%. One more push!';}});"
+   }
+  ],
+  "howto": "Thresholds per category encoded once, verdict derived — adjust to policy.",
+  "featured": false
+ },
+ {
+  "id": "login-azure",
+  "title": "Azure Login",
+  "category": "Login & Auth",
+  "desc": "Azure palette login — hsl(205) family, white card.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(205,68%,26%),hsl(242,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(205,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(205,85%,90%);border-color:hsl(205,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(205,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(205,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(205,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(205,68%,26%),hsl(242,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(205,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(205,85%,90%);border-color:hsl(205,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(205,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(205,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(205,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-cobalt",
+  "title": "Cobalt Login",
+  "category": "Login & Auth",
+  "desc": "Cobalt palette login — hsl(222) family, white card.",
+  "icon": "✨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "cobalt"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(222,68%,26%),hsl(255,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(222,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(222,85%,90%);border-color:hsl(222,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(222,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(222,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(222,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(222,68%,26%),hsl(255,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(222,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(222,85%,90%);border-color:hsl(222,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(222,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(222,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(222,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-indigo",
+  "title": "Indigo Login",
+  "category": "Login & Auth",
+  "desc": "Indigo palette login — hsl(240) family, white card.",
+  "icon": "💎",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "indigo"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(240,68%,26%),hsl(272,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(240,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(240,85%,90%);border-color:hsl(240,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(240,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(240,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(240,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(240,68%,26%),hsl(272,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(240,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(240,85%,90%);border-color:hsl(240,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(240,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(240,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(240,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-ultraviolet",
+  "title": "Ultraviolet Login",
+  "category": "Login & Auth",
+  "desc": "Ultraviolet palette login — hsl(262) family, white card.",
+  "icon": "🌈",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "ultraviolet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(262,68%,26%),hsl(292,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(262,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(262,85%,90%);border-color:hsl(262,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(262,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(262,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(262,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(262,68%,26%),hsl(292,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(262,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(262,85%,90%);border-color:hsl(262,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(262,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(262,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(262,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-orchid",
+  "title": "Orchid Login",
+  "category": "Login & Auth",
+  "desc": "Orchid palette login — hsl(285) family, white card.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "orchid"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(285,68%,26%),hsl(318,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(285,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(285,85%,90%);border-color:hsl(285,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(285,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(285,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(285,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(285,68%,26%),hsl(318,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(285,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(285,85%,90%);border-color:hsl(285,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(285,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(285,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(285,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-magenta",
+  "title": "Magenta Login",
+  "category": "Login & Auth",
+  "desc": "Magenta palette login — hsl(320) family, white card.",
+  "icon": "✨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "magenta"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(320,68%,26%),hsl(348,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(320,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(320,85%,90%);border-color:hsl(320,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(320,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(320,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(320,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(320,68%,26%),hsl(348,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(320,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(320,85%,90%);border-color:hsl(320,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(320,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(320,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(320,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-crimson",
+  "title": "Crimson Login",
+  "category": "Login & Auth",
+  "desc": "Crimson palette login — hsl(350) family, white card.",
+  "icon": "💎",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "crimson"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(350,68%,26%),hsl(14,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(350,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(350,85%,90%);border-color:hsl(350,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(350,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(350,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(350,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(350,68%,26%),hsl(14,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(350,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(350,85%,90%);border-color:hsl(350,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(350,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(350,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(350,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-flame",
+  "title": "Flame Login",
+  "category": "Login & Auth",
+  "desc": "Flame palette login — hsl(16) family, white card.",
+  "icon": "🌈",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "flame"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(16,68%,26%),hsl(42,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(16,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(16,85%,90%);border-color:hsl(16,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(16,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(16,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(16,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(16,68%,26%),hsl(42,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(16,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(16,85%,90%);border-color:hsl(16,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(16,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(16,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(16,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-tangerine",
+  "title": "Tangerine Login",
+  "category": "Login & Auth",
+  "desc": "Tangerine palette login — hsl(28) family, white card.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "tangerine"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(28,68%,26%),hsl(54,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(28,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(28,85%,90%);border-color:hsl(28,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(28,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(28,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(28,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(28,68%,26%),hsl(54,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(28,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(28,85%,90%);border-color:hsl(28,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(28,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(28,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(28,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-amber",
+  "title": "Amber Login",
+  "category": "Login & Auth",
+  "desc": "Amber palette login — hsl(42) family, white card.",
+  "icon": "✨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "amber"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(42,68%,26%),hsl(68,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(42,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(42,85%,90%);border-color:hsl(42,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(42,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(42,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(42,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(42,68%,26%),hsl(68,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(42,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(42,85%,90%);border-color:hsl(42,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(42,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(42,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(42,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-olive",
+  "title": "Olive Login",
+  "category": "Login & Auth",
+  "desc": "Olive palette login — hsl(85) family, white card.",
+  "icon": "💎",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "olive"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(85,68%,26%),hsl(112,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(85,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(85,85%,90%);border-color:hsl(85,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(85,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(85,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(85,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(85,68%,26%),hsl(112,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(85,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(85,85%,90%);border-color:hsl(85,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(85,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(85,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(85,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-emerald",
+  "title": "Emerald Login",
+  "category": "Login & Auth",
+  "desc": "Emerald palette login — hsl(150) family, white card.",
+  "icon": "🌈",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(150,68%,26%),hsl(178,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(150,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(150,85%,90%);border-color:hsl(150,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(150,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(150,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(150,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(150,68%,26%),hsl(178,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(150,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(150,85%,90%);border-color:hsl(150,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(150,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(150,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(150,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-minty",
+  "title": "Minty Login",
+  "category": "Login & Auth",
+  "desc": "Minty palette login — hsl(160) family, white card.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "minty"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(160,68%,26%),hsl(190,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(160,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(160,85%,90%);border-color:hsl(160,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(160,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(160,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(160,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(160,68%,26%),hsl(190,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(160,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(160,85%,90%);border-color:hsl(160,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(160,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(160,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(160,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-teal",
+  "title": "Teal Login",
+  "category": "Login & Auth",
+  "desc": "Teal palette login — hsl(175) family, white card.",
+  "icon": "✨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "teal"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(175,68%,26%),hsl(205,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(175,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(175,85%,90%);border-color:hsl(175,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(175,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(175,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(175,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(175,68%,26%),hsl(205,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(175,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(175,85%,90%);border-color:hsl(175,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(175,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(175,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(175,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-lagoon",
+  "title": "Lagoon Login",
+  "category": "Login & Auth",
+  "desc": "Lagoon palette login — hsl(190) family, white card.",
+  "icon": "💎",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "lagoon"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(190,68%,26%),hsl(218,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(190,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(190,85%,90%);border-color:hsl(190,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(190,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(190,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(190,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(190,68%,26%),hsl(218,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(190,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(190,85%,90%);border-color:hsl(190,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(190,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(190,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(190,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-glacier",
+  "title": "Glacier Login",
+  "category": "Login & Auth",
+  "desc": "Glacier palette login — hsl(195) family, white card.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "glacier"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(195,68%,26%),hsl(222,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(195,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(195,85%,90%);border-color:hsl(195,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(195,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(195,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(195,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(195,68%,26%),hsl(222,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(195,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(195,85%,90%);border-color:hsl(195,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(195,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(195,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(195,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-periwinkle",
+  "title": "Periwinkle Login",
+  "category": "Login & Auth",
+  "desc": "Periwinkle palette login — hsl(225) family, white card.",
+  "icon": "✨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "periwinkle"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(225,68%,26%),hsl(252,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(225,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(225,85%,90%);border-color:hsl(225,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(225,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(225,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(225,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(225,68%,26%),hsl(252,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(225,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(225,85%,90%);border-color:hsl(225,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(225,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(225,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(225,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-lilac",
+  "title": "Lilac Login",
+  "category": "Login & Auth",
+  "desc": "Lilac palette login — hsl(255) family, white card.",
+  "icon": "💎",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "lilac"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(255,68%,26%),hsl(288,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(255,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(255,85%,90%);border-color:hsl(255,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(255,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(255,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(255,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(255,68%,26%),hsl(288,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(255,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(255,85%,90%);border-color:hsl(255,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(255,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(255,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(255,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-plum",
+  "title": "Plum Login",
+  "category": "Login & Auth",
+  "desc": "Plum palette login — hsl(275) family, white card.",
+  "icon": "🌈",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "plum"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(275,68%,26%),hsl(308,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(275,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(275,85%,90%);border-color:hsl(275,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(275,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(275,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(275,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(275,68%,26%),hsl(308,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(275,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(275,85%,90%);border-color:hsl(275,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(275,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(275,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(275,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-fuchsia",
+  "title": "Fuchsia Login",
+  "category": "Login & Auth",
+  "desc": "Fuchsia palette login — hsl(305) family, white card.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "fuchsia"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(305,68%,26%),hsl(338,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(305,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(305,85%,90%);border-color:hsl(305,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(305,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(305,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(305,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(305,68%,26%),hsl(338,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(305,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(305,85%,90%);border-color:hsl(305,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(305,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(305,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(305,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-scarlet",
+  "title": "Scarlet Login",
+  "category": "Login & Auth",
+  "desc": "Scarlet palette login — hsl(358) family, white card.",
+  "icon": "✨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "scarlet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(358,68%,26%),hsl(20,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(358,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(358,85%,90%);border-color:hsl(358,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(358,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(358,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(358,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(358,68%,26%),hsl(20,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(358,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(358,85%,90%);border-color:hsl(358,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(358,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(358,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(358,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-rosewood",
+  "title": "Rosewood Login",
+  "category": "Login & Auth",
+  "desc": "Rosewood palette login — hsl(340) family, white card.",
+  "icon": "💎",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "rosewood"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(340,68%,26%),hsl(8,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(340,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(340,85%,90%);border-color:hsl(340,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(340,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(340,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(340,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(340,68%,26%),hsl(8,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(340,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(340,85%,90%);border-color:hsl(340,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(340,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(340,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(340,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "login-slateblue",
+  "title": "Slate Blue Login",
+  "category": "Login & Auth",
+  "desc": "Slate Blue palette login — hsl(235) family, white card.",
+  "icon": "🌈",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "slateblue"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(235,68%,26%),hsl(262,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(235,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(235,85%,90%);border-color:hsl(235,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(235,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(235,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(235,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(235,68%,26%),hsl(262,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(235,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(235,85%,90%);border-color:hsl(235,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(235,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(235,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(235,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-azure",
+  "title": "Hero Theme: Azure",
+  "category": "Landing Sections",
+  "desc": "Azure hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "azure",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(205,66%,24%),hsl(242,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(242,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Azure theme</span><h1>Bold moves in Azure</h1><p>The Azure palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Azure theme</span><h1>Bold moves in Azure</h1><p>The Azure palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(205,66%,24%),hsl(242,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(242,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-cobalt",
+  "title": "Hero Theme: Cobalt",
+  "category": "Landing Sections",
+  "desc": "Cobalt hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "cobalt",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(222,90%,94%),hsl(255,92%,87%));color:hsl(222,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(222,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(222,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(222,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Cobalt theme</span><h1>Meet Cobalt energy</h1><p>The Cobalt palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Cobalt theme</span><h1>Meet Cobalt energy</h1><p>The Cobalt palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(222,90%,94%),hsl(255,92%,87%));color:hsl(222,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(222,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(222,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(222,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-indigo",
+  "title": "Hero Theme: Indigo",
+  "category": "Landing Sections",
+  "desc": "Indigo hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "indigo",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(240,66%,24%),hsl(272,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(272,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Indigo theme</span><h1>Indigo by default</h1><p>The Indigo palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Indigo theme</span><h1>Indigo by default</h1><p>The Indigo palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(240,66%,24%),hsl(272,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(272,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-ultraviolet",
+  "title": "Hero Theme: Ultraviolet",
+  "category": "Landing Sections",
+  "desc": "Ultraviolet hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "ultraviolet",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(262,90%,94%),hsl(292,92%,87%));color:hsl(262,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(262,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(262,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(262,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Ultraviolet theme</span><h1>The Ultraviolet standard</h1><p>The Ultraviolet palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Ultraviolet theme</span><h1>The Ultraviolet standard</h1><p>The Ultraviolet palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(262,90%,94%),hsl(292,92%,87%));color:hsl(262,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(262,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(262,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(262,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-orchid",
+  "title": "Hero Theme: Orchid",
+  "category": "Landing Sections",
+  "desc": "Orchid hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "orchid",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(285,66%,24%),hsl(318,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(318,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Orchid theme</span><h1>Bold moves in Orchid</h1><p>The Orchid palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Orchid theme</span><h1>Bold moves in Orchid</h1><p>The Orchid palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(285,66%,24%),hsl(318,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(318,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-magenta",
+  "title": "Hero Theme: Magenta",
+  "category": "Landing Sections",
+  "desc": "Magenta hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "magenta",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(320,90%,94%),hsl(348,92%,87%));color:hsl(320,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(320,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(320,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(320,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Magenta theme</span><h1>Meet Magenta energy</h1><p>The Magenta palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Magenta theme</span><h1>Meet Magenta energy</h1><p>The Magenta palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(320,90%,94%),hsl(348,92%,87%));color:hsl(320,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(320,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(320,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(320,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-crimson",
+  "title": "Hero Theme: Crimson",
+  "category": "Landing Sections",
+  "desc": "Crimson hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "crimson",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(350,66%,24%),hsl(14,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(14,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Crimson theme</span><h1>Crimson by default</h1><p>The Crimson palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Crimson theme</span><h1>Crimson by default</h1><p>The Crimson palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(350,66%,24%),hsl(14,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(14,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-flame",
+  "title": "Hero Theme: Flame",
+  "category": "Landing Sections",
+  "desc": "Flame hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "flame",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(16,90%,94%),hsl(42,92%,87%));color:hsl(16,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(16,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(16,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(16,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Flame theme</span><h1>The Flame standard</h1><p>The Flame palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Flame theme</span><h1>The Flame standard</h1><p>The Flame palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(16,90%,94%),hsl(42,92%,87%));color:hsl(16,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(16,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(16,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(16,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-tangerine",
+  "title": "Hero Theme: Tangerine",
+  "category": "Landing Sections",
+  "desc": "Tangerine hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "tangerine",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(28,66%,24%),hsl(54,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(54,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Tangerine theme</span><h1>Bold moves in Tangerine</h1><p>The Tangerine palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Tangerine theme</span><h1>Bold moves in Tangerine</h1><p>The Tangerine palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(28,66%,24%),hsl(54,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(54,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-amber",
+  "title": "Hero Theme: Amber",
+  "category": "Landing Sections",
+  "desc": "Amber hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "amber",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(42,90%,94%),hsl(68,92%,87%));color:hsl(42,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(42,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(42,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(42,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Amber theme</span><h1>Meet Amber energy</h1><p>The Amber palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Amber theme</span><h1>Meet Amber energy</h1><p>The Amber palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(42,90%,94%),hsl(68,92%,87%));color:hsl(42,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(42,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(42,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(42,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-olive",
+  "title": "Hero Theme: Olive",
+  "category": "Landing Sections",
+  "desc": "Olive hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "olive",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(85,66%,24%),hsl(112,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(112,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Olive theme</span><h1>Olive by default</h1><p>The Olive palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Olive theme</span><h1>Olive by default</h1><p>The Olive palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(85,66%,24%),hsl(112,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(112,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-emerald",
+  "title": "Hero Theme: Emerald",
+  "category": "Landing Sections",
+  "desc": "Emerald hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "emerald",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(150,90%,94%),hsl(178,92%,87%));color:hsl(150,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(150,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(150,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(150,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Emerald theme</span><h1>The Emerald standard</h1><p>The Emerald palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Emerald theme</span><h1>The Emerald standard</h1><p>The Emerald palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(150,90%,94%),hsl(178,92%,87%));color:hsl(150,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(150,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(150,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(150,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-minty",
+  "title": "Hero Theme: Minty",
+  "category": "Landing Sections",
+  "desc": "Minty hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "minty",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(160,66%,24%),hsl(190,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(190,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Minty theme</span><h1>Bold moves in Minty</h1><p>The Minty palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Minty theme</span><h1>Bold moves in Minty</h1><p>The Minty palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(160,66%,24%),hsl(190,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(190,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-teal",
+  "title": "Hero Theme: Teal",
+  "category": "Landing Sections",
+  "desc": "Teal hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "teal",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(175,90%,94%),hsl(205,92%,87%));color:hsl(175,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(175,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(175,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(175,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Teal theme</span><h1>Meet Teal energy</h1><p>The Teal palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Teal theme</span><h1>Meet Teal energy</h1><p>The Teal palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(175,90%,94%),hsl(205,92%,87%));color:hsl(175,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(175,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(175,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(175,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-lagoon",
+  "title": "Hero Theme: Lagoon",
+  "category": "Landing Sections",
+  "desc": "Lagoon hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "lagoon",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(190,66%,24%),hsl(218,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(218,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Lagoon theme</span><h1>Lagoon by default</h1><p>The Lagoon palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Lagoon theme</span><h1>Lagoon by default</h1><p>The Lagoon palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(190,66%,24%),hsl(218,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(218,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-glacier",
+  "title": "Hero Theme: Glacier",
+  "category": "Landing Sections",
+  "desc": "Glacier hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "glacier",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(195,90%,94%),hsl(222,92%,87%));color:hsl(195,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(195,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(195,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(195,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Glacier theme</span><h1>The Glacier standard</h1><p>The Glacier palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Glacier theme</span><h1>The Glacier standard</h1><p>The Glacier palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(195,90%,94%),hsl(222,92%,87%));color:hsl(195,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(195,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(195,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(195,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-periwinkle",
+  "title": "Hero Theme: Periwinkle",
+  "category": "Landing Sections",
+  "desc": "Periwinkle hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "periwinkle",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(225,66%,24%),hsl(252,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(252,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Periwinkle theme</span><h1>Bold moves in Periwinkle</h1><p>The Periwinkle palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Periwinkle theme</span><h1>Bold moves in Periwinkle</h1><p>The Periwinkle palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(225,66%,24%),hsl(252,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(252,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-lilac",
+  "title": "Hero Theme: Lilac",
+  "category": "Landing Sections",
+  "desc": "Lilac hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "lilac",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(255,90%,94%),hsl(288,92%,87%));color:hsl(255,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(255,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(255,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(255,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Lilac theme</span><h1>Meet Lilac energy</h1><p>The Lilac palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Lilac theme</span><h1>Meet Lilac energy</h1><p>The Lilac palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(255,90%,94%),hsl(288,92%,87%));color:hsl(255,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(255,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(255,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(255,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-plum",
+  "title": "Hero Theme: Plum",
+  "category": "Landing Sections",
+  "desc": "Plum hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "plum",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(275,66%,24%),hsl(308,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(308,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Plum theme</span><h1>Plum by default</h1><p>The Plum palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Plum theme</span><h1>Plum by default</h1><p>The Plum palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(275,66%,24%),hsl(308,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(308,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-fuchsia",
+  "title": "Hero Theme: Fuchsia",
+  "category": "Landing Sections",
+  "desc": "Fuchsia hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "fuchsia",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(305,90%,94%),hsl(338,92%,87%));color:hsl(305,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(305,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(305,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(305,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Fuchsia theme</span><h1>The Fuchsia standard</h1><p>The Fuchsia palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Fuchsia theme</span><h1>The Fuchsia standard</h1><p>The Fuchsia palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(305,90%,94%),hsl(338,92%,87%));color:hsl(305,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(305,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(305,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(305,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-scarlet",
+  "title": "Hero Theme: Scarlet",
+  "category": "Landing Sections",
+  "desc": "Scarlet hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "scarlet",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(358,66%,24%),hsl(20,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(20,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Scarlet theme</span><h1>Bold moves in Scarlet</h1><p>The Scarlet palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Scarlet theme</span><h1>Bold moves in Scarlet</h1><p>The Scarlet palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(358,66%,24%),hsl(20,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(20,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-rosewood",
+  "title": "Hero Theme: Rosewood",
+  "category": "Landing Sections",
+  "desc": "Rosewood hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "rosewood",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(340,90%,94%),hsl(8,92%,87%));color:hsl(340,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(340,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(340,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(340,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Rosewood theme</span><h1>Meet Rosewood energy</h1><p>The Rosewood palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Rosewood theme</span><h1>Meet Rosewood energy</h1><p>The Rosewood palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(340,90%,94%),hsl(8,92%,87%));color:hsl(340,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(340,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(340,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(340,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-slateblue",
+  "title": "Hero Theme: Slate Blue",
+  "category": "Landing Sections",
+  "desc": "Slate Blue hero palette (dark variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "slateblue",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(235,66%,24%),hsl(262,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(262,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Slate Blue theme</span><h1>Slate Blue by default</h1><p>The Slate Blue palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Slate Blue theme</span><h1>Slate Blue by default</h1><p>The Slate Blue palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(235,66%,24%),hsl(262,72%,40%));color:#ffffff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(262,85%,68%);color:#17102b;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "hero-theme-verdant",
+  "title": "Hero Theme: Verdant",
+  "category": "Landing Sections",
+  "desc": "Verdant hero palette (light variant).",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "verdant",
+   "theme"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(140,90%,94%),hsl(172,92%,87%));color:hsl(140,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(140,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(140,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(140,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}</style></head><body><main><span class=\"hbadge\">✨ Verdant theme</span><h1>The Verdant standard</h1><p>The Verdant palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><span class=\"hbadge\">✨ Verdant theme</span><h1>The Verdant standard</h1><p>The Verdant palette — deep, usable, and ready to copy. Swap the stops for your brand.</p><div class=\"hbtns\"><a class=\"hcta\" href=\"#\">Get started →</a><a class=\"hghost\" href=\"#\">See demo</a></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(140,90%,94%),hsl(172,92%,87%));color:hsl(140,68%,18%);font-family:Inter,system-ui,sans-serif;text-align:center;padding:36px 20px}.hbadge{display:inline-block;border:1.5px solid hsl(140,70%,72%);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.22)}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:22px auto 14px;max-width:720px}p{max-width:560px;margin:0 auto 26px;line-height:1.65;opacity:.85;font-size:1.06rem}.hbtns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.hcta{background:hsl(140,75%,45%);color:#ffffff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.hghost{border:1.5px solid hsl(140,70%,72%);color:inherit;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900}"
+   }
+  ],
+  "howto": "Gradient stops are the whole theme — swap accent for your brand.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-azure-flat",
+  "title": "Button: Azure Flat",
+  "category": "UI Components",
+  "desc": "Azure flat solid button — one color, perfect contrast.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "flat",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:hsl(205,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(205,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}</style></head><body><main><h1>Button: Azure Flat</h1><p class=\"sub2\">Azure flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Azure Flat</h1><p class=\"sub2\">Azure flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:hsl(205,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(205,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-azure-gradient",
+  "title": "Button: Azure Gradient",
+  "category": "UI Components",
+  "desc": "Azure gradient button — sibling stops 45° apart.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "gradient",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:hsl(205,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(205,78%,47%),hsl(250,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(205,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}</style></head><body><main><h1>Button: Azure Gradient</h1><p class=\"sub2\">Azure gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Azure Gradient</h1><p class=\"sub2\">Azure gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:hsl(205,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(205,78%,47%),hsl(250,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(205,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-azure-outline",
+  "title": "Button: Azure Outline",
+  "category": "UI Components",
+  "desc": "Azure outline button — fills on hover.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "outline",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:hsl(205,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(205,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(205,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(205,78%,47%);color:#fff}</style></head><body><main><h1>Button: Azure Outline</h1><p class=\"sub2\">Azure outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Azure Outline</h1><p class=\"sub2\">Azure outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:hsl(205,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(205,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(205,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(205,78%,47%);color:#fff}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-azure-soft",
+  "title": "Button: Azure Soft",
+  "category": "UI Components",
+  "desc": "Azure soft pastel button — gentle surfaces.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "soft",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:hsl(205,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(205,70%,32%);background:hsl(205,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(205,85%,85%);transform:translateY(-2px)}</style></head><body><main><h1>Button: Azure Soft</h1><p class=\"sub2\">Azure soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Azure Soft</h1><p class=\"sub2\">Azure soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:hsl(205,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(205,70%,32%);background:hsl(205,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(205,85%,85%);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-rose-flat",
+  "title": "Button: Rose Flat",
+  "category": "UI Components",
+  "desc": "Rose flat solid button — one color, perfect contrast.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "flat",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:hsl(340,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(340,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}</style></head><body><main><h1>Button: Rose Flat</h1><p class=\"sub2\">Rose flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Rose Flat</h1><p class=\"sub2\">Rose flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:hsl(340,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(340,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-rose-gradient",
+  "title": "Button: Rose Gradient",
+  "category": "UI Components",
+  "desc": "Rose gradient button — sibling stops 45° apart.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "gradient",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:hsl(340,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(340,78%,47%),hsl(25,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(340,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}</style></head><body><main><h1>Button: Rose Gradient</h1><p class=\"sub2\">Rose gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Rose Gradient</h1><p class=\"sub2\">Rose gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:hsl(340,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(340,78%,47%),hsl(25,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(340,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-rose-outline",
+  "title": "Button: Rose Outline",
+  "category": "UI Components",
+  "desc": "Rose outline button — fills on hover.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "outline",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:hsl(340,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(340,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(340,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(340,78%,47%);color:#fff}</style></head><body><main><h1>Button: Rose Outline</h1><p class=\"sub2\">Rose outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Rose Outline</h1><p class=\"sub2\">Rose outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:hsl(340,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(340,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(340,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(340,78%,47%);color:#fff}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-rose-soft",
+  "title": "Button: Rose Soft",
+  "category": "UI Components",
+  "desc": "Rose soft pastel button — gentle surfaces.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "soft",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:hsl(340,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(340,70%,32%);background:hsl(340,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(340,85%,85%);transform:translateY(-2px)}</style></head><body><main><h1>Button: Rose Soft</h1><p class=\"sub2\">Rose soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Rose Soft</h1><p class=\"sub2\">Rose soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:hsl(340,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(340,70%,32%);background:hsl(340,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(340,85%,85%);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-emerald-flat",
+  "title": "Button: Emerald Flat",
+  "category": "UI Components",
+  "desc": "Emerald flat solid button — one color, perfect contrast.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "flat",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:hsl(150,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(150,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}</style></head><body><main><h1>Button: Emerald Flat</h1><p class=\"sub2\">Emerald flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Emerald Flat</h1><p class=\"sub2\">Emerald flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:hsl(150,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(150,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-emerald-gradient",
+  "title": "Button: Emerald Gradient",
+  "category": "UI Components",
+  "desc": "Emerald gradient button — sibling stops 45° apart.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "gradient",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:hsl(150,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(150,78%,47%),hsl(195,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(150,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}</style></head><body><main><h1>Button: Emerald Gradient</h1><p class=\"sub2\">Emerald gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Emerald Gradient</h1><p class=\"sub2\">Emerald gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:hsl(150,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(150,78%,47%),hsl(195,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(150,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-emerald-outline",
+  "title": "Button: Emerald Outline",
+  "category": "UI Components",
+  "desc": "Emerald outline button — fills on hover.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "outline",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:hsl(150,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(150,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(150,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(150,78%,47%);color:#fff}</style></head><body><main><h1>Button: Emerald Outline</h1><p class=\"sub2\">Emerald outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Emerald Outline</h1><p class=\"sub2\">Emerald outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:hsl(150,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(150,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(150,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(150,78%,47%);color:#fff}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-emerald-soft",
+  "title": "Button: Emerald Soft",
+  "category": "UI Components",
+  "desc": "Emerald soft pastel button — gentle surfaces.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "soft",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:hsl(150,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(150,70%,32%);background:hsl(150,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(150,85%,85%);transform:translateY(-2px)}</style></head><body><main><h1>Button: Emerald Soft</h1><p class=\"sub2\">Emerald soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Emerald Soft</h1><p class=\"sub2\">Emerald soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:hsl(150,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(150,70%,32%);background:hsl(150,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(150,85%,85%);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-tangerine-flat",
+  "title": "Button: Tangerine Flat",
+  "category": "UI Components",
+  "desc": "Tangerine flat solid button — one color, perfect contrast.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "flat",
+   "tangerine"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(28,90%,96%);color:hsl(28,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(28,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}</style></head><body><main><h1>Button: Tangerine Flat</h1><p class=\"sub2\">Tangerine flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Tangerine Flat</h1><p class=\"sub2\">Tangerine flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(28,90%,96%);color:hsl(28,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(28,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-tangerine-gradient",
+  "title": "Button: Tangerine Gradient",
+  "category": "UI Components",
+  "desc": "Tangerine gradient button — sibling stops 45° apart.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "gradient",
+   "tangerine"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(28,90%,96%);color:hsl(28,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(28,78%,47%),hsl(73,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(28,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}</style></head><body><main><h1>Button: Tangerine Gradient</h1><p class=\"sub2\">Tangerine gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Tangerine Gradient</h1><p class=\"sub2\">Tangerine gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(28,90%,96%);color:hsl(28,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(28,78%,47%),hsl(73,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(28,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-tangerine-outline",
+  "title": "Button: Tangerine Outline",
+  "category": "UI Components",
+  "desc": "Tangerine outline button — fills on hover.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "outline",
+   "tangerine"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(28,90%,96%);color:hsl(28,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(28,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(28,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(28,78%,47%);color:#fff}</style></head><body><main><h1>Button: Tangerine Outline</h1><p class=\"sub2\">Tangerine outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Tangerine Outline</h1><p class=\"sub2\">Tangerine outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(28,90%,96%);color:hsl(28,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(28,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(28,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(28,78%,47%);color:#fff}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-tangerine-soft",
+  "title": "Button: Tangerine Soft",
+  "category": "UI Components",
+  "desc": "Tangerine soft pastel button — gentle surfaces.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "soft",
+   "tangerine"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(28,90%,96%);color:hsl(28,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(28,70%,32%);background:hsl(28,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(28,85%,85%);transform:translateY(-2px)}</style></head><body><main><h1>Button: Tangerine Soft</h1><p class=\"sub2\">Tangerine soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Tangerine Soft</h1><p class=\"sub2\">Tangerine soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(28,90%,96%);color:hsl(28,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(28,70%,32%);background:hsl(28,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(28,85%,85%);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-violet-flat",
+  "title": "Button: Violet Flat",
+  "category": "UI Components",
+  "desc": "Violet flat solid button — one color, perfect contrast.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "flat",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:hsl(262,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(262,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}</style></head><body><main><h1>Button: Violet Flat</h1><p class=\"sub2\">Violet flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Violet Flat</h1><p class=\"sub2\">Violet flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:hsl(262,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(262,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-violet-gradient",
+  "title": "Button: Violet Gradient",
+  "category": "UI Components",
+  "desc": "Violet gradient button — sibling stops 45° apart.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "gradient",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:hsl(262,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(262,78%,47%),hsl(307,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(262,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}</style></head><body><main><h1>Button: Violet Gradient</h1><p class=\"sub2\">Violet gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Violet Gradient</h1><p class=\"sub2\">Violet gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:hsl(262,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(262,78%,47%),hsl(307,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(262,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-violet-outline",
+  "title": "Button: Violet Outline",
+  "category": "UI Components",
+  "desc": "Violet outline button — fills on hover.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "outline",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:hsl(262,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(262,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(262,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(262,78%,47%);color:#fff}</style></head><body><main><h1>Button: Violet Outline</h1><p class=\"sub2\">Violet outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Violet Outline</h1><p class=\"sub2\">Violet outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:hsl(262,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(262,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(262,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(262,78%,47%);color:#fff}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-violet-soft",
+  "title": "Button: Violet Soft",
+  "category": "UI Components",
+  "desc": "Violet soft pastel button — gentle surfaces.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "soft",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:hsl(262,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(262,70%,32%);background:hsl(262,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(262,85%,85%);transform:translateY(-2px)}</style></head><body><main><h1>Button: Violet Soft</h1><p class=\"sub2\">Violet soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Violet Soft</h1><p class=\"sub2\">Violet soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:hsl(262,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(262,70%,32%);background:hsl(262,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(262,85%,85%);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-lagoon-flat",
+  "title": "Button: Lagoon Flat",
+  "category": "UI Components",
+  "desc": "Lagoon flat solid button — one color, perfect contrast.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "flat",
+   "lagoon"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(190,90%,96%);color:hsl(190,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(190,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}</style></head><body><main><h1>Button: Lagoon Flat</h1><p class=\"sub2\">Lagoon flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Lagoon Flat</h1><p class=\"sub2\">Lagoon flat solid button — one color, perfect contrast.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(190,90%,96%);color:hsl(190,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:12px;padding:15px 28px;font-weight:900;color:#fff;background:hsl(190,78%,47%);cursor:pointer;transition:.18s}.tb:hover{filter:brightness(1.12);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-lagoon-gradient",
+  "title": "Button: Lagoon Gradient",
+  "category": "UI Components",
+  "desc": "Lagoon gradient button — sibling stops 45° apart.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "gradient",
+   "lagoon"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(190,90%,96%);color:hsl(190,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(190,78%,47%),hsl(235,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(190,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}</style></head><body><main><h1>Button: Lagoon Gradient</h1><p class=\"sub2\">Lagoon gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Lagoon Gradient</h1><p class=\"sub2\">Lagoon gradient button — sibling stops 45° apart.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(190,90%,96%);color:hsl(190,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:#fff;background:linear-gradient(120deg,hsl(190,78%,47%),hsl(235,82%,56%));cursor:pointer;box-shadow:0 12px 28px hsl(190,78%,47%)55;transition:.18s}.tb:hover{transform:translateY(-2px) scale(1.02)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-lagoon-outline",
+  "title": "Button: Lagoon Outline",
+  "category": "UI Components",
+  "desc": "Lagoon outline button — fills on hover.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "outline",
+   "lagoon"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(190,90%,96%);color:hsl(190,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(190,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(190,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(190,78%,47%);color:#fff}</style></head><body><main><h1>Button: Lagoon Outline</h1><p class=\"sub2\">Lagoon outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Lagoon Outline</h1><p class=\"sub2\">Lagoon outline button — fills on hover.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(190,90%,96%);color:hsl(190,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:2.5px solid hsl(190,78%,47%);border-radius:10px;padding:14px 28px;font-weight:900;color:hsl(190,78%,47%);background:transparent;cursor:pointer;transition:.18s}.tb:hover{background:hsl(190,78%,47%);color:#fff}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "btn-var-lagoon-soft",
+  "title": "Button: Lagoon Soft",
+  "category": "UI Components",
+  "desc": "Lagoon soft pastel button — gentle surfaces.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "soft",
+   "lagoon"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(190,90%,96%);color:hsl(190,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(190,70%,32%);background:hsl(190,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(190,85%,85%);transform:translateY(-2px)}</style></head><body><main><h1>Button: Lagoon Soft</h1><p class=\"sub2\">Lagoon soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Button: Lagoon Soft</h1><p class=\"sub2\">Lagoon soft pastel button — gentle surfaces.</p><div class=\"stage\"><button class=\"tb\">Click me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(190,90%,96%);color:hsl(190,65%,22%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tb{border:0;border-radius:999px;padding:15px 28px;font-weight:900;color:hsl(190,70%,32%);background:hsl(190,85%,91%);cursor:pointer;transition:.18s}.tb:hover{background:hsl(190,85%,85%);transform:translateY(-2px)}"
+   }
+  ],
+  "howto": "Hover transition is the personality — keep the base color honest.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-runner-azure",
+  "title": "Product Card: Velocity Azure",
+  "category": "Commerce UI",
+  "desc": "Velocity Runner in the Azure palette — same anatomy, new skin.",
+  "icon": "👟",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Azure</h1><p class=\"sub2\">Velocity Runner wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">👟<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Velocity Runner</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Azure</h1><p class=\"sub2\">Velocity Runner wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">👟<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Velocity Runner</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-runner-rose",
+  "title": "Product Card: Velocity Rose",
+  "category": "Commerce UI",
+  "desc": "Velocity Runner in the Rose palette — same anatomy, new skin.",
+  "icon": "👟",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Rose</h1><p class=\"sub2\">Velocity Runner wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">👟<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Velocity Runner</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Rose</h1><p class=\"sub2\">Velocity Runner wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">👟<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Velocity Runner</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-runner-emerald",
+  "title": "Product Card: Velocity Emerald",
+  "category": "Commerce UI",
+  "desc": "Velocity Runner in the Emerald palette — same anatomy, new skin.",
+  "icon": "👟",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Emerald</h1><p class=\"sub2\">Velocity Runner wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">👟<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Velocity Runner</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Emerald</h1><p class=\"sub2\">Velocity Runner wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">👟<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Velocity Runner</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-runner-violet",
+  "title": "Product Card: Velocity Violet",
+  "category": "Commerce UI",
+  "desc": "Velocity Runner in the Violet palette — same anatomy, new skin.",
+  "icon": "👟",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Violet</h1><p class=\"sub2\">Velocity Runner wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">👟<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Velocity Runner</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Violet</h1><p class=\"sub2\">Velocity Runner wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">👟<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Velocity Runner</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-backpack-azure",
+  "title": "Product Card: Everyday Azure",
+  "category": "Commerce UI",
+  "desc": "Everyday Backpack in the Azure palette — same anatomy, new skin.",
+  "icon": "🎒",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Azure</h1><p class=\"sub2\">Everyday Backpack wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">🎒<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Everyday Backpack</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,499</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Azure</h1><p class=\"sub2\">Everyday Backpack wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">🎒<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Everyday Backpack</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,499</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-backpack-rose",
+  "title": "Product Card: Everyday Rose",
+  "category": "Commerce UI",
+  "desc": "Everyday Backpack in the Rose palette — same anatomy, new skin.",
+  "icon": "🎒",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Rose</h1><p class=\"sub2\">Everyday Backpack wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">🎒<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Everyday Backpack</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,499</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Rose</h1><p class=\"sub2\">Everyday Backpack wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">🎒<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Everyday Backpack</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,499</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-backpack-emerald",
+  "title": "Product Card: Everyday Emerald",
+  "category": "Commerce UI",
+  "desc": "Everyday Backpack in the Emerald palette — same anatomy, new skin.",
+  "icon": "🎒",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Emerald</h1><p class=\"sub2\">Everyday Backpack wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">🎒<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Everyday Backpack</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,499</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Emerald</h1><p class=\"sub2\">Everyday Backpack wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">🎒<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Everyday Backpack</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,499</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-backpack-violet",
+  "title": "Product Card: Everyday Violet",
+  "category": "Commerce UI",
+  "desc": "Everyday Backpack in the Violet palette — same anatomy, new skin.",
+  "icon": "🎒",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Violet</h1><p class=\"sub2\">Everyday Backpack wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">🎒<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Everyday Backpack</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,499</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Violet</h1><p class=\"sub2\">Everyday Backpack wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">🎒<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Everyday Backpack</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,499</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-lamp-azure",
+  "title": "Product Card: Aura Azure",
+  "category": "Commerce UI",
+  "desc": "Aura Desk Lamp in the Azure palette — same anatomy, new skin.",
+  "icon": "💡",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Azure</h1><p class=\"sub2\">Aura Desk Lamp wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">💡<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Aura Desk Lamp</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,299</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Azure</h1><p class=\"sub2\">Aura Desk Lamp wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">💡<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Aura Desk Lamp</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,299</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-lamp-rose",
+  "title": "Product Card: Aura Rose",
+  "category": "Commerce UI",
+  "desc": "Aura Desk Lamp in the Rose palette — same anatomy, new skin.",
+  "icon": "💡",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Rose</h1><p class=\"sub2\">Aura Desk Lamp wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">💡<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Aura Desk Lamp</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,299</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Rose</h1><p class=\"sub2\">Aura Desk Lamp wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">💡<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Aura Desk Lamp</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,299</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-lamp-emerald",
+  "title": "Product Card: Aura Emerald",
+  "category": "Commerce UI",
+  "desc": "Aura Desk Lamp in the Emerald palette — same anatomy, new skin.",
+  "icon": "💡",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Emerald</h1><p class=\"sub2\">Aura Desk Lamp wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">💡<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Aura Desk Lamp</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,299</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Emerald</h1><p class=\"sub2\">Aura Desk Lamp wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">💡<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Aura Desk Lamp</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,299</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-lamp-violet",
+  "title": "Product Card: Aura Violet",
+  "category": "Commerce UI",
+  "desc": "Aura Desk Lamp in the Violet palette — same anatomy, new skin.",
+  "icon": "💡",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Violet</h1><p class=\"sub2\">Aura Desk Lamp wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">💡<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Aura Desk Lamp</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,299</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Violet</h1><p class=\"sub2\">Aura Desk Lamp wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">💡<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Aura Desk Lamp</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹1,299</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-speaker-azure",
+  "title": "Product Card: Echo Azure",
+  "category": "Commerce UI",
+  "desc": "Echo Speaker in the Azure palette — same anatomy, new skin.",
+  "icon": "🔊",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Azure</h1><p class=\"sub2\">Echo Speaker wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">🔊<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Echo Speaker</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹3,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Azure</h1><p class=\"sub2\">Echo Speaker wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">🔊<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Echo Speaker</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹3,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-speaker-rose",
+  "title": "Product Card: Echo Rose",
+  "category": "Commerce UI",
+  "desc": "Echo Speaker in the Rose palette — same anatomy, new skin.",
+  "icon": "🔊",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Rose</h1><p class=\"sub2\">Echo Speaker wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">🔊<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Echo Speaker</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹3,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Rose</h1><p class=\"sub2\">Echo Speaker wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">🔊<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Echo Speaker</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹3,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-speaker-emerald",
+  "title": "Product Card: Echo Emerald",
+  "category": "Commerce UI",
+  "desc": "Echo Speaker in the Emerald palette — same anatomy, new skin.",
+  "icon": "🔊",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Emerald</h1><p class=\"sub2\">Echo Speaker wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">🔊<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Echo Speaker</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹3,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Emerald</h1><p class=\"sub2\">Echo Speaker wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">🔊<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Echo Speaker</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹3,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-speaker-violet",
+  "title": "Product Card: Echo Violet",
+  "category": "Commerce UI",
+  "desc": "Echo Speaker in the Violet palette — same anatomy, new skin.",
+  "icon": "🔊",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Violet</h1><p class=\"sub2\">Echo Speaker wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">🔊<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Echo Speaker</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹3,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Violet</h1><p class=\"sub2\">Echo Speaker wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">🔊<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Echo Speaker</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹3,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-watch-azure",
+  "title": "Product Card: Pulse Azure",
+  "category": "Commerce UI",
+  "desc": "Pulse Watch in the Azure palette — same anatomy, new skin.",
+  "icon": "⌚",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Azure</h1><p class=\"sub2\">Pulse Watch wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">⌚<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Pulse Watch</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Azure</h1><p class=\"sub2\">Pulse Watch wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">⌚<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Pulse Watch</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-watch-rose",
+  "title": "Product Card: Pulse Rose",
+  "category": "Commerce UI",
+  "desc": "Pulse Watch in the Rose palette — same anatomy, new skin.",
+  "icon": "⌚",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Rose</h1><p class=\"sub2\">Pulse Watch wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">⌚<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Pulse Watch</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Rose</h1><p class=\"sub2\">Pulse Watch wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">⌚<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Pulse Watch</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-watch-emerald",
+  "title": "Product Card: Pulse Emerald",
+  "category": "Commerce UI",
+  "desc": "Pulse Watch in the Emerald palette — same anatomy, new skin.",
+  "icon": "⌚",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Emerald</h1><p class=\"sub2\">Pulse Watch wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">⌚<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Pulse Watch</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Emerald</h1><p class=\"sub2\">Pulse Watch wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">⌚<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Pulse Watch</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-watch-violet",
+  "title": "Product Card: Pulse Violet",
+  "category": "Commerce UI",
+  "desc": "Pulse Watch in the Violet palette — same anatomy, new skin.",
+  "icon": "⌚",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Violet</h1><p class=\"sub2\">Pulse Watch wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">⌚<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Pulse Watch</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Violet</h1><p class=\"sub2\">Pulse Watch wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">⌚<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Pulse Watch</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹4,999</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-keyboard-azure",
+  "title": "Product Card: Mech Azure",
+  "category": "Commerce UI",
+  "desc": "Mech Keyboard in the Azure palette — same anatomy, new skin.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Azure</h1><p class=\"sub2\">Mech Keyboard wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">⌨️<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Mech Keyboard</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹2,199</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Azure</h1><p class=\"sub2\">Mech Keyboard wearing the Azure palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(205,75%,47%),hsl(240,80%,60%))\">⌨️<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Mech Keyboard</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹2,199</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(205,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(205,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-keyboard-rose",
+  "title": "Product Card: Mech Rose",
+  "category": "Commerce UI",
+  "desc": "Mech Keyboard in the Rose palette — same anatomy, new skin.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Rose</h1><p class=\"sub2\">Mech Keyboard wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">⌨️<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Mech Keyboard</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹2,199</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Rose</h1><p class=\"sub2\">Mech Keyboard wearing the Rose palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(340,75%,47%),hsl(15,80%,60%))\">⌨️<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Mech Keyboard</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹2,199</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(340,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(340,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-keyboard-emerald",
+  "title": "Product Card: Mech Emerald",
+  "category": "Commerce UI",
+  "desc": "Mech Keyboard in the Emerald palette — same anatomy, new skin.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Emerald</h1><p class=\"sub2\">Mech Keyboard wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">⌨️<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Mech Keyboard</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹2,199</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Emerald</h1><p class=\"sub2\">Mech Keyboard wearing the Emerald palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(150,75%,47%),hsl(185,80%,60%))\">⌨️<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Mech Keyboard</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹2,199</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(150,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(150,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "card-product-var-keyboard-violet",
+  "title": "Product Card: Mech Violet",
+  "category": "Commerce UI",
+  "desc": "Mech Keyboard in the Violet palette — same anatomy, new skin.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product: Violet</h1><p class=\"sub2\">Mech Keyboard wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">⌨️<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Mech Keyboard</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹2,199</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main><script>var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product: Violet</h1><p class=\"sub2\">Mech Keyboard wearing the Violet palette.</p><div class=\"stage\"><div class=\"ptcard\"><div class=\"ptimg\" style=\"background:linear-gradient(140deg,hsl(262,75%,47%),hsl(297,80%,60%))\">⌨️<span class=\"ptbadge\">NEW</span></div><div class=\"ptbody\"><h3>Mech Keyboard</h3><p class=\"ptstars\">★★★★★ <span>4.8</span></p><div class=\"ptrow\"><b>₹2,199</b><button id=\"ptAdd\">Add +</button></div></div></div><p id=\"ptMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,96%);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ptcard{width:min(300px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.ptimg{height:180px;display:grid;place-items:center;font-size:4.2rem;position:relative}.ptbadge{position:absolute;top:12px;left:12px;background:#fff;color:hsl(262,75%,47%);border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}.ptbody{padding:17px}.ptbody h3{margin:0 0 5px}.ptstars{color:#f59e0b;font-weight:800;margin:0 0 12px}.ptstars span{color:#94a3b8}.ptrow{display:flex;justify-content:space-between;align-items:center}.ptrow b{font-size:1.2rem}.ptrow button{border:0;background:hsl(262,75%,47%);color:#fff;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var added=false;ptAdd.onclick=function(){if(added)return;added=true;ptAdd.textContent='Added ✓';ptMsg.textContent='✓ Added (demo)';};"
+   }
+  ],
+  "howto": "Accent drives badge and button — retheme by swapping the hue.",
+  "featured": false
+ },
+ {
+  "id": "input-var-pill-azure",
+  "title": "Input: Pill Azure",
+  "category": "Forms & Inputs",
+  "desc": "Pill field in the Azure palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "pill",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,97%);color:hsl(205,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:3px solid hsl(205,90%,92%);border-color:hsl(205,75%,46%)}</style></head><body><main><h1>Input: pill Azure</h1><p class=\"sub2\">Pill field, Azure focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:999px;padding:14px 20px;border:1.5px solid #cbd5e1;background:#fff\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: pill Azure</h1><p class=\"sub2\">Pill field, Azure focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:999px;padding:14px 20px;border:1.5px solid #cbd5e1;background:#fff\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,97%);color:hsl(205,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:3px solid hsl(205,90%,92%);border-color:hsl(205,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-pill-rose",
+  "title": "Input: Pill Rose",
+  "category": "Forms & Inputs",
+  "desc": "Pill field in the Rose palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "pill",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,97%);color:hsl(340,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:3px solid hsl(340,90%,92%);border-color:hsl(340,75%,46%)}</style></head><body><main><h1>Input: pill Rose</h1><p class=\"sub2\">Pill field, Rose focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:999px;padding:14px 20px;border:1.5px solid #cbd5e1;background:#fff\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: pill Rose</h1><p class=\"sub2\">Pill field, Rose focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:999px;padding:14px 20px;border:1.5px solid #cbd5e1;background:#fff\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,97%);color:hsl(340,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:3px solid hsl(340,90%,92%);border-color:hsl(340,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-pill-emerald",
+  "title": "Input: Pill Emerald",
+  "category": "Forms & Inputs",
+  "desc": "Pill field in the Emerald palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "pill",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,97%);color:hsl(150,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:3px solid hsl(150,90%,92%);border-color:hsl(150,75%,46%)}</style></head><body><main><h1>Input: pill Emerald</h1><p class=\"sub2\">Pill field, Emerald focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:999px;padding:14px 20px;border:1.5px solid #cbd5e1;background:#fff\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: pill Emerald</h1><p class=\"sub2\">Pill field, Emerald focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:999px;padding:14px 20px;border:1.5px solid #cbd5e1;background:#fff\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,97%);color:hsl(150,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:3px solid hsl(150,90%,92%);border-color:hsl(150,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-pill-violet",
+  "title": "Input: Pill Violet",
+  "category": "Forms & Inputs",
+  "desc": "Pill field in the Violet palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "pill",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,97%);color:hsl(262,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:3px solid hsl(262,90%,92%);border-color:hsl(262,75%,46%)}</style></head><body><main><h1>Input: pill Violet</h1><p class=\"sub2\">Pill field, Violet focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:999px;padding:14px 20px;border:1.5px solid #cbd5e1;background:#fff\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: pill Violet</h1><p class=\"sub2\">Pill field, Violet focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:999px;padding:14px 20px;border:1.5px solid #cbd5e1;background:#fff\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,97%);color:hsl(262,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:3px solid hsl(262,90%,92%);border-color:hsl(262,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-sharp-azure",
+  "title": "Input: Sharp Azure",
+  "category": "Forms & Inputs",
+  "desc": "Sharp field in the Azure palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "sharp",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,97%);color:hsl(205,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;box-shadow:5px 5px 0 hsl(205,75%,46%)}</style></head><body><main><h1>Input: sharp Azure</h1><p class=\"sub2\">Sharp field, Azure focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:4px;padding:14px 15px;border:2px solid hsl(205,65%,30%);background:#fff\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: sharp Azure</h1><p class=\"sub2\">Sharp field, Azure focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:4px;padding:14px 15px;border:2px solid hsl(205,65%,30%);background:#fff\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,97%);color:hsl(205,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;box-shadow:5px 5px 0 hsl(205,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-sharp-rose",
+  "title": "Input: Sharp Rose",
+  "category": "Forms & Inputs",
+  "desc": "Sharp field in the Rose palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "sharp",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,97%);color:hsl(340,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;box-shadow:5px 5px 0 hsl(340,75%,46%)}</style></head><body><main><h1>Input: sharp Rose</h1><p class=\"sub2\">Sharp field, Rose focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:4px;padding:14px 15px;border:2px solid hsl(340,65%,30%);background:#fff\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: sharp Rose</h1><p class=\"sub2\">Sharp field, Rose focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:4px;padding:14px 15px;border:2px solid hsl(340,65%,30%);background:#fff\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,97%);color:hsl(340,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;box-shadow:5px 5px 0 hsl(340,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-sharp-emerald",
+  "title": "Input: Sharp Emerald",
+  "category": "Forms & Inputs",
+  "desc": "Sharp field in the Emerald palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "sharp",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,97%);color:hsl(150,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;box-shadow:5px 5px 0 hsl(150,75%,46%)}</style></head><body><main><h1>Input: sharp Emerald</h1><p class=\"sub2\">Sharp field, Emerald focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:4px;padding:14px 15px;border:2px solid hsl(150,65%,30%);background:#fff\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: sharp Emerald</h1><p class=\"sub2\">Sharp field, Emerald focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:4px;padding:14px 15px;border:2px solid hsl(150,65%,30%);background:#fff\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,97%);color:hsl(150,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;box-shadow:5px 5px 0 hsl(150,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-sharp-violet",
+  "title": "Input: Sharp Violet",
+  "category": "Forms & Inputs",
+  "desc": "Sharp field in the Violet palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "sharp",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,97%);color:hsl(262,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;box-shadow:5px 5px 0 hsl(262,75%,46%)}</style></head><body><main><h1>Input: sharp Violet</h1><p class=\"sub2\">Sharp field, Violet focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:4px;padding:14px 15px;border:2px solid hsl(262,65%,30%);background:#fff\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: sharp Violet</h1><p class=\"sub2\">Sharp field, Violet focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:4px;padding:14px 15px;border:2px solid hsl(262,65%,30%);background:#fff\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,97%);color:hsl(262,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;box-shadow:5px 5px 0 hsl(262,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-soft-azure",
+  "title": "Input: Soft Azure",
+  "category": "Forms & Inputs",
+  "desc": "Soft field in the Azure palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "soft",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,97%);color:hsl(205,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-color:hsl(205,75%,46%);box-shadow:0 14px 34px hsl(205,90%,92%)}</style></head><body><main><h1>Input: soft Azure</h1><p class=\"sub2\">Soft field, Azure focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:16px;padding:15px 17px;border:1.5px solid #eef2f7;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.07)\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: soft Azure</h1><p class=\"sub2\">Soft field, Azure focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:16px;padding:15px 17px;border:1.5px solid #eef2f7;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.07)\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,97%);color:hsl(205,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-color:hsl(205,75%,46%);box-shadow:0 14px 34px hsl(205,90%,92%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-soft-rose",
+  "title": "Input: Soft Rose",
+  "category": "Forms & Inputs",
+  "desc": "Soft field in the Rose palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "soft",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,97%);color:hsl(340,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-color:hsl(340,75%,46%);box-shadow:0 14px 34px hsl(340,90%,92%)}</style></head><body><main><h1>Input: soft Rose</h1><p class=\"sub2\">Soft field, Rose focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:16px;padding:15px 17px;border:1.5px solid #eef2f7;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.07)\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: soft Rose</h1><p class=\"sub2\">Soft field, Rose focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:16px;padding:15px 17px;border:1.5px solid #eef2f7;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.07)\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,97%);color:hsl(340,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-color:hsl(340,75%,46%);box-shadow:0 14px 34px hsl(340,90%,92%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-soft-emerald",
+  "title": "Input: Soft Emerald",
+  "category": "Forms & Inputs",
+  "desc": "Soft field in the Emerald palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "soft",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,97%);color:hsl(150,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-color:hsl(150,75%,46%);box-shadow:0 14px 34px hsl(150,90%,92%)}</style></head><body><main><h1>Input: soft Emerald</h1><p class=\"sub2\">Soft field, Emerald focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:16px;padding:15px 17px;border:1.5px solid #eef2f7;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.07)\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: soft Emerald</h1><p class=\"sub2\">Soft field, Emerald focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:16px;padding:15px 17px;border:1.5px solid #eef2f7;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.07)\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,97%);color:hsl(150,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-color:hsl(150,75%,46%);box-shadow:0 14px 34px hsl(150,90%,92%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-soft-violet",
+  "title": "Input: Soft Violet",
+  "category": "Forms & Inputs",
+  "desc": "Soft field in the Violet palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "soft",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,97%);color:hsl(262,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-color:hsl(262,75%,46%);box-shadow:0 14px 34px hsl(262,90%,92%)}</style></head><body><main><h1>Input: soft Violet</h1><p class=\"sub2\">Soft field, Violet focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:16px;padding:15px 17px;border:1.5px solid #eef2f7;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.07)\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: soft Violet</h1><p class=\"sub2\">Soft field, Violet focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border-radius:16px;padding:15px 17px;border:1.5px solid #eef2f7;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.07)\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,97%);color:hsl(262,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-color:hsl(262,75%,46%);box-shadow:0 14px 34px hsl(262,90%,92%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-underline-azure",
+  "title": "Input: Underline Azure",
+  "category": "Forms & Inputs",
+  "desc": "Underline field in the Azure palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "underline",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,97%);color:hsl(205,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-bottom-color:hsl(205,75%,46%)}</style></head><body><main><h1>Input: underline Azure</h1><p class=\"sub2\">Underline field, Azure focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border:0;border-bottom:3px solid #e2e8f0;padding:12px 4px;background:transparent\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: underline Azure</h1><p class=\"sub2\">Underline field, Azure focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border:0;border-bottom:3px solid #e2e8f0;padding:12px 4px;background:transparent\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(205,90%,97%);color:hsl(205,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-bottom-color:hsl(205,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-underline-rose",
+  "title": "Input: Underline Rose",
+  "category": "Forms & Inputs",
+  "desc": "Underline field in the Rose palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "underline",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,97%);color:hsl(340,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-bottom-color:hsl(340,75%,46%)}</style></head><body><main><h1>Input: underline Rose</h1><p class=\"sub2\">Underline field, Rose focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border:0;border-bottom:3px solid #e2e8f0;padding:12px 4px;background:transparent\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: underline Rose</h1><p class=\"sub2\">Underline field, Rose focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border:0;border-bottom:3px solid #e2e8f0;padding:12px 4px;background:transparent\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(340,90%,97%);color:hsl(340,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-bottom-color:hsl(340,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-underline-emerald",
+  "title": "Input: Underline Emerald",
+  "category": "Forms & Inputs",
+  "desc": "Underline field in the Emerald palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "underline",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,97%);color:hsl(150,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-bottom-color:hsl(150,75%,46%)}</style></head><body><main><h1>Input: underline Emerald</h1><p class=\"sub2\">Underline field, Emerald focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border:0;border-bottom:3px solid #e2e8f0;padding:12px 4px;background:transparent\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: underline Emerald</h1><p class=\"sub2\">Underline field, Emerald focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border:0;border-bottom:3px solid #e2e8f0;padding:12px 4px;background:transparent\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(150,90%,97%);color:hsl(150,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-bottom-color:hsl(150,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "input-var-underline-violet",
+  "title": "Input: Underline Violet",
+  "category": "Forms & Inputs",
+  "desc": "Underline field in the Violet palette.",
+  "icon": "⌨️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "underline",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,97%);color:hsl(262,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-bottom-color:hsl(262,75%,46%)}</style></head><body><main><h1>Input: underline Violet</h1><p class=\"sub2\">Underline field, Violet focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border:0;border-bottom:3px solid #e2e8f0;padding:12px 4px;background:transparent\" placeholder=\"you@example.com\"></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Input: underline Violet</h1><p class=\"sub2\">Underline field, Violet focus ring.</p><div class=\"stage\"><div style=\"display:grid;gap:8px;width:min(380px,92vw);text-align:left\"><label style=\"font-weight:900;font-size:.8rem;letter-spacing:.05em\">EMAIL</label><input class=\"ti\" style=\"border:0;border-bottom:3px solid #e2e8f0;padding:12px 4px;background:transparent\" placeholder=\"you@example.com\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:hsl(262,90%,97%);color:hsl(262,65%,20%);font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ti{width:min(380px,92vw);font-size:1rem;transition:.18s}.ti:focus{outline:none;border-bottom-color:hsl(262,75%,46%)}"
+   }
+  ],
+  "howto": "Border-radius and focus color carry the theme.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-azure",
+  "title": "Pricing Section: Azure",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Azure palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "azure"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(205,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(205,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(205,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(205,78%,47%);color:hsl(205,78%,47%)}.pp-card.hot .pp-btn{background:hsl(205,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(205,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(205,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(205,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(205,78%,47%);color:hsl(205,78%,47%)}.pp-card.hot .pp-btn{background:hsl(205,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-violet",
+  "title": "Pricing Section: Violet",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Violet palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "violet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(262,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(262,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(262,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(262,78%,47%);color:hsl(262,78%,47%)}.pp-card.hot .pp-btn{background:hsl(262,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(262,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(262,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(262,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(262,78%,47%);color:hsl(262,78%,47%)}.pp-card.hot .pp-btn{background:hsl(262,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-rose",
+  "title": "Pricing Section: Rose",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Rose palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(340,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(340,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(340,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(340,78%,47%);color:hsl(340,78%,47%)}.pp-card.hot .pp-btn{background:hsl(340,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(340,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(340,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(340,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(340,78%,47%);color:hsl(340,78%,47%)}.pp-card.hot .pp-btn{background:hsl(340,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-emerald",
+  "title": "Pricing Section: Emerald",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Emerald palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "emerald"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(150,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(150,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(150,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(150,78%,47%);color:hsl(150,78%,47%)}.pp-card.hot .pp-btn{background:hsl(150,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(150,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(150,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(150,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(150,78%,47%);color:hsl(150,78%,47%)}.pp-card.hot .pp-btn{background:hsl(150,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-tangerine",
+  "title": "Pricing Section: Tangerine",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Tangerine palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "tangerine"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(28,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(28,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(28,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(28,78%,47%);color:hsl(28,78%,47%)}.pp-card.hot .pp-btn{background:hsl(28,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(28,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(28,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(28,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(28,78%,47%);color:hsl(28,78%,47%)}.pp-card.hot .pp-btn{background:hsl(28,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-lagoon",
+  "title": "Pricing Section: Lagoon",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Lagoon palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "lagoon"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(190,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(190,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(190,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(190,78%,47%);color:hsl(190,78%,47%)}.pp-card.hot .pp-btn{background:hsl(190,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(190,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(190,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(190,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(190,78%,47%);color:hsl(190,78%,47%)}.pp-card.hot .pp-btn{background:hsl(190,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-amber",
+  "title": "Pricing Section: Amber",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Amber palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "amber"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(45,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(45,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(45,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(45,78%,47%);color:hsl(45,78%,47%)}.pp-card.hot .pp-btn{background:hsl(45,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(45,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(45,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(45,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(45,78%,47%);color:hsl(45,78%,47%)}.pp-card.hot .pp-btn{background:hsl(45,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-magenta",
+  "title": "Pricing Section: Magenta",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Magenta palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "magenta"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(320,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(320,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(320,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(320,78%,47%);color:hsl(320,78%,47%)}.pp-card.hot .pp-btn{background:hsl(320,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(320,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(320,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(320,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(320,78%,47%);color:hsl(320,78%,47%)}.pp-card.hot .pp-btn{background:hsl(320,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-teal",
+  "title": "Pricing Section: Teal",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Teal palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "teal"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(175,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(175,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(175,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(175,78%,47%);color:hsl(175,78%,47%)}.pp-card.hot .pp-btn{background:hsl(175,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(175,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(175,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(175,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(175,78%,47%);color:hsl(175,78%,47%)}.pp-card.hot .pp-btn{background:hsl(175,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-indigo",
+  "title": "Pricing Section: Indigo",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Indigo palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "indigo"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(230,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(230,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(230,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(230,78%,47%);color:hsl(230,78%,47%)}.pp-card.hot .pp-btn{background:hsl(230,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(230,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(230,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(230,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(230,78%,47%);color:hsl(230,78%,47%)}.pp-card.hot .pp-btn{background:hsl(230,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-crimson",
+  "title": "Pricing Section: Crimson",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Crimson palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "crimson"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(358,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(358,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(358,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(358,78%,47%);color:hsl(358,78%,47%)}.pp-card.hot .pp-btn{background:hsl(358,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(358,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(358,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(358,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(358,78%,47%);color:hsl(358,78%,47%)}.pp-card.hot .pp-btn{background:hsl(358,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "pricing-theme-orchid",
+  "title": "Pricing Section: Orchid",
+  "category": "Landing Sections",
+  "desc": "Three-tier pricing in the Orchid palette with highlighted middle plan.",
+  "icon": "💸",
+  "difficulty": "Beginner",
+  "tags": [
+   "pricing",
+   "theme",
+   "orchid"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(285,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(285,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(285,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(285,78%,47%);color:hsl(285,78%,47%)}.pp-card.hot .pp-btn{background:hsl(285,78%,47%);color:#fff}</style></head><body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main><script>var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"pp-kick\">PRICING</p><h1>Simple plans that scale</h1><div class=\"pp-grid\" id=\"ppGrid\"></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbfbff;color:#17102b;text-align:center;padding:44px 20px}.pp-kick{color:hsl(285,78%,47%);font-weight:900;letter-spacing:.18em;font-size:.76rem}h1{margin:10px 0 30px;font-size:clamp(1.9rem,5vw,3rem)}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px;max-width:900px;margin:auto}.pp-card{background:#fff;border:1.5px solid #e9e6f5;border-radius:22px;padding:26px;text-align:left}.pp-card.hot{border:2.5px solid hsl(285,78%,47%);transform:scale(1.03)}.pp-price{display:block;font-size:2rem;font-weight:900;margin:10px 0}.pp-card ul{list-style:none;padding:0;color:#64748b;line-height:2}.pp-card li:before{content:\"✓ \";color:hsl(285,78%,47%);font-weight:900}.pp-btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px;font-weight:900;background:#fff;border:2px solid hsl(285,78%,47%);color:hsl(285,78%,47%)}.pp-card.hot .pp-btn{background:hsl(285,78%,47%);color:#fff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var plans=[['Starter',0,'For side projects'],['Pro',499,'For growing teams'],['Team',1499,'For companies']];ppGrid.innerHTML=plans.map(function(p,i){return '<div class=\"pp-card'+(i===1?' hot':'')+'\"><b>'+p[0]+'</b><span class=\"pp-price\">₹'+p[1]+'<small style=\"font-size:.85rem;color:#94a3b8\">/mo</small></span><p style=\"color:#64748b\">'+p[2]+'</p><ul><li>Unlimited snippets</li><li>Live previews</li><li>ZIP download</li></ul><a class=\"pp-btn\" href=\"#\">Choose '+p[0]+'</a></div>'}).join('');"
+   }
+  ],
+  "howto": "Middle tier scales up and fills — the conversion standard.",
+  "featured": false
+ },
+ {
+  "id": "login-horizon",
+  "title": "Horizon Login",
+  "category": "Login & Auth",
+  "desc": "Horizon palette login — hsl(210) family, white card.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "horizon"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(210,68%,26%),hsl(248,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(210,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(210,85%,90%);border-color:hsl(210,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(210,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(210,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(210,78%,46%);font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,hsl(210,68%,26%),hsl(248,72%,42%));font-family:Inter,system-ui,sans-serif;padding:20px;color:hsl(210,65%,15%)}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid hsl(210,85%,90%);border-color:hsl(210,78%,46%)}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:hsl(210,78%,46%);font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:hsl(210,78%,46%);color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:hsl(210,78%,46%);font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Palette swap only — same proven structure, new skin.",
+  "featured": false
  }
 ];
