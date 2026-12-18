@@ -10,7 +10,7 @@
 
 **Live site:** https://atharva2565-glitch.github.io/codekhazana/
 
-## ✨ What's inside (812 snippets — and growing)
+## ✨ What's inside (817 snippets — and growing)
 
 | Category | Snippets |
 |---|---|
@@ -52,8 +52,9 @@
 
 ## 🎯 Features built to be used *frequently*
 
-- **Live previews that actually run** — 760 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
-- **Lazy data loading** — `snippets.js` is a light index (~328 KB, 812 entries); the full per-snippet payloads (files, preview, how-to) are fetched from `data/<id>.json` on demand, so the page loads instantly and each snippet's detail opens without blocking the grid.
+- **Live previews that actually run** — 765 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
+- **Lazy data loading** — `snippets.js` is a light index (~340 KB, 817 entries); the full per-snippet payloads (files, preview, how-to) are fetched from `data/<id>.json` on demand, so the page loads instantly and each snippet's detail opens without blocking the grid.
+- **Advanced & hard algorithms** — Quickselect (k-th smallest), Levenshtein edit distance, Matrix Chain Multiplication, Convex Hull (Andrew monotone chain) and a Container Queries playground (`v10_adv.py`).
 - **Collections (Packs)** — curated packs (Login, Loader, Dashboard, Games, Animation, Beginner Kit, Full Apps, Commerce) as filter chips; click a chip to filter the grid and download the whole pack as a ZIP (JSZip).
 - **Load More** — grid paginates (48 per page); "Show more" reveals the rest without reloading.
 - **Diff filter** — difficulty filter (`all` / `beginner` / …) in the toolbar.
@@ -99,7 +100,7 @@ style.css       # bright aurora-glass theme (lavender + gold + pink), cursor glo
 script.js       # rendering + reveals, search/filters/sort/view-modes (incl. Beginner Picks),
                 # detail modal (device toggle, related gems), quick/full copy + confetti,
                 # ZIP download, favorites, Ctrl+K palette, PWA
-snippets.js     # the light index: ~812 entries (id, title, category, desc, icon, difficulty, tags, stacks, previewHeight, hasPreview) — generated
+snippets.js     # the light index: ~817 entries (id, title, category, desc, icon, difficulty, tags, stacks, previewHeight, hasPreview) — generated
                   # data/<id>.json per snippet: files, preview, howto (fetched lazily on open)
 sw.js + manifest.webmanifest + icons/   # PWA offline support
 docs/           # screenshot.png, social-preview.png

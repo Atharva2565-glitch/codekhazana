@@ -15978,5 +15978,99 @@ window.CODEKHAZANA_SNIPPETS = [
   "previewHeight": 520,
   "hasPreview": true,
   "featured": false
+ },
+ {
+  "id": "adv-quickselect",
+  "title": "Quickselect (k-th smallest)",
+  "category": "Developer Tools",
+  "desc": "Array [7,10,4,3,8,2,9,1,5,6] — the 5th smallest is shown.",
+  "icon": "🎯",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "quickselect",
+   "partition"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 520,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "adv-matrix-chain",
+  "title": "Matrix Chain Multiplication",
+  "category": "Developer Tools",
+  "desc": "dims [4,5,6,3] — the cheapest parenthesisation is listed.",
+  "icon": "📊",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "dp",
+   "matrix"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 520,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-convex-hull",
+  "title": "Convex Hull (Andrew monotone chain)",
+  "category": "Developer Tools",
+  "desc": "Points incl. interior points — hull vertices and shoelace area are shown.",
+  "icon": "⬡",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "geometry",
+   "hull"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 520,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "adv-container-queries",
+  "title": "Container Queries Playground",
+  "category": "UI Components",
+  "desc": "Resizing the preview changes which blocks apply.",
+  "icon": "📦",
+  "difficulty": "Advanced",
+  "tags": [
+   "css",
+   "container-queries"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 520,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "adv-edit-distance",
+  "title": "Levenshtein Edit Distance",
+  "category": "Developer Tools",
+  "desc": "\"kitten\" → \"sitting\" costs 3 edits. The full DP matrix is shown.",
+  "icon": "✏️",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "edit-distance",
+   "dp"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 520,
+  "hasPreview": true,
+  "featured": false
  }
 ];
