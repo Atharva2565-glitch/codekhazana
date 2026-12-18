@@ -10,11 +10,12 @@
 
 **Live site:** https://atharva2565-glitch.github.io/codekhazana/
 
-## ✨ What's inside (137 snippets — and growing)
+## ✨ What's inside (172 snippets — and growing)
 
 | Category | Snippets |
 |---|---|
-| 🔐 Login & Auth | Glass Login · Minimal Login · OTP Verification · OTP Inputs · Signup Strength · Register Form · Forgot Password · Social Login · Split OTP Login · Tailwind Login · React Login |
+| 🔐 Login & Auth | Glass · Minimal · Neon Cyber · Gradient Mesh · Split Brand Panel · Top-Bar Minimal · 3D Tilt · Neumorphic Soft · Terminal · Flip Login/Register · Mobile OTP · OTP Flow · Split OTP · Signup Strength · Register Form · Forgot Password · Social Buttons · Tailwind · React |
+| ⏳ Loading Animations | Ring Spinner · Bouncing Dots · Progress Bars · 3D Cube · Heartbeat · Typing Indicator · Liquid Fill · Radar Scan · Orbit Atoms · Shimmer Button · Barber Pole · Dual Ring · Box Chase · Morph Loader |
 | 📊 Dashboards & Layouts | Admin Dashboard · Analytics Chart · Donut Chart · Collapsible Sidebar · Tailwind Dashboard |
 | 🧭 Navigation | Responsive Navbar · Sidebar Nav · Mega Menu · Tailwind Navbar |
 | 🚀 Landing Sections | Hero · Tailwind Hero · SaaS Hero+Pricing · Pricing (light/dark/toggle) · Portfolio Hero · Projects Grid · Blog Cards · Team · Timeline · Stats Band · Features Grid · CTA Banner |
@@ -34,7 +35,7 @@
 
 ## 🎯 Features built to be used *frequently*
 
-- **Live previews that actually run** — 113 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
+- **Live previews that actually run** — 148 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
 - **Search everywhere** — hero search with relevance ranking, quick-search pills, category chips, stack filter (HTML / Tailwind / React / Node / Python / C), sorting (featured, most copied, A–Z, newest, favorites-first), **Trending / Beginner Picks / Live-previews view modes**, and a **Ctrl+K command palette** with ↑↓+Enter keyboard navigation
 - **Daily!** — a date-seeded **Snippet of the Day**, a **🎲 Surprise me** random picker, and **More gems you may like** on every snippet page
 - **Copy your way** — quick-copy from any card (with a 🎉 confetti burst + button feedback), copy a single file, copy all files, or **download the whole snippet as a ZIP** (JSZip) with a HOW-TO-USE.txt
@@ -73,7 +74,7 @@ style.css       # bright aurora-glass theme (lavender + gold + pink), cursor glo
 script.js       # rendering + reveals, search/filters/sort/view-modes (incl. Beginner Picks),
                 # detail modal (device toggle, related gems), quick/full copy + confetti,
                 # ZIP download, favorites, Ctrl+K palette, PWA
-snippets.js     # the library data: 137 snippets with previews + files (generated)
+snippets.js     # the library data: 172 snippets with previews + files (generated)
 sw.js + manifest.webmanifest + icons/   # PWA offline support
 docs/           # screenshot.png, social-preview.png
 ```
