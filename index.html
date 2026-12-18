@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0812">
+    <meta name="description" content="CodeKhazana — the treasure vault of ready-to-use code. Copy login pages, forms, components and full backend starters with live previews. Free forever, no signup.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 22 Q8 12 18 12 H46 Q56 12 56 22 V44 Q56 54 46 54 H18 Q8 54 8 44 Z' fill='%23f5b942'/%3E%3Crect x='24' y='26' width='16' height='14' rx='3' fill='%231a1206'/%3E%3Ccircle cx='32' cy='33' r='3' fill='%23f5b942'/%3E%3C/svg%3E">
+    <link rel="canonical" href="https://atharva2565-glitch.github.io/codekhazana/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CodeKhazana">
+    <meta property="og:title" content="CodeKhazana — Copy. Paste. Ship. Ready Code for Developers">
+    <meta property="og:description" content="A treasure vault of tested code snippets: login & register pages, navbars, dashboards, forms, components and full backend starters — with live previews and one-click copy.">
+    <meta property="og:url" content="https://atharva2565-glitch.github.io/codekhazana/">
+    <meta property="og:image" content="https://atharva2565-glitch.github.io/codekhazana/docs/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CodeKhazana — Copy. Paste. Ship.">
+    <meta name="twitter:description" content="Tested login pages, components, forms and backend starters with live previews. Free forever.">
+    <meta name="twitter:image" content="https://atharva2565-glitch.github.io/codekhazana/docs/social-preview.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <title>CodeKhazana — Ready Code for Developers | Login Pages, Components & Backend Starters</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "CodeKhazana",
+          "url": "https://atharva2565-glitch.github.io/codekhazana/",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "A free library of tested, copy-paste code snippets: auth pages, layouts, forms, UI components and backend starters with live previews, one-click copy and downloads."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "Is CodeKhazana free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every snippet is free to copy and use in personal and commercial projects, with no signup and no attribution required." } },
+            { "@type": "Question", "name": "Which technologies are covered?", "acceptedAnswer": { "@type": "Answer", "text": "Plain HTML/CSS/JavaScript for everything, plus Tailwind and React variants for UI snippets, and Node.js/Express/MongoDB starters for backend snippets." } },
+            { "@type": "Question", "name": "Are the snippets tested?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every snippet is previewed live on its page and checked before publishing, so what you copy is what you saw working." } }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <header class="topbar">
+        <a class="brand" href="#" id="brandHome" aria-label="CodeKhazana home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="26" height="26"><path d="M8 22 Q8 12 18 12 H46 Q56 12 56 22 V44 Q56 54 46 54 H18 Q8 54 8 44 Z" fill="#f5b942"/><rect x="24" y="26" width="16" height="14" rx="3" fill="#1a1206"/><circle cx="32" cy="33" r="3" fill="#f5b942"/></svg>
+            </span>
+            <span>Code<b>Khazana</b></span>
+        </a>
+        <nav class="topnav" aria-label="Main navigation">
+            <a href="#library">Library</a>
+            <a href="#favorites">⭐ Favorites</a>
+            <a href="#how">How it works</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+        <button type="button" class="search-launch" id="searchLaunch" aria-label="Search snippets">⌕ <span>Search snippets</span> <kbd>Ctrl K</kbd></button>
+    </header>
+
+    <section class="hero">
+        <p class="hero-badge">💎 Free forever · No signup · Tested code</p>
+        <h1>Copy. Paste. <span class="gold">Ship.</span></h1>
+        <p class="hero-sub">Your treasure vault of ready code — login pages, dashboards, forms, components and full backend starters. Preview it live, copy it in one click, ship it today.</p>
+        <div class="hero-search">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="heroSearch" placeholder="Try “login”, “navbar”, “jwt auth”…" aria-label="Search snippets">
+            <button type="button" id="heroSearchBtn">Open the vault</button>
+        </div>
+        <div class="hero-stats" aria-label="Library statistics">
+            <div><b id="statSnippets">0</b><span>snippets</span></div>
+            <div><b id="statCategories">0</b><span>categories</span></div>
+            <div><b id="statCopies">0</b><span>copies by you</span></div>
+            <div><b id="statFavs">0</b><span>your favorites</span></div>
+        </div>
+    </section>
+
+    <main id="library">
+        <div class="toolbar">
+            <div class="chip-row" id="categoryChips" role="group" aria-label="Filter by category"></div>
+            <div class="toolbar-right">
+                <select id="techFilter" aria-label="Filter by technology">
+                    <option value="all">All stacks</option>
+                    <option value="html">HTML/CSS/JS</option>
+                    <option value="tailwind">Tailwind</option>
+                    <option value="react">React</option>
+                    <option value="node">Node/Express</option>
+                </select>
+                <select id="sortSelect" aria-label="Sort snippets">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="popular">Most copied</option>
+                    <option value="az">Name A–Z</option>
+                    <option value="newest">Newest first</option>
+                </select>
+            </div>
+        </div>
+
+        <p class="result-note" id="resultNote" role="status"></p>
+        <div class="grid" id="snippetGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">🗝️</div>
+            <h3>Nothing in this part of the vault</h3>
+            <p>Try a different search or category — the treasure you need is in here somewhere.</p>
+            <button type="button" class="btn primary" id="resetFiltersBtn">Reset all filters</button>
+        </div>
+    </main>
+
+    <section class="favorites-band" id="favorites">
+        <h2>⭐ Your treasure chest</h2>
+        <p class="band-sub">Snippets you star live here (saved only in this browser).</p>
+        <div class="fav-row" id="favRow"></div>
+        <p class="empty-note" id="favEmpty">Tap the ⭐ on any card to keep it here for quick access.</p>
+    </section>
+
+    <section class="how" id="how">
+        <h2>How it works</h2>
+        <div class="how-grid">
+            <div class="how-card"><span>1</span><h3>🔍 Find it</h3><p>Search or browse by category and stack. Every card shows difficulty and popularity at a glance.</p></div>
+            <div class="how-card"><span>2</span><h3>👁️ Preview it</h3><p>Open the live preview — what you see working is exactly what you'll copy. No surprises.</p></div>
+            <div class="how-card"><span>3</span><h3>📋 Copy or download</h3><p>One click copies the full code (or download the files as a ZIP). Paste it into your project and ship.</p></div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <details>
+            <summary>Is CodeKhazana really free?</summary>
+            <p>Yes — every snippet is free to copy and use in personal and commercial projects. No signup, no attribution required.</p>
+        </details>
+        <details>
+            <summary>Which technologies are covered?</summary>
+            <p>Plain HTML/CSS/JavaScript for everything (works anywhere), Tailwind and React variants for UI snippets, and Node.js/Express/MongoDB starters for backend snippets. Each snippet's page tells you exactly what it needs.</p>
+        </details>
+        <details>
+            <summary>Are the snippets tested?</summary>
+            <p>Yes. Every snippet is rendered in a live preview sandbox on this site and checked before publishing — if it doesn't run, it doesn't get listed.</p>
+        </details>
+        <details>
+            <summary>Can I suggest a snippet?</summary>
+            <p>Absolutely — open an issue or PR on the GitHub repo with what you need (e.g. "OTP login with timer") and it goes on the treasure list.</p>
+        </details>
+    </section>
+
+    <footer class="foot">
+        <p><b>CodeKhazana</b> by <a href="https://atharva2565-glitch.github.io/code-with-atharva-portfolio/">Atharva Suryawanshi</a> · Copy. Paste. Ship. 💎</p>
+        <p class="fine">All snippets are original, tested code released for free use. Your favorites and copy counts never leave this browser.</p>
+    </footer>
+
+    <!-- search palette -->
+    <div class="palette-backdrop" id="paletteBackdrop" hidden>
+        <div class="palette" role="dialog" aria-modal="true" aria-label="Search snippets">
+            <div class="palette-head">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" id="paletteInput" placeholder="Search the vault… (Esc to close)" aria-label="Search snippets">
+            </div>
+            <div class="palette-results" id="paletteResults"></div>
+        </div>
+    </div>
+
+    <!-- snippet detail -->
+    <div class="detail-backdrop" id="detailBackdrop" hidden>
+        <div class="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+            <button type="button" class="detail-close" id="detailClose" aria-label="Close snippet">✕</button>
+            <div class="detail-head">
+                <div>
+                    <p class="detail-kicker" id="detailKicker"></p>
+                    <h2 id="detailTitle"></h2>
+                    <p class="detail-desc" id="detailDesc"></p>
+                    <div class="detail-meta" id="detailMeta"></div>
+                </div>
+                <div class="detail-actions">
+                    <button type="button" class="btn star-btn" id="detailStar">☆ Star</button>
+                    <button type="button" class="btn ghost" id="detailDownload">⬇ Download</button>
+                </div>
+            </div>
+            <div class="detail-tabs" role="tablist" aria-label="Snippet views">
+                <button type="button" class="dtab active" data-view="preview" role="tab">👁 Preview</button>
+                <button type="button" class="dtab" data-view="code" role="tab">&lt;/&gt; Code</button>
+            </div>
+            <div class="preview-pane" id="previewPane">
+                <p class="preview-note">Live sandbox — this is the real snippet running. Interact with it freely; nothing is saved.</p>
+                <iframe id="previewFrame" title="Snippet live preview" sandbox="allow-scripts allow-forms"></iframe>
+            </div>
+            <div class="code-pane" id="codePane" hidden>
+                <div class="file-tabs" id="fileTabs" role="tablist" aria-label="Code files"></div>
+                <div class="code-tools">
+                    <span class="code-filename" id="codeFilename"></span>
+                    <button type="button" class="btn primary small" id="copyFileBtn">📋 Copy this file</button>
+                    <button type="button" class="btn ghost small" id="copyAllBtn">Copy all files</button>
+                </div>
+                <pre class="code-block"><code id="codeBlock"></code></pre>
+                <p class="howto" id="detailHowto"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="snippets.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
