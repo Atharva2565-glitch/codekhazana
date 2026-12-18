@@ -6,32 +6,39 @@
 [![GitHub Stars](https://img.shields.io/github/stars/Atharva2565-glitch/codekhazana?style=for-the-badge)](https://github.com/Atharva2565-glitch/codekhazana/stargazers)
 ![License](https://img.shields.io/github/license/Atharva2565-glitch/codekhazana?style=for-the-badge)
 
-![CodeKhazana home: dark treasure theme, gold Copy-Paste-Ship headline, search bar, stats, category chips and snippet cards with copy counts](docs/screenshot.png)
+![CodeKhazana home: bright aurora-glass theme, floating code window, Snippet of the Day card, search bar, stats and category chips](docs/screenshot.png)
 
 **Live site:** https://atharva2565-glitch.github.io/codekhazana/
 
-## ✨ What's inside (19 snippets — and growing)
+## ✨ What's inside (60 snippets — and growing)
 
 | Category | Snippets |
 |---|---|
-| 🔐 Login & Auth | Glass Login (Dark) · Minimal Light Login · Split-Screen Login · Tailwind Login · React Login Component |
-| 📊 Dashboards & Layouts | Admin Dashboard (sidebar + stats + table) |
-| 🧭 Navigation | Responsive Navbar (hamburger collapse) |
-| 🚀 Landing Sections | Gradient Hero · 3-Tier Pricing |
-| 🧩 UI Components | FAQ Accordion · Modal + Toast · Buttons & Loaders |
-| ✉️ Forms | Contact Form with Validation |
-| ⚙️ JavaScript Utilities | Animated Counters · Live Search Filter · Debounce |
-| 🛠️ Backend Starters | Express REST CRUD · JWT Auth API · MongoDB Mongoose CRUD |
+| 🔐 Login & Auth | Glass Login · Minimal Light Login · OTP Verification · Signup + Password Strength · Forgot Password · Tailwind Login · React Login |
+| 📊 Dashboards & Layouts | Admin Dashboard · Analytics Chart · Donut Chart · Collapsible Sidebar |
+| 🧭 Navigation | Responsive Navbar · Tailwind Navbar |
+| 🚀 Landing Sections | Gradient Hero · Pricing · Portfolio Hero · Portfolio Projects Grid |
+| 🧩 UI Components | FAQ · Modal+Toast · Buttons/Loaders · Toast System · Tabs · Gallery+Lightbox · Testimonials · Theme Toggle |
+| ✉️ Forms & Inputs | Contact Form · File Dropzone |
+| 🎮 Games & Fun | Snake Game · Memory Match · Typing Speed Test · Quiz App · Drawing Canvas |
+| 🛠️ Developer Tools | JSON Formatter · Markdown Preview · Color Palette · QR Generator · API Tester · Image Compressor · Password Generator · Weather Widget · Voice Tools |
+| ⚙️ JavaScript Utilities | Animated Counters · Live Search · Debounce · Infinite Scroll |
+| 💰 Finance & Math | EMI Calculator · BMI Calculator · CGPA Calculator |
+| 🍅 Productivity | Pomodoro Timer · Habit Tracker · Stopwatch with Laps |
+| 🛒 Commerce UI | Shop Grid + Cart · React Product Card |
+| 📦 Full Mini Apps | Todo App · Expense Tracker |
+| 🛠️ Backend Starters | Express CRUD · JWT Auth · MongoDB CRUD · File Upload (Multer) · Email API (Nodemailer) |
 
 ## 🎯 Features built to be used *frequently*
 
-- **Live previews that actually run** — every UI snippet renders in a sandbox iframe ("what you see is what you copy"), including Tailwind (CDN) previews
-- **Search everywhere** — hero search, category chips, stack filter (HTML / Tailwind / React / Node), sorting (featured, most copied, A–Z, newest), and a **Ctrl+K command palette**
-- **Copy your way** — copy a single file, copy all files, or **download the whole snippet as a ZIP** (JSZip) with a HOW-TO-USE.txt
-- **⭐ Treasure chest** — star favorites persist in `localStorage`; copy counts track *your* usage locally
+- **Live previews that actually run** — 52 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
+- **Search everywhere** — hero search with relevance ranking, quick-search pills, category chips, stack filter (HTML / Tailwind / React / Node), sorting (featured, most copied, A–Z, newest, favorites-first), **Trending / Live-previews view modes**, and a **Ctrl+K command palette** with ↑↓+Enter keyboard navigation
+- **Daily!** — a date-seeded **Snippet of the Day**, a **🎲 Surprise me** random picker, and **More gems you may like** on every snippet page
+- **Copy your way** — quick-copy from any card, copy a single file, copy all files, or **download the whole snippet as a ZIP** (JSZip) with a HOW-TO-USE.txt
+- **⭐ Treasure chest** — star favorites persist in `localStorage` (with a header count badge); copy counts track *your* usage locally
 - **Honest metadata** — difficulty, tags, requirements in every "How to use" note ("needs Tailwind CDN", "set JWT_SECRET in .env"…)
 - **Shareable deep links** — `?snippet=jwt-auth` opens that snippet directly
-- **Unique dark-with-gold treasure theme**, animated gradient orbs, fully responsive, installable offline **PWA**
+- **Bright aurora-glass design** — light lavender/cream gradients, floating snippet chips, a tilted code window, staggered card reveals and hover micro-interactions; fully responsive and an installable offline **PWA**
 
 ## 🚀 Run locally
 
@@ -58,12 +65,11 @@ python -m http.server 8000
 ## 📁 Project structure
 
 ```
-index.html      # hero, toolbar, grid, favorites band, how-it-works, FAQ, search palette, detail modal
-style.css       # dark treasure theme (deep violet + gold), cards, chips, modal, palette
-script.js       # rendering, search/filters/sort, detail modal, copy, ZIP download,
-                # favorites, Ctrl+K palette, deep links, PWA registration
-snippets.js     # the library data: 19 snippets with previews + files (generated)
-gen_snippets.py # source of snippets.js (author workspace; snippets.js is the shipped artifact)
+index.html      # hero (daily gem + code window), toolbar, view modes, grid, how-it-works, FAQ, palette, detail modal
+style.css       # bright aurora-glass theme (lavender + gold + pink), floating chips, cards, modal, palette
+script.js       # rendering + reveals, search/filters/sort/view-modes, detail modal (device toggle,
+                # related gems), quick/full copy, ZIP download, favorites, Ctrl+K palette, PWA
+snippets.js     # the library data: 60 snippets with previews + files (generated)
 sw.js + manifest.webmanifest + icons/   # PWA offline support
 docs/           # screenshot.png, social-preview.png
 ```

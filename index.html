@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0b0812">
+    <meta name="theme-color" content="#f6f3ff">
     <meta name="description" content="CodeKhazana — the treasure vault of ready-to-use code. Copy login pages, forms, components and full backend starters with live previews. Free forever, no signup.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 22 Q8 12 18 12 H46 Q56 12 56 22 V44 Q56 54 46 54 H18 Q8 54 8 44 Z' fill='%23f5b942'/%3E%3Crect x='24' y='26' width='16' height='14' rx='3' fill='%231a1206'/%3E%3Ccircle cx='32' cy='33' r='3' fill='%23f5b942'/%3E%3C/svg%3E">
     <link rel="canonical" href="https://atharva2565-glitch.github.io/codekhazana/">
@@ -21,7 +21,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>CodeKhazana — Ready Code for Developers | Login Pages, Components & Backend Starters</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -48,18 +48,18 @@
     </script>
 </head>
 <body>
-    <div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i><span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✦</span><span class="sparkle s4">✦</span></div>
 
     <header class="topbar">
         <a class="brand" href="#" id="brandHome" aria-label="CodeKhazana home">
             <span class="brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 64 64" width="26" height="26"><path d="M8 22 Q8 12 18 12 H46 Q56 12 56 22 V44 Q56 54 46 54 H18 Q8 54 8 44 Z" fill="#f5b942"/><rect x="24" y="26" width="16" height="14" rx="3" fill="#1a1206"/><circle cx="32" cy="33" r="3" fill="#f5b942"/></svg>
+                <svg viewBox="0 0 64 64" width="26" height="26"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><path d="M8 22 Q8 12 18 12 H46 Q56 12 56 22 V44 Q56 54 46 54 H18 Q8 54 8 44 Z" fill="url(#lg)"/><rect x="24" y="26" width="16" height="14" rx="3" fill="#ffffff"/><circle cx="32" cy="33" r="3" fill="#7c3aed"/></svg>
             </span>
             <span>Code<b>Khazana</b></span>
         </a>
         <nav class="topnav" aria-label="Main navigation">
             <a href="#library">Library</a>
-            <a href="#favorites">⭐ Favorites</a>
+            <a href="#favorites">⭐ Favorites <span class="nav-count" id="navFavCount">0</span></a>
             <a href="#how">How it works</a>
             <a href="#faq">FAQ</a>
         </nav>
@@ -67,23 +67,64 @@
     </header>
 
     <section class="hero">
-        <p class="hero-badge">💎 Free forever · No signup · Tested code</p>
-        <h1>Copy. Paste. <span class="gold">Ship.</span></h1>
-        <p class="hero-sub">Your treasure vault of ready code — login pages, dashboards, forms, components and full backend starters. Preview it live, copy it in one click, ship it today.</p>
-        <div class="hero-search">
-            <span aria-hidden="true">⌕</span>
-            <input type="search" id="heroSearch" placeholder="Try “login”, “navbar”, “jwt auth”…" aria-label="Search snippets">
-            <button type="button" id="heroSearchBtn">Open the vault</button>
+        <div class="hero-copy">
+            <p class="hero-badge">💎 Free forever · No signup · Tested code</p>
+            <h1>Find it. Preview it.<br><span class="gold">Ship it in minutes.</span></h1>
+            <p class="hero-sub">CodeKhazana is a bright treasure vault of ready-to-use code — interactive logins, dashboards, games, calculators, mini apps and complete backend starters. Search, try the live preview, copy, and build.</p>
+            <div class="hero-search">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" id="heroSearch" placeholder="Search OTP, Snake, JWT, weather, pomodoro…" aria-label="Search snippets">
+                <button type="button" id="heroSearchBtn">Open the vault</button>
+            </div>
+            <div class="quick-tags" aria-label="Popular searches">
+                <button type="button" data-q="login">Login pages</button>
+                <button type="button" data-q="game">Games</button>
+                <button type="button" data-q="calculator">Calculators</button>
+                <button type="button" data-q="jwt">JWT auth</button>
+                <button type="button" data-q="weather">Weather</button>
+            </div>
+            <div class="hero-stats" aria-label="Library statistics">
+                <div><b id="statSnippets">0</b><span>snippets</span></div>
+                <div><b id="statCategories">0</b><span>categories</span></div>
+                <div><b id="statCopies">0</b><span>copies by you</span></div>
+                <div><b id="statFavs">0</b><span>favorites</span></div>
+            </div>
+            <article class="daily-card" id="dailyCard" aria-label="Snippet of the day">
+                <div class="daily-icon" id="dailyIcon">💎</div>
+                <div class="daily-main">
+                    <p class="daily-kicker">✦ Snippet of the day</p>
+                    <h2 id="dailyTitle">Loading today’s gem…</h2>
+                    <p id="dailyDesc"></p>
+                </div>
+                <button type="button" class="btn primary" id="dailyOpen">Open gem</button>
+            </article>
         </div>
-        <div class="hero-stats" aria-label="Library statistics">
-            <div><b id="statSnippets">0</b><span>snippets</span></div>
-            <div><b id="statCategories">0</b><span>categories</span></div>
-            <div><b id="statCopies">0</b><span>copies by you</span></div>
-            <div><b id="statFavs">0</b><span>your favorites</span></div>
+        <div class="hero-stage" aria-hidden="true">
+            <div class="float-chip fc1">🔐 OTP Login</div>
+            <div class="float-chip fc2">🐍 Snake Game</div>
+            <div class="float-chip fc3">🍅 Pomodoro</div>
+            <div class="float-chip fc4">🌦️ Weather API</div>
+            <div class="code-window">
+                <div class="window-bar"><i></i><i></i><i></i><span>login.html</span></div>
+                <pre><code><b>&lt;form</b> id=<em>"login"</em>&gt;
+  &lt;input <b>type</b>=<em>"email"</em> required&gt;
+  &lt;input <b>type</b>=<em>"password"</em>&gt;
+  &lt;button&gt;Sign in →&lt;/button&gt;
+&lt;/form&gt;
+<span class="ok">// copied in 2 seconds ✓</span></code></pre>
+                <div class="window-foot"><span class="live-dot"></span> Live preview <b>·</b> Copy <b>·</b> Ship</div>
+            </div>
         </div>
     </section>
 
     <main id="library">
+        <div class="section-title-row">
+            <div>
+                <h2>Explore the vault</h2>
+                <p>Every card is a working mini-app or starter. Open one, play with it, then take the code home.</p>
+            </div>
+            <button type="button" class="btn ghost" id="surpriseBtn">🎲 Surprise me</button>
+        </div>
         <div class="toolbar">
             <div class="chip-row" id="categoryChips" role="group" aria-label="Filter by category"></div>
             <div class="toolbar-right">
@@ -99,8 +140,16 @@
                     <option value="popular">Most copied</option>
                     <option value="az">Name A–Z</option>
                     <option value="newest">Newest first</option>
+                    <option value="favorites">Favorites first</option>
                 </select>
             </div>
+        </div>
+
+        <div class="view-toggle" role="group" aria-label="Library view">
+            <button type="button" class="view-btn active" data-view-mode="all">All gems</button>
+            <button type="button" class="view-btn" data-view-mode="trending">🔥 Trending</button>
+            <button type="button" class="view-btn" data-view-mode="favorites">⭐ Favorites</button>
+            <button type="button" class="view-btn" data-view-mode="previewable">👁 Live previews</button>
         </div>
 
         <p class="result-note" id="resultNote" role="status"></p>
@@ -184,10 +233,20 @@
             <div class="detail-tabs" role="tablist" aria-label="Snippet views">
                 <button type="button" class="dtab active" data-view="preview" role="tab">👁 Preview</button>
                 <button type="button" class="dtab" data-view="code" role="tab">&lt;/&gt; Code</button>
+                <span class="device-toggle" role="group" aria-label="Preview device">
+                    <button type="button" class="device-btn active" data-device="desktop">🖥 Desktop</button>
+                    <button type="button" class="device-btn" data-device="mobile">📱 Mobile</button>
+                </span>
             </div>
             <div class="preview-pane" id="previewPane">
                 <p class="preview-note">Live sandbox — this is the real snippet running. Interact with it freely; nothing is saved.</p>
-                <iframe id="previewFrame" title="Snippet live preview" sandbox="allow-scripts allow-forms"></iframe>
+                <div class="preview-frame-wrap" id="previewWrap">
+                    <iframe id="previewFrame" title="Snippet live preview" sandbox="allow-scripts allow-forms"></iframe>
+                </div>
+            </div>
+            <div class="related" id="relatedBox" hidden>
+                <h3>More gems you may like</h3>
+                <div class="related-row" id="relatedRow"></div>
             </div>
             <div class="code-pane" id="codePane" hidden>
                 <div class="file-tabs" id="fileTabs" role="tablist" aria-label="Code files"></div>
@@ -204,7 +263,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="snippets.js"></script>
-    <script src="script.js"></script>
+    <script src="snippets.js?v=2"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>
