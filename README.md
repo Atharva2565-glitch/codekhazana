@@ -10,24 +10,24 @@
 
 **Live site:** https://atharva2565-glitch.github.io/codekhazana/
 
-## ✨ What's inside (172 snippets — and growing)
+## ✨ What's inside (284 snippets — and growing)
 
 | Category | Snippets |
 |---|---|
-| 🔐 Login & Auth | Glass · Minimal · Neon Cyber · Gradient Mesh · Split Brand Panel · Top-Bar Minimal · 3D Tilt · Neumorphic Soft · Terminal · Flip Login/Register · Mobile OTP · OTP Flow · Split OTP · Signup Strength · Register Form · Forgot Password · Social Buttons · Tailwind · React |
-| ⏳ Loading Animations | Ring Spinner · Bouncing Dots · Progress Bars · 3D Cube · Heartbeat · Typing Indicator · Liquid Fill · Radar Scan · Orbit Atoms · Shimmer Button · Barber Pole · Dual Ring · Box Chase · Morph Loader |
-| 📊 Dashboards & Layouts | Admin Dashboard · Analytics Chart · Donut Chart · Collapsible Sidebar · Tailwind Dashboard |
-| 🧭 Navigation | Responsive Navbar · Sidebar Nav · Mega Menu · Tailwind Navbar |
-| 🚀 Landing Sections | Hero · Tailwind Hero · SaaS Hero+Pricing · Pricing (light/dark/toggle) · Portfolio Hero · Projects Grid · Blog Cards · Team · Timeline · Stats Band · Features Grid · CTA Banner |
-| 🧩 UI Components | FAQ · Accordion · Modal+Toast · Toast System · Tabs · Gallery Lightbox · Testimonials · Theme Toggle · Badges · Avatar Group · Dropdown · Carousel · Sortable Table · Music Player UI |
-| ✨ Animations & Effects | Gradient Text · Bubbles · Parallax · Magnetic Button · Typing Effect · Confetti · Tilt Card · Marquee · Scroll Reveal · Morphing Blob · Skeleton Loading · Cursor Glow · Outlined Text · Wave Divider · Progress Steps |
-| ✉️ Forms & Inputs | Contact Form · Profile Settings · Advanced Search · Multi-step Wizard · Range Sliders · File Dropzone · Upload Progress |
+| 🔐 Login & Auth | Glass · Minimal · Neon Cyber · Gradient Mesh · Split Panel · 3D Tilt · Neumorphic · Terminal · Flip Card · Mobile OTP · **+ 10 themes: Ocean · Sunset · Forest · Rose · Corporate · Lavender · Peach · Mono · Gold Noir · Midnight Violet** · Social · Tailwind · React |
+| ⏳ Loading Animations | Ring · Dots · Bars · Cube · Heartbeat · Typing · Liquid · Radar · Orbit · Shimmer · Barber · Dual Ring · Chase · Morph · **+ Skeleton Profile · Bouncing Ball · Dots Circle · Equalizer · 0–100% Preloader · SVG Spinner · Coffee Cup · Logo Pulse · Wave Grid · Image Reveal** |
+| 📊 Dashboards & Layouts | Admin Dashboard · Analytics · Donut · Sidebar · Tailwind Dashboard · **+ KPI Row · Bar Chart · Progress Rings · Activity Feed · Mini Calendar · Team List · Sales Table · Weekly Goals** |
+| 🧭 Navigation | Navbar · Sidebar · Mega Menu · Tailwind Navbar · **+ Mobile Bottom Tabs · Top Tabs · Breadcrumbs · Pagination · Floating Pill Nav · Light Sidebar · Icon Top Bar · Hover Dropdown** |
+| 🚀 Landing Sections | Hero · SaaS Hero+Pricing · Pricing · Portfolio · Blog Cards · Team · Timeline · Stats · Features · CTA · **+ Split Hero · Hero Search · Code-Window Hero · Social Proof · Alternating Sections · FAQ Split · Email CTA · Logo Strip · 4 Footer styles** |
+| 🧩 UI Components | FAQ · Accordion · Modal · Toast · Tabs · Lightbox · Testimonials · Badges · Avatars · Dropdown · Carousel · Table · Music Player · **+ 12 Button styles · 12 Cards · Modal/Drawer/Bottom-Sheet/Cookie/Popup · Tooltips · Star Rating · Color Picker · Copy Code Block · Empty State** |
+| ✨ Animations & Effects | Gradient Text · Bubbles · Parallax · Magnetic · Typing · Confetti · Tilt · Marquee · Scroll Reveal · Blob · Skeleton · Cursor Glow · Wave · Steps · **+ Scroll Progress · Back-to-Top · Link Underlines · Ken Burns · Glitch · Neon · Letter Reveal · Animated Gradient BG · Hover Kit · Masked Text · Shrinking Header · Scroll Parallax** |
+| ✉️ Forms & Inputs | Contact Form · Profile Settings · Advanced Search · Wizard · Range Sliders · File Dropzone · Upload Progress · **+ Floating Labels · Underline Inputs · Icon Inputs · Pill Search · Custom Checkboxes · Radio Pills · Toggle Switches · Segmented Tabs · Character Counter · Styled Select** |
 | 🎮 Games & Fun | Snake · Memory Match · Typing Speed · Quiz · Drawing Canvas · Rock-Paper-Scissors · Guess the Number |
 | 🛠️ Developer Tools | JSON Formatter · Markdown Editor/Preview · Color Palette · QR Generator · API Tester · Image Compressor · Password Generator · Weather Widget · Voice Tools · Word Counter · HTML Cheat Sheet · React Fetch |
 | ⚙️ JavaScript Utilities | Counters · Live Search · Debounce · Infinite Scroll · Countdown |
 | 💰 Finance & Math | EMI · BMI · CGPA · Tip Splitter · Unit Converter · Age Calculator · Scientific Calculator · Expense/Budget Trackers |
 | 🍅 Productivity | Pomodoro · Habit Tracker · Stopwatch/Lap Timer · Todo (basic + priority) · Kanban Board/Lite |
-| 🛒 Commerce UI | Shop Grid+Cart · Product Detail Page · React Product Card |
+| 🛒 Commerce UI | Shop Grid+Cart · Product Detail · React Card · **+ Cart Drawer · Checkout Summary + Promo · Coupon Widget · Price Block · Wishlist Grid · Product Grid 4-Up** |
 | 📦 Full Mini Apps | Todo App · Expense Tracker · Kanban Board |
 | 🐍 Python & C Basics | Python Calculator · Python File Tools · C Arrays · C Strings |
 | 🛠️ Backend Starters | Express CRUD · Blog API · JWT Auth · Cookie Auth · Password Reset · MongoDB CRUD · File Upload · Email API · Rate Limit · Pagination · Zod Validation · Socket.io Chat · REST Best Practices |
@@ -35,7 +35,7 @@
 
 ## 🎯 Features built to be used *frequently*
 
-- **Live previews that actually run** — 148 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
+- **Live previews that actually run** — 260 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
 - **Search everywhere** — hero search with relevance ranking, quick-search pills, category chips, stack filter (HTML / Tailwind / React / Node / Python / C), sorting (featured, most copied, A–Z, newest, favorites-first), **Trending / Beginner Picks / Live-previews view modes**, and a **Ctrl+K command palette** with ↑↓+Enter keyboard navigation
 - **Daily!** — a date-seeded **Snippet of the Day**, a **🎲 Surprise me** random picker, and **More gems you may like** on every snippet page
 - **Copy your way** — quick-copy from any card (with a 🎉 confetti burst + button feedback), copy a single file, copy all files, or **download the whole snippet as a ZIP** (JSZip) with a HOW-TO-USE.txt
@@ -74,7 +74,7 @@ style.css       # bright aurora-glass theme (lavender + gold + pink), cursor glo
 script.js       # rendering + reveals, search/filters/sort/view-modes (incl. Beginner Picks),
                 # detail modal (device toggle, related gems), quick/full copy + confetti,
                 # ZIP download, favorites, Ctrl+K palette, PWA
-snippets.js     # the library data: 172 snippets with previews + files (generated)
+snippets.js     # the library data: 284 snippets with previews + files (generated)
 sw.js + manifest.webmanifest + icons/   # PWA offline support
 docs/           # screenshot.png, social-preview.png
 ```

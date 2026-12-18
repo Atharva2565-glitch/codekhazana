@@ -6195,5 +6195,4004 @@ window.CODEKHAZANA_SNIPPETS = [
   ],
   "howto": "Luxury palette: near-black + gold + generous whitespace. Scale the hot tier 1.03×.",
   "featured": false
+ },
+ {
+  "id": "login-ocean",
+  "title": "Ocean Login",
+  "category": "Login & Auth",
+  "desc": "Deep-sea gradient page, clean white card, sky-blue accent.",
+  "icon": "🌊",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "ocean"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#082f49,#075985 55%,#0e7490);font-family:Inter,system-ui,sans-serif;padding:20px;color:#0c2d3a}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#0284c7}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#0284c7;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#0284c7;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#0284c7;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#082f49,#075985 55%,#0e7490);font-family:Inter,system-ui,sans-serif;padding:20px;color:#0c2d3a}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#0284c7}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#0284c7;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#0284c7;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#0284c7;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Same proven login structure, new skin. Change the accent hex (--accent in spirit) to rebrand instantly.",
+  "featured": false
+ },
+ {
+  "id": "login-sunset",
+  "title": "Sunset Login",
+  "category": "Login & Auth",
+  "desc": "Warm orange-to-pink dusk gradient with a cream card.",
+  "icon": "🌅",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "sunset"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#7c2d12,#c2410c 55%,#db2777);font-family:Inter,system-ui,sans-serif;padding:20px;color:#431407}.card{width:min(420px,100%);background:#fff7ed;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#ea580c}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#ea580c;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#ea580c;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#ea580c;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#7c2d12,#c2410c 55%,#db2777);font-family:Inter,system-ui,sans-serif;padding:20px;color:#431407}.card{width:min(420px,100%);background:#fff7ed;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#ea580c}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#ea580c;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#ea580c;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#ea580c;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Same proven login structure, new skin. Change the accent hex (--accent in spirit) to rebrand instantly.",
+  "featured": false
+ },
+ {
+  "id": "login-forest",
+  "title": "Forest Login",
+  "category": "Login & Auth",
+  "desc": "Deep green gradient with a soft mint card — calm and trustworthy.",
+  "icon": "🌲",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "forest"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#052e16,#14532d 55%,#166534);font-family:Inter,system-ui,sans-serif;padding:20px;color:#052e16}.card{width:min(420px,100%);background:#f0fdf4;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#16a34a}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#16a34a;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#16a34a;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#16a34a;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#052e16,#14532d 55%,#166534);font-family:Inter,system-ui,sans-serif;padding:20px;color:#052e16}.card{width:min(420px,100%);background:#f0fdf4;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#16a34a}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#16a34a;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#16a34a;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#16a34a;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Same proven login structure, new skin. Change the accent hex (--accent in spirit) to rebrand instantly.",
+  "featured": false
+ },
+ {
+  "id": "login-rose",
+  "title": "Rose Pastel Login",
+  "category": "Login & Auth",
+  "desc": "Pink pastel wash with a white card and rose accent.",
+  "icon": "🌸",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "rose"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fce7f3,#fbcfe8 55%,#fae8ff);font-family:Inter,system-ui,sans-serif;padding:20px;color:#831843}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#db2777}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#db2777;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#db2777;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#db2777;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fce7f3,#fbcfe8 55%,#fae8ff);font-family:Inter,system-ui,sans-serif;padding:20px;color:#831843}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#db2777}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#db2777;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#db2777;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#db2777;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Same proven login structure, new skin. Change the accent hex (--accent in spirit) to rebrand instantly.",
+  "featured": false
+ },
+ {
+  "id": "login-corporate",
+  "title": "Corporate Blue Login",
+  "category": "Login & Auth",
+  "desc": "Boardroom navy-to-blue gradient, crisp white card.",
+  "icon": "💼",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "corporate"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#1e3a8a,#2563eb);font-family:Inter,system-ui,sans-serif;padding:20px;color:#172554}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#2563eb}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#2563eb;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#2563eb;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#1e3a8a,#2563eb);font-family:Inter,system-ui,sans-serif;padding:20px;color:#172554}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#2563eb}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#2563eb;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#2563eb;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#2563eb;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Same proven login structure, new skin. Change the accent hex (--accent in spirit) to rebrand instantly.",
+  "featured": false
+ },
+ {
+  "id": "login-lavender",
+  "title": "Lavender Dream Login",
+  "category": "Login & Auth",
+  "desc": "Soft lavender-lilac gradient with a frosted white card.",
+  "icon": "🪻",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "lavender"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ede9fe,#ddd6fe 55%,#f5d0fe);font-family:Inter,system-ui,sans-serif;padding:20px;color:#3b0764}.card{width:min(420px,100%);background:rgba(255,255,255,.92);border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#7c3aed}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#7c3aed;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#7c3aed;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#7c3aed;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ede9fe,#ddd6fe 55%,#f5d0fe);font-family:Inter,system-ui,sans-serif;padding:20px;color:#3b0764}.card{width:min(420px,100%);background:rgba(255,255,255,.92);border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#7c3aed}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#7c3aed;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#7c3aed;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#7c3aed;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Same proven login structure, new skin. Change the accent hex (--accent in spirit) to rebrand instantly.",
+  "featured": false
+ },
+ {
+  "id": "login-peach",
+  "title": "Peach Cream Login",
+  "category": "Login & Auth",
+  "desc": "Warm peach and cream tones — friendly, boutique feel.",
+  "icon": "🍑",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "peach"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ffedd5,#fef3c7 55%,#ffe4e6);font-family:Inter,system-ui,sans-serif;padding:20px;color:#451a03}.card{width:min(420px,100%);background:#fffdf5;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#ea580c}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#ea580c;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#ea580c;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#ea580c;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#ffedd5,#fef3c7 55%,#ffe4e6);font-family:Inter,system-ui,sans-serif;padding:20px;color:#451a03}.card{width:min(420px,100%);background:#fffdf5;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#ea580c}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#ea580c;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#ea580c;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#ea580c;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Same proven login structure, new skin. Change the accent hex (--accent in spirit) to rebrand instantly.",
+  "featured": false
+ },
+ {
+  "id": "login-mono-light",
+  "title": "Mono Light Login",
+  "category": "Login & Auth",
+  "desc": "Minimal black-and-white: white page, black button, zero decoration.",
+  "icon": "⬛",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "mono"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#f8fafc,#e2e8f0);font-family:Inter,system-ui,sans-serif;padding:20px;color:#0f172a}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#0f172a}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#0f172a;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#0f172a;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#0f172a;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#f8fafc,#e2e8f0);font-family:Inter,system-ui,sans-serif;padding:20px;color:#0f172a}.card{width:min(420px,100%);background:#ffffff;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:1rem}input:focus{outline:3px solid #dbeafe;border-color:#0f172a}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#0f172a;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#0f172a;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#0f172a;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Same proven login structure, new skin. Change the accent hex (--accent in spirit) to rebrand instantly.",
+  "featured": false
+ },
+ {
+  "id": "login-gold-dark",
+  "title": "Gold Noir Login",
+  "category": "Login & Auth",
+  "desc": "Near-black card with gold accents — premium dark theme.",
+  "icon": "👑",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "gold"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(640px 400px at 50% 0%,#3b2a10,transparent 65%),#14100a;font-family:Inter,system-ui,sans-serif;padding:20px;color:#f5ead9}.card{width:min(420px,100%);background:#1e1a14;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #57534e;background:#14100a;color:#f5ead9;font-size:1rem}input:focus{outline:3px solid rgba(245,158,11,.22);border-color:#f59e0b}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#f59e0b;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#f59e0b;color:#1c1206}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#f59e0b;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(640px 400px at 50% 0%,#3b2a10,transparent 65%),#14100a;font-family:Inter,system-ui,sans-serif;padding:20px;color:#f5ead9}.card{width:min(420px,100%);background:#1e1a14;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #57534e;background:#14100a;color:#f5ead9;font-size:1rem}input:focus{outline:3px solid rgba(245,158,11,.22);border-color:#f59e0b}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#f59e0b;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#f59e0b;color:#1c1206}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#f59e0b;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Same proven login structure, new skin. Change the accent hex (--accent in spirit) to rebrand instantly.",
+  "featured": false
+ },
+ {
+  "id": "login-midnight-violet",
+  "title": "Midnight Violet Login",
+  "category": "Login & Auth",
+  "desc": "Deep violet night theme with a glowing purple accent.",
+  "icon": "🔮",
+  "difficulty": "Beginner",
+  "tags": [
+   "login",
+   "theme",
+   "midnight"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#3b0764,transparent 65%),#0a0614;font-family:Inter,system-ui,sans-serif;padding:20px;color:#ede9fe}.card{width:min(420px,100%);background:#17102b;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #4c1d95;background:rgba(255,255,255,.08);color:#ede9fe;font-size:1rem}input:focus{outline:3px solid rgba(139,92,246,.25);border-color:#8b5cf6}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#8b5cf6;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#8b5cf6;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#8b5cf6;font-weight:800;text-decoration:none}</style></head><body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><form class=\"card\" id=\"f\" novalidate><h1>Welcome back</h1><p class=\"sub\">Sign in to continue your journey.</p><div class=\"err\" id=\"err\"></div><label>EMAIL</label><input id=\"email\" type=\"email\" placeholder=\"you@example.com\"><label>PASSWORD</label><input id=\"password\" type=\"password\" placeholder=\"••••••••\"><div class=\"row\"><label class=\"rem\"><input type=\"checkbox\" id=\"remember\"> Remember me</label><a href=\"#\">Forgot?</a></div><button class=\"main\" type=\"submit\" id=\"mainBtn\">Sign in →</button><p class=\"foot\">New here? <a href=\"#\">Create account</a></p></form>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#3b0764,transparent 65%),#0a0614;font-family:Inter,system-ui,sans-serif;padding:20px;color:#ede9fe}.card{width:min(420px,100%);background:#17102b;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}h1{margin:0 0 6px;font-size:1.55rem}.sub{margin:0 0 18px;opacity:.72;line-height:1.55}label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;margin:15px 0 6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #4c1d95;background:rgba(255,255,255,.08);color:#ede9fe;font-size:1rem}input:focus{outline:3px solid rgba(139,92,246,.25);border-color:#8b5cf6}.row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:.88rem}.row a{color:#8b5cf6;font-weight:800;text-decoration:none}.rem{display:flex!important;gap:8px;align-items:center;font-weight:600!important;letter-spacing:0!important;margin:0!important}.rem input{width:auto}button.main{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;background:#8b5cf6;color:#ffffff}button.main:hover{filter:brightness(1.12)}.err{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:11px;padding:10px 12px;margin-bottom:12px}.foot{text-align:center;margin-top:18px;font-size:.9rem;opacity:.85}.foot a{color:#8b5cf6;font-weight:800;text-decoration:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('err');if(email.value.indexOf('@')<1){err.textContent='Please enter a valid email.';err.style.display='block';return;}if(password.value.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}err.style.display='none';mainBtn.textContent='Signed in ✓';});"
+   }
+  ],
+  "howto": "Same proven login structure, new skin. Change the accent hex (--accent in spirit) to rebrand instantly.",
+  "featured": false
+ },
+ {
+  "id": "btn-gradient",
+  "title": "Gradient Primary Button",
+  "category": "UI Components",
+  "desc": "Blue-to-violet gradient button with shadow lift and active press.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "gradient",
+   "primary"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.gb{border:0;border-radius:999px;padding:16px 32px;font-size:1.02rem;font-weight:900;color:#fff;background:linear-gradient(120deg,#2563eb,#9333ea);box-shadow:0 14px 30px rgba(124,58,237,.35);cursor:pointer;transition:.18s}.gb:hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(124,58,237,.45)}.gb:active{transform:translateY(0) scale(.98)}.gb.sm{padding:11px 22px;font-size:.92rem}</style></head><body><main><h1>Gradient Button</h1><p class=\"sub2\">Hover lifts, click presses. One class, everywhere.</p><div class=\"stage\"><button class=\"gb\">Get started →</button><button class=\"gb sm\">Small</button></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Gradient Button</h1><p class=\"sub2\">Hover lifts, click presses. One class, everywhere.</p><div class=\"stage\"><button class=\"gb\">Get started →</button><button class=\"gb sm\">Small</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.gb{border:0;border-radius:999px;padding:16px 32px;font-size:1.02rem;font-weight:900;color:#fff;background:linear-gradient(120deg,#2563eb,#9333ea);box-shadow:0 14px 30px rgba(124,58,237,.35);cursor:pointer;transition:.18s}.gb:hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(124,58,237,.45)}.gb:active{transform:translateY(0) scale(.98)}.gb.sm{padding:11px 22px;font-size:.92rem}"
+   }
+  ],
+  "howto": "Swap the two gradient stops for your brand. Reuse .gb on <a> too.",
+  "featured": false
+ },
+ {
+  "id": "btn-outline",
+  "title": "Outline Button",
+  "category": "UI Components",
+  "desc": "Border-first button that fills with color on hover — clean and confident.",
+  "icon": "⬚",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "outline",
+   "border"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.ob{background:transparent;border:2px solid #0f172a;color:#0f172a;border-radius:999px;padding:14px 28px;font-weight:900;cursor:pointer;transition:.2s}.ob:hover{background:#0f172a;color:#fff}.ob.pink{border-color:#db2777;color:#db2777}.ob.pink:hover{background:#db2777;color:#fff}</style></head><body><main><h1>Outline Button</h1><p class=\"sub2\">Transparent at rest, solid on hover.</p><div class=\"stage\"><button class=\"ob\">Learn more</button><button class=\"ob pink\">Pink outline</button></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Outline Button</h1><p class=\"sub2\">Transparent at rest, solid on hover.</p><div class=\"stage\"><button class=\"ob\">Learn more</button><button class=\"ob pink\">Pink outline</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.ob{background:transparent;border:2px solid #0f172a;color:#0f172a;border-radius:999px;padding:14px 28px;font-weight:900;cursor:pointer;transition:.2s}.ob:hover{background:#0f172a;color:#fff}.ob.pink{border-color:#db2777;color:#db2777}.ob.pink:hover{background:#db2777;color:#fff}"
+   }
+  ],
+  "howto": "Two lines per variant: border+color at rest, background on hover.",
+  "featured": false
+ },
+ {
+  "id": "btn-ghost",
+  "title": "Ghost Button",
+  "category": "UI Components",
+  "desc": "Borderless, background-less button that only tints on hover — perfect next to a solid CTA.",
+  "icon": "👻",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "ghost",
+   "minimal"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.gh{border:0;background:transparent;color:#475569;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;transition:.18s}.gh:hover{background:#e2e8f0;color:#0f172a}</style></head><body><main><h1>Ghost Button</h1><p class=\"sub2\">For secondary actions that should never shout.</p><div class=\"stage\"><button class=\"gh\">Cancel</button><button class=\"gh\">Skip for now</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Ghost Button</h1><p class=\"sub2\">For secondary actions that should never shout.</p><div class=\"stage\"><button class=\"gh\">Cancel</button><button class=\"gh\">Skip for now</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.gh{border:0;background:transparent;color:#475569;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;transition:.18s}.gh:hover{background:#e2e8f0;color:#0f172a}"
+   }
+  ],
+  "howto": "Pair a solid primary with a ghost — never two solid buttons competing.",
+  "featured": false
+ },
+ {
+  "id": "btn-neon",
+  "title": "Neon Glow Button",
+  "category": "UI Components",
+  "desc": "Black button with electric pink glow that intensifies on hover.",
+  "icon": "⚡",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "neon",
+   "glow",
+   "dark"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070510;color:#f5f3ff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.nb{border:2px solid #ec4899;background:#0b0812;color:#f9a8d4;border-radius:14px;padding:16px 30px;font-weight:900;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 18px rgba(236,72,153,.45),inset 0 0 12px rgba(236,72,153,.18);text-shadow:0 0 10px rgba(236,72,153,.8);transition:.2s}.nb:hover{box-shadow:0 0 32px rgba(236,72,153,.8),inset 0 0 18px rgba(236,72,153,.3);color:#fff}</style></head><body><main><h1>Neon Button</h1><p class=\"sub2\">Dark stage, electric glow.</p><div class=\"stage\"><button class=\"nb\">⚡ Power up</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Neon Button</h1><p class=\"sub2\">Dark stage, electric glow.</p><div class=\"stage\"><button class=\"nb\">⚡ Power up</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070510;color:#f5f3ff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.nb{border:2px solid #ec4899;background:#0b0812;color:#f9a8d4;border-radius:14px;padding:16px 30px;font-weight:900;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 18px rgba(236,72,153,.45),inset 0 0 12px rgba(236,72,153,.18);text-shadow:0 0 10px rgba(236,72,153,.8);transition:.2s}.nb:hover{box-shadow:0 0 32px rgba(236,72,153,.8),inset 0 0 18px rgba(236,72,153,.3);color:#fff}"
+   }
+  ],
+  "howto": "Glow = outer box-shadow + text-shadow. Best on near-black backgrounds only.",
+  "featured": false
+ },
+ {
+  "id": "btn-neumorphic",
+  "title": "Neumorphic Button",
+  "category": "UI Components",
+  "desc": "Soft extruded button matching its background — tactile, pressed-in feel.",
+  "icon": "☁️",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "neumorphism",
+   "soft"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e6e9f5;color:#334155;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.nbu{border:0;border-radius:18px;padding:16px 30px;font-weight:900;color:#6366f1;background:#e6e9f5;box-shadow:7px 7px 15px #c3cadf,-7px -7px 15px #ffffff;cursor:pointer;transition:.15s}.nbu:active{box-shadow:inset 5px 5px 10px #c8cede,inset -5px -5px 10px #ffffff}</style></head><body><main><h1>Soft Button</h1><p class=\"sub2\">Background and button share one color.</p><div class=\"stage\"><button class=\"nbu\">Press me</button></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Soft Button</h1><p class=\"sub2\">Background and button share one color.</p><div class=\"stage\"><button class=\"nbu\">Press me</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e6e9f5;color:#334155;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.nbu{border:0;border-radius:18px;padding:16px 30px;font-weight:900;color:#6366f1;background:#e6e9f5;box-shadow:7px 7px 15px #c3cadf,-7px -7px 15px #ffffff;cursor:pointer;transition:.15s}.nbu:active{box-shadow:inset 5px 5px 10px #c8cede,inset -5px -5px 10px #ffffff}"
+   }
+  ],
+  "howto": "Button fill MUST equal page background or the illusion breaks.",
+  "featured": false
+ },
+ {
+  "id": "btn-icon-set",
+  "title": "Icon Buttons",
+  "category": "UI Components",
+  "desc": "Download, share and heart icon buttons with hover states and a liked toggle.",
+  "icon": "🔘",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "icon",
+   "actions"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.row3{display:flex;gap:12px}.ib{border:1.5px solid #cbd5e1;background:#fff;border-radius:14px;padding:13px 17px;font-size:1.1rem;font-weight:900;cursor:pointer;transition:.18s;color:#334155}.ib:hover{border-color:#2563eb;color:#2563eb;transform:translateY(-2px)}.ib.liked{border-color:#db2777;color:#db2777;background:#fdf2f8}</style></head><body><main><h1>Icon Buttons</h1><p class=\"sub2\">Click the heart — it fills and counts up.</p><div class=\"stage\"><div class=\"row3\"><button class=\"ib\" title=\"Download\">⬇</button><button class=\"ib\" title=\"Share\">↗</button><button class=\"ib heart\" id=\"heartBtn\" title=\"Like\">♡ <span id=\"likeN\">24</span></button></div></div></main><script>var n=24;heartBtn.onclick=function(){var on=heartBtn.classList.toggle('liked');n+=on?1:-1;heartBtn.firstChild.textContent=on?'♥ ':'♡ ';document.getElementById('likeN').textContent=n;}</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Icon Buttons</h1><p class=\"sub2\">Click the heart — it fills and counts up.</p><div class=\"stage\"><div class=\"row3\"><button class=\"ib\" title=\"Download\">⬇</button><button class=\"ib\" title=\"Share\">↗</button><button class=\"ib heart\" id=\"heartBtn\" title=\"Like\">♡ <span id=\"likeN\">24</span></button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.row3{display:flex;gap:12px}.ib{border:1.5px solid #cbd5e1;background:#fff;border-radius:14px;padding:13px 17px;font-size:1.1rem;font-weight:900;cursor:pointer;transition:.18s;color:#334155}.ib:hover{border-color:#2563eb;color:#2563eb;transform:translateY(-2px)}.ib.liked{border-color:#db2777;color:#db2777;background:#fdf2f8}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var n=24;heartBtn.onclick=function(){var on=heartBtn.classList.toggle('liked');n+=on?1:-1;heartBtn.firstChild.textContent=on?'♥ ':'♡ ';document.getElementById('likeN').textContent=n;}"
+   }
+  ],
+  "howto": "Swap glyphs for inline SVGs in production icons.",
+  "featured": false
+ },
+ {
+  "id": "btn-loading",
+  "title": "Loading Button",
+  "category": "UI Components",
+  "desc": "Submit button with spinner-to-success states — the pattern every form needs.",
+  "icon": "⏳",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "loading",
+   "submit"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.lb{display:inline-flex;gap:10px;align-items:center;border:0;border-radius:999px;padding:16px 30px;font-weight:900;background:#0f172a;color:#fff;cursor:pointer;min-width:210px;justify-content:center}.lb:disabled{opacity:.75;cursor:wait}#lbSpin{display:none;width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.lb.done{background:#16a34a}</style></head><body><main><h1>Loading Button</h1><p class=\"sub2\">Click: spinner appears, then a green success state.</p><div class=\"stage\"><button class=\"lb\" id=\"lbBtn\"><span id=\"lbSpin\"></span><span id=\"lbTxt\">Save changes</span></button></div></main><script>lbBtn.onclick=function(){lbBtn.disabled=true;lbSpin.style.display='inline-block';lbTxt.textContent='Saving…';setTimeout(function(){lbSpin.style.display='none';lbTxt.textContent='Saved ✓';lbBtn.classList.add('done');setTimeout(function(){lbTxt.textContent='Save changes';lbBtn.classList.remove('done');lbBtn.disabled=false;},1500);},1400);}</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Loading Button</h1><p class=\"sub2\">Click: spinner appears, then a green success state.</p><div class=\"stage\"><button class=\"lb\" id=\"lbBtn\"><span id=\"lbSpin\"></span><span id=\"lbTxt\">Save changes</span></button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.lb{display:inline-flex;gap:10px;align-items:center;border:0;border-radius:999px;padding:16px 30px;font-weight:900;background:#0f172a;color:#fff;cursor:pointer;min-width:210px;justify-content:center}.lb:disabled{opacity:.75;cursor:wait}#lbSpin{display:none;width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.lb.done{background:#16a34a}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "lbBtn.onclick=function(){lbBtn.disabled=true;lbSpin.style.display='inline-block';lbTxt.textContent='Saving…';setTimeout(function(){lbSpin.style.display='none';lbTxt.textContent='Saved ✓';lbBtn.classList.add('done');setTimeout(function(){lbTxt.textContent='Save changes';lbBtn.classList.remove('done');lbBtn.disabled=false;},1500);},1400);}"
+   }
+  ],
+  "howto": "Hook the timeout to your API call; re-enable on error with a red shake.",
+  "featured": false
+ },
+ {
+  "id": "btn-3d-push",
+  "title": "3D Push Button",
+  "category": "UI Components",
+  "desc": "Chunky button with a hard bottom edge that physically presses down.",
+  "icon": "🎛️",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "3d",
+   "push",
+   "game"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.pb3d{border:0;border-radius:16px;padding:17px 38px;font-size:1.05rem;font-weight:900;letter-spacing:.05em;background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#451a03;cursor:pointer;box-shadow:0 7px 0 #b45309,0 16px 30px rgba(245,158,11,.35);transition:transform .06s,box-shadow .06s}.pb3d:active{transform:translateY(6px);box-shadow:0 1px 0 #b45309,0 6px 14px rgba(245,158,11,.3)}</style></head><body><main><h1>3D Push Button</h1><p class=\"sub2\">The bottom shadow shrinks as you press — pure tactility.</p><div class=\"stage\"><button class=\"pb3d\" id=\"pbBtn\">PRESS ME</button><p id=\"pbCount\" style=\"font-weight:900;color:#b45309\">Presses: 0</p></div></main><script>var c=0;pbBtn.onclick=function(){c++;pbCount.textContent='Presses: '+c;}</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>3D Push Button</h1><p class=\"sub2\">The bottom shadow shrinks as you press — pure tactility.</p><div class=\"stage\"><button class=\"pb3d\" id=\"pbBtn\">PRESS ME</button><p id=\"pbCount\" style=\"font-weight:900;color:#b45309\">Presses: 0</p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.pb3d{border:0;border-radius:16px;padding:17px 38px;font-size:1.05rem;font-weight:900;letter-spacing:.05em;background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#451a03;cursor:pointer;box-shadow:0 7px 0 #b45309,0 16px 30px rgba(245,158,11,.35);transition:transform .06s,box-shadow .06s}.pb3d:active{transform:translateY(6px);box-shadow:0 1px 0 #b45309,0 6px 14px rgba(245,158,11,.3)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var c=0;pbBtn.onclick=function(){c++;pbCount.textContent='Presses: '+c;}"
+   }
+  ],
+  "howto": "box-shadow bottom edge = 3D depth; :active moves button into it.",
+  "featured": false
+ },
+ {
+  "id": "btn-segmented",
+  "title": "Segmented Pill Toggle",
+  "category": "UI Components",
+  "desc": "Day / Week / Month segmented control with sliding active state.",
+  "icon": "🎚️",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "segmented",
+   "toggle",
+   "tabs"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.seg{display:inline-flex;background:#ede9fe;border-radius:999px;padding:5px}.seg button{border:0;background:transparent;border-radius:999px;padding:11px 22px;font-weight:900;cursor:pointer;color:#6d28d9;transition:.2s}.seg button.on{background:#7c3aed;color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.35)}</style></head><body><main><h1>Segmented Control</h1><p class=\"sub2\">Click a segment — the pill follows.</p><div class=\"stage\"><div class=\"seg\" id=\"seg\"><button class=\"on\" data-v=\"Daily\">Day</button><button data-v=\"Weekly\">Week</button><button data-v=\"Monthly\">Month</button></div><p id=\"segOut\" style=\"font-weight:900;color:#6d28d9\">Showing: Daily</p></div></main><script>seg.querySelectorAll('button').forEach(function(b){b.onclick=function(){seg.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');segOut.textContent='Showing: '+b.dataset.v;};});</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Segmented Control</h1><p class=\"sub2\">Click a segment — the pill follows.</p><div class=\"stage\"><div class=\"seg\" id=\"seg\"><button class=\"on\" data-v=\"Daily\">Day</button><button data-v=\"Weekly\">Week</button><button data-v=\"Monthly\">Month</button></div><p id=\"segOut\" style=\"font-weight:900;color:#6d28d9\">Showing: Daily</p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.seg{display:inline-flex;background:#ede9fe;border-radius:999px;padding:5px}.seg button{border:0;background:transparent;border-radius:999px;padding:11px 22px;font-weight:900;cursor:pointer;color:#6d28d9;transition:.2s}.seg button.on{background:#7c3aed;color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.35)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "seg.querySelectorAll('button').forEach(function(b){b.onclick=function(){seg.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');segOut.textContent='Showing: '+b.dataset.v;};});"
+   }
+  ],
+  "howto": "Active class moves on click — drive your chart/filter from data-v.",
+  "featured": false
+ },
+ {
+  "id": "btn-danger-success",
+  "title": "Danger & Success Buttons",
+  "category": "UI Components",
+  "desc": "Red destructive and green confirm buttons with proper hover darkening.",
+  "icon": "🚦",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "danger",
+   "success",
+   "actions"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.row3{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.ds{border:0;border-radius:12px;padding:14px 24px;font-weight:900;color:#fff;cursor:pointer;transition:.18s}.ds.danger{background:#dc2626}.ds.danger:hover{background:#b91c1c}.ds.danger.armed{background:#7f1d1d;outline:3px solid #fecaca}.ds.success{background:#16a34a}.ds.success:hover{background:#15803d}</style></head><body><main><h1>Danger & Success</h1><p class=\"sub2\">Delete asks twice: click once to arm, again to confirm.</p><div class=\"stage\"><div class=\"row3\"><button class=\"ds danger\" id=\"delBtn\">🗑 Delete</button><button class=\"ds success\" id=\"okBtn\">✓ Confirm</button></div></div></main><script>var armed=false;delBtn.onclick=function(){if(!armed){armed=true;delBtn.textContent='⚠️ Click again to delete';delBtn.classList.add('armed');setTimeout(function(){armed=false;delBtn.textContent='🗑 Delete';delBtn.classList.remove('armed');},3000);}else{delBtn.textContent='Deleted ✓';armed=false;delBtn.classList.remove('armed');}};okBtn.onclick=function(){okBtn.textContent='Confirmed ✓';};</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Danger & Success</h1><p class=\"sub2\">Delete asks twice: click once to arm, again to confirm.</p><div class=\"stage\"><div class=\"row3\"><button class=\"ds danger\" id=\"delBtn\">🗑 Delete</button><button class=\"ds success\" id=\"okBtn\">✓ Confirm</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.row3{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.ds{border:0;border-radius:12px;padding:14px 24px;font-weight:900;color:#fff;cursor:pointer;transition:.18s}.ds.danger{background:#dc2626}.ds.danger:hover{background:#b91c1c}.ds.danger.armed{background:#7f1d1d;outline:3px solid #fecaca}.ds.success{background:#16a34a}.ds.success:hover{background:#15803d}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var armed=false;delBtn.onclick=function(){if(!armed){armed=true;delBtn.textContent='⚠️ Click again to delete';delBtn.classList.add('armed');setTimeout(function(){armed=false;delBtn.textContent='🗑 Delete';delBtn.classList.remove('armed');},3000);}else{delBtn.textContent='Deleted ✓';armed=false;delBtn.classList.remove('armed');}};okBtn.onclick=function(){okBtn.textContent='Confirmed ✓';};"
+   }
+  ],
+  "howto": "Two-click destructive confirm prevents accidental deletes.",
+  "featured": false
+ },
+ {
+  "id": "btn-glass",
+  "title": "Glass Button",
+  "category": "UI Components",
+  "desc": "Frosted glass button over a colorful gradient — modern and airy.",
+  "icon": "🫧",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "glass",
+   "gradient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#7c3aed,#db2777 55%,#f59e0b);color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.glb{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.22);backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:15px 28px;font-weight:900;cursor:pointer;transition:.2s}.glb:hover{background:rgba(255,255,255,.38);transform:translateY(-2px)}.glb.solid{background:#fff;color:#7c3aed;border-color:#fff}</style></head><body><main><h1>Glass Button</h1><p class=\"sub2\">Blurred translucent button on a vivid backdrop.</p><div class=\"stage\"><button class=\"glb\">✨ Glassy</button><button class=\"glb solid\">Solid beside it</button></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Glass Button</h1><p class=\"sub2\">Blurred translucent button on a vivid backdrop.</p><div class=\"stage\"><button class=\"glb\">✨ Glassy</button><button class=\"glb solid\">Solid beside it</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#7c3aed,#db2777 55%,#f59e0b);color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.glb{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.22);backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:15px 28px;font-weight:900;cursor:pointer;transition:.2s}.glb:hover{background:rgba(255,255,255,.38);transform:translateY(-2px)}.glb.solid{background:#fff;color:#7c3aed;border-color:#fff}"
+   }
+  ],
+  "howto": "Needs a busy/colorful background to show the blur. White border at 50%.",
+  "featured": false
+ },
+ {
+  "id": "btn-social-brand",
+  "title": "Brand Social Buttons",
+  "category": "UI Components",
+  "desc": "GitHub, Google and X buttons in their brand styles (letters as marks).",
+  "icon": "🔗",
+  "difficulty": "Beginner",
+  "tags": [
+   "button",
+   "social",
+   "brand",
+   "oauth"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.sb{display:flex;align-items:center;justify-content:center;gap:10px;width:min(320px,85vw);border-radius:13px;padding:14px;font-weight:800;cursor:pointer;font-size:.98rem;transition:.18s}.sb:hover{transform:translateY(-2px)}.gh2{background:#111827;color:#fff;border:1px solid #111827}.go2{background:#fff;color:#334155;border:1.5px solid #e2e8f0}.tw2{background:#000;color:#fff;border:1px solid #000}.sb:hover{box-shadow:0 12px 28px rgba(15,23,42,.18)}</style></head><body><main><h1>Brand Buttons</h1><p class=\"sub2\">Each brand, its own colors and shape language.</p><div class=\"stage\"><button class=\"sb gh2\">🐙 Continue with GitHub</button><button class=\"sb go2\"><b style=\"color:#ea4335\">G</b> Continue with Google</button><button class=\"sb tw2\">𝕏 Continue with X</button></div></main></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Brand Buttons</h1><p class=\"sub2\">Each brand, its own colors and shape language.</p><div class=\"stage\"><button class=\"sb gh2\">🐙 Continue with GitHub</button><button class=\"sb go2\"><b style=\"color:#ea4335\">G</b> Continue with Google</button><button class=\"sb tw2\">𝕏 Continue with X</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.sb{display:flex;align-items:center;justify-content:center;gap:10px;width:min(320px,85vw);border-radius:13px;padding:14px;font-weight:800;cursor:pointer;font-size:.98rem;transition:.18s}.sb:hover{transform:translateY(-2px)}.gh2{background:#111827;color:#fff;border:1px solid #111827}.go2{background:#fff;color:#334155;border:1.5px solid #e2e8f0}.tw2{background:#000;color:#fff;border:1px solid #000}.sb:hover{box-shadow:0 12px 28px rgba(15,23,42,.18)}"
+   }
+  ],
+  "howto": "Replace letter marks with official brand SVGs for production.",
+  "featured": false
+ },
+ {
+  "id": "input-floating",
+  "title": "Floating Label Input",
+  "category": "Forms & Inputs",
+  "desc": "Label floats up when the field has text or focus — pure CSS, no JS.",
+  "icon": "🎈",
+  "difficulty": "Intermediate",
+  "tags": [
+   "input",
+   "floating-label",
+   "css",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.fields{display:grid;gap:22px;width:min(380px,90vw);text-align:left}.fl{position:relative}.fl input{width:100%;padding:15px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1rem;background:#fff}.fl label{position:absolute;left:13px;top:50%;transform:translateY(-50%);background:#fff;padding:0 6px;color:#94a3b8;font-weight:700;transition:.18s;pointer-events:none}.fl input:focus{border-color:#2563eb;outline:3px solid #dbeafe}.fl input:focus+label,.fl input:not(:placeholder-shown)+label{top:0;font-size:.76rem;color:#2563eb}</style></head><body><main><h1>Floating Labels</h1><p class=\"sub2\">Type, then clear — the label glides both ways.</p><div class=\"stage\"><div class=\"fields\"><div class=\"fl\"><input id=\"f1\" placeholder=\" \"><label for=\"f1\">Full name</label></div><div class=\"fl\"><input id=\"f2\" placeholder=\" \" type=\"email\"><label for=\"f2\">Email address</label></div></div></div></main></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Floating Labels</h1><p class=\"sub2\">Type, then clear — the label glides both ways.</p><div class=\"stage\"><div class=\"fields\"><div class=\"fl\"><input id=\"f1\" placeholder=\" \"><label for=\"f1\">Full name</label></div><div class=\"fl\"><input id=\"f2\" placeholder=\" \" type=\"email\"><label for=\"f2\">Email address</label></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.fields{display:grid;gap:22px;width:min(380px,90vw);text-align:left}.fl{position:relative}.fl input{width:100%;padding:15px 16px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:1rem;background:#fff}.fl label{position:absolute;left:13px;top:50%;transform:translateY(-50%);background:#fff;padding:0 6px;color:#94a3b8;font-weight:700;transition:.18s;pointer-events:none}.fl input:focus{border-color:#2563eb;outline:3px solid #dbeafe}.fl input:focus+label,.fl input:not(:placeholder-shown)+label{top:0;font-size:.76rem;color:#2563eb}"
+   }
+  ],
+  "howto": "placeholder=\" \" (single space) is required for :placeholder-shown to work.",
+  "featured": false
+ },
+ {
+  "id": "input-underline",
+  "title": "Underline Input",
+  "category": "Forms & Inputs",
+  "desc": "Borderless fields with an animated underline that grows on focus.",
+  "icon": "〰️",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "underline",
+   "minimal",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffdf5;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.fields2{display:grid;gap:24px;width:min(380px,90vw);text-align:left}.fields2 label{font-weight:900;font-size:.78rem;letter-spacing:.08em;color:#475569}.fields2 input{display:block;width:100%;margin-top:8px;padding:10px 2px;border:0;border-bottom:2px solid #cbd5e1;font-size:1.1rem;background:transparent}.fields2 input:focus{outline:none;border-bottom-color:#2563eb;box-shadow:0 2px 0 #2563eb}</style></head><body><main><h1>Underline Inputs</h1><p class=\"sub2\">Minimal fields, animated underline.</p><div class=\"stage\"><div class=\"fields2\"><label>NAME<input placeholder=\"Atharva\"></label><label>EMAIL<input placeholder=\"you@example.com\"></label></div></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Underline Inputs</h1><p class=\"sub2\">Minimal fields, animated underline.</p><div class=\"stage\"><div class=\"fields2\"><label>NAME<input placeholder=\"Atharva\"></label><label>EMAIL<input placeholder=\"you@example.com\"></label></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffdf5;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.fields2{display:grid;gap:24px;width:min(380px,90vw);text-align:left}.fields2 label{font-weight:900;font-size:.78rem;letter-spacing:.08em;color:#475569}.fields2 input{display:block;width:100%;margin-top:8px;padding:10px 2px;border:0;border-bottom:2px solid #cbd5e1;font-size:1.1rem;background:transparent}.fields2 input:focus{outline:none;border-bottom-color:#2563eb;box-shadow:0 2px 0 #2563eb}"
+   }
+  ],
+  "howto": "The underline grows via border-color + a 2px shadow on focus.",
+  "featured": false
+ },
+ {
+  "id": "input-icon",
+  "title": "Inputs with Icons",
+  "category": "Forms & Inputs",
+  "desc": "Email, search and password fields with leading/trailing icons.",
+  "icon": "🔍",
+  "difficulty": "Beginner",
+  "tags": [
+   "input",
+   "icon",
+   "search",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.iwrap{display:flex;align-items:center;gap:9px;width:min(400px,92vw);background:#fff;border:1.5px solid #cbd5e1;border-radius:13px;padding:4px 13px}.iwrap:focus-within{border-color:#2563eb;outline:3px solid #dbeafe}.iwrap input{flex:1;border:0;outline:0;padding:12px 0;font-size:1rem;min-width:0}.iwrap button{border:0;background:none;cursor:pointer;font-size:1.05rem}</style></head><body><main><h1>Icon Inputs</h1><p class=\"sub2\">Icons sit inside the field; the eye toggles password visibility.</p><div class=\"stage\"><div class=\"iwrap\"><span>✉️</span><input id=\"em2\" placeholder=\"Email address\"></div><div class=\"iwrap\"><span>🔒</span><input id=\"pw9\" type=\"password\" placeholder=\"Password\"><button type=\"button\" id=\"eyeBtn\" aria-label=\"Toggle password visibility\">👁️</button></div></div></main><script>eyeBtn.onclick=function(){pw9.type=pw9.type==='password'?'text':'password';eyeBtn.textContent=pw9.type==='password'?'👁️':'🙈';};</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Icon Inputs</h1><p class=\"sub2\">Icons sit inside the field; the eye toggles password visibility.</p><div class=\"stage\"><div class=\"iwrap\"><span>✉️</span><input id=\"em2\" placeholder=\"Email address\"></div><div class=\"iwrap\"><span>🔒</span><input id=\"pw9\" type=\"password\" placeholder=\"Password\"><button type=\"button\" id=\"eyeBtn\" aria-label=\"Toggle password visibility\">👁️</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.iwrap{display:flex;align-items:center;gap:9px;width:min(400px,92vw);background:#fff;border:1.5px solid #cbd5e1;border-radius:13px;padding:4px 13px}.iwrap:focus-within{border-color:#2563eb;outline:3px solid #dbeafe}.iwrap input{flex:1;border:0;outline:0;padding:12px 0;font-size:1rem;min-width:0}.iwrap button{border:0;background:none;cursor:pointer;font-size:1.05rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "eyeBtn.onclick=function(){pw9.type=pw9.type==='password'?'text':'password';eyeBtn.textContent=pw9.type==='password'?'👁️':'🙈';};"
+   }
+  ],
+  "howto": ":focus-within highlights the whole wrapper, not just the input.",
+  "featured": false
+ },
+ {
+  "id": "input-search-pill",
+  "title": "Pill Search Input",
+  "category": "Forms & Inputs",
+  "desc": "Rounded search bar with a button inside that filters a live list.",
+  "icon": "🔎",
+  "difficulty": "Beginner",
+  "tags": [
+   "search",
+   "input",
+   "pill",
+   "filter"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.pillsearch{display:flex;align-items:center;gap:9px;width:min(460px,94vw);background:#fff;border:1.5px solid #bae6fd;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 14px 34px rgba(2,132,199,.12)}.pillsearch input{flex:1;border:0;outline:0;font-size:1rem;min-width:0}.pillsearch button{border:0;background:#0284c7;color:#fff;border-radius:999px;padding:11px 20px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Pill Search</h1><p class=\"sub2\">Type \"game\" or \"login\" — results filter as you type.</p><div class=\"stage\"><div class=\"pillsearch\"><span>⌕</span><input id=\"sq\" placeholder=\"Search snippets…\"><button id=\"sqBtn\">Search</button></div><p id=\"sqOut\" style=\"font-weight:800;color:#0369a1\"></p></div></main><script>var lib=['Snake Game','Glass Login','JWT Auth API','Pomodoro Timer','Weather Widget','Memory Match'];function run(){var v=sq.value.toLowerCase();var hits=lib.filter(function(x){return x.toLowerCase().indexOf(v)>=0});sqOut.textContent=v?('Found '+hits.length+': '+hits.join(', ')):'Type to search the mini library.';}sq.addEventListener('input',run);sqBtn.onclick=run;run();</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Pill Search</h1><p class=\"sub2\">Type \"game\" or \"login\" — results filter as you type.</p><div class=\"stage\"><div class=\"pillsearch\"><span>⌕</span><input id=\"sq\" placeholder=\"Search snippets…\"><button id=\"sqBtn\">Search</button></div><p id=\"sqOut\" style=\"font-weight:800;color:#0369a1\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.pillsearch{display:flex;align-items:center;gap:9px;width:min(460px,94vw);background:#fff;border:1.5px solid #bae6fd;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 14px 34px rgba(2,132,199,.12)}.pillsearch input{flex:1;border:0;outline:0;font-size:1rem;min-width:0}.pillsearch button{border:0;background:#0284c7;color:#fff;border-radius:999px;padding:11px 20px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var lib=['Snake Game','Glass Login','JWT Auth API','Pomodoro Timer','Weather Widget','Memory Match'];function run(){var v=sq.value.toLowerCase();var hits=lib.filter(function(x){return x.toLowerCase().indexOf(v)>=0});sqOut.textContent=v?('Found '+hits.length+': '+hits.join(', ')):'Type to search the mini library.';}sq.addEventListener('input',run);sqBtn.onclick=run;run();"
+   }
+  ],
+  "howto": "Button inside the pill needs the wrapper to be flex with padding.",
+  "featured": false
+ },
+ {
+  "id": "custom-checkboxes",
+  "title": "Custom Checkboxes",
+  "category": "Forms & Inputs",
+  "desc": "Hidden native checkboxes with styled animated check boxes and cards.",
+  "icon": "☑️",
+  "difficulty": "Beginner",
+  "tags": [
+   "checkbox",
+   "custom",
+   "form",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.cbx{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:15px 17px;width:min(400px,92vw);cursor:pointer;font-weight:700;text-align:left}.cbx input{display:none}.cbx .box{width:26px;height:26px;border-radius:8px;border:2px solid #cbd5e1;display:grid;place-items:center;color:transparent;font-weight:900;transition:.18s;flex:none}.cbx input:checked~.box{background:#2563eb;border-color:#2563eb;color:#fff}.cbx:has(input:checked){border-color:#93c5fd;background:#eff6ff}</style></head><body><main><h1>Custom Checkboxes</h1><p class=\"sub2\">Click — box fills, check draws in, card highlights.</p><div class=\"stage\"><label class=\"cbx\"><input type=\"checkbox\" checked><span class=\"box\">✓</span> Email me product updates</label><label class=\"cbx\"><input type=\"checkbox\"><span class=\"box\">✓</span> Weekly digest (Fridays)</label><label class=\"cbx\"><input type=\"checkbox\"><span class=\"box\">✓</span> SMS alerts for deadlines</label></div></main></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Custom Checkboxes</h1><p class=\"sub2\">Click — box fills, check draws in, card highlights.</p><div class=\"stage\"><label class=\"cbx\"><input type=\"checkbox\" checked><span class=\"box\">✓</span> Email me product updates</label><label class=\"cbx\"><input type=\"checkbox\"><span class=\"box\">✓</span> Weekly digest (Fridays)</label><label class=\"cbx\"><input type=\"checkbox\"><span class=\"box\">✓</span> SMS alerts for deadlines</label></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.cbx{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:15px 17px;width:min(400px,92vw);cursor:pointer;font-weight:700;text-align:left}.cbx input{display:none}.cbx .box{width:26px;height:26px;border-radius:8px;border:2px solid #cbd5e1;display:grid;place-items:center;color:transparent;font-weight:900;transition:.18s;flex:none}.cbx input:checked~.box{background:#2563eb;border-color:#2563eb;color:#fff}.cbx:has(input:checked){border-color:#93c5fd;background:#eff6ff}"
+   }
+  ],
+  "howto": ":has() highlights the whole row when checked. Fallback: JS class toggle.",
+  "featured": false
+ },
+ {
+  "id": "radio-pills",
+  "title": "Radio Pill Selector",
+  "category": "Forms & Inputs",
+  "desc": "Plan picker built from radio inputs styled as selectable pills.",
+  "icon": "💊",
+  "difficulty": "Beginner",
+  "tags": [
+   "radio",
+   "pills",
+   "selector",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.rpills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.rpills input{display:none}.rpills span{display:inline-block;border:2px solid #ddd6fe;background:#fff;color:#6d28d9;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;transition:.18s}.rpills input:checked+span{background:#7c3aed;color:#fff;border-color:#7c3aed;box-shadow:0 10px 24px rgba(124,58,237,.35)}</style></head><body><main><h1>Radio Pills</h1><p class=\"sub2\">Pick a plan — only one pill stays lit.</p><div class=\"stage\"><div class=\"rpills\" id=\"rpills\"><label><input type=\"radio\" name=\"plan\"><span>Free</span></label><label><input type=\"radio\" name=\"plan\" checked><span>Pro ₹499</span></label><label><input type=\"radio\" name=\"plan\"><span>Team ₹1,499</span></label></div><p id=\"rOut\" style=\"font-weight:900;color:#7c3aed\"></p></div></main><script>function sync(){var sel=document.querySelector('input[name=plan]:checked');rOut.textContent='Selected: '+(sel?sel.nextElementSibling.textContent:'—');}rpills.querySelectorAll('input').forEach(function(r){r.addEventListener('change',sync)});sync();</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Radio Pills</h1><p class=\"sub2\">Pick a plan — only one pill stays lit.</p><div class=\"stage\"><div class=\"rpills\" id=\"rpills\"><label><input type=\"radio\" name=\"plan\"><span>Free</span></label><label><input type=\"radio\" name=\"plan\" checked><span>Pro ₹499</span></label><label><input type=\"radio\" name=\"plan\"><span>Team ₹1,499</span></label></div><p id=\"rOut\" style=\"font-weight:900;color:#7c3aed\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.rpills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.rpills input{display:none}.rpills span{display:inline-block;border:2px solid #ddd6fe;background:#fff;color:#6d28d9;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;transition:.18s}.rpills input:checked+span{background:#7c3aed;color:#fff;border-color:#7c3aed;box-shadow:0 10px 24px rgba(124,58,237,.35)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function sync(){var sel=document.querySelector('input[name=plan]:checked');rOut.textContent='Selected: '+(sel?sel.nextElementSibling.textContent:'—');}rpills.querySelectorAll('input').forEach(function(r){r.addEventListener('change',sync)});sync();"
+   }
+  ],
+  "howto": "name=\"plan\" enforces single-choice; :checked+span styles the pill.",
+  "featured": false
+ },
+ {
+  "id": "toggle-switches",
+  "title": "Toggle Switch Collection",
+  "category": "Forms & Inputs",
+  "desc": "Three switch styles: classic, iOS-style and labeled on/off.",
+  "icon": "🔀",
+  "difficulty": "Beginner",
+  "tags": [
+   "toggle",
+   "switch",
+   "settings",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.trows{display:grid;gap:13px;width:min(380px,92vw);text-align:left}.trows label{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:14px 17px;font-weight:800;cursor:pointer}.tg{display:none}.tg+i{width:52px;height:29px;border-radius:999px;background:#cbd5e1;position:relative;transition:.2s;flex:none}.tg+i:before{content:\"\";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}.tg:checked+i{background:#2563eb}.tg:checked+i:before{transform:translateX(23px)}.tg.violet:checked+i{background:#7c3aed}.tg.green:checked+i{background:#16a34a}</style></head><body><main><h1>Toggle Switches</h1><p class=\"sub2\">Wi-Fi, Bluetooth and Dark mode — all working switches.</p><div class=\"stage\"><div class=\"trows\"><label><span>📶 Wi-Fi</span><input type=\"checkbox\" checked class=\"tg\"><i></i></label><label><span>🌙 Dark mode</span><input type=\"checkbox\" class=\"tg violet\"><i></i></label><label><span>🔔 Notifications</span><input type=\"checkbox\" checked class=\"tg green\"><i></i></label></div></div></main></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Toggle Switches</h1><p class=\"sub2\">Wi-Fi, Bluetooth and Dark mode — all working switches.</p><div class=\"stage\"><div class=\"trows\"><label><span>📶 Wi-Fi</span><input type=\"checkbox\" checked class=\"tg\"><i></i></label><label><span>🌙 Dark mode</span><input type=\"checkbox\" class=\"tg violet\"><i></i></label><label><span>🔔 Notifications</span><input type=\"checkbox\" checked class=\"tg green\"><i></i></label></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.trows{display:grid;gap:13px;width:min(380px,92vw);text-align:left}.trows label{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:14px 17px;font-weight:800;cursor:pointer}.tg{display:none}.tg+i{width:52px;height:29px;border-radius:999px;background:#cbd5e1;position:relative;transition:.2s;flex:none}.tg+i:before{content:\"\";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}.tg:checked+i{background:#2563eb}.tg:checked+i:before{transform:translateX(23px)}.tg.violet:checked+i{background:#7c3aed}.tg.green:checked+i{background:#16a34a}"
+   }
+  ],
+  "howto": "Knob translateX = track width - knob - gaps (52-23-6=23px).",
+  "featured": false
+ },
+ {
+  "id": "segmented-tabs-input",
+  "title": "Weekday Segmented Tabs",
+  "category": "Forms & Inputs",
+  "desc": "Segmented control wired to content panels — mini tabs pattern.",
+  "icon": "📅",
+  "difficulty": "Beginner",
+  "tags": [
+   "tabs",
+   "segmented",
+   "content"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.seg2{display:inline-flex;background:#f1f5f9;border-radius:999px;padding:5px;gap:3px}.seg2 button{border:0;background:transparent;border-radius:999px;padding:10px 18px;font-weight:900;cursor:pointer;color:#64748b}.seg2 button.on{background:#0f172a;color:#fff}.panel2{width:min(440px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;font-weight:700;color:#475569;min-height:84px}</style></head><body><main><h1>Segmented Tabs</h1><p class=\"sub2\">Switch days — the panel below changes.</p><div class=\"stage\"><div class=\"seg2\" id=\"seg2\"><button class=\"on\" data-d=\"Mon\">Mon</button><button data-d=\"Tue\">Tue</button><button data-d=\"Wed\">Wed</button><button data-d=\"Thu\">Thu</button></div><div class=\"panel2\" id=\"panel2\"></div></div></main><script>var data={Mon:'🚀 Monday: plan the week, ship the first feature.',Tue:'🛠️ Tuesday: build day — no meetings before noon.',Wed:'🧪 Wednesday: testing, reviews and polish.',Thu:'🎉 Thursday: demo day and retro notes.'};function show(d){panel2.textContent=data[d];}seg2.querySelectorAll('button').forEach(function(b){b.onclick=function(){seg2.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');show(b.dataset.d);};});show('Mon');</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Segmented Tabs</h1><p class=\"sub2\">Switch days — the panel below changes.</p><div class=\"stage\"><div class=\"seg2\" id=\"seg2\"><button class=\"on\" data-d=\"Mon\">Mon</button><button data-d=\"Tue\">Tue</button><button data-d=\"Wed\">Wed</button><button data-d=\"Thu\">Thu</button></div><div class=\"panel2\" id=\"panel2\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.seg2{display:inline-flex;background:#f1f5f9;border-radius:999px;padding:5px;gap:3px}.seg2 button{border:0;background:transparent;border-radius:999px;padding:10px 18px;font-weight:900;cursor:pointer;color:#64748b}.seg2 button.on{background:#0f172a;color:#fff}.panel2{width:min(440px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;font-weight:700;color:#475569;min-height:84px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var data={Mon:'🚀 Monday: plan the week, ship the first feature.',Tue:'🛠️ Tuesday: build day — no meetings before noon.',Wed:'🧪 Wednesday: testing, reviews and polish.',Thu:'🎉 Thursday: demo day and retro notes.'};function show(d){panel2.textContent=data[d];}seg2.querySelectorAll('button').forEach(function(b){b.onclick=function(){seg2.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');show(b.dataset.d);};});show('Mon');"
+   }
+  ],
+  "howto": "data-d keys map buttons to a content object — scale to real tabs.",
+  "featured": false
+ },
+ {
+  "id": "textarea-counter",
+  "title": "Character Counter Box",
+  "category": "Forms & Inputs",
+  "desc": "Post composer with live character count, ring progress and a hard limit.",
+  "icon": "✍️",
+  "difficulty": "Beginner",
+  "tags": [
+   "textarea",
+   "counter",
+   "limit",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.composer{width:min(480px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:18px;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.composer textarea{width:100%;min-height:110px;border:0;resize:none;font-size:1.05rem;font-family:inherit;outline:none}.crow{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1f5f9;padding-top:13px}#ringWrap{display:flex;align-items:center;gap:9px;font-weight:900}#postBtn{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:11px 22px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Character Counter</h1><p class=\"sub2\">280 characters max — watch the ring fill and turn red.</p><div class=\"stage\"><div class=\"composer\"><textarea id=\"ta\" maxlength=\"300\" placeholder=\"What is happening?\"></textarea><div class=\"crow\"><span id=\"ringWrap\"><svg width=\"34\" height=\"34\" viewBox=\"0 0 34 34\"><circle cx=\"17\" cy=\"17\" r=\"14\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"3\"/><circle id=\"ring\" cx=\"17\" cy=\"17\" r=\"14\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-dasharray=\"87.9\" stroke-dashoffset=\"87.9\" transform=\"rotate(-90 17 17)\"/></svg><b id=\"left\">280</b></span><button id=\"postBtn\">Post</button></div></div></div></main><script>var LIMIT=280;function paint(){var n=ta.value.length,left=LIMIT-n;document.getElementById('left').textContent=left;var ring=document.getElementById('ring');var frac=Math.min(1,n/LIMIT);ring.style.strokeDashoffset=87.9*(1-frac);ring.style.stroke=left<0?'#dc2626':left<=20?'#f59e0b':'#2563eb';document.getElementById('left').style.color=left<0?'#dc2626':left<=20?'#d97706':'#0f172a';}ta.addEventListener('input',paint);postBtn.onclick=function(){if(ta.value.trim()){postBtn.textContent='Posted ✓';setTimeout(function(){postBtn.textContent='Post';ta.value='';paint();},1200);}};paint();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Character Counter</h1><p class=\"sub2\">280 characters max — watch the ring fill and turn red.</p><div class=\"stage\"><div class=\"composer\"><textarea id=\"ta\" maxlength=\"300\" placeholder=\"What is happening?\"></textarea><div class=\"crow\"><span id=\"ringWrap\"><svg width=\"34\" height=\"34\" viewBox=\"0 0 34 34\"><circle cx=\"17\" cy=\"17\" r=\"14\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"3\"/><circle id=\"ring\" cx=\"17\" cy=\"17\" r=\"14\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-dasharray=\"87.9\" stroke-dashoffset=\"87.9\" transform=\"rotate(-90 17 17)\"/></svg><b id=\"left\">280</b></span><button id=\"postBtn\">Post</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.composer{width:min(480px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:18px;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08)}.composer textarea{width:100%;min-height:110px;border:0;resize:none;font-size:1.05rem;font-family:inherit;outline:none}.crow{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1f5f9;padding-top:13px}#ringWrap{display:flex;align-items:center;gap:9px;font-weight:900}#postBtn{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:11px 22px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var LIMIT=280;function paint(){var n=ta.value.length,left=LIMIT-n;document.getElementById('left').textContent=left;var ring=document.getElementById('ring');var frac=Math.min(1,n/LIMIT);ring.style.strokeDashoffset=87.9*(1-frac);ring.style.stroke=left<0?'#dc2626':left<=20?'#f59e0b':'#2563eb';document.getElementById('left').style.color=left<0?'#dc2626':left<=20?'#d97706':'#0f172a';}ta.addEventListener('input',paint);postBtn.onclick=function(){if(ta.value.trim()){postBtn.textContent='Posted ✓';setTimeout(function(){postBtn.textContent='Post';ta.value='';paint();},1200);}};paint();"
+   }
+  ],
+  "howto": "SVG circle circumference (2πr ≈ 88) drives the dash offset ring.",
+  "featured": false
+ },
+ {
+  "id": "select-styled",
+  "title": "Styled Select Dropdown",
+  "category": "Forms & Inputs",
+  "desc": "Native select styled beautifully, with a live \"you selected\" readout.",
+  "icon": "⬇️",
+  "difficulty": "Beginner",
+  "tags": [
+   "select",
+   "dropdown",
+   "form"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.selwrap{position:relative;width:min(360px,92vw)}.selwrap select{width:100%;appearance:none;-webkit-appearance:none;padding:15px 44px 15px 17px;border:1.5px solid #fde68a;border-radius:14px;font-size:1.02rem;font-weight:700;background:#fffdf5;cursor:pointer}.selwrap>span{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:#b45309;font-weight:900}</style></head><body><main><h1>Styled Select</h1><p class=\"sub2\">Native select, custom chrome — accessible by default.</p><div class=\"stage\"><div class=\"selwrap\"><select id=\"sel\"><option>🌶️ Spicy — Level 3</option><option>🍜 Medium — Level 2</option><option>🥗 Mild — Level 1</option><option>🧊 No spice</option></select><span>▾</span></div><p id=\"selOut\" style=\"font-weight:900;color:#b45309\"></p></div></main><script>function sync2(){selOut.textContent='You picked: '+sel.value;}sel.addEventListener('change',sync2);sync2();</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Styled Select</h1><p class=\"sub2\">Native select, custom chrome — accessible by default.</p><div class=\"stage\"><div class=\"selwrap\"><select id=\"sel\"><option>🌶️ Spicy — Level 3</option><option>🍜 Medium — Level 2</option><option>🥗 Mild — Level 1</option><option>🧊 No spice</option></select><span>▾</span></div><p id=\"selOut\" style=\"font-weight:900;color:#b45309\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(720px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:30px;display:grid;gap:16px;justify-items:center}.selwrap{position:relative;width:min(360px,92vw)}.selwrap select{width:100%;appearance:none;-webkit-appearance:none;padding:15px 44px 15px 17px;border:1.5px solid #fde68a;border-radius:14px;font-size:1.02rem;font-weight:700;background:#fffdf5;cursor:pointer}.selwrap>span{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:#b45309;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function sync2(){selOut.textContent='You picked: '+sel.value;}sel.addEventListener('change',sync2);sync2();"
+   }
+  ],
+  "howto": "appearance:none + a pointer-events:none chevron keeps full keyboard access.",
+  "featured": false
+ },
+ {
+  "id": "card-product-mini",
+  "title": "Product Card (Mini)",
+  "category": "Commerce UI",
+  "desc": "Single product card: image area, rating, price and an Add button that counts up.",
+  "icon": "🛍️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "product",
+   "ecommerce"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pcard{width:min(320px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08);transition:.2s}.pcard:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(15,23,42,.14)}.pimg{height:190px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(140deg,#dbeafe,#fae8ff);position:relative}.pbadge{position:absolute;top:12px;left:12px;background:#dc2626;color:#fff;font-size:.72rem;font-weight:900;border-radius:999px;padding:5px 10px}.pbody{padding:18px}.pbody h3{margin:0 0 5px}.stars{color:#f59e0b;font-weight:800;margin:0 0 12px}.stars span{color:#94a3b8;font-weight:600;font-size:.85rem}.prow{display:flex;justify-content:space-between;align-items:center}.prow b{font-size:1.3rem}.prow button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Product Card</h1><p class=\"sub2\">Click Add — the cart count in the corner grows.</p><div class=\"stage\"><div class=\"pcard\"><div class=\"pimg\">🎧<span class=\"pbadge\">-30%</span></div><div class=\"pbody\"><h3>Wireless Headphones</h3><p class=\"stars\">★★★★☆ <span>4.3 (812)</span></p><div class=\"prow\"><b>₹2,799</b><button id=\"addBtn\">Add to cart</button></div></div></div><p id=\"cartMsg\" style=\"font-weight:900\"></p></div></main><script>var n=0;addBtn.onclick=function(){n++;cartMsg.textContent='🛒 Cart: '+n+' item(s) — ₹'+(2799*n).toLocaleString('en-IN');addBtn.textContent='Added ✓';setTimeout(function(){addBtn.textContent='Add to cart';},1200);}</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product Card</h1><p class=\"sub2\">Click Add — the cart count in the corner grows.</p><div class=\"stage\"><div class=\"pcard\"><div class=\"pimg\">🎧<span class=\"pbadge\">-30%</span></div><div class=\"pbody\"><h3>Wireless Headphones</h3><p class=\"stars\">★★★★☆ <span>4.3 (812)</span></p><div class=\"prow\"><b>₹2,799</b><button id=\"addBtn\">Add to cart</button></div></div></div><p id=\"cartMsg\" style=\"font-weight:900\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pcard{width:min(320px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.08);transition:.2s}.pcard:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(15,23,42,.14)}.pimg{height:190px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(140deg,#dbeafe,#fae8ff);position:relative}.pbadge{position:absolute;top:12px;left:12px;background:#dc2626;color:#fff;font-size:.72rem;font-weight:900;border-radius:999px;padding:5px 10px}.pbody{padding:18px}.pbody h3{margin:0 0 5px}.stars{color:#f59e0b;font-weight:800;margin:0 0 12px}.stars span{color:#94a3b8;font-weight:600;font-size:.85rem}.prow{display:flex;justify-content:space-between;align-items:center}.prow b{font-size:1.3rem}.prow button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var n=0;addBtn.onclick=function(){n++;cartMsg.textContent='🛒 Cart: '+n+' item(s) — ₹'+(2799*n).toLocaleString('en-IN');addBtn.textContent='Added ✓';setTimeout(function(){addBtn.textContent='Add to cart';},1200);}"
+   }
+  ],
+  "howto": "Image area is a gradient + emoji; swap for an <img> in production.",
+  "featured": false
+ },
+ {
+  "id": "card-featured-blog",
+  "title": "Featured Blog Card",
+  "category": "UI Components",
+  "desc": "Wide editorial card: big cover left, tag/title/excerpt/read-time right.",
+  "icon": "📰",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "blog",
+   "featured",
+   "editorial"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;font-family:Inter,system-ui,sans-serif;padding:26px;color:#451a03}.feat{display:grid;grid-template-columns:1fr 1.25fr;background:#fff;border:1px solid #fde68a;border-radius:26px;overflow:hidden;max-width:840px;box-shadow:0 22px 55px rgba(245,158,11,.14);transition:.2s}.feat:hover{transform:translateY(-4px)}@media(max-width:700px){.feat{grid-template-columns:1fr}}.cover{display:grid;place-items:center;font-size:5rem;background:linear-gradient(140deg,#f59e0b,#ec4899);min-height:230px}.fbody{padding:28px}.tag{background:#fef3c7;color:#92400e;border-radius:999px;padding:5px 12px;font-size:.72rem;font-weight:900;letter-spacing:.08em}.fbody h2{margin:14px 0 9px;line-height:1.3}.fbody p{color:#78716c;line-height:1.65}.meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#a8a29e;font-weight:800;font-size:.86rem;margin-top:18px}.meta a{margin-left:auto;color:#d97706;font-weight:900;text-decoration:none}</style></head><body><main><article class=\"feat\"><div class=\"cover\">🚀</div><div class=\"fbody\"><span class=\"tag\">JAVASCRIPT</span><h2>10 JavaScript habits that quietly make you a better developer</h2><p>Small, boring improvements — naming, early returns, pure functions — compound into code that is a joy to read and hard to break.</p><div class=\"meta\"><span>👤 Atharva S.</span><span>⏱ 6 min read</span><a href=\"#\">Read story →</a></div></div></article></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><article class=\"feat\"><div class=\"cover\">🚀</div><div class=\"fbody\"><span class=\"tag\">JAVASCRIPT</span><h2>10 JavaScript habits that quietly make you a better developer</h2><p>Small, boring improvements — naming, early returns, pure functions — compound into code that is a joy to read and hard to break.</p><div class=\"meta\"><span>👤 Atharva S.</span><span>⏱ 6 min read</span><a href=\"#\">Read story →</a></div></div></article></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;font-family:Inter,system-ui,sans-serif;padding:26px;color:#451a03}.feat{display:grid;grid-template-columns:1fr 1.25fr;background:#fff;border:1px solid #fde68a;border-radius:26px;overflow:hidden;max-width:840px;box-shadow:0 22px 55px rgba(245,158,11,.14);transition:.2s}.feat:hover{transform:translateY(-4px)}@media(max-width:700px){.feat{grid-template-columns:1fr}}.cover{display:grid;place-items:center;font-size:5rem;background:linear-gradient(140deg,#f59e0b,#ec4899);min-height:230px}.fbody{padding:28px}.tag{background:#fef3c7;color:#92400e;border-radius:999px;padding:5px 12px;font-size:.72rem;font-weight:900;letter-spacing:.08em}.fbody h2{margin:14px 0 9px;line-height:1.3}.fbody p{color:#78716c;line-height:1.65}.meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#a8a29e;font-weight:800;font-size:.86rem;margin-top:18px}.meta a{margin-left:auto;color:#d97706;font-weight:900;text-decoration:none}"
+   }
+  ],
+  "howto": "Grid 1fr/1.25fr splits cover from text; stacks on mobile.",
+  "featured": false
+ },
+ {
+  "id": "card-stat-spark",
+  "title": "Analytics Stat Card",
+  "category": "Dashboards & Layouts",
+  "desc": "KPI card with trend badge and CSS spark bars that grow on load.",
+  "icon": "📈",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "stat",
+   "analytics",
+   "dashboard"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.stat{width:min(340px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.07)}.stop{display:flex;justify-content:space-between}.slabel{color:#94a3b8;font-weight:900;font-size:.74rem;letter-spacing:.1em}.trend{border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:900}.trend.up{background:#dcfce7;color:#166534}.sval{font-size:2rem;font-weight:900;margin:8px 0 16px}.bars{display:flex;gap:7px;align-items:flex-end;height:76px}.bars i{flex:1;height:var(--h);border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#38bdf8,#2563eb);animation:grow .8s cubic-bezier(.2,.8,.2,1) both}.bars i:nth-child(2){animation-delay:.08s}.bars i:nth-child(3){animation-delay:.16s}.bars i:nth-child(4){animation-delay:.24s}.bars i:nth-child(5){animation-delay:.32s}.bars i:nth-child(6){animation-delay:.4s}@keyframes grow{from{height:4%}}.stat small{color:#94a3b8;font-weight:700}</style></head><body><main><h1>Stat Card</h1><p class=\"sub2\">Bars grow with staggered delays — zero JS.</p><div class=\"stage\"><div class=\"stat\"><div class=\"stop\"><span class=\"slabel\">REVENUE</span><span class=\"trend up\">↑ 18.2%</span></div><div class=\"sval\">₹84,200</div><div class=\"bars\"><i style=\"--h:38%\"></i><i style=\"--h:55%\"></i><i style=\"--h:44%\"></i><i style=\"--h:70%\"></i><i style=\"--h:62%\"></i><i style=\"--h:92%\"></i></div><small>vs last month · updated just now</small></div></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Stat Card</h1><p class=\"sub2\">Bars grow with staggered delays — zero JS.</p><div class=\"stage\"><div class=\"stat\"><div class=\"stop\"><span class=\"slabel\">REVENUE</span><span class=\"trend up\">↑ 18.2%</span></div><div class=\"sval\">₹84,200</div><div class=\"bars\"><i style=\"--h:38%\"></i><i style=\"--h:55%\"></i><i style=\"--h:44%\"></i><i style=\"--h:70%\"></i><i style=\"--h:62%\"></i><i style=\"--h:92%\"></i></div><small>vs last month · updated just now</small></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.stat{width:min(340px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left;box-shadow:0 16px 40px rgba(15,23,42,.07)}.stop{display:flex;justify-content:space-between}.slabel{color:#94a3b8;font-weight:900;font-size:.74rem;letter-spacing:.1em}.trend{border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:900}.trend.up{background:#dcfce7;color:#166534}.sval{font-size:2rem;font-weight:900;margin:8px 0 16px}.bars{display:flex;gap:7px;align-items:flex-end;height:76px}.bars i{flex:1;height:var(--h);border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#38bdf8,#2563eb);animation:grow .8s cubic-bezier(.2,.8,.2,1) both}.bars i:nth-child(2){animation-delay:.08s}.bars i:nth-child(3){animation-delay:.16s}.bars i:nth-child(4){animation-delay:.24s}.bars i:nth-child(5){animation-delay:.32s}.bars i:nth-child(6){animation-delay:.4s}@keyframes grow{from{height:4%}}.stat small{color:#94a3b8;font-weight:700}"
+   }
+  ],
+  "howto": "Bars use a --h custom property per bar plus grow animation.",
+  "featured": false
+ },
+ {
+  "id": "card-testimonial-one",
+  "title": "Single Testimonial Card",
+  "category": "UI Components",
+  "desc": "One glowing testimonial: stars, quote, avatar initials and role.",
+  "icon": "💬",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "testimonial",
+   "quote",
+   "social-proof"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tcard{width:min(460px,94vw);background:#fff;border:1px solid #fae8ff;border-radius:24px;padding:28px;text-align:left;box-shadow:0 20px 50px rgba(219,39,119,.12);margin:0}.tstars{color:#f59e0b;letter-spacing:.15em}.tcard blockquote{margin:14px 0 18px;font-size:1.08rem;line-height:1.65;color:#3f3f46}.tcard figcaption{display:flex;gap:12px;align-items:center}.tava{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:900}.tcard figcaption small{display:block;color:#94a3b8;font-weight:700}</style></head><body><main><h1>Testimonial</h1><p class=\"sub2\">The kind of card that lives under every hero.</p><div class=\"stage\"><figure class=\"tcard\"><div class=\"tstars\">★★★★★</div><blockquote>“I shipped my college project in one evening using the JWT and dashboard snippets. The live preview made choosing effortless.”</blockquote><figcaption><span class=\"tava\">PS</span><span><b>Priya Sharma</b><small>Frontend Developer, Pune</small></span></figcaption></figure></div></main></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Testimonial</h1><p class=\"sub2\">The kind of card that lives under every hero.</p><div class=\"stage\"><figure class=\"tcard\"><div class=\"tstars\">★★★★★</div><blockquote>“I shipped my college project in one evening using the JWT and dashboard snippets. The live preview made choosing effortless.”</blockquote><figcaption><span class=\"tava\">PS</span><span><b>Priya Sharma</b><small>Frontend Developer, Pune</small></span></figcaption></figure></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.tcard{width:min(460px,94vw);background:#fff;border:1px solid #fae8ff;border-radius:24px;padding:28px;text-align:left;box-shadow:0 20px 50px rgba(219,39,119,.12);margin:0}.tstars{color:#f59e0b;letter-spacing:.15em}.tcard blockquote{margin:14px 0 18px;font-size:1.08rem;line-height:1.65;color:#3f3f46}.tcard figcaption{display:flex;gap:12px;align-items:center}.tava{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:900}.tcard figcaption small{display:block;color:#94a3b8;font-weight:700}"
+   }
+  ],
+  "howto": "Initials avatar avoids images; gradient keeps it lively.",
+  "featured": false
+ },
+ {
+  "id": "card-notifications",
+  "title": "Notifications Card",
+  "category": "UI Components",
+  "desc": "Notification list with unread dots and a working Mark-all-read.",
+  "icon": "🔔",
+  "difficulty": "Intermediate",
+  "tags": [
+   "card",
+   "notifications",
+   "list",
+   "inbox"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ncard{width:min(440px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:18px;text-align:left;box-shadow:0 18px 45px rgba(15,23,42,.08)}.nhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.nhead i{background:#dc2626;color:#fff;border-radius:999px;font-style:normal;font-size:.72rem;padding:2px 8px;margin-left:5px}.nhead button{border:0;background:#eff6ff;color:#2563eb;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer}.nrow{display:flex;gap:12px;padding:12px 8px;border-radius:13px;align-items:flex-start}.nrow.unread{background:#eff6ff}.nic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;flex:none}.nrow p{margin:0;line-height:1.45}.nrow small{color:#94a3b8;font-weight:700}.ndot{width:9px;height:9px;border-radius:50%;background:#2563eb;margin-left:auto;margin-top:7px;flex:none}</style></head><body><main><h1>Notifications</h1><p class=\"sub2\">Click Mark all read — dots and badge clear.</p><div class=\"stage\"><div class=\"ncard\"><div class=\"nhead\"><b>Notifications <i id=\"nBadge\">3</i></b><button id=\"readBtn\">Mark all read</button></div><div id=\"nList\"></div></div></div></main><script>var notes=[['💬','<b>Priya</b> replied: “Preview looks great!”','2m','#fae8ff',1],['⭐','Your snippet <b>JWT Auth</b> got a new star','18m','#fef3c7',1],['🚀','Deploy succeeded for <b>movie-app</b>','1h','#dcfce7',1],['🧾','Invoice <b>#2041</b> is ready to download','Yesterday','#e0f2fe',0]];function render(){nList.innerHTML=notes.map(function(n){return '<div class=\"nrow'+(n[4]?' unread':'')+'\"><span class=\"nic\" style=\"background:'+n[3]+'\">'+n[0]+'</span><p>'+n[1]+'<br><small>'+n[2]+'</small></p>'+(n[4]?'<span class=\"ndot\"></span>':'')+'</div>'}).join('');var c=notes.filter(function(n){return n[4]}).length;nBadge.textContent=c;nBadge.style.display=c?'inline':'none';}readBtn.onclick=function(){notes.forEach(function(n){n[4]=0});render();};render();</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Notifications</h1><p class=\"sub2\">Click Mark all read — dots and badge clear.</p><div class=\"stage\"><div class=\"ncard\"><div class=\"nhead\"><b>Notifications <i id=\"nBadge\">3</i></b><button id=\"readBtn\">Mark all read</button></div><div id=\"nList\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ncard{width:min(440px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:18px;text-align:left;box-shadow:0 18px 45px rgba(15,23,42,.08)}.nhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.nhead i{background:#dc2626;color:#fff;border-radius:999px;font-style:normal;font-size:.72rem;padding:2px 8px;margin-left:5px}.nhead button{border:0;background:#eff6ff;color:#2563eb;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer}.nrow{display:flex;gap:12px;padding:12px 8px;border-radius:13px;align-items:flex-start}.nrow.unread{background:#eff6ff}.nic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;flex:none}.nrow p{margin:0;line-height:1.45}.nrow small{color:#94a3b8;font-weight:700}.ndot{width:9px;height:9px;border-radius:50%;background:#2563eb;margin-left:auto;margin-top:7px;flex:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var notes=[['💬','<b>Priya</b> replied: “Preview looks great!”','2m','#fae8ff',1],['⭐','Your snippet <b>JWT Auth</b> got a new star','18m','#fef3c7',1],['🚀','Deploy succeeded for <b>movie-app</b>','1h','#dcfce7',1],['🧾','Invoice <b>#2041</b> is ready to download','Yesterday','#e0f2fe',0]];function render(){nList.innerHTML=notes.map(function(n){return '<div class=\"nrow'+(n[4]?' unread':'')+'\"><span class=\"nic\" style=\"background:'+n[3]+'\">'+n[0]+'</span><p>'+n[1]+'<br><small>'+n[2]+'</small></p>'+(n[4]?'<span class=\"ndot\"></span>':'')+'</div>'}).join('');var c=notes.filter(function(n){return n[4]}).length;nBadge.textContent=c;nBadge.style.display=c?'inline':'none';}readBtn.onclick=function(){notes.forEach(function(n){n[4]=0});render();};render();"
+   }
+  ],
+  "howto": "Unread = blue tint + dot; badge counts unread only.",
+  "featured": false
+ },
+ {
+  "id": "card-weather-ui",
+  "title": "Weather Widget Card",
+  "category": "UI Components",
+  "desc": "Gradient weather card: city, big temperature and an hourly strip.",
+  "icon": "🌦️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "weather",
+   "widget"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wcard{width:min(380px,94vw);border-radius:26px;padding:24px;color:#fff;background:linear-gradient(150deg,#2563eb,#0ea5e9 60%,#38bdf8);text-align:left;box-shadow:0 24px 55px rgba(2,132,199,.35)}.wtop{display:flex;justify-content:space-between}.wtop h2{margin:0}.wtop p{margin:5px 0 0;opacity:.85}.wicon{font-size:2.6rem}.wtemp{font-size:4.2rem;font-weight:900;margin:14px 0}.hours{display:flex;gap:8px}.hours div{flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:15px;padding:10px 4px;text-align:center;font-weight:800}.hours small{display:block;opacity:.85;font-size:.72rem}</style></head><body><main><h1>Weather Card</h1><p class=\"sub2\">Static demo data — wire it to OpenWeather API for real values.</p><div class=\"stage\"><div class=\"wcard\"><div class=\"wtop\"><div><h2>Pune</h2><p>Partly cloudy · H 31° L 19°</p></div><span class=\"wicon\">⛅</span></div><div class=\"wtemp\">27°</div><div class=\"hours\" id=\"hours\"></div></div></div></main><script>var hrs=[['Now','⛅','27°'],['1PM','☀️','29°'],['2PM','🌤️','30°'],['3PM','🌦️','28°'],['4PM','🌧️','25°']];hours.innerHTML=hrs.map(function(h){return '<div><small>'+h[0]+'</small>'+h[1]+'<br>'+h[2]+'</div>'}).join('');</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Weather Card</h1><p class=\"sub2\">Static demo data — wire it to OpenWeather API for real values.</p><div class=\"stage\"><div class=\"wcard\"><div class=\"wtop\"><div><h2>Pune</h2><p>Partly cloudy · H 31° L 19°</p></div><span class=\"wicon\">⛅</span></div><div class=\"wtemp\">27°</div><div class=\"hours\" id=\"hours\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wcard{width:min(380px,94vw);border-radius:26px;padding:24px;color:#fff;background:linear-gradient(150deg,#2563eb,#0ea5e9 60%,#38bdf8);text-align:left;box-shadow:0 24px 55px rgba(2,132,199,.35)}.wtop{display:flex;justify-content:space-between}.wtop h2{margin:0}.wtop p{margin:5px 0 0;opacity:.85}.wicon{font-size:2.6rem}.wtemp{font-size:4.2rem;font-weight:900;margin:14px 0}.hours{display:flex;gap:8px}.hours div{flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:15px;padding:10px 4px;text-align:center;font-weight:800}.hours small{display:block;opacity:.85;font-size:.72rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var hrs=[['Now','⛅','27°'],['1PM','☀️','29°'],['2PM','🌤️','30°'],['3PM','🌦️','28°'],['4PM','🌧️','25°']];hours.innerHTML=hrs.map(function(h){return '<div><small>'+h[0]+'</small>'+h[1]+'<br>'+h[2]+'</div>'}).join('');"
+   }
+  ],
+  "howto": "Glass hourly chips over one gradient — the standard weather UI recipe.",
+  "featured": false
+ },
+ {
+  "id": "card-music-mini",
+  "title": "Now Playing Mini Card",
+  "category": "UI Components",
+  "desc": "Compact player row with animated equalizer bars when playing.",
+  "icon": "🎵",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "music",
+   "player",
+   "equalizer"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mcard{display:flex;gap:15px;align-items:center;width:min(440px,94vw);background:#151022;border:1px solid #2c2145;border-radius:20px;padding:17px;color:#fff;text-align:left}.mart{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,#f59e0b,#ec4899);flex:none}.minfo{flex:1}.minfo small{display:block;color:#a79fc0;margin-top:2px}.eq{display:flex;gap:3px;align-items:flex-end;height:16px;margin-top:8px}.eq i{width:4px;height:5px;border-radius:3px;background:#ec4899}.eq.playing i{animation:eq .7s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}@keyframes eq{to{height:16px}}#mPlay{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font-size:1.1rem;cursor:pointer;flex:none}</style></head><body><main><h1>Now Playing</h1><p class=\"sub2\">Press play — the equalizer dances.</p><div class=\"stage\"><div class=\"mcard\"><div class=\"mart\">🎧</div><div class=\"minfo\"><b>Midnight Drive</b><small>VibeLab Ensemble</small><div class=\"eq\" id=\"eq\"><i></i><i></i><i></i><i></i></div></div><button id=\"mPlay\">▶</button></div></div></main><script>mPlay.onclick=function(){var on=eq.classList.toggle('playing');mPlay.textContent=on?'❚❚':'▶';};</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Now Playing</h1><p class=\"sub2\">Press play — the equalizer dances.</p><div class=\"stage\"><div class=\"mcard\"><div class=\"mart\">🎧</div><div class=\"minfo\"><b>Midnight Drive</b><small>VibeLab Ensemble</small><div class=\"eq\" id=\"eq\"><i></i><i></i><i></i><i></i></div></div><button id=\"mPlay\">▶</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mcard{display:flex;gap:15px;align-items:center;width:min(440px,94vw);background:#151022;border:1px solid #2c2145;border-radius:20px;padding:17px;color:#fff;text-align:left}.mart{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,#f59e0b,#ec4899);flex:none}.minfo{flex:1}.minfo small{display:block;color:#a79fc0;margin-top:2px}.eq{display:flex;gap:3px;align-items:flex-end;height:16px;margin-top:8px}.eq i{width:4px;height:5px;border-radius:3px;background:#ec4899}.eq.playing i{animation:eq .7s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}@keyframes eq{to{height:16px}}#mPlay{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font-size:1.1rem;cursor:pointer;flex:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "mPlay.onclick=function(){var on=eq.classList.toggle('playing');mPlay.textContent=on?'❚❚':'▶';};"
+   }
+  ],
+  "howto": "Equalizer bars animate only under .playing — toggle from play button.",
+  "featured": false
+ },
+ {
+  "id": "card-credit",
+  "title": "Credit Card UI",
+  "category": "UI Components",
+  "desc": "Bank-card front design: chip, number, holder and brand mark.",
+  "icon": "💳",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "credit",
+   "payment",
+   "ui"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ccard{width:min(380px,94vw);aspect-ratio:1.586;border-radius:22px;padding:24px;color:#fff;background:linear-gradient(130deg,#1e293b,#334155 55%,#0f172a);text-align:left;box-shadow:0 28px 60px rgba(15,23,42,.4);display:flex;flex-direction:column}.crow1{display:flex;justify-content:space-between;font-weight:900;letter-spacing:.08em}.cchip{width:52px;height:38px;border-radius:9px;margin:24px 0 16px;background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:inset 0 0 0 2px rgba(120,53,15,.35)}.cnum{font-family:Consolas,monospace;font-size:1.35rem;letter-spacing:.14em;margin-top:auto}.crow2{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font-weight:900}.crow2 small{display:block;color:#94a3b8;font-size:.62rem;letter-spacing:.14em;margin-bottom:4px}.clogo{color:#38bdf8;font-size:1.6rem;letter-spacing:-.4em}</style></head><body><main><h1>Credit Card</h1><p class=\"sub2\">Pure CSS card front — flip the number formatting in JS if you type.</p><div class=\"stage\"><div class=\"ccard\"><div class=\"crow1\"><span class=\"cbrand\">◆ NOVA BANK</span><span>◉◉</span></div><div class=\"cchip\"></div><div class=\"cnum\">5312&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;4021</div><div class=\"crow2\"><span><small>CARD HOLDER</small>ATHARVA S</span><span><small>EXPIRES</small>09/29</span><span class=\"clogo\">●●</span></div></div></div></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Credit Card</h1><p class=\"sub2\">Pure CSS card front — flip the number formatting in JS if you type.</p><div class=\"stage\"><div class=\"ccard\"><div class=\"crow1\"><span class=\"cbrand\">◆ NOVA BANK</span><span>◉◉</span></div><div class=\"cchip\"></div><div class=\"cnum\">5312&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;4021</div><div class=\"crow2\"><span><small>CARD HOLDER</small>ATHARVA S</span><span><small>EXPIRES</small>09/29</span><span class=\"clogo\">●●</span></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ccard{width:min(380px,94vw);aspect-ratio:1.586;border-radius:22px;padding:24px;color:#fff;background:linear-gradient(130deg,#1e293b,#334155 55%,#0f172a);text-align:left;box-shadow:0 28px 60px rgba(15,23,42,.4);display:flex;flex-direction:column}.crow1{display:flex;justify-content:space-between;font-weight:900;letter-spacing:.08em}.cchip{width:52px;height:38px;border-radius:9px;margin:24px 0 16px;background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:inset 0 0 0 2px rgba(120,53,15,.35)}.cnum{font-family:Consolas,monospace;font-size:1.35rem;letter-spacing:.14em;margin-top:auto}.crow2{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font-weight:900}.crow2 small{display:block;color:#94a3b8;font-size:.62rem;letter-spacing:.14em;margin-bottom:4px}.clogo{color:#38bdf8;font-size:1.6rem;letter-spacing:-.4em}"
+   }
+  ],
+  "howto": "aspect-ratio 1.586 = real card proportions. Keep numbers monospace.",
+  "featured": false
+ },
+ {
+  "id": "card-flip-hover",
+  "title": "Flip Hover Card",
+  "category": "UI Components",
+  "desc": "Card flips on hover to reveal back-side details — CSS 3D.",
+  "icon": "🔄",
+  "difficulty": "Intermediate",
+  "tags": [
+   "card",
+   "flip",
+   "3d",
+   "hover"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.flipwrap{perspective:900px;width:min(340px,92vw);height:250px}.flipin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1)}.flipwrap:hover .flipin{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:grid;place-items:center;align-content:center;padding:24px;color:#fff}.face.front{background:linear-gradient(140deg,#2563eb,#7c3aed)}.face span{font-size:3rem}.face.back{background:#0f172a;transform:rotateY(180deg);text-align:left;justify-items:start}.face ul{list-style:none;padding:0;line-height:2;margin:8px 0 0}</style></head><body><main><h1>Flip Card</h1><p class=\"sub2\">Hover (or tap) to flip the card over.</p><div class=\"stage\"><div class=\"flipwrap\"><div class=\"flipin\"><div class=\"face front\"><span>🚀</span><h3>Product Launch</h3><p>Hover to see the back</p></div><div class=\"face back\"><h3>Launch Plan</h3><ul><li>✓ Landing page live</li><li>✓ Waitlist emails</li><li>→ Public launch Friday</li></ul></div></div></div></div></main></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Flip Card</h1><p class=\"sub2\">Hover (or tap) to flip the card over.</p><div class=\"stage\"><div class=\"flipwrap\"><div class=\"flipin\"><div class=\"face front\"><span>🚀</span><h3>Product Launch</h3><p>Hover to see the back</p></div><div class=\"face back\"><h3>Launch Plan</h3><ul><li>✓ Landing page live</li><li>✓ Waitlist emails</li><li>→ Public launch Friday</li></ul></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.flipwrap{perspective:900px;width:min(340px,92vw);height:250px}.flipin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1)}.flipwrap:hover .flipin{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:grid;place-items:center;align-content:center;padding:24px;color:#fff}.face.front{background:linear-gradient(140deg,#2563eb,#7c3aed)}.face span{font-size:3rem}.face.back{background:#0f172a;transform:rotateY(180deg);text-align:left;justify-items:start}.face ul{list-style:none;padding:0;line-height:2;margin:8px 0 0}"
+   }
+  ],
+  "howto": "preserve-3d + backface-hidden + a 180deg back face = flip card.",
+  "featured": false
+ },
+ {
+  "id": "card-image-zoom",
+  "title": "Image Card with Zoom Overlay",
+  "category": "UI Components",
+  "desc": "Photo-style card whose scene zooms and caption slides up on hover.",
+  "icon": "🖼️",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "image",
+   "hover",
+   "zoom"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.icard{width:min(420px,94vw);border-radius:24px;overflow:hidden;box-shadow:0 22px 55px rgba(15,23,42,.2)}.iscene{position:relative;height:260px;display:grid;place-items:center;font-size:5.5rem;background:linear-gradient(150deg,#f59e0b,#db2777 60%,#7c3aed);color:#fff;overflow:hidden;cursor:pointer;transition:transform .5s}.icard:hover .iscene{transform:scale(1.07)}.itag{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.12em;border-radius:999px;padding:6px 12px}.icap{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 18px;text-align:left;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));transform:translateY(12px);opacity:.92;transition:.35s}.icard:hover .icap{transform:none;opacity:1}.icap h3{margin:0 0 4px}.icap p{margin:0;opacity:.9}</style></head><body><main><h1>Image Card</h1><p class=\"sub2\">Hover the scene — it zooms, caption rises.</p><div class=\"stage\"><div class=\"icard\"><div class=\"iscene\">🏔️<span class=\"itag\">HIMALAYAS</span><div class=\"icap\"><h3>Mountain Sunrise Trek</h3><p>5 days · Guided · ₹18,999</p></div></div></div></div></main></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Image Card</h1><p class=\"sub2\">Hover the scene — it zooms, caption rises.</p><div class=\"stage\"><div class=\"icard\"><div class=\"iscene\">🏔️<span class=\"itag\">HIMALAYAS</span><div class=\"icap\"><h3>Mountain Sunrise Trek</h3><p>5 days · Guided · ₹18,999</p></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.icard{width:min(420px,94vw);border-radius:24px;overflow:hidden;box-shadow:0 22px 55px rgba(15,23,42,.2)}.iscene{position:relative;height:260px;display:grid;place-items:center;font-size:5.5rem;background:linear-gradient(150deg,#f59e0b,#db2777 60%,#7c3aed);color:#fff;overflow:hidden;cursor:pointer;transition:transform .5s}.icard:hover .iscene{transform:scale(1.07)}.itag{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.12em;border-radius:999px;padding:6px 12px}.icap{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 18px;text-align:left;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));transform:translateY(12px);opacity:.92;transition:.35s}.icard:hover .icap{transform:none;opacity:1}.icap h3{margin:0 0 4px}.icap p{margin:0;opacity:.9}"
+   }
+  ],
+  "howto": "Scale the scene layer (not caption) so text stays readable.",
+  "featured": false
+ },
+ {
+  "id": "card-profile-minimal",
+  "title": "Minimal Profile Card",
+  "category": "UI Components",
+  "desc": "Cover band + overlapping avatar + bio + a follow toggle.",
+  "icon": "👤",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "profile",
+   "follow"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.prof{width:min(350px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;padding-bottom:24px;box-shadow:0 18px 45px rgba(15,23,42,.09)}.coverband{height:92px;background:linear-gradient(120deg,#2563eb,#9333ea,#ec4899)}.pava{width:86px;height:86px;margin:-43px auto 10px;border-radius:50%;border:5px solid #fff;background:#dbeafe;display:grid;place-items:center;font-size:2.4rem;position:relative}.prof h3{margin:0}.prole{color:#94a3b8;font-weight:700;margin:4px 0 8px}.pbio{color:#475569;line-height:1.55;padding:0 24px}.prof button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:12px 26px;font-weight:900;cursor:pointer}.prof button.following{background:#e2e8f0;color:#334155}</style></head><body><main><h1>Profile Card</h1><p class=\"sub2\">Follow toggles to Following with a color change.</p><div class=\"stage\"><div class=\"prof\"><div class=\"coverband\"></div><div class=\"pava\">🧑‍💻</div><h3>Atharva Suryawanshi</h3><p class=\"prole\">@atharva · Full-stack developer</p><p class=\"pbio\">Building CodeKhazana and tools students actually use.</p><button id=\"followBtn\">Follow</button></div></div></main><script>followBtn.onclick=function(){var on=followBtn.classList.toggle('following');followBtn.textContent=on?'Following ✓':'Follow';};</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Profile Card</h1><p class=\"sub2\">Follow toggles to Following with a color change.</p><div class=\"stage\"><div class=\"prof\"><div class=\"coverband\"></div><div class=\"pava\">🧑‍💻</div><h3>Atharva Suryawanshi</h3><p class=\"prole\">@atharva · Full-stack developer</p><p class=\"pbio\">Building CodeKhazana and tools students actually use.</p><button id=\"followBtn\">Follow</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.prof{width:min(350px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;padding-bottom:24px;box-shadow:0 18px 45px rgba(15,23,42,.09)}.coverband{height:92px;background:linear-gradient(120deg,#2563eb,#9333ea,#ec4899)}.pava{width:86px;height:86px;margin:-43px auto 10px;border-radius:50%;border:5px solid #fff;background:#dbeafe;display:grid;place-items:center;font-size:2.4rem;position:relative}.prof h3{margin:0}.prole{color:#94a3b8;font-weight:700;margin:4px 0 8px}.pbio{color:#475569;line-height:1.55;padding:0 24px}.prof button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:12px 26px;font-weight:900;cursor:pointer}.prof button.following{background:#e2e8f0;color:#334155}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "followBtn.onclick=function(){var on=followBtn.classList.toggle('following');followBtn.textContent=on?'Following ✓':'Follow';};"
+   }
+  ],
+  "howto": "Negative margin overlaps avatar onto the cover band.",
+  "featured": false
+ },
+ {
+  "id": "card-feature-checklist",
+  "title": "Feature Checklist Card",
+  "category": "UI Components",
+  "desc": "Pricing-style checklist card with included/excluded items.",
+  "icon": "✅",
+  "difficulty": "Beginner",
+  "tags": [
+   "card",
+   "checklist",
+   "features",
+   "pricing"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.clist{width:min(360px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 18px 45px rgba(15,23,42,.08)}.clist h3{margin:0 0 14px}.clist ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:11px}.clist li{display:flex;gap:10px;font-weight:700}.clist .incl{color:#16a34a}.clist .excl{color:#cbd5e1;text-decoration:line-through}.clistbtn{width:100%;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:14px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Checklist Card</h1><p class=\"sub2\">Green checks in, muted crosses out.</p><div class=\"stage\"><div class=\"clist\"><h3>Pro plan includes</h3><ul id=\"clistUl\"></ul><button class=\"clistbtn\">Start 14-day trial</button></div></div></main><script>var feats=[['Unlimited projects',1],['Custom domain',1],['Priority support',1],['Team SSO',0],['Dedicated manager',0]];clistUl.innerHTML=feats.map(function(f){return '<li><span class=\"'+(f[1]?'incl':'excl')+'\">'+(f[1]?'✓':'✕')+'</span>'+f[0]+'</li>'}).join('');</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Checklist Card</h1><p class=\"sub2\">Green checks in, muted crosses out.</p><div class=\"stage\"><div class=\"clist\"><h3>Pro plan includes</h3><ul id=\"clistUl\"></ul><button class=\"clistbtn\">Start 14-day trial</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.clist{width:min(360px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:26px;text-align:left;box-shadow:0 18px 45px rgba(15,23,42,.08)}.clist h3{margin:0 0 14px}.clist ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:11px}.clist li{display:flex;gap:10px;font-weight:700}.clist .incl{color:#16a34a}.clist .excl{color:#cbd5e1;text-decoration:line-through}.clistbtn{width:100%;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:14px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var feats=[['Unlimited projects',1],['Custom domain',1],['Priority support',1],['Team SSO',0],['Dedicated manager',0]];clistUl.innerHTML=feats.map(function(f){return '<li><span class=\"'+(f[1]?'incl':'excl')+'\">'+(f[1]?'✓':'✕')+'</span>'+f[0]+'</li>'}).join('');"
+   }
+  ],
+  "howto": "Data-driven list; grey + strikethrough reads instantly as excluded.",
+  "featured": false
+ },
+ {
+  "id": "nav-bottom-mobile",
+  "title": "Mobile Bottom Tab Bar",
+  "category": "Navigation",
+  "desc": "App-style bottom tab bar with icons, labels and an active pill.",
+  "icon": "📱",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "mobile",
+   "bottom",
+   "tabs"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.phone{width:min(380px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:26px;overflow:hidden;box-shadow:0 22px 55px rgba(15,23,42,.12);text-align:center}.pscreen{padding:40px 20px 30px;color:#64748b}.pscreen p{font-size:1.2rem;font-weight:900;color:#0f172a}.tabbar{display:flex;border-top:1px solid #f1f5f9;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}.tabbar button{flex:1;border:0;background:none;display:grid;gap:2px;justify-items:center;font-weight:800;font-size:.72rem;color:#94a3b8;padding:8px 2px;border-radius:15px;cursor:pointer}.tabbar button span{font-size:1.25rem}.tabbar button.on{color:#2563eb;background:#eff6ff}</style></head><body><main><h1>Bottom Tab Bar</h1><p class=\"sub2\">Tap a tab — the active pill moves.</p><div class=\"stage\"><div class=\"phone\"><div class=\"pscreen\">🏠<p>Your feed</p><small>Preview frame — the bar sticks to the bottom.</small></div><nav class=\"tabbar\" id=\"tabbar\"><button class=\"on\"><span>🏠</span>Home</button><button><span>🔍</span>Search</button><button><span>➕</span>Create</button><button><span>👤</span>Profile</button></nav></div></div></main><script>tabbar.querySelectorAll('button').forEach(function(b){b.onclick=function(){tabbar.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelector('.pscreen p').textContent=b.textContent.trim()+' screen';};});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Bottom Tab Bar</h1><p class=\"sub2\">Tap a tab — the active pill moves.</p><div class=\"stage\"><div class=\"phone\"><div class=\"pscreen\">🏠<p>Your feed</p><small>Preview frame — the bar sticks to the bottom.</small></div><nav class=\"tabbar\" id=\"tabbar\"><button class=\"on\"><span>🏠</span>Home</button><button><span>🔍</span>Search</button><button><span>➕</span>Create</button><button><span>👤</span>Profile</button></nav></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.phone{width:min(380px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:26px;overflow:hidden;box-shadow:0 22px 55px rgba(15,23,42,.12);text-align:center}.pscreen{padding:40px 20px 30px;color:#64748b}.pscreen p{font-size:1.2rem;font-weight:900;color:#0f172a}.tabbar{display:flex;border-top:1px solid #f1f5f9;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}.tabbar button{flex:1;border:0;background:none;display:grid;gap:2px;justify-items:center;font-weight:800;font-size:.72rem;color:#94a3b8;padding:8px 2px;border-radius:15px;cursor:pointer}.tabbar button span{font-size:1.25rem}.tabbar button.on{color:#2563eb;background:#eff6ff}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "tabbar.querySelectorAll('button').forEach(function(b){b.onclick=function(){tabbar.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelector('.pscreen p').textContent=b.textContent.trim()+' screen';};});"
+   }
+  ],
+  "howto": "env(safe-area-inset-bottom) respects iPhone home indicators.",
+  "featured": false
+ },
+ {
+  "id": "nav-top-tabs",
+  "title": "Top Tabs with Underline",
+  "category": "Navigation",
+  "desc": "Content tabs with an animated underline indicator.",
+  "icon": "📑",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "tabs",
+   "underline"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ttabs{display:flex;gap:6px;border-bottom:2px solid #e2e8f0}.ttabs button{border:0;background:none;padding:13px 18px;font-weight:900;color:#64748b;cursor:pointer;position:relative;font-size:1rem}.ttabs button:after{content:\"\";position:absolute;left:12px;right:12px;bottom:-2px;height:3px;border-radius:99px;background:#2563eb;transform:scaleX(0);transition:.25s}.ttabs button.on{color:#2563eb}.ttabs button.on:after{transform:scaleX(1)}.tpanel{width:min(480px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:22px;font-weight:700;color:#475569;min-height:90px}</style></head><body><main><h1>Top Tabs</h1><p class=\"sub2\">Click tabs — content swaps, underline slides.</p><div class=\"stage\"><div class=\"ttabs\" id=\"ttabs\"><button class=\"on\" data-t=\"overview\">Overview</button><button data-t=\"reviews\">Reviews</button><button data-t=\"pricing\">Pricing</button></div><div class=\"tpanel\" id=\"tpanel\"></div></div></main><script>var tc={overview:'📊 Overview panel — summary goes here.',reviews:'⭐ Reviews panel — 4.8 average from 2,310 ratings.',pricing:'💸 Pricing panel — plans start free.'};function showT(k){tpanel.textContent=tc[k];}ttabs.querySelectorAll('button').forEach(function(b){b.onclick=function(){ttabs.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showT(b.dataset.t);};});showT('overview');</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Top Tabs</h1><p class=\"sub2\">Click tabs — content swaps, underline slides.</p><div class=\"stage\"><div class=\"ttabs\" id=\"ttabs\"><button class=\"on\" data-t=\"overview\">Overview</button><button data-t=\"reviews\">Reviews</button><button data-t=\"pricing\">Pricing</button></div><div class=\"tpanel\" id=\"tpanel\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ttabs{display:flex;gap:6px;border-bottom:2px solid #e2e8f0}.ttabs button{border:0;background:none;padding:13px 18px;font-weight:900;color:#64748b;cursor:pointer;position:relative;font-size:1rem}.ttabs button:after{content:\"\";position:absolute;left:12px;right:12px;bottom:-2px;height:3px;border-radius:99px;background:#2563eb;transform:scaleX(0);transition:.25s}.ttabs button.on{color:#2563eb}.ttabs button.on:after{transform:scaleX(1)}.tpanel{width:min(480px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:22px;font-weight:700;color:#475569;min-height:90px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var tc={overview:'📊 Overview panel — summary goes here.',reviews:'⭐ Reviews panel — 4.8 average from 2,310 ratings.',pricing:'💸 Pricing panel — plans start free.'};function showT(k){tpanel.textContent=tc[k];}ttabs.querySelectorAll('button').forEach(function(b){b.onclick=function(){ttabs.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showT(b.dataset.t);};});showT('overview');"
+   }
+  ],
+  "howto": "Underline scales from 0 so it animates smoothly between tabs.",
+  "featured": false
+ },
+ {
+  "id": "nav-breadcrumb",
+  "title": "Breadcrumb Trail",
+  "category": "Navigation",
+  "desc": "Home › Library › Components › Buttons with hover states.",
+  "icon": "🍞",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "breadcrumb",
+   "trail"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.crumbs{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:13px 20px;font-weight:800;box-shadow:0 12px 30px rgba(15,23,42,.06)}.crumbs a{color:#2563eb;text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs span{color:#cbd5e1}.crumbs b{color:#0f172a}</style></head><body><main><h1>Breadcrumbs</h1><p class=\"sub2\">Current page is bold and not a link.</p><div class=\"stage\"><nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"#\">🏠 Home</a><span>›</span><a href=\"#\">Library</a><span>›</span><a href=\"#\">Components</a><span>›</span><b aria-current=\"page\">Buttons</b></nav></div></main></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Breadcrumbs</h1><p class=\"sub2\">Current page is bold and not a link.</p><div class=\"stage\"><nav class=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"#\">🏠 Home</a><span>›</span><a href=\"#\">Library</a><span>›</span><a href=\"#\">Components</a><span>›</span><b aria-current=\"page\">Buttons</b></nav></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.crumbs{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:13px 20px;font-weight:800;box-shadow:0 12px 30px rgba(15,23,42,.06)}.crumbs a{color:#2563eb;text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs span{color:#cbd5e1}.crumbs b{color:#0f172a}"
+   }
+  ],
+  "howto": "Always mark the last item aria-current=page for screen readers.",
+  "featured": false
+ },
+ {
+  "id": "nav-pagination",
+  "title": "Pagination Control",
+  "category": "Navigation",
+  "desc": "Prev/Next + numbered pages with a working active state.",
+  "icon": "🔢",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "pagination",
+   "pages"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pagin{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:center}.pagin button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:11px 15px;font-weight:900;cursor:pointer;color:#334155}.pagin button:hover{border-color:#2563eb;color:#2563eb}.pagin .nums{display:flex;gap:7px}.pagin .nums button.on{background:#2563eb;color:#fff;border-color:#2563eb}.pagin button:disabled{opacity:.4;cursor:default}</style></head><body><main><h1>Pagination</h1><p class=\"sub2\">Click numbers or arrows — the page indicator updates.</p><div class=\"stage\"><div class=\"pagin\" id=\"pagin\"><button data-act=\"prev\">‹ Prev</button><span class=\"nums\" id=\"nums\"></span><button data-act=\"next\">Next ›</button></div><p id=\"pageMsg\" style=\"font-weight:900;color:#334155\"></p></div></main><script>var cur=2,total=7;function renderP(){nums.innerHTML='';for(var i=1;i<=total;i++){(function(n){var b=document.createElement('button');b.textContent=n;if(n===cur)b.className='on';b.onclick=function(){cur=n;renderP();};nums.appendChild(b);})(i);}pagin.querySelector('[data-act=prev]').disabled=cur===1;pagin.querySelector('[data-act=next]').disabled=cur===total;pageMsg.textContent='Page '+cur+' of '+total;}pagin.querySelector('[data-act=prev]').onclick=function(){if(cur>1){cur--;renderP();}};pagin.querySelector('[data-act=next]').onclick=function(){if(cur<total){cur++;renderP();}};renderP();</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Pagination</h1><p class=\"sub2\">Click numbers or arrows — the page indicator updates.</p><div class=\"stage\"><div class=\"pagin\" id=\"pagin\"><button data-act=\"prev\">‹ Prev</button><span class=\"nums\" id=\"nums\"></span><button data-act=\"next\">Next ›</button></div><p id=\"pageMsg\" style=\"font-weight:900;color:#334155\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pagin{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:center}.pagin button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:11px 15px;font-weight:900;cursor:pointer;color:#334155}.pagin button:hover{border-color:#2563eb;color:#2563eb}.pagin .nums{display:flex;gap:7px}.pagin .nums button.on{background:#2563eb;color:#fff;border-color:#2563eb}.pagin button:disabled{opacity:.4;cursor:default}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cur=2,total=7;function renderP(){nums.innerHTML='';for(var i=1;i<=total;i++){(function(n){var b=document.createElement('button');b.textContent=n;if(n===cur)b.className='on';b.onclick=function(){cur=n;renderP();};nums.appendChild(b);})(i);}pagin.querySelector('[data-act=prev]').disabled=cur===1;pagin.querySelector('[data-act=next]').disabled=cur===total;pageMsg.textContent='Page '+cur+' of '+total;}pagin.querySelector('[data-act=prev]').onclick=function(){if(cur>1){cur--;renderP();}};pagin.querySelector('[data-act=next]').onclick=function(){if(cur<total){cur++;renderP();}};renderP();"
+   }
+  ],
+  "howto": "Disable arrows at the ends; generate buttons from total pages.",
+  "featured": false
+ },
+ {
+  "id": "nav-floating-pill",
+  "title": "Floating Pill Navbar",
+  "category": "Navigation",
+  "desc": "Centered floating pill nav that hovers above the page.",
+  "icon": "💊",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "floating",
+   "pill",
+   "modern"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#ede9fe,#dbeafe);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.floatnav{display:flex;gap:20px;align-items:center;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border:1px solid #e2e8f0;border-radius:999px;padding:11px 12px 11px 24px;box-shadow:0 20px 45px rgba(15,23,42,.12);flex-wrap:wrap;justify-content:center}.floatnav a{color:#475569;font-weight:800;text-decoration:none}.floatnav a:hover{color:#0f172a}.floatnav button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:11px 19px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Floating Nav</h1><p class=\"sub2\">A pill that floats — the modern SaaS header.</p><div class=\"stage\"><div class=\"floatnav\"><b>◆ Nova</b><a href=\"#\">Product</a><a href=\"#\">Pricing</a><a href=\"#\">Blog</a><button>Start free</button></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Floating Nav</h1><p class=\"sub2\">A pill that floats — the modern SaaS header.</p><div class=\"stage\"><div class=\"floatnav\"><b>◆ Nova</b><a href=\"#\">Product</a><a href=\"#\">Pricing</a><a href=\"#\">Blog</a><button>Start free</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(140deg,#ede9fe,#dbeafe);color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.floatnav{display:flex;gap:20px;align-items:center;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border:1px solid #e2e8f0;border-radius:999px;padding:11px 12px 11px 24px;box-shadow:0 20px 45px rgba(15,23,42,.12);flex-wrap:wrap;justify-content:center}.floatnav a{color:#475569;font-weight:800;text-decoration:none}.floatnav a:hover{color:#0f172a}.floatnav button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:11px 19px;font-weight:900;cursor:pointer}"
+   }
+  ],
+  "howto": "backdrop-blur + translucent white = floating glass pill.",
+  "featured": false
+ },
+ {
+  "id": "nav-sidebar-light",
+  "title": "Light Sidebar Menu",
+  "category": "Navigation",
+  "desc": "Clean light sidebar with section labels and active item.",
+  "icon": "🧭",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "sidebar",
+   "light",
+   "menu"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;font-family:Inter,system-ui,sans-serif;padding:22px}.lside{width:min(270px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:18px;display:grid;gap:4px;box-shadow:0 18px 45px rgba(15,23,42,.08);text-align:left}.lbrand{font-weight:900;font-size:1.1rem;padding:6px 10px 16px}.lside small{color:#94a3b8;font-weight:900;font-size:.68rem;letter-spacing:.1em;padding:12px 10px 5px}.lside a{color:#475569;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.lside a:hover{background:#f1f5f9}.lside a.on{background:#0f172a;color:#fff}.luser{display:flex;gap:11px;align-items:center;border-top:1px solid #f1f5f9;margin-top:14px;padding:14px 8px 2px}.lava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;display:grid;place-items:center;font-weight:900}.luser small{padding:0;letter-spacing:0;font-size:.78rem;display:block}</style></head><body><aside class=\"lside\"><div class=\"lbrand\">◆ NovaDash</div><small>MAIN</small><a class=\"on\" href=\"#\">🏠 Overview</a><a href=\"#\">📁 Projects</a><a href=\"#\">👥 Team</a><small>WORKSPACE</small><a href=\"#\">📊 Reports</a><a href=\"#\">⚙️ Settings</a><div class=\"luser\"><span class=\"lava\">A</span><span><b>Atharva</b><small>Admin</small></span></div></aside></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><aside class=\"lside\"><div class=\"lbrand\">◆ NovaDash</div><small>MAIN</small><a class=\"on\" href=\"#\">🏠 Overview</a><a href=\"#\">📁 Projects</a><a href=\"#\">👥 Team</a><small>WORKSPACE</small><a href=\"#\">📊 Reports</a><a href=\"#\">⚙️ Settings</a><div class=\"luser\"><span class=\"lava\">A</span><span><b>Atharva</b><small>Admin</small></span></div></aside>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;font-family:Inter,system-ui,sans-serif;padding:22px}.lside{width:min(270px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:18px;display:grid;gap:4px;box-shadow:0 18px 45px rgba(15,23,42,.08);text-align:left}.lbrand{font-weight:900;font-size:1.1rem;padding:6px 10px 16px}.lside small{color:#94a3b8;font-weight:900;font-size:.68rem;letter-spacing:.1em;padding:12px 10px 5px}.lside a{color:#475569;text-decoration:none;font-weight:800;padding:11px 12px;border-radius:11px}.lside a:hover{background:#f1f5f9}.lside a.on{background:#0f172a;color:#fff}.luser{display:flex;gap:11px;align-items:center;border-top:1px solid #f1f5f9;margin-top:14px;padding:14px 8px 2px}.lava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;display:grid;place-items:center;font-weight:900}.luser small{padding:0;letter-spacing:0;font-size:.78rem;display:block}"
+   }
+  ],
+  "howto": "Section labels (MAIN/WORKSPACE) give long sidebars structure.",
+  "featured": false
+ },
+ {
+  "id": "nav-icon-topbar",
+  "title": "Icon Top Bar",
+  "category": "Navigation",
+  "desc": "Minimal top bar: logo, icon actions with badges, avatar.",
+  "icon": "🔔",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "topbar",
+   "icons",
+   "badges"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.topbar{display:flex;align-items:center;gap:13px;width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:11px 16px;box-shadow:0 14px 36px rgba(15,23,42,.08)}.tspace{flex:1}.ticon{position:relative;border:1px solid #e2e8f0;background:#f8fafc;width:44px;height:44px;border-radius:13px;font-size:1.15rem;cursor:pointer}.ticon i{position:absolute;top:-6px;right:-6px;background:#dc2626;color:#fff;border-radius:999px;font-style:normal;font-size:.66rem;font-weight:900;padding:2px 6px}.tava2{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;display:grid;place-items:center;font-weight:900;cursor:pointer}</style></head><body><main><h1>Icon Top Bar</h1><p class=\"sub2\">Badge counts clear when you click the bell.</p><div class=\"stage\"><div class=\"topbar\"><b>◆ Studio</b><span class=\"tspace\"></span><button class=\"ticon\" aria-label=\"Notifications\">🔔<i id=\"bellBadge\">4</i></button><button class=\"ticon\" aria-label=\"Messages\">✉️<i>2</i></button><span class=\"tava2\">A</span></div></div></main><script>document.querySelector('.ticon').onclick=function(){bellBadge.style.display='none';};</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Icon Top Bar</h1><p class=\"sub2\">Badge counts clear when you click the bell.</p><div class=\"stage\"><div class=\"topbar\"><b>◆ Studio</b><span class=\"tspace\"></span><button class=\"ticon\" aria-label=\"Notifications\">🔔<i id=\"bellBadge\">4</i></button><button class=\"ticon\" aria-label=\"Messages\">✉️<i>2</i></button><span class=\"tava2\">A</span></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.topbar{display:flex;align-items:center;gap:13px;width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:11px 16px;box-shadow:0 14px 36px rgba(15,23,42,.08)}.tspace{flex:1}.ticon{position:relative;border:1px solid #e2e8f0;background:#f8fafc;width:44px;height:44px;border-radius:13px;font-size:1.15rem;cursor:pointer}.ticon i{position:absolute;top:-6px;right:-6px;background:#dc2626;color:#fff;border-radius:999px;font-style:normal;font-size:.66rem;font-weight:900;padding:2px 6px}.tava2{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;display:grid;place-items:center;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "document.querySelector('.ticon').onclick=function(){bellBadge.style.display='none';};"
+   }
+  ],
+  "howto": "Badges position absolute against the icon button.",
+  "featured": false
+ },
+ {
+  "id": "nav-dropdown-css",
+  "title": "CSS Hover Dropdown",
+  "category": "Navigation",
+  "desc": "Pure-CSS dropdown that opens on hover/focus — no JS at all.",
+  "icon": "⬇️",
+  "difficulty": "Beginner",
+  "tags": [
+   "nav",
+   "dropdown",
+   "hover",
+   "css"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ddwrap{position:relative}.ddbtn{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}.ddmenu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);width:220px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:6px;opacity:0;visibility:hidden;transition:.2s;text-align:left}.ddwrap:hover .ddmenu,.ddwrap:focus-within .ddmenu{opacity:1;visibility:visible;transform:translateX(-50%)}.ddmenu a{display:block;padding:11px 13px;border-radius:10px;color:#334155;font-weight:800;text-decoration:none}.ddmenu a:hover{background:#eff6ff;color:#2563eb}</style></head><body><main><h1>Hover Dropdown</h1><p class=\"sub2\">Hover (or tab to) the menu — CSS does the rest.</p><div class=\"stage\"><div class=\"ddwrap\"><button class=\"ddbtn\">Products ▾</button><div class=\"ddmenu\"><a href=\"#\">🌐 Web Apps</a><a href=\"#\">📱 Mobile Apps</a><a href=\"#\">🧩 UI Kits</a><a href=\"#\">📚 Docs</a></div></div><p style=\"color:#64748b;font-weight:700\">No JavaScript involved.</p></div></main></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Hover Dropdown</h1><p class=\"sub2\">Hover (or tab to) the menu — CSS does the rest.</p><div class=\"stage\"><div class=\"ddwrap\"><button class=\"ddbtn\">Products ▾</button><div class=\"ddmenu\"><a href=\"#\">🌐 Web Apps</a><a href=\"#\">📱 Mobile Apps</a><a href=\"#\">🧩 UI Kits</a><a href=\"#\">📚 Docs</a></div></div><p style=\"color:#64748b;font-weight:700\">No JavaScript involved.</p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ddwrap{position:relative}.ddbtn{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}.ddmenu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);width:220px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 24px 55px rgba(15,23,42,.16);padding:6px;opacity:0;visibility:hidden;transition:.2s;text-align:left}.ddwrap:hover .ddmenu,.ddwrap:focus-within .ddmenu{opacity:1;visibility:visible;transform:translateX(-50%)}.ddmenu a{display:block;padding:11px 13px;border-radius:10px;color:#334155;font-weight:800;text-decoration:none}.ddmenu a:hover{background:#eff6ff;color:#2563eb}"
+   }
+  ],
+  "howto": ":focus-within keeps keyboard users covered without JS.",
+  "featured": false
+ },
+ {
+  "id": "footer-simple",
+  "title": "Simple Dark Footer",
+  "category": "Landing Sections",
+  "desc": "Centered logo, link row and copyright — the minimal footer.",
+  "icon": "🦶",
+  "difficulty": "Beginner",
+  "tags": [
+   "footer",
+   "simple",
+   "dark"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif}.filler{min-height:220px;display:grid;place-items:center;color:#94a3b8;font-weight:800;background:#f8fafc}.sfoot{background:#0f172a;color:#cbd5e1;text-align:center;padding:44px 20px 32px}.slogo{color:#fff;font-size:1.3rem;font-weight:900;margin-bottom:16px}.sfoot nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}.sfoot nav a{color:#94a3b8;font-weight:800;text-decoration:none}.sfoot nav a:hover{color:#fff}.sfoot small{color:#64748b;font-weight:700}</style></head><body><main><p class=\"filler\">Page content ends here ↓</p><footer class=\"sfoot\"><div class=\"slogo\">◆ CodeKhazana</div><nav><a href=\"#\">Library</a><a href=\"#\">Docs</a><a href=\"#\">GitHub</a><a href=\"#\">Contact</a></nav><small>© 2026 Atharva Suryawanshi · Made with ❤️ in India</small></footer></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><p class=\"filler\">Page content ends here ↓</p><footer class=\"sfoot\"><div class=\"slogo\">◆ CodeKhazana</div><nav><a href=\"#\">Library</a><a href=\"#\">Docs</a><a href=\"#\">GitHub</a><a href=\"#\">Contact</a></nav><small>© 2026 Atharva Suryawanshi · Made with ❤️ in India</small></footer></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif}.filler{min-height:220px;display:grid;place-items:center;color:#94a3b8;font-weight:800;background:#f8fafc}.sfoot{background:#0f172a;color:#cbd5e1;text-align:center;padding:44px 20px 32px}.slogo{color:#fff;font-size:1.3rem;font-weight:900;margin-bottom:16px}.sfoot nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}.sfoot nav a{color:#94a3b8;font-weight:800;text-decoration:none}.sfoot nav a:hover{color:#fff}.sfoot small{color:#64748b;font-weight:700}"
+   }
+  ],
+  "howto": "Perfect for landing pages that end at the CTA.",
+  "featured": false
+ },
+ {
+  "id": "footer-mega",
+  "title": "Mega Footer (4 Columns)",
+  "category": "Landing Sections",
+  "desc": "Brand column + three link columns + bottom bar.",
+  "icon": "🦶",
+  "difficulty": "Beginner",
+  "tags": [
+   "footer",
+   "mega",
+   "columns"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:end center;background:#f8fafc;font-family:Inter,system-ui,sans-serif}.megaft{width:100%;background:#0b1220;color:#94a3b8;padding:52px 26px 22px}.mgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;max-width:1000px;margin:auto}@media(max-width:760px){.mgrid{grid-template-columns:1fr 1fr}}.mlogo{color:#fff;font-weight:900;font-size:1.3rem;margin-bottom:10px}.megaft p{line-height:1.65;margin:0}.megaft h4{color:#fff;margin:0 0 13px}.megaft a{display:block;color:#94a3b8;text-decoration:none;padding:5px 0;font-weight:700}.megaft a:hover{color:#fff}.mbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1000px;margin:38px auto 0;border-top:1px solid #1e293b;padding-top:20px;font-weight:700}.mbar a{display:inline;color:#94a3b8;text-decoration:none}.mbar a:hover{color:#fff}</style></head><body><footer class=\"megaft\"><div class=\"mgrid\"><div><div class=\"mlogo\">◆ Nova</div><p>Tools that help small teams ship big products — fast, secure and affordable.</p></div><div><h4>Product</h4><a href=\"#\">Features</a><a href=\"#\">Pricing</a><a href=\"#\">Changelog</a><a href=\"#\">Roadmap</a></div><div><h4>Company</h4><a href=\"#\">About</a><a href=\"#\">Blog</a><a href=\"#\">Careers</a><a href=\"#\">Contact</a></div><div><h4>Resources</h4><a href=\"#\">Docs</a><a href=\"#\">Community</a><a href=\"#\">Support</a><a href=\"#\">Status</a></div></div><div class=\"mbar\"><span>© 2026 Nova Inc.</span><span><a href=\"#\">Privacy</a> · <a href=\"#\">Terms</a></span></div></footer></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><footer class=\"megaft\"><div class=\"mgrid\"><div><div class=\"mlogo\">◆ Nova</div><p>Tools that help small teams ship big products — fast, secure and affordable.</p></div><div><h4>Product</h4><a href=\"#\">Features</a><a href=\"#\">Pricing</a><a href=\"#\">Changelog</a><a href=\"#\">Roadmap</a></div><div><h4>Company</h4><a href=\"#\">About</a><a href=\"#\">Blog</a><a href=\"#\">Careers</a><a href=\"#\">Contact</a></div><div><h4>Resources</h4><a href=\"#\">Docs</a><a href=\"#\">Community</a><a href=\"#\">Support</a><a href=\"#\">Status</a></div></div><div class=\"mbar\"><span>© 2026 Nova Inc.</span><span><a href=\"#\">Privacy</a> · <a href=\"#\">Terms</a></span></div></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:end center;background:#f8fafc;font-family:Inter,system-ui,sans-serif}.megaft{width:100%;background:#0b1220;color:#94a3b8;padding:52px 26px 22px}.mgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;max-width:1000px;margin:auto}@media(max-width:760px){.mgrid{grid-template-columns:1fr 1fr}}.mlogo{color:#fff;font-weight:900;font-size:1.3rem;margin-bottom:10px}.megaft p{line-height:1.65;margin:0}.megaft h4{color:#fff;margin:0 0 13px}.megaft a{display:block;color:#94a3b8;text-decoration:none;padding:5px 0;font-weight:700}.megaft a:hover{color:#fff}.mbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1000px;margin:38px auto 0;border-top:1px solid #1e293b;padding-top:20px;font-weight:700}.mbar a{display:inline;color:#94a3b8;text-decoration:none}.mbar a:hover{color:#fff}"
+   }
+  ],
+  "howto": "1.4fr brand column balances three link columns.",
+  "featured": false
+ },
+ {
+  "id": "footer-newsletter",
+  "title": "Newsletter Footer",
+  "category": "Landing Sections",
+  "desc": "Footer with a working email capture row on top.",
+  "icon": "✉️",
+  "difficulty": "Beginner",
+  "tags": [
+   "footer",
+   "newsletter",
+   "email",
+   "capture"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.nlbox{width:min(520px,94vw);background:#0f172a;color:#fff;border-radius:24px;padding:30px;text-align:center;box-shadow:0 24px 55px rgba(15,23,42,.25)}.nlbox p{color:#94a3b8;line-height:1.6}.nlbox form{display:flex;gap:8px;margin-top:16px}.nlbox input{flex:1;min-width:0;border:1.5px solid #334155;background:#1e293b;color:#fff;border-radius:999px;padding:13px 17px;font-size:1rem}.nlbox button{border:0;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:0 22px;font-weight:900;cursor:pointer}#nlMsg{min-height:22px;font-weight:800;margin-bottom:0}</style></head><body><main><h1>Newsletter Footer</h1><p class=\"sub2\">Valid email → success message. Try a bad one.</p><div class=\"stage\"><div class=\"nlbox\"><h3>📬 The Sunday Ship</h3><p>One practical coding tip every Sunday. No spam.</p><form id=\"nlForm\"><input id=\"nlEmail\" type=\"email\" placeholder=\"you@example.com\"><button>Subscribe</button></form><p id=\"nlMsg\"></p></div></div></main><script>nlForm.addEventListener('submit',function(e){e.preventDefault();var v=nlEmail.value;if(v.indexOf('@')<1||v.indexOf('.')<0){nlMsg.style.color='#fca5a5';nlMsg.textContent='Please enter a valid email.';return;}nlMsg.style.color='#4ade80';nlMsg.textContent='✓ Subscribed! Check your inbox.';nlEmail.value='';});</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Newsletter Footer</h1><p class=\"sub2\">Valid email → success message. Try a bad one.</p><div class=\"stage\"><div class=\"nlbox\"><h3>📬 The Sunday Ship</h3><p>One practical coding tip every Sunday. No spam.</p><form id=\"nlForm\"><input id=\"nlEmail\" type=\"email\" placeholder=\"you@example.com\"><button>Subscribe</button></form><p id=\"nlMsg\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.nlbox{width:min(520px,94vw);background:#0f172a;color:#fff;border-radius:24px;padding:30px;text-align:center;box-shadow:0 24px 55px rgba(15,23,42,.25)}.nlbox p{color:#94a3b8;line-height:1.6}.nlbox form{display:flex;gap:8px;margin-top:16px}.nlbox input{flex:1;min-width:0;border:1.5px solid #334155;background:#1e293b;color:#fff;border-radius:999px;padding:13px 17px;font-size:1rem}.nlbox button{border:0;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:0 22px;font-weight:900;cursor:pointer}#nlMsg{min-height:22px;font-weight:800;margin-bottom:0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "nlForm.addEventListener('submit',function(e){e.preventDefault();var v=nlEmail.value;if(v.indexOf('@')<1||v.indexOf('.')<0){nlMsg.style.color='#fca5a5';nlMsg.textContent='Please enter a valid email.';return;}nlMsg.style.color='#4ade80';nlMsg.textContent='✓ Subscribed! Check your inbox.';nlEmail.value='';});"
+   }
+  ],
+  "howto": "Validate on submit; swap the handler for your mail provider.",
+  "featured": false
+ },
+ {
+  "id": "footer-social",
+  "title": "Social Footer",
+  "category": "Landing Sections",
+  "desc": "Footer built around big colorful social icon buttons.",
+  "icon": "🌐",
+  "difficulty": "Beginner",
+  "tags": [
+   "footer",
+   "social",
+   "icons"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:end center;background:#fff7ed;font-family:Inter,system-ui,sans-serif;text-align:center}.socft{width:100%;background:#17102b;color:#a79fc0;padding:48px 20px 30px}.slogo2{color:#fff;font-size:1.4rem;font-weight:900}.socft p{margin:10px 0 18px}.srow{display:flex;gap:11px;justify-content:center;margin-bottom:20px}.srow a{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:#241a45;color:#fff;text-decoration:none;font-weight:900;font-size:1.1rem;transition:.2s}.srow a:hover{transform:translateY(-4px);background:#7c3aed}.socft small{font-weight:700}</style></head><body><footer class=\"socft\"><div class=\"slogo2\">◆ Atharva</div><p>Find me building in public:</p><div class=\"srow\"><a href=\"#\" aria-label=\"GitHub\">🐙</a><a href=\"#\" aria-label=\"LinkedIn\">in</a><a href=\"#\" aria-label=\"Instagram\">◎</a><a href=\"#\" aria-label=\"X\">𝕏</a><a href=\"#\" aria-label=\"YouTube\">▶</a></div><small>© 2026 · CodeKhazana · All snippets free forever</small></footer></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><footer class=\"socft\"><div class=\"slogo2\">◆ Atharva</div><p>Find me building in public:</p><div class=\"srow\"><a href=\"#\" aria-label=\"GitHub\">🐙</a><a href=\"#\" aria-label=\"LinkedIn\">in</a><a href=\"#\" aria-label=\"Instagram\">◎</a><a href=\"#\" aria-label=\"X\">𝕏</a><a href=\"#\" aria-label=\"YouTube\">▶</a></div><small>© 2026 · CodeKhazana · All snippets free forever</small></footer>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:end center;background:#fff7ed;font-family:Inter,system-ui,sans-serif;text-align:center}.socft{width:100%;background:#17102b;color:#a79fc0;padding:48px 20px 30px}.slogo2{color:#fff;font-size:1.4rem;font-weight:900}.socft p{margin:10px 0 18px}.srow{display:flex;gap:11px;justify-content:center;margin-bottom:20px}.srow a{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:#241a45;color:#fff;text-decoration:none;font-weight:900;font-size:1.1rem;transition:.2s}.srow a:hover{transform:translateY(-4px);background:#7c3aed}.socft small{font-weight:700}"
+   }
+  ],
+  "howto": "Hover lift + violet fill ties icons to the dark footer.",
+  "featured": false
+ },
+ {
+  "id": "hero-split-visual",
+  "title": "Split Hero with Visual",
+  "category": "Landing Sections",
+  "desc": "Text left, big visual panel right — stacks on mobile.",
+  "icon": "🚀",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "split",
+   "landing"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbf9ff;color:#17102b}.split{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;max-width:1020px;margin:auto;padding:56px 24px}@media(max-width:820px){.split{grid-template-columns:1fr}}.spill{background:#fff;border:1px solid #ddd6fe;color:#6d28d9;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.82rem}.split h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:20px 0 14px}.split p{color:#64748b;line-height:1.65;font-size:1.08rem}.srow2{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}.scta{background:linear-gradient(120deg,#7c3aed,#db2777);color:#fff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.sghost{border:1.5px solid #ddd6fe;color:#4c1d95;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900;background:#fff}.svisual{position:relative;height:340px;border-radius:28px;display:grid;place-items:center;font-size:6rem;background:radial-gradient(320px 200px at 30% 20%,#f9a8d4,transparent 60%),linear-gradient(140deg,#2563eb,#7c3aed);box-shadow:0 28px 65px rgba(124,58,237,.3)}.schips{position:absolute;bottom:16px;left:16px;right:16px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.schips span{background:rgba(255,255,255,.92);border-radius:999px;padding:9px 15px;font-size:.85rem;font-weight:900}</style></head><body><section class=\"split\"><div class=\"stext\"><span class=\"spill\">✨ New · v4 is live</span><h1>Build faster with ready-made code</h1><p>Logins, dashboards, games and backends — previewed live, copied in one click.</p><div class=\"srow2\"><a class=\"scta\" href=\"#\">Start exploring →</a><a class=\"sghost\" href=\"#\">How it works</a></div></div><div class=\"svisual\">💎<div class=\"schips\"><span>⚡ JWT Auth</span><span>🎮 Snake Game</span></div></div></section></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><section class=\"split\"><div class=\"stext\"><span class=\"spill\">✨ New · v4 is live</span><h1>Build faster with ready-made code</h1><p>Logins, dashboards, games and backends — previewed live, copied in one click.</p><div class=\"srow2\"><a class=\"scta\" href=\"#\">Start exploring →</a><a class=\"sghost\" href=\"#\">How it works</a></div></div><div class=\"svisual\">💎<div class=\"schips\"><span>⚡ JWT Auth</span><span>🎮 Snake Game</span></div></div></section>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fbf9ff;color:#17102b}.split{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;max-width:1020px;margin:auto;padding:56px 24px}@media(max-width:820px){.split{grid-template-columns:1fr}}.spill{background:#fff;border:1px solid #ddd6fe;color:#6d28d9;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.82rem}.split h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:20px 0 14px}.split p{color:#64748b;line-height:1.65;font-size:1.08rem}.srow2{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}.scta{background:linear-gradient(120deg,#7c3aed,#db2777);color:#fff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.sghost{border:1.5px solid #ddd6fe;color:#4c1d95;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:900;background:#fff}.svisual{position:relative;height:340px;border-radius:28px;display:grid;place-items:center;font-size:6rem;background:radial-gradient(320px 200px at 30% 20%,#f9a8d4,transparent 60%),linear-gradient(140deg,#2563eb,#7c3aed);box-shadow:0 28px 65px rgba(124,58,237,.3)}.schips{position:absolute;bottom:16px;left:16px;right:16px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.schips span{background:rgba(255,255,255,.92);border-radius:999px;padding:9px 15px;font-size:.85rem;font-weight:900}"
+   }
+  ],
+  "howto": "1.1fr/.9fr grid; chips float over the visual panel.",
+  "featured": false
+ },
+ {
+  "id": "hero-with-search",
+  "title": "Hero with Big Search",
+  "category": "Landing Sections",
+  "desc": "Centered hero anchored by a large search pill with live count.",
+  "icon": "🔎",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "search",
+   "centered"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(600px 340px at 50% 0%,#ddd6fe,transparent 65%),#fbf9ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bigsearch{display:flex;align-items:center;gap:10px;width:min(560px,96vw);background:#fff;border:1.5px solid #ddd6fe;border-radius:999px;padding:7px 7px 7px 19px;box-shadow:0 20px 45px rgba(124,58,237,.14)}.bigsearch input{flex:1;border:0;outline:0;font-size:1.05rem;min-width:0}.bigsearch button{border:0;background:linear-gradient(120deg,#7c3aed,#db2777);color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Hero Search</h1><p class=\"sub2\">Type “login” — the count reacts instantly.</p><div class=\"stage\"><div class=\"bigsearch\"><span>⌕</span><input id=\"hsq\" placeholder=\"Search 172+ snippets, games, logins…\"><button>Search</button></div><p id=\"hsOut\" style=\"font-weight:800\"></p></div></main><script>var lib2=['Glass Login','Neon Login','Snake Game','JWT Auth','Pomodoro','Weather Widget','Kanban Board','Gradient Text'];function runH(){var v=hsq.value.toLowerCase();var hits=lib2.filter(function(x){return x.toLowerCase().indexOf(v)>=0});hsOut.textContent=v?('🔎 '+hits.length+' match(es): '+hits.slice(0,3).join(', ')+(hits.length>3?'…':'')):'Try: login, snake, jwt, weather';}hsq.addEventListener('input',runH);runH();</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Hero Search</h1><p class=\"sub2\">Type “login” — the count reacts instantly.</p><div class=\"stage\"><div class=\"bigsearch\"><span>⌕</span><input id=\"hsq\" placeholder=\"Search 172+ snippets, games, logins…\"><button>Search</button></div><p id=\"hsOut\" style=\"font-weight:800\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(600px 340px at 50% 0%,#ddd6fe,transparent 65%),#fbf9ff;color:#3b0764;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bigsearch{display:flex;align-items:center;gap:10px;width:min(560px,96vw);background:#fff;border:1.5px solid #ddd6fe;border-radius:999px;padding:7px 7px 7px 19px;box-shadow:0 20px 45px rgba(124,58,237,.14)}.bigsearch input{flex:1;border:0;outline:0;font-size:1.05rem;min-width:0}.bigsearch button{border:0;background:linear-gradient(120deg,#7c3aed,#db2777);color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var lib2=['Glass Login','Neon Login','Snake Game','JWT Auth','Pomodoro','Weather Widget','Kanban Board','Gradient Text'];function runH(){var v=hsq.value.toLowerCase();var hits=lib2.filter(function(x){return x.toLowerCase().indexOf(v)>=0});hsOut.textContent=v?('🔎 '+hits.length+' match(es): '+hits.slice(0,3).join(', ')+(hits.length>3?'…':'')):'Try: login, snake, jwt, weather';}hsq.addEventListener('input',runH);runH();"
+   }
+  ],
+  "howto": "The pattern behind CodeKhazana’s own hero search.",
+  "featured": false
+ },
+ {
+  "id": "hero-code-window",
+  "title": "Hero with Code Window",
+  "category": "Landing Sections",
+  "desc": "Dark hero: headline left, tilted code window right with live caret.",
+  "icon": "💻",
+  "difficulty": "Intermediate",
+  "tags": [
+   "hero",
+   "code",
+   "dark",
+   "window"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0812;color:#fff}.hcode{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;max-width:1020px;margin:auto;padding:60px 24px}@media(max-width:840px){.hcode{grid-template-columns:1fr}}.hcbadge{background:#1e1b3a;border:1px solid #3b2a63;color:#c4b5fd;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.82rem}.hcode h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:20px 0 12px}.hcode p{color:#a79fc0;line-height:1.65}.hccta{display:inline-block;margin-top:18px;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.codewin{background:#14102a;border:1px solid #3b2a63;border-radius:20px;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(0,0,0,.5)}.cwbar{display:flex;gap:7px;align-items:center;background:#1e1b3a;padding:12px 16px;color:#a79fc0;font-weight:800;font-size:.85rem}.cwbar i{width:12px;height:12px;border-radius:50%}.cwbar i:nth-child(1){background:#f87171}.cwbar i:nth-child(2){background:#fbbf24}.cwbar i:nth-child(3){background:#4ade80}.codewin pre{margin:0;padding:22px;font-family:Consolas,monospace;line-height:1.7;font-size:.95rem;overflow:auto}.codewin b{color:#7dd3fc}.codewin .f{color:#f9a8d4}.codewin .s{color:#fde68a}</style></head><body><section class=\"hcode\"><div class=\"hctext\"><span class=\"hcbadge\">● 2,400+ developers onboard</span><h1>Copy. Paste. Ship.</h1><p>Production-ready starters with live previews — no blank-page anxiety ever again.</p><a class=\"hccta\" href=\"#\">Browse the vault →</a></div><div class=\"codewin\"><div class=\"cwbar\"><i></i><i></i><i></i><span>server.js</span></div><pre><code><b>app</b>.<span class=\"f\">post</span>(<span class=\"s\">\"/login\"</span>, (req, res) =&gt; {\n  res.<span class=\"f\">json</span>({ token: <span class=\"f\">signJWT</span>(req.body) });\n});</code></pre></div></section></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><section class=\"hcode\"><div class=\"hctext\"><span class=\"hcbadge\">● 2,400+ developers onboard</span><h1>Copy. Paste. Ship.</h1><p>Production-ready starters with live previews — no blank-page anxiety ever again.</p><a class=\"hccta\" href=\"#\">Browse the vault →</a></div><div class=\"codewin\"><div class=\"cwbar\"><i></i><i></i><i></i><span>server.js</span></div><pre><code><b>app</b>.<span class=\"f\">post</span>(<span class=\"s\">\"/login\"</span>, (req, res) =&gt; {\n  res.<span class=\"f\">json</span>({ token: <span class=\"f\">signJWT</span>(req.body) });\n});</code></pre></div></section>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0812;color:#fff}.hcode{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;max-width:1020px;margin:auto;padding:60px 24px}@media(max-width:840px){.hcode{grid-template-columns:1fr}}.hcbadge{background:#1e1b3a;border:1px solid #3b2a63;color:#c4b5fd;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.82rem}.hcode h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:20px 0 12px}.hcode p{color:#a79fc0;line-height:1.65}.hccta{display:inline-block;margin-top:18px;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;text-decoration:none;border-radius:999px;padding:15px 27px;font-weight:900}.codewin{background:#14102a;border:1px solid #3b2a63;border-radius:20px;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(0,0,0,.5)}.cwbar{display:flex;gap:7px;align-items:center;background:#1e1b3a;padding:12px 16px;color:#a79fc0;font-weight:800;font-size:.85rem}.cwbar i{width:12px;height:12px;border-radius:50%}.cwbar i:nth-child(1){background:#f87171}.cwbar i:nth-child(2){background:#fbbf24}.cwbar i:nth-child(3){background:#4ade80}.codewin pre{margin:0;padding:22px;font-family:Consolas,monospace;line-height:1.7;font-size:.95rem;overflow:auto}.codewin b{color:#7dd3fc}.codewin .f{color:#f9a8d4}.codewin .s{color:#fde68a}"
+   }
+  ],
+  "howto": "Syntax colors are plain spans — swap for highlight.js in production.",
+  "featured": false
+ },
+ {
+  "id": "hero-social-proof",
+  "title": "Hero with Avatar Social Proof",
+  "category": "Landing Sections",
+  "desc": "Hero bottom proof: overlapping avatars, stars and a user count.",
+  "icon": "👥",
+  "difficulty": "Beginner",
+  "tags": [
+   "hero",
+   "social-proof",
+   "avatars"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.proof{display:flex;gap:17px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px 24px;box-shadow:0 16px 40px rgba(15,23,42,.07);text-align:left;flex-wrap:wrap;justify-content:center}.pavstack{display:flex}.pavstack span{width:48px;height:48px;border-radius:50%;border:3px solid #fff;margin-left:-12px;display:grid;place-items:center;color:#fff;font-weight:900;background:#2563eb}.pavstack span:first-child{margin-left:0}.pavstack span:nth-child(2){background:#db2777}.pavstack span:nth-child(3){background:#059669}.pavstack span:nth-child(4){background:#d97706}.pavstack .more2{background:#0f172a;font-size:.8rem}.pstars{color:#f59e0b;letter-spacing:.12em}.ptext p{margin:3px 0 0;color:#475569}</style></head><body><main><h1>Social Proof Hero</h1><p class=\"sub2\">Avatars + stars + count — trust in one row.</p><div class=\"stage\"><div class=\"proof\"><div class=\"pavstack\"><span>A</span><span>P</span><span>R</span><span>S</span><span class=\"more2\">+9k</span></div><div class=\"ptext\"><div class=\"pstars\">★★★★★</div><p><b>12,400+ developers</b> build with CodeKhazana every month</p></div></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Social Proof Hero</h1><p class=\"sub2\">Avatars + stars + count — trust in one row.</p><div class=\"stage\"><div class=\"proof\"><div class=\"pavstack\"><span>A</span><span>P</span><span>R</span><span>S</span><span class=\"more2\">+9k</span></div><div class=\"ptext\"><div class=\"pstars\">★★★★★</div><p><b>12,400+ developers</b> build with CodeKhazana every month</p></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.proof{display:flex;gap:17px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px 24px;box-shadow:0 16px 40px rgba(15,23,42,.07);text-align:left;flex-wrap:wrap;justify-content:center}.pavstack{display:flex}.pavstack span{width:48px;height:48px;border-radius:50%;border:3px solid #fff;margin-left:-12px;display:grid;place-items:center;color:#fff;font-weight:900;background:#2563eb}.pavstack span:first-child{margin-left:0}.pavstack span:nth-child(2){background:#db2777}.pavstack span:nth-child(3){background:#059669}.pavstack span:nth-child(4){background:#d97706}.pavstack .more2{background:#0f172a;font-size:.8rem}.pstars{color:#f59e0b;letter-spacing:.12em}.ptext p{margin:3px 0 0;color:#475569}"
+   }
+  ],
+  "howto": "Place directly under hero CTA buttons for instant trust.",
+  "featured": false
+ },
+ {
+  "id": "section-alternating",
+  "title": "Alternating Image/Text Sections",
+  "category": "Landing Sections",
+  "desc": "Zig-zag feature rows — the classic SaaS storytelling layout.",
+  "icon": "🔀",
+  "difficulty": "Beginner",
+  "tags": [
+   "section",
+   "alternating",
+   "features",
+   "zigzag"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.altrow{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;width:min(680px,96vw);text-align:left}.altrow.flipit .altimg{order:2}.altimg{height:190px;border-radius:22px;display:grid;place-items:center;font-size:3.6rem}.altimg.g1{background:linear-gradient(140deg,#dbeafe,#fae8ff)}.altimg.g2{background:linear-gradient(140deg,#dcfce7,#fef3c7)}.alttxt h3{margin:0 0 7px;font-size:1.4rem}.alttxt p{color:#64748b;line-height:1.65}@media(max-width:640px){.altrow{grid-template-columns:1fr}.altrow.flipit .altimg{order:0}}</style></head><body><main><h1>Alternating Sections</h1><p class=\"sub2\">Row one, row two flipped — rhythm without effort.</p><div class=\"stage\"><div class=\"altrow\"><div class=\"altimg g1\">🎨</div><div class=\"alttxt\"><h3>Design once</h3><p>Variables drive every color — retheme the whole page from one place.</p></div></div><div class=\"altrow flipit\"><div class=\"altimg g2\">🚀</div><div class=\"alttxt\"><h3>Ship everywhere</h3><p>Responsive grids keep phones, tablets and desktops equally happy.</p></div></div></div></main></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Alternating Sections</h1><p class=\"sub2\">Row one, row two flipped — rhythm without effort.</p><div class=\"stage\"><div class=\"altrow\"><div class=\"altimg g1\">🎨</div><div class=\"alttxt\"><h3>Design once</h3><p>Variables drive every color — retheme the whole page from one place.</p></div></div><div class=\"altrow flipit\"><div class=\"altimg g2\">🚀</div><div class=\"alttxt\"><h3>Ship everywhere</h3><p>Responsive grids keep phones, tablets and desktops equally happy.</p></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.altrow{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;width:min(680px,96vw);text-align:left}.altrow.flipit .altimg{order:2}.altimg{height:190px;border-radius:22px;display:grid;place-items:center;font-size:3.6rem}.altimg.g1{background:linear-gradient(140deg,#dbeafe,#fae8ff)}.altimg.g2{background:linear-gradient(140deg,#dcfce7,#fef3c7)}.alttxt h3{margin:0 0 7px;font-size:1.4rem}.alttxt p{color:#64748b;line-height:1.65}@media(max-width:640px){.altrow{grid-template-columns:1fr}.altrow.flipit .altimg{order:0}}"
+   }
+  ],
+  "howto": "order:2 flips alternate rows; reset it on mobile.",
+  "featured": false
+ },
+ {
+  "id": "section-faq-split",
+  "title": "FAQ Split Section",
+  "category": "Landing Sections",
+  "desc": "Left sticky heading + support card, right accordion FAQs.",
+  "icon": "❓",
+  "difficulty": "Beginner",
+  "tags": [
+   "faq",
+   "split",
+   "support",
+   "accordion"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a;padding:44px 20px}main{max-width:940px;margin:auto}.faqgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px}@media(max-width:760px){.faqgrid{grid-template-columns:1fr}}.fleft h1{margin:0 0 10px;font-size:clamp(1.9rem,4vw,2.7rem)}.fleft p{color:#64748b;line-height:1.65}.supcard{background:#0f172a;color:#fff;border-radius:20px;padding:22px;margin-top:22px}.supcard p{color:#94a3b8}.supcard button{border:0;background:#f59e0b;color:#1c1206;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.item{background:#fff;border:1px solid #e2e8f0;border-radius:16px;margin-bottom:11px;overflow:hidden}.q{width:100%;display:flex;justify-content:space-between;background:none;border:0;padding:17px 19px;font-weight:900;cursor:pointer;text-align:left;color:#0f172a}.a{max-height:0;overflow:hidden;transition:max-height .3s}.a p{margin:0;padding:0 19px 17px;color:#64748b;line-height:1.6}</style></head><body><main><div class=\"faqgrid\"><div class=\"fleft\"><h1>Questions, answered.</h1><p>Still stuck? Our team replies within a day.</p><div class=\"supcard\"><b>💬 Talk to support</b><p>Mon–Sat, 9am–7pm IST</p><button>Open chat</button></div></div><div id=\"faqList\"></div></div></main><script>var qs=[['Is CodeKhazana free?','Yes — every snippet is free forever, copy or download as ZIP.'],['Do I need an account?','No signup, no walls. Favorites just live in your browser.'],['Can I use this in commercial projects?','Absolutely — copy it, rename it, ship it. Attribution appreciated, never required.']];var listEl=document.getElementById('faqList');qs.forEach(function(q,i){var item=document.createElement('div');item.className='item'+(i===0?' open':'');var b=document.createElement('button');b.className='q';b.innerHTML='<span></span><span>⌄</span>';b.firstChild.textContent=q[0];var a=document.createElement('div');a.className='a';a.innerHTML='<p>'+q[1]+'</p>';if(i===0)a.style.maxHeight='200px';b.onclick=function(){var was=item.classList.contains('open');listEl.querySelectorAll('.item').forEach(function(x){x.classList.remove('open');x.querySelector('.a').style.maxHeight='0px';});if(!was){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}};item.append(b,a);listEl.appendChild(item);});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><div class=\"faqgrid\"><div class=\"fleft\"><h1>Questions, answered.</h1><p>Still stuck? Our team replies within a day.</p><div class=\"supcard\"><b>💬 Talk to support</b><p>Mon–Sat, 9am–7pm IST</p><button>Open chat</button></div></div><div id=\"faqList\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a;padding:44px 20px}main{max-width:940px;margin:auto}.faqgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px}@media(max-width:760px){.faqgrid{grid-template-columns:1fr}}.fleft h1{margin:0 0 10px;font-size:clamp(1.9rem,4vw,2.7rem)}.fleft p{color:#64748b;line-height:1.65}.supcard{background:#0f172a;color:#fff;border-radius:20px;padding:22px;margin-top:22px}.supcard p{color:#94a3b8}.supcard button{border:0;background:#f59e0b;color:#1c1206;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.item{background:#fff;border:1px solid #e2e8f0;border-radius:16px;margin-bottom:11px;overflow:hidden}.q{width:100%;display:flex;justify-content:space-between;background:none;border:0;padding:17px 19px;font-weight:900;cursor:pointer;text-align:left;color:#0f172a}.a{max-height:0;overflow:hidden;transition:max-height .3s}.a p{margin:0;padding:0 19px 17px;color:#64748b;line-height:1.6}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var qs=[['Is CodeKhazana free?','Yes — every snippet is free forever, copy or download as ZIP.'],['Do I need an account?','No signup, no walls. Favorites just live in your browser.'],['Can I use this in commercial projects?','Absolutely — copy it, rename it, ship it. Attribution appreciated, never required.']];var listEl=document.getElementById('faqList');qs.forEach(function(q,i){var item=document.createElement('div');item.className='item'+(i===0?' open':'');var b=document.createElement('button');b.className='q';b.innerHTML='<span></span><span>⌄</span>';b.firstChild.textContent=q[0];var a=document.createElement('div');a.className='a';a.innerHTML='<p>'+q[1]+'</p>';if(i===0)a.style.maxHeight='200px';b.onclick=function(){var was=item.classList.contains('open');listEl.querySelectorAll('.item').forEach(function(x){x.classList.remove('open');x.querySelector('.a').style.maxHeight='0px';});if(!was){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}};item.append(b,a);listEl.appendChild(item);});"
+   }
+  ],
+  "howto": "Sticky-feeling left column pattern (add position:sticky in real pages).",
+  "featured": false
+ },
+ {
+  "id": "cta-email-capture",
+  "title": "CTA with Email Capture",
+  "category": "Landing Sections",
+  "desc": "Gradient CTA banner with an inline email form and validation.",
+  "icon": "📣",
+  "difficulty": "Beginner",
+  "tags": [
+   "cta",
+   "email",
+   "capture",
+   "landing"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ectacard{width:min(560px,96vw);border-radius:26px;padding:36px 28px;color:#fff;text-align:center;background:radial-gradient(500px 260px at 20% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(120deg,#2563eb,#7c3aed 60%,#db2777);box-shadow:0 26px 60px rgba(124,58,237,.35)}.ectacard h2{margin:0 0 9px;font-size:1.8rem}.ectacard p{color:#e0e7ff;line-height:1.6}.ectacard form{display:flex;gap:8px;margin-top:18px}.ectacard input{flex:1;min-width:0;border:0;border-radius:999px;padding:14px 18px;font-size:1rem}.ectacard button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:0 22px;font-weight:900;cursor:pointer}#ecMsg{min-height:22px;font-weight:800;margin-bottom:0}</style></head><body><main><h1>Email CTA</h1><p class=\"sub2\">A real lead-capture row inside the banner.</p><div class=\"stage\"><div class=\"ectacard\"><h2>Get the free starter kit</h2><p>Join 12,000+ developers. One email a week, unsubscribe anytime.</p><form id=\"ecForm\"><input id=\"ecEmail\" type=\"email\" placeholder=\"you@example.com\"><button>Send my kit</button></form><p id=\"ecMsg\"></p></div></div></main><script>ecForm.addEventListener('submit',function(e){e.preventDefault();var v=ecEmail.value;if(v.indexOf('@')<1||v.indexOf('.')<0){ecMsg.textContent='Enter a valid email to continue.';return;}ecMsg.textContent='✓ Kit on its way to '+v;ecEmail.value='';});</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Email CTA</h1><p class=\"sub2\">A real lead-capture row inside the banner.</p><div class=\"stage\"><div class=\"ectacard\"><h2>Get the free starter kit</h2><p>Join 12,000+ developers. One email a week, unsubscribe anytime.</p><form id=\"ecForm\"><input id=\"ecEmail\" type=\"email\" placeholder=\"you@example.com\"><button>Send my kit</button></form><p id=\"ecMsg\"></p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ectacard{width:min(560px,96vw);border-radius:26px;padding:36px 28px;color:#fff;text-align:center;background:radial-gradient(500px 260px at 20% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(120deg,#2563eb,#7c3aed 60%,#db2777);box-shadow:0 26px 60px rgba(124,58,237,.35)}.ectacard h2{margin:0 0 9px;font-size:1.8rem}.ectacard p{color:#e0e7ff;line-height:1.6}.ectacard form{display:flex;gap:8px;margin-top:18px}.ectacard input{flex:1;min-width:0;border:0;border-radius:999px;padding:14px 18px;font-size:1rem}.ectacard button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:0 22px;font-weight:900;cursor:pointer}#ecMsg{min-height:22px;font-weight:800;margin-bottom:0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "ecForm.addEventListener('submit',function(e){e.preventDefault();var v=ecEmail.value;if(v.indexOf('@')<1||v.indexOf('.')<0){ecMsg.textContent='Enter a valid email to continue.';return;}ecMsg.textContent='✓ Kit on its way to '+v;ecEmail.value='';});"
+   }
+  ],
+  "howto": "Form sits inside the banner — highest-converting CTA pattern.",
+  "featured": false
+ },
+ {
+  "id": "section-logos-strip",
+  "title": "Logo Strip Section",
+  "category": "Landing Sections",
+  "desc": "Trusted-by strip with wordmark logos at low opacity.",
+  "icon": "🏢",
+  "difficulty": "Beginner",
+  "tags": [
+   "logos",
+   "strip",
+   "truck",
+   "trust"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.lskip{color:#94a3b8;font-weight:900;letter-spacing:.18em;font-size:.76rem}.lstrip{display:flex;gap:34px;flex-wrap:wrap;justify-content:center;opacity:.55;font-size:1.25rem;font-weight:900;color:#334155}</style></head><body><main><h1>Logo Strip</h1><p class=\"sub2\">Opacity does the hierarch work — logos stay quiet.</p><div class=\"stage\"><p class=\"lskip\">POWERING TEAMS AT</p><div class=\"lstrip\" id=\"lstrip\"></div></div></main><script>var logos=['◆ NOVATECH','● CLOUDLY','▲ STACKUP','■ DEVHUB','✦ PIXELCO','⬢ NORTHLOOP'];lstrip.innerHTML=logos.map(function(l){return '<span>'+l+'</span>'}).join('');</script></body></html>",
+  "previewHeight": 400,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Logo Strip</h1><p class=\"sub2\">Opacity does the hierarch work — logos stay quiet.</p><div class=\"stage\"><p class=\"lskip\">POWERING TEAMS AT</p><div class=\"lstrip\" id=\"lstrip\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.lskip{color:#94a3b8;font-weight:900;letter-spacing:.18em;font-size:.76rem}.lstrip{display:flex;gap:34px;flex-wrap:wrap;justify-content:center;opacity:.55;font-size:1.25rem;font-weight:900;color:#334155}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var logos=['◆ NOVATECH','● CLOUDLY','▲ STACKUP','■ DEVHUB','✦ PIXELCO','⬢ NORTHLOOP'];lstrip.innerHTML=logos.map(function(l){return '<span>'+l+'</span>'}).join('');"
+   }
+  ],
+  "howto": "Wordmarks at 55% opacity — replace with real logo <img>s.",
+  "featured": false
+ },
+ {
+  "id": "loader-skeleton-text",
+  "title": "Skeleton Text Profile",
+  "category": "Loading Animations",
+  "desc": "Profile-shaped skeleton: avatar circle + shimmering text lines.",
+  "icon": "🦴",
+  "difficulty": "Beginner",
+  "tags": [
+   "skeleton",
+   "profile",
+   "shimmer"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.skel{width:min(400px,92vw);background:#17102b;border:1px solid #2c2145;border-radius:22px;padding:24px;text-align:left}.sh{background:linear-gradient(100deg,#241a45 40%,#34265e 50%,#241a45 60%);background-size:200% 100%;animation:shim 1.4s infinite;border-radius:9px}@keyframes shim{to{background-position:-200% 0}}.skava{width:74px;height:74px;border-radius:50%;margin-bottom:16px}.sklines{display:grid;gap:10px}.sklines i{display:block;height:15px}.w70{width:70%}.w95{width:95%}.w55{width:55%}.skbtn{width:130px;height:40px;border-radius:999px;margin-top:18px}</style></head><body><main><h1>Skeleton Profile</h1><p class=\"sub2\">Shimmering shapes where the profile will land.</p><div class=\"stage\"><div class=\"skel\"><div class=\"skava sh\"></div><div class=\"sklines\"><i class=\"sh w70\"></i><i class=\"sh w95\"></i><i class=\"sh w55\"></i></div><div class=\"skbtn sh\"></div></div></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Skeleton Profile</h1><p class=\"sub2\">Shimmering shapes where the profile will land.</p><div class=\"stage\"><div class=\"skel\"><div class=\"skava sh\"></div><div class=\"sklines\"><i class=\"sh w70\"></i><i class=\"sh w95\"></i><i class=\"sh w55\"></i></div><div class=\"skbtn sh\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.skel{width:min(400px,92vw);background:#17102b;border:1px solid #2c2145;border-radius:22px;padding:24px;text-align:left}.sh{background:linear-gradient(100deg,#241a45 40%,#34265e 50%,#241a45 60%);background-size:200% 100%;animation:shim 1.4s infinite;border-radius:9px}@keyframes shim{to{background-position:-200% 0}}.skava{width:74px;height:74px;border-radius:50%;margin-bottom:16px}.sklines{display:grid;gap:10px}.sklines i{display:block;height:15px}.w70{width:70%}.w95{width:95%}.w55{width:55%}.skbtn{width:130px;height:40px;border-radius:999px;margin-top:18px}"
+   }
+  ],
+  "howto": "Match skeleton sizes to the real profile layout to avoid jumps.",
+  "featured": false
+ },
+ {
+  "id": "loader-bouncing-ball",
+  "title": "Bouncing Ball Loader",
+  "category": "Loading Animations",
+  "desc": "Ball with squash-and-stretch bounce and a shrinking floor shadow.",
+  "icon": "🏀",
+  "difficulty": "Beginner",
+  "tags": [
+   "ball",
+   "bounce",
+   "squash"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bouncewrap{display:grid;justify-items:center;gap:8px}.ball{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#f9a8d4,#db2777 65%);animation:boff .85s cubic-bezier(.45,0,.55,1) infinite alternate}@keyframes boff{from{transform:translateY(-46px) scale(1,1)}85%{transform:translateY(16px) scale(1,1)}to{transform:translateY(22px) scale(1.22,.78)}}.bshadow{width:64px;height:14px;border-radius:50%;background:rgba(0,0,0,.45);animation:bsh .85s ease-in-out infinite alternate}@keyframes bsh{from{transform:scaleX(.55);opacity:.35}to{transform:scaleX(1.1);opacity:.8}}</style></head><body><main><h1>Bouncing Ball</h1><p class=\"sub2\">Ball bounces, shadow breathes underneath.</p><div class=\"stage\"><div class=\"bouncewrap\"><div class=\"ball\"></div><div class=\"bshadow\"></div></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Bouncing Ball</h1><p class=\"sub2\">Ball bounces, shadow breathes underneath.</p><div class=\"stage\"><div class=\"bouncewrap\"><div class=\"ball\"></div><div class=\"bshadow\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bouncewrap{display:grid;justify-items:center;gap:8px}.ball{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#f9a8d4,#db2777 65%);animation:boff .85s cubic-bezier(.45,0,.55,1) infinite alternate}@keyframes boff{from{transform:translateY(-46px) scale(1,1)}85%{transform:translateY(16px) scale(1,1)}to{transform:translateY(22px) scale(1.22,.78)}}.bshadow{width:64px;height:14px;border-radius:50%;background:rgba(0,0,0,.45);animation:bsh .85s ease-in-out infinite alternate}@keyframes bsh{from{transform:scaleX(.55);opacity:.35}to{transform:scaleX(1.1);opacity:.8}}"
+   }
+  ],
+  "howto": "Ball squashes at floor contact (scale 1.22,.78) — the cartoon secret.",
+  "featured": false
+ },
+ {
+  "id": "loader-dots-circle",
+  "title": "Rotating Dots Circle",
+  "category": "Loading Animations",
+  "desc": "Eight dots arranged in a ring, fading in sequence as it turns.",
+  "icon": "🎡",
+  "difficulty": "Intermediate",
+  "tags": [
+   "dots",
+   "circle",
+   "rotate",
+   "sequence"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.dcircle{position:relative;width:110px;height:110px;animation:dcspin 2.4s linear infinite}.dcircle i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#f59e0b;animation:dcfade 2.4s linear infinite}@keyframes dcspin{to{transform:rotate(360deg)}}@keyframes dcfade{0%,100%{opacity:.15}12%{opacity:1}}</style></head><body><main><h1>Dots Circle</h1><p class=\"sub2\">Each dot fades in turn around the ring.</p><div class=\"stage\"><div class=\"dcircle\" id=\"dcircle\"></div></div></main><script>var c=document.getElementById('dcircle');for(var i=0;i<8;i++){var d=document.createElement('i');var a=i/8*Math.PI*2;d.style.transform='translate('+(Math.cos(a)*46)+'px,'+(Math.sin(a)*46)+'px)';d.style.animationDelay=(i*0.15)+'s';c.appendChild(d);}</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Dots Circle</h1><p class=\"sub2\">Each dot fades in turn around the ring.</p><div class=\"stage\"><div class=\"dcircle\" id=\"dcircle\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.dcircle{position:relative;width:110px;height:110px;animation:dcspin 2.4s linear infinite}.dcircle i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#f59e0b;animation:dcfade 2.4s linear infinite}@keyframes dcspin{to{transform:rotate(360deg)}}@keyframes dcfade{0%,100%{opacity:.15}12%{opacity:1}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var c=document.getElementById('dcircle');for(var i=0;i<8;i++){var d=document.createElement('i');var a=i/8*Math.PI*2;d.style.transform='translate('+(Math.cos(a)*46)+'px,'+(Math.sin(a)*46)+'px)';d.style.animationDelay=(i*0.15)+'s';c.appendChild(d);}"
+   }
+  ],
+  "howto": "Delays step around the ring; container rotation sells the motion.",
+  "featured": false
+ },
+ {
+  "id": "loader-eq-bars",
+  "title": "Equalizer Bars Loader",
+  "category": "Loading Animations",
+  "desc": "Audio-style vertical bars pulsing at different rhythms.",
+  "icon": "🎚️",
+  "difficulty": "Beginner",
+  "tags": [
+   "equalizer",
+   "bars",
+   "audio",
+   "loading"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.eqb{display:flex;gap:7px;align-items:center;height:70px}.eqb i{width:13px;border-radius:7px;background:linear-gradient(180deg,#38bdf8,#2563eb);animation:eqb 1s ease-in-out infinite alternate}.eqb i:nth-child(1){height:34px}.eqb i:nth-child(2){height:58px;animation-delay:.14s}.eqb i:nth-child(3){height:44px;animation-delay:.28s}.eqb i:nth-child(4){height:66px;animation-delay:.42s}.eqb i:nth-child(5){height:38px;animation-delay:.56s}@keyframes eqb{to{transform:scaleY(.3)}}</style></head><body><main><h1>Equalizer</h1><p class=\"sub2\">Five bars, five rhythms — pure music-player energy.</p><div class=\"stage\"><div class=\"eqb\"><i></i><i></i><i></i><i></i><i></i></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Equalizer</h1><p class=\"sub2\">Five bars, five rhythms — pure music-player energy.</p><div class=\"stage\"><div class=\"eqb\"><i></i><i></i><i></i><i></i><i></i></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.eqb{display:flex;gap:7px;align-items:center;height:70px}.eqb i{width:13px;border-radius:7px;background:linear-gradient(180deg,#38bdf8,#2563eb);animation:eqb 1s ease-in-out infinite alternate}.eqb i:nth-child(1){height:34px}.eqb i:nth-child(2){height:58px;animation-delay:.14s}.eqb i:nth-child(3){height:44px;animation-delay:.28s}.eqb i:nth-child(4){height:66px;animation-delay:.42s}.eqb i:nth-child(5){height:38px;animation-delay:.56s}@keyframes eqb{to{transform:scaleY(.3)}}"
+   }
+  ],
+  "howto": "alternate direction + scaleY makes bars breathe instead of jump.",
+  "featured": false
+ },
+ {
+  "id": "loader-preloader-percent",
+  "title": "Page Preloader (0–100%)",
+  "category": "Loading Animations",
+  "desc": "Full-screen preloader counting to 100, then fading into the page.",
+  "icon": "⏳",
+  "difficulty": "Intermediate",
+  "tags": [
+   "preloader",
+   "percent",
+   "splash",
+   "counter"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}.pre{position:fixed;inset:0;background:#0b0812;color:#fff;display:grid;place-items:center;align-content:center;gap:18px;z-index:10;transition:opacity .5s}.prelogo{font-size:3rem;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}.prebar{width:min(280px,70vw);height:9px;background:#2c2145;border-radius:99px;overflow:hidden}.prebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899)}.pre b{font-family:Consolas,monospace;font-size:1.2rem}.ready{min-height:100vh;display:grid;place-items:center;align-content:center;text-align:center;padding:24px}</style></head><body><div class=\"pre\" id=\"pre\"><div class=\"prelogo\">◆</div><div class=\"prebar\"><i id=\"prefill\"></i></div><b id=\"pren\">0%</b></div><main class=\"ready\"><h1>Welcome in 🎉</h1><p>The preloader counted up and faded away.</p></main><script>var p=0;var iv=setInterval(function(){p=Math.min(100,p+Math.ceil(Math.random()*9));prefill.style.width=p+'%';pren.textContent=p+'%';if(p>=100){clearInterval(iv);setTimeout(function(){pre.style.opacity='0';setTimeout(function(){pre.style.display='none';},520);},250);}},70);</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"pre\" id=\"pre\"><div class=\"prelogo\">◆</div><div class=\"prebar\"><i id=\"prefill\"></i></div><b id=\"pren\">0%</b></div><main class=\"ready\"><h1>Welcome in 🎉</h1><p>The preloader counted up and faded away.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}.pre{position:fixed;inset:0;background:#0b0812;color:#fff;display:grid;place-items:center;align-content:center;gap:18px;z-index:10;transition:opacity .5s}.prelogo{font-size:3rem;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}.prebar{width:min(280px,70vw);height:9px;background:#2c2145;border-radius:99px;overflow:hidden}.prebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899)}.pre b{font-family:Consolas,monospace;font-size:1.2rem}.ready{min-height:100vh;display:grid;place-items:center;align-content:center;text-align:center;padding:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var p=0;var iv=setInterval(function(){p=Math.min(100,p+Math.ceil(Math.random()*9));prefill.style.width=p+'%';pren.textContent=p+'%';if(p>=100){clearInterval(iv);setTimeout(function(){pre.style.opacity='0';setTimeout(function(){pre.style.display='none';},520);},250);}},70);"
+   }
+  ],
+  "howto": "Tie progress to real asset loading (window load / images) in production.",
+  "featured": false
+ },
+ {
+  "id": "loader-svg-circular",
+  "title": "SVG Circular Spinner",
+  "category": "Loading Animations",
+  "desc": "Material-style SVG spinner with dash-gap rotation.",
+  "icon": "🌀",
+  "difficulty": "Intermediate",
+  "tags": [
+   "svg",
+   "spinner",
+   "circular",
+   "dash"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.svgs{width:76px;height:76px;animation:svgr 1.1s linear infinite}.svgs circle{stroke-dasharray:1,126;animation:svgd 1.5s ease-in-out infinite}@keyframes svgr{to{transform:rotate(360deg)}}@keyframes svgd{0%{stroke-dasharray:1,126;stroke-dashoffset:0}50%{stroke-dasharray:90,126;stroke-dashoffset:-35}100%{stroke-dasharray:90,126;stroke-dashoffset:-124}}</style></head><body><main><h1>SVG Spinner</h1><p class=\"sub2\">Circle with a gap, rotating with dash animation.</p><div class=\"stage\"><svg class=\"svgs\" viewBox=\"0 0 50 50\"><circle cx=\"25\" cy=\"25\" r=\"20\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>SVG Spinner</h1><p class=\"sub2\">Circle with a gap, rotating with dash animation.</p><div class=\"stage\"><svg class=\"svgs\" viewBox=\"0 0 50 50\"><circle cx=\"25\" cy=\"25\" r=\"20\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.svgs{width:76px;height:76px;animation:svgr 1.1s linear infinite}.svgs circle{stroke-dasharray:1,126;animation:svgd 1.5s ease-in-out infinite}@keyframes svgr{to{transform:rotate(360deg)}}@keyframes svgd{0%{stroke-dasharray:1,126;stroke-dashoffset:0}50%{stroke-dasharray:90,126;stroke-dashoffset:-35}100%{stroke-dasharray:90,126;stroke-dashoffset:-124}}"
+   }
+  ],
+  "howto": "Dasharray grows/shrinks while the SVG rotates — Material spec trick.",
+  "featured": false
+ },
+ {
+  "id": "loader-cup",
+  "title": "Coffee Cup Fill Loader",
+  "category": "Loading Animations",
+  "desc": "Cup filling with coffee and animated steam wisps.",
+  "icon": "☕",
+  "difficulty": "Intermediate",
+  "tags": [
+   "cup",
+   "coffee",
+   "fill",
+   "steam"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cupwrap{display:grid;justify-items:center;gap:6px}.steam{display:flex;gap:12px;height:44px}.steam i{width:6px;border-radius:99px;background:linear-gradient(transparent,#c4b5fd);animation:steam 1.8s ease-in-out infinite;opacity:0}.steam i:nth-child(2){animation-delay:.5s}.steam i:nth-child(3){animation-delay:1s}@keyframes steam{0%{transform:translateY(8px) scaleY(.6);opacity:0}40%{opacity:.9}100%{transform:translateY(-10px) scaleY(1.25);opacity:0}}.cup{width:110px;height:86px;border:4px solid #e2e8f0;border-top:0;border-radius:4px 4px 18px 18px;position:relative;overflow:hidden;background:rgba(255,255,255,.05)}.cup:before{content:\"\";position:absolute;right:-26px;top:16px;width:28px;height:38px;border:4px solid #e2e8f0;border-left:0;border-radius:0 14px 14px 0}.coffee{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(180deg,#b45309,#78350f);transition:height .3s}</style></head><body><main><h1>Coffee Loading</h1><p class=\"sub2\">Wait for the coffee — steam included.</p><div class=\"stage\"><div class=\"cupwrap\"><div class=\"steam\"><i></i><i></i><i></i></div><div class=\"cup\"><div class=\"coffee\" id=\"coffee\"></div></div></div></div></main><script>var p=0;setInterval(function(){p=(p+4)%112;if(p>100)p=0;coffee.style.height=p+'%';},90);</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Coffee Loading</h1><p class=\"sub2\">Wait for the coffee — steam included.</p><div class=\"stage\"><div class=\"cupwrap\"><div class=\"steam\"><i></i><i></i><i></i></div><div class=\"cup\"><div class=\"coffee\" id=\"coffee\"></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cupwrap{display:grid;justify-items:center;gap:6px}.steam{display:flex;gap:12px;height:44px}.steam i{width:6px;border-radius:99px;background:linear-gradient(transparent,#c4b5fd);animation:steam 1.8s ease-in-out infinite;opacity:0}.steam i:nth-child(2){animation-delay:.5s}.steam i:nth-child(3){animation-delay:1s}@keyframes steam{0%{transform:translateY(8px) scaleY(.6);opacity:0}40%{opacity:.9}100%{transform:translateY(-10px) scaleY(1.25);opacity:0}}.cup{width:110px;height:86px;border:4px solid #e2e8f0;border-top:0;border-radius:4px 4px 18px 18px;position:relative;overflow:hidden;background:rgba(255,255,255,.05)}.cup:before{content:\"\";position:absolute;right:-26px;top:16px;width:28px;height:38px;border:4px solid #e2e8f0;border-left:0;border-radius:0 14px 14px 0}.coffee{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(180deg,#b45309,#78350f);transition:height .3s}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var p=0;setInterval(function(){p=(p+4)%112;if(p>100)p=0;coffee.style.height=p+'%';},90);"
+   }
+  ],
+  "howto": "Cup outline + rising fill + steam = loading with personality.",
+  "featured": false
+ },
+ {
+  "id": "loader-pulse-logo",
+  "title": "Pulsing Logo Loader",
+  "category": "Loading Animations",
+  "desc": "Brand mark breathing with a soft halo — elegant splash loader.",
+  "icon": "💠",
+  "difficulty": "Beginner",
+  "tags": [
+   "logo",
+   "pulse",
+   "splash",
+   "brand"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.plogo{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:2.6rem;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 0 0 0 rgba(219,39,119,.5);animation:pglow 1.8s ease-out infinite}@keyframes pglow{0%{box-shadow:0 0 0 0 rgba(219,39,119,.45);transform:scale(1)}70%{box-shadow:0 0 0 26px rgba(219,39,119,0);transform:scale(1.06)}100%{box-shadow:0 0 0 0 rgba(219,39,119,0);transform:scale(1)}}</style></head><body><main><h1>Brand Pulse</h1><p class=\"sub2\">Your logo, gently breathing on a splash screen.</p><div class=\"stage\"><div class=\"plogo\">◆</div></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Brand Pulse</h1><p class=\"sub2\">Your logo, gently breathing on a splash screen.</p><div class=\"stage\"><div class=\"plogo\">◆</div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.plogo{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:2.6rem;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 0 0 0 rgba(219,39,119,.5);animation:pglow 1.8s ease-out infinite}@keyframes pglow{0%{box-shadow:0 0 0 0 rgba(219,39,119,.45);transform:scale(1)}70%{box-shadow:0 0 0 26px rgba(219,39,119,0);transform:scale(1.06)}100%{box-shadow:0 0 0 0 rgba(219,39,119,0);transform:scale(1)}}"
+   }
+  ],
+  "howto": "Expanding ring shadow = halo pulse, no extra elements.",
+  "featured": false
+ },
+ {
+  "id": "loader-dots-grid",
+  "title": "3×3 Wave Dots Grid",
+  "category": "Loading Animations",
+  "desc": "Dot grid rippling in a diagonal wave.",
+  "icon": "🌊",
+  "difficulty": "Intermediate",
+  "tags": [
+   "grid",
+   "dots",
+   "wave",
+   "loader"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.dgrid{display:grid;grid-template-columns:repeat(3,26px);gap:14px}.dgrid i{width:26px;height:26px;border-radius:50%;background:#f59e0b;animation:dwave 1.5s ease-in-out infinite}@keyframes dwave{0%,100%{transform:scale(.55);opacity:.4}50%{transform:scale(1.15);opacity:1}}</style></head><body><main><h1>Wave Grid</h1><p class=\"sub2\">A wave travels diagonally across the grid.</p><div class=\"stage\"><div class=\"dgrid\" id=\"dgrid\"></div></div></main><script>var g=document.getElementById('dgrid');for(var r=0;r<3;r++)for(var c=0;c<3;c++){var d=document.createElement('i');d.style.animationDelay=((r+c)*0.16)+'s';if((r+c)%3===1)d.style.background='#ec4899';if((r+c)%3===2)d.style.background='#38bdf8';g.appendChild(d);}</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Wave Grid</h1><p class=\"sub2\">A wave travels diagonally across the grid.</p><div class=\"stage\"><div class=\"dgrid\" id=\"dgrid\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(620px 400px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.dgrid{display:grid;grid-template-columns:repeat(3,26px);gap:14px}.dgrid i{width:26px;height:26px;border-radius:50%;background:#f59e0b;animation:dwave 1.5s ease-in-out infinite}@keyframes dwave{0%,100%{transform:scale(.55);opacity:.4}50%{transform:scale(1.15);opacity:1}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var g=document.getElementById('dgrid');for(var r=0;r<3;r++)for(var c=0;c<3;c++){var d=document.createElement('i');d.style.animationDelay=((r+c)*0.16)+'s';if((r+c)%3===1)d.style.background='#ec4899';if((r+c)%3===2)d.style.background='#38bdf8';g.appendChild(d);}"
+   }
+  ],
+  "howto": "Delay by (row+col) makes the wave travel diagonally.",
+  "featured": false
+ },
+ {
+  "id": "loader-image-reveal",
+  "title": "Shimmer Image Reveal",
+  "category": "Loading Animations",
+  "desc": "Placeholder shimmers, then the image fades in and sharpens.",
+  "icon": "🖼️",
+  "difficulty": "Beginner",
+  "tags": [
+   "image",
+   "shimmer",
+   "reveal",
+   "lazy"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.imgph{width:min(420px,92vw);height:230px;border-radius:22px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(100deg,#e2e8f0 40%,#f8fafc 50%,#e2e8f0 60%);background-size:200% 100%;animation:shim2 1.3s infinite;overflow:hidden}.imgph span{opacity:0;filter:blur(14px);transform:scale(1.08);transition:.7s}.imgph.loaded{animation:none;background:linear-gradient(150deg,#f59e0b,#db2777)}.imgph.loaded span{opacity:1;filter:none;transform:none}@keyframes shim2{to{background-position:-200% 0}}.replay{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Image Reveal</h1><p class=\"sub2\">Click replay — shimmer first, scenery second.</p><div class=\"stage\"><div class=\"imgph\" id=\"imgph\"><span id=\"imgEmoji\">🏔️</span></div><button class=\"replay\" id=\"replayBtn\">↻ Replay</button></div></main><script>function play(){imgph.classList.remove('loaded');imgEmoji.textContent='🏔️';setTimeout(function(){imgph.classList.add('loaded');},1300);}replayBtn.onclick=play;play();</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Image Reveal</h1><p class=\"sub2\">Click replay — shimmer first, scenery second.</p><div class=\"stage\"><div class=\"imgph\" id=\"imgph\"><span id=\"imgEmoji\">🏔️</span></div><button class=\"replay\" id=\"replayBtn\">↻ Replay</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.imgph{width:min(420px,92vw);height:230px;border-radius:22px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(100deg,#e2e8f0 40%,#f8fafc 50%,#e2e8f0 60%);background-size:200% 100%;animation:shim2 1.3s infinite;overflow:hidden}.imgph span{opacity:0;filter:blur(14px);transform:scale(1.08);transition:.7s}.imgph.loaded{animation:none;background:linear-gradient(150deg,#f59e0b,#db2777)}.imgph.loaded span{opacity:1;filter:none;transform:none}@keyframes shim2{to{background-position:-200% 0}}.replay{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function play(){imgph.classList.remove('loaded');imgEmoji.textContent='🏔️';setTimeout(function(){imgph.classList.add('loaded');},1300);}replayBtn.onclick=play;play();"
+   }
+  ],
+  "howto": "Blur-to-sharp transition mimics progressive image loading.",
+  "featured": false
+ },
+ {
+  "id": "anim-scroll-progress",
+  "title": "Scroll Progress Bar",
+  "category": "Animations & Effects",
+  "desc": "Top bar that fills as you read — scroll to the bottom to complete it.",
+  "icon": "📜",
+  "difficulty": "Beginner",
+  "tags": [
+   "scroll",
+   "progress",
+   "reading"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}.sprog{position:fixed;top:0;left:0;right:0;height:6px;background:#e2e8f0;z-index:5}.sprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899)}main{max-width:720px;margin:auto;padding:56px 20px 80px}main h1{font-size:2.4rem}.blk{height:230px;border-radius:22px;display:grid;place-items:center;font-size:1.6rem;font-weight:900;background:#fff;border:1px solid #e2e8f0;margin:20px 0}.blk.alt{background:linear-gradient(140deg,#dbeafe,#fae8ff)}.endp{text-align:center;font-weight:900;color:#db2777}</style></head><body><div class=\"sprog\"><i id=\"sfill\"></i></div><main><h1>The long read</h1><p>Keep scrolling — the bar at the very top tracks your progress through this page. It is the same trick news sites use to show reading progress.</p><div class=\"blk\">Section one</div><div class=\"blk alt\">Section two</div><div class=\"blk\">Section three</div><div class=\"blk alt\">Section four</div><p class=\"endp\">🎉 You reached 100% — the bar is full.</p></main><script>function upd(){var max=document.documentElement.scrollHeight-innerHeight;var pct=max>0?(scrollY/max*100):0;sfill.style.width=pct+'%';}addEventListener('scroll',upd,{passive:true});upd();</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"sprog\"><i id=\"sfill\"></i></div><main><h1>The long read</h1><p>Keep scrolling — the bar at the very top tracks your progress through this page. It is the same trick news sites use to show reading progress.</p><div class=\"blk\">Section one</div><div class=\"blk alt\">Section two</div><div class=\"blk\">Section three</div><div class=\"blk alt\">Section four</div><p class=\"endp\">🎉 You reached 100% — the bar is full.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}.sprog{position:fixed;top:0;left:0;right:0;height:6px;background:#e2e8f0;z-index:5}.sprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899)}main{max-width:720px;margin:auto;padding:56px 20px 80px}main h1{font-size:2.4rem}.blk{height:230px;border-radius:22px;display:grid;place-items:center;font-size:1.6rem;font-weight:900;background:#fff;border:1px solid #e2e8f0;margin:20px 0}.blk.alt{background:linear-gradient(140deg,#dbeafe,#fae8ff)}.endp{text-align:center;font-weight:900;color:#db2777}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function upd(){var max=document.documentElement.scrollHeight-innerHeight;var pct=max>0?(scrollY/max*100):0;sfill.style.width=pct+'%';}addEventListener('scroll',upd,{passive:true});upd();"
+   }
+  ],
+  "howto": "Fill % = scrollY / (scrollHeight - viewportHeight).",
+  "featured": false
+ },
+ {
+  "id": "anim-back-to-top",
+  "title": "Back to Top Button",
+  "category": "Animations & Effects",
+  "desc": "Floating button appears after scrolling and smooth-scrolls up.",
+  "icon": "⬆️",
+  "difficulty": "Beginner",
+  "tags": [
+   "scroll",
+   "button",
+   "top",
+   "float"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff7ed;color:#431407}main{max-width:700px;margin:auto;padding:52px 20px 90px;text-align:center}.blk2{height:210px;background:#fff;border:1px solid #fed7aa;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin:18px 0}#topBtn{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font-size:1.4rem;font-weight:900;cursor:pointer;box-shadow:0 16px 36px rgba(219,39,119,.4);opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s}#topBtn.show{opacity:1;pointer-events:auto;transform:none}</style></head><body><main><h1>Scroll down…</h1><p>Then keep going — a button will appear in the corner.</p><div class=\"blk2\">Block A</div><div class=\"blk2\">Block B</div><div class=\"blk2\">Block C</div><div class=\"blk2\">Block D</div><p class=\"end2\">Now click the ↑ button.</p></main><button id=\"topBtn\" aria-label=\"Back to top\">↑</button><script>addEventListener('scroll',function(){topBtn.classList.toggle('show',scrollY>300);},{passive:true});topBtn.onclick=function(){scrollTo({top:0,behavior:'smooth'});};</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Scroll down…</h1><p>Then keep going — a button will appear in the corner.</p><div class=\"blk2\">Block A</div><div class=\"blk2\">Block B</div><div class=\"blk2\">Block C</div><div class=\"blk2\">Block D</div><p class=\"end2\">Now click the ↑ button.</p></main><button id=\"topBtn\" aria-label=\"Back to top\">↑</button>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff7ed;color:#431407}main{max-width:700px;margin:auto;padding:52px 20px 90px;text-align:center}.blk2{height:210px;background:#fff;border:1px solid #fed7aa;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin:18px 0}#topBtn{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font-size:1.4rem;font-weight:900;cursor:pointer;box-shadow:0 16px 36px rgba(219,39,119,.4);opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s}#topBtn.show{opacity:1;pointer-events:auto;transform:none}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "addEventListener('scroll',function(){topBtn.classList.toggle('show',scrollY>300);},{passive:true});topBtn.onclick=function(){scrollTo({top:0,behavior:'smooth'});};"
+   }
+  ],
+  "howto": "Show past 300px; smooth behavior makes the ride joyful.",
+  "featured": false
+ },
+ {
+  "id": "anim-hover-underline",
+  "title": "Link Underline Animations",
+  "category": "Animations & Effects",
+  "desc": "Three underline styles: grow-from-left, center-out and background-swipe.",
+  "icon": "✏️",
+  "difficulty": "Beginner",
+  "tags": [
+   "links",
+   "underline",
+   "hover",
+   "nav"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ulinks{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}.ulinks a{text-decoration:none;color:#0f172a;font-weight:900;font-size:1.15rem;padding:4px 2px}.u1{background:linear-gradient(#2563eb,#2563eb) left bottom / 0% 3px no-repeat;transition:background-size .3s}.u1:hover{background-size:100% 3px}.u2{position:relative}.u2:after{content:\"\";position:absolute;left:50%;bottom:0;width:0;height:3px;border-radius:99px;background:#db2777;transform:translateX(-50%);transition:.3s}.u2:hover:after{width:100%}.u3{background:linear-gradient(#fde68a,#fde68a) left bottom / 100% 0% no-repeat;transition:.3s;border-radius:6px}.u3:hover{background-size:100% 100%}</style></head><body><main><h1>Underline Animations</h1><p class=\"sub2\">Hover each link — three different underline tricks.</p><div class=\"stage\"><nav class=\"ulinks\"><a class=\"u1\" href=\"#\">Grow left</a><a class=\"u2\" href=\"#\">Center out</a><a class=\"u3\" href=\"#\">Background swipe</a></nav></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Underline Animations</h1><p class=\"sub2\">Hover each link — three different underline tricks.</p><div class=\"stage\"><nav class=\"ulinks\"><a class=\"u1\" href=\"#\">Grow left</a><a class=\"u2\" href=\"#\">Center out</a><a class=\"u3\" href=\"#\">Background swipe</a></nav></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ulinks{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}.ulinks a{text-decoration:none;color:#0f172a;font-weight:900;font-size:1.15rem;padding:4px 2px}.u1{background:linear-gradient(#2563eb,#2563eb) left bottom / 0% 3px no-repeat;transition:background-size .3s}.u1:hover{background-size:100% 3px}.u2{position:relative}.u2:after{content:\"\";position:absolute;left:50%;bottom:0;width:0;height:3px;border-radius:99px;background:#db2777;transform:translateX(-50%);transition:.3s}.u2:hover:after{width:100%}.u3{background:linear-gradient(#fde68a,#fde68a) left bottom / 100% 0% no-repeat;transition:.3s;border-radius:6px}.u3:hover{background-size:100% 100%}"
+   }
+  ],
+  "howto": "background-size transitions are the smoothest underline method.",
+  "featured": false
+ },
+ {
+  "id": "anim-ken-burns",
+  "title": "Ken Burns Slideshow",
+  "category": "Animations & Effects",
+  "desc": "Slow zoom-pan slideshow — the cinematic hero background trick.",
+  "icon": "🎬",
+  "difficulty": "Beginner",
+  "tags": [
+   "ken-burns",
+   "slideshow",
+   "zoom",
+   "hero"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.kb{position:relative;width:min(520px,94vw);height:300px;border-radius:24px;overflow:hidden;box-shadow:0 24px 55px rgba(15,23,42,.2)}.scene{position:absolute;inset:-6%;display:grid;place-items:center;font-size:5rem;color:#fff;opacity:0;animation:kb 15s infinite}.s1{background:linear-gradient(140deg,#f59e0b,#db2777)}.s2{background:linear-gradient(140deg,#0284c7,#22c55e);animation-delay:5s}.s3{background:linear-gradient(140deg,#334155,#7c3aed);animation-delay:10s}@keyframes kb{0%{opacity:0;transform:scale(1) translate(0,0)}6%{opacity:1}33%{opacity:1}39%,100%{opacity:0;transform:scale(1.14) translate(-2%,1.5%)}}</style></head><body><main><h1>Ken Burns</h1><p class=\"sub2\">Scenes slowly zoom and pan while crossfading.</p><div class=\"stage\"><div class=\"kb\"><div class=\"scene s1\">🌅</div><div class=\"scene s2\">🌊</div><div class=\"scene s3\">🏔️</div></div></div></main></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Ken Burns</h1><p class=\"sub2\">Scenes slowly zoom and pan while crossfading.</p><div class=\"stage\"><div class=\"kb\"><div class=\"scene s1\">🌅</div><div class=\"scene s2\">🌊</div><div class=\"scene s3\">🏔️</div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0812;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.kb{position:relative;width:min(520px,94vw);height:300px;border-radius:24px;overflow:hidden;box-shadow:0 24px 55px rgba(15,23,42,.2)}.scene{position:absolute;inset:-6%;display:grid;place-items:center;font-size:5rem;color:#fff;opacity:0;animation:kb 15s infinite}.s1{background:linear-gradient(140deg,#f59e0b,#db2777)}.s2{background:linear-gradient(140deg,#0284c7,#22c55e);animation-delay:5s}.s3{background:linear-gradient(140deg,#334155,#7c3aed);animation-delay:10s}@keyframes kb{0%{opacity:0;transform:scale(1) translate(0,0)}6%{opacity:1}33%{opacity:1}39%,100%{opacity:0;transform:scale(1.14) translate(-2%,1.5%)}}"
+   }
+  ],
+  "howto": "Negative stagger via animation-delay layers the crossfade.",
+  "featured": false
+ },
+ {
+  "id": "anim-glitch-text",
+  "title": "Glitch Text Effect",
+  "category": "Animations & Effects",
+  "desc": "RGB-split glitch on hover using layered text-shadows.",
+  "icon": "📺",
+  "difficulty": "Intermediate",
+  "tags": [
+   "glitch",
+   "text",
+   "rgb",
+   "effect"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050510;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.glitch{position:relative;font-size:clamp(2.6rem,9vw,5rem);font-weight:900;letter-spacing:.05em;cursor:default;color:#fff}.glitch:before,.glitch:after{content:attr(data-text);position:absolute;inset:0;opacity:0}.glitch:hover:before{opacity:.85;color:#0ff;animation:gl1 .32s steps(2) infinite;text-shadow:-3px 0 #0ff}.glitch:hover:after{opacity:.85;color:#f0f;animation:gl2 .28s steps(2) infinite;text-shadow:3px 0 #f0f}@keyframes gl1{25%{transform:translate(-4px,2px)}75%{transform:translate(3px,-2px)}}@keyframes gl2{25%{transform:translate(4px,-2px)}75%{transform:translate(-3px,2px)}}</style></head><body><main><h1>Glitch Text</h1><p class=\"sub2\">Hover the word — channels split and jitter.</p><div class=\"stage\"><h2 class=\"glitch\" data-text=\"GLITCH\">GLITCH</h2></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Glitch Text</h1><p class=\"sub2\">Hover the word — channels split and jitter.</p><div class=\"stage\"><h2 class=\"glitch\" data-text=\"GLITCH\">GLITCH</h2></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050510;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.glitch{position:relative;font-size:clamp(2.6rem,9vw,5rem);font-weight:900;letter-spacing:.05em;cursor:default;color:#fff}.glitch:before,.glitch:after{content:attr(data-text);position:absolute;inset:0;opacity:0}.glitch:hover:before{opacity:.85;color:#0ff;animation:gl1 .32s steps(2) infinite;text-shadow:-3px 0 #0ff}.glitch:hover:after{opacity:.85;color:#f0f;animation:gl2 .28s steps(2) infinite;text-shadow:3px 0 #f0f}@keyframes gl1{25%{transform:translate(-4px,2px)}75%{transform:translate(3px,-2px)}}@keyframes gl2{25%{transform:translate(4px,-2px)}75%{transform:translate(-3px,2px)}}"
+   }
+  ],
+  "howto": "Two pseudo-layers with data-text slices — hover-only keeps it classy.",
+  "featured": false
+ },
+ {
+  "id": "anim-neon-text",
+  "title": "Neon Flicker Text",
+  "category": "Animations & Effects",
+  "desc": "Sign-style neon text with a gentle flicker animation.",
+  "icon": "💡",
+  "difficulty": "Beginner",
+  "tags": [
+   "neon",
+   "text",
+   "flicker",
+   "sign"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070510;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.neon{font-size:clamp(3rem,12vw,6rem);font-weight:900;letter-spacing:.18em;color:#fff;margin:0;text-shadow:0 0 6px #fff,0 0 14px #f0abfc,0 0 30px #e879f9,0 0 55px #d946ef,0 0 90px #a21caf;animation:flick 4s linear infinite}@keyframes flick{0%,7%,9%,100%{opacity:1}8%{opacity:.35}42%{opacity:1}43%{opacity:.5}44%{opacity:1}}.neonsub{color:#f0abfc;letter-spacing:.3em;font-weight:800;text-shadow:0 0 12px rgba(217,70,239,.7)}</style></head><body><main><h1>Neon Sign</h1><p class=\"sub2\">Pure text-shadow layers make the tube glow.</p><div class=\"stage\"><h2 class=\"neon\">OPEN</h2><p class=\"neonsub\">24 × 7 · coffee · code</p></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Neon Sign</h1><p class=\"sub2\">Pure text-shadow layers make the tube glow.</p><div class=\"stage\"><h2 class=\"neon\">OPEN</h2><p class=\"neonsub\">24 × 7 · coffee · code</p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070510;color:#ffffff;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.neon{font-size:clamp(3rem,12vw,6rem);font-weight:900;letter-spacing:.18em;color:#fff;margin:0;text-shadow:0 0 6px #fff,0 0 14px #f0abfc,0 0 30px #e879f9,0 0 55px #d946ef,0 0 90px #a21caf;animation:flick 4s linear infinite}@keyframes flick{0%,7%,9%,100%{opacity:1}8%{opacity:.35}42%{opacity:1}43%{opacity:.5}44%{opacity:1}}.neonsub{color:#f0abfc;letter-spacing:.3em;font-weight:800;text-shadow:0 0 12px rgba(217,70,239,.7)}"
+   }
+  ],
+  "howto": "Stack 4–5 text-shadows with growing blur for real neon bloom.",
+  "featured": false
+ },
+ {
+  "id": "anim-letter-reveal",
+  "title": "Staggered Letter Reveal",
+  "category": "Animations & Effects",
+  "desc": "Headline letters fade-rise one by one on load.",
+  "icon": "🔤",
+  "difficulty": "Intermediate",
+  "tags": [
+   "letters",
+   "stagger",
+   "headline",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rep2{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}#letterH{font-size:clamp(2.2rem,8vw,4rem);font-weight:900;letter-spacing:.06em;margin:0 0 18px}#letterH span{display:inline-block;opacity:0;transform:translateY(26px) rotate(4deg);animation:lr .55s cubic-bezier(.2,.8,.2,1) forwards}@keyframes lr{to{opacity:1;transform:none}}</style></head><body><main><h1>Letter Reveal</h1><p class=\"sub2\">Click replay — letters cascade in again.</p><div class=\"stage\"><h2 id=\"letterH\">MAKE IT POP</h2><button class=\"rep2\" id=\"repBtn\">↻ Replay</button></div></main><script>function build(){var t='MAKE IT POP';letterH.innerHTML='';t.split('').forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch===' '?' ':ch;s.style.animationDelay=(i*0.07)+'s';letterH.appendChild(s);});}repBtn.onclick=build;build();</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Letter Reveal</h1><p class=\"sub2\">Click replay — letters cascade in again.</p><div class=\"stage\"><h2 id=\"letterH\">MAKE IT POP</h2><button class=\"rep2\" id=\"repBtn\">↻ Replay</button></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7ed;color:#431407;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rep2{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}#letterH{font-size:clamp(2.2rem,8vw,4rem);font-weight:900;letter-spacing:.06em;margin:0 0 18px}#letterH span{display:inline-block;opacity:0;transform:translateY(26px) rotate(4deg);animation:lr .55s cubic-bezier(.2,.8,.2,1) forwards}@keyframes lr{to{opacity:1;transform:none}}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function build(){var t='MAKE IT POP';letterH.innerHTML='';t.split('').forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch===' '?' ':ch;s.style.animationDelay=(i*0.07)+'s';letterH.appendChild(s);});}repBtn.onclick=build;build();"
+   }
+  ],
+  "howto": "JS splits text into spans; per-letter delay creates the cascade.",
+  "featured": false
+ },
+ {
+  "id": "anim-gradient-bg",
+  "title": "Animated Gradient Background",
+  "category": "Animations & Effects",
+  "desc": "Slowly shifting multi-gradient backdrop with drifting blobs.",
+  "icon": "🌈",
+  "difficulty": "Beginner",
+  "tags": [
+   "background",
+   "gradient",
+   "animated",
+   "blobs"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif}.agrad{position:relative;min-height:100vh;display:grid;place-items:center;color:#fff;text-align:center;padding:40px 22px;overflow:hidden;background:linear-gradient(120deg,#2563eb,#7c3aed,#db2777,#f59e0b);background-size:300% 300%;animation:ag 14s ease infinite}@keyframes ag{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}.agrad i{position:absolute;border-radius:50%;filter:blur(30px);opacity:.55}.b1{width:280px;height:280px;background:#38bdf8;top:-70px;left:6%;animation:drift 11s ease-in-out infinite alternate}.b2{width:240px;height:240px;background:#f472b6;bottom:-60px;right:8%;animation:drift 13s ease-in-out infinite alternate-reverse}.b3{width:180px;height:180px;background:#fde68a;top:42%;left:44%;animation:drift 9s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(50px,30px) scale(1.15)}}.agrad main{position:relative;z-index:1}.agrad h1{font-size:clamp(2.2rem,6vw,4rem);margin:0 0 12px}.agrad p{color:#e0e7ff;max-width:520px;line-height:1.65}.agrad a{display:inline-block;margin-top:18px;background:#fff;color:#7c3aed;text-decoration:none;border-radius:999px;padding:14px 26px;font-weight:900}</style></head><body><div class=\"agrad\"><i class=\"b1\"></i><i class=\"b2\"></i><i class=\"b3\"></i><main><h1>Alive background</h1><p>Position-animated gradients + blurred blobs. Use behind heroes and CTA sections.</p><a href=\"#\">Explore →</a></main></div></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"agrad\"><i class=\"b1\"></i><i class=\"b2\"></i><i class=\"b3\"></i><main><h1>Alive background</h1><p>Position-animated gradients + blurred blobs. Use behind heroes and CTA sections.</p><a href=\"#\">Explore →</a></main></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif}.agrad{position:relative;min-height:100vh;display:grid;place-items:center;color:#fff;text-align:center;padding:40px 22px;overflow:hidden;background:linear-gradient(120deg,#2563eb,#7c3aed,#db2777,#f59e0b);background-size:300% 300%;animation:ag 14s ease infinite}@keyframes ag{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}.agrad i{position:absolute;border-radius:50%;filter:blur(30px);opacity:.55}.b1{width:280px;height:280px;background:#38bdf8;top:-70px;left:6%;animation:drift 11s ease-in-out infinite alternate}.b2{width:240px;height:240px;background:#f472b6;bottom:-60px;right:8%;animation:drift 13s ease-in-out infinite alternate-reverse}.b3{width:180px;height:180px;background:#fde68a;top:42%;left:44%;animation:drift 9s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(50px,30px) scale(1.15)}}.agrad main{position:relative;z-index:1}.agrad h1{font-size:clamp(2.2rem,6vw,4rem);margin:0 0 12px}.agrad p{color:#e0e7ff;max-width:520px;line-height:1.65}.agrad a{display:inline-block;margin-top:18px;background:#fff;color:#7c3aed;text-decoration:none;border-radius:999px;padding:14px 26px;font-weight:900}"
+   }
+  ],
+  "howto": "background-size 300% + position keyframes = flowing gradient.",
+  "featured": false
+ },
+ {
+  "id": "anim-hover-kit",
+  "title": "Hover Animation Kit",
+  "category": "Animations & Effects",
+  "desc": "Wiggle, bounce, spin, pulse and shadow-lift — a hover playground.",
+  "icon": "🎪",
+  "difficulty": "Beginner",
+  "tags": [
+   "hover",
+   "kit",
+   "wiggle",
+   "bounce"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.hkgrid{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.hk{width:104px;height:104px;border-radius:20px;background:#fff;border:1px solid #e2e8f0;display:grid;place-items:center;align-content:center;font-size:2rem;cursor:pointer;transition:.25s}.hk small{font-size:.74rem;font-weight:900;color:#64748b;margin-top:5px}.hk:hover{border-color:#f59e0b;box-shadow:0 16px 34px rgba(245,158,11,.2)}.hk.wig:hover{animation:wig .45s ease-in-out}@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}.hk.bou:hover{animation:bou .6s ease}@keyframes bou{0%{transform:translateY(0)}35%{transform:translateY(-16px)}65%{transform:translateY(3px)}100%{transform:translateY(0)}}.hk.spin:hover{transform:rotate(360deg)}.hk.grow2:hover{transform:scale(1.14)}.hk.lift:hover{transform:translateY(-9px)}</style></head><body><main><h1>Hover Kit</h1><p class=\"sub2\">Hover each tile — five classic micro-motions.</p><div class=\"stage\"><div class=\"hkgrid\"><div class=\"hk wig\">🎈<small>Wiggle</small></div><div class=\"hk bou\">⚽<small>Bounce</small></div><div class=\"hk spin\">⭐<small>Spin</small></div><div class=\"hk grow2\">🌱<small>Grow</small></div><div class=\"hk lift\">🚀<small>Lift</small></div></div></div></main></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Hover Kit</h1><p class=\"sub2\">Hover each tile — five classic micro-motions.</p><div class=\"stage\"><div class=\"hkgrid\"><div class=\"hk wig\">🎈<small>Wiggle</small></div><div class=\"hk bou\">⚽<small>Bounce</small></div><div class=\"hk spin\">⭐<small>Spin</small></div><div class=\"hk grow2\">🌱<small>Grow</small></div><div class=\"hk lift\">🚀<small>Lift</small></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.hkgrid{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.hk{width:104px;height:104px;border-radius:20px;background:#fff;border:1px solid #e2e8f0;display:grid;place-items:center;align-content:center;font-size:2rem;cursor:pointer;transition:.25s}.hk small{font-size:.74rem;font-weight:900;color:#64748b;margin-top:5px}.hk:hover{border-color:#f59e0b;box-shadow:0 16px 34px rgba(245,158,11,.2)}.hk.wig:hover{animation:wig .45s ease-in-out}@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}.hk.bou:hover{animation:bou .6s ease}@keyframes bou{0%{transform:translateY(0)}35%{transform:translateY(-16px)}65%{transform:translateY(3px)}100%{transform:translateY(0)}}.hk.spin:hover{transform:rotate(360deg)}.hk.grow2:hover{transform:scale(1.14)}.hk.lift:hover{transform:translateY(-9px)}"
+   }
+  ],
+  "howto": "Name keyframes once, reuse across projects — the hover starter kit.",
+  "featured": false
+ },
+ {
+  "id": "anim-text-mask-reveal",
+  "title": "Masked Text Reveal",
+  "category": "Animations & Effects",
+  "desc": "Headline slides up from behind an overflow mask — editorial style.",
+  "icon": "🎭",
+  "difficulty": "Intermediate",
+  "tags": [
+   "text",
+   "mask",
+   "reveal",
+   "editorial"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.maskh{font-size:clamp(2.2rem,7vw,4rem);font-weight:900;line-height:1.12;text-align:left;margin:0}.maskh span{display:block;overflow:hidden;position:relative}.maskh span:before{content:\"\";display:block}.maskh span{animation:maskup .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}@keyframes maskup{from{transform:translateY(55%);opacity:0}to{transform:none;opacity:1}}.maskh .gradline{background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}</style></head><body><main><h1>Masked Reveal</h1><p class=\"sub2\">Each line rises from its mask in sequence.</p><div class=\"stage\"><h2 class=\"maskh\"><span style=\"--d:0s\">Design that</span><span style=\"--d:.14s\">moves people</span><span class=\"gradline\" style=\"--d:.28s\">forward.</span></h2></div></main></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Masked Reveal</h1><p class=\"sub2\">Each line rises from its mask in sequence.</p><div class=\"stage\"><h2 class=\"maskh\"><span style=\"--d:0s\">Design that</span><span style=\"--d:.14s\">moves people</span><span class=\"gradline\" style=\"--d:.28s\">forward.</span></h2></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.maskh{font-size:clamp(2.2rem,7vw,4rem);font-weight:900;line-height:1.12;text-align:left;margin:0}.maskh span{display:block;overflow:hidden;position:relative}.maskh span:before{content:\"\";display:block}.maskh span{animation:maskup .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}@keyframes maskup{from{transform:translateY(55%);opacity:0}to{transform:none;opacity:1}}.maskh .gradline{background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}"
+   }
+  ],
+  "howto": "Each line is its own mask; translateY(105%) hides then reveals.",
+  "featured": false
+ },
+ {
+  "id": "anim-header-shrink",
+  "title": "Shrinking Sticky Header",
+  "category": "Animations & Effects",
+  "desc": "Header compacts as you scroll — tall sections prove the effect.",
+  "icon": "📏",
+  "difficulty": "Intermediate",
+  "tags": [
+   "header",
+   "sticky",
+   "scroll",
+   "shrink"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}.shhead{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;padding:22px 26px;transition:.3s}.shhead b{font-size:1.3rem}.shhead.compact{padding:9px 26px;box-shadow:0 12px 30px rgba(15,23,42,.1)}.shhead.compact b{font-size:1.05rem}main{max-width:680px;margin:auto;padding:26px 20px 70px;text-align:center}.shblk{height:240px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin:18px 0}</style></head><body><header class=\"shhead\" id=\"shhead\"><b>◆ Nova</b><span>Scroll — watch it shrink</span></header><main><div class=\"shblk\">Section A</div><div class=\"shblk\">Section B</div><div class=\"shblk\">Section C</div><div class=\"shblk\">Section D</div></main><script>addEventListener('scroll',function(){shhead.classList.toggle('compact',scrollY>60);},{passive:true});</script></body></html>",
+  "previewHeight": 600,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><header class=\"shhead\" id=\"shhead\"><b>◆ Nova</b><span>Scroll — watch it shrink</span></header><main><div class=\"shblk\">Section A</div><div class=\"shblk\">Section B</div><div class=\"shblk\">Section C</div><div class=\"shblk\">Section D</div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}.shhead{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;padding:22px 26px;transition:.3s}.shhead b{font-size:1.3rem}.shhead.compact{padding:9px 26px;box-shadow:0 12px 30px rgba(15,23,42,.1)}.shhead.compact b{font-size:1.05rem}main{max-width:680px;margin:auto;padding:26px 20px 70px;text-align:center}.shblk{height:240px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin:18px 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "addEventListener('scroll',function(){shhead.classList.toggle('compact',scrollY>60);},{passive:true});"
+   }
+  ],
+  "howto": "Toggle a .compact class past a scroll threshold; transitions do the rest.",
+  "featured": false
+ },
+ {
+  "id": "anim-parallax-scroll",
+  "title": "Scroll Parallax Layers",
+  "category": "Animations & Effects",
+  "desc": "Layers drift at different speeds while scrolling (no library).",
+  "icon": "🪐",
+  "difficulty": "Intermediate",
+  "tags": [
+   "parallax",
+   "scroll",
+   "layers"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(700px 500px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#fff;overflow-x:hidden}.pxstage{position:relative}.pxlayer{position:absolute;font-size:3rem;will-change:transform}.far{top:60px;right:12%}.mid{top:340px;left:10%;font-size:4.2rem}main{position:relative;max-width:700px;margin:auto;padding:120px 22px 80px;text-align:center}.pxfiller{height:520px}.pxend{padding:30px 0}</style></head><body><div class=\"pxstage\"><div class=\"pxlayer far\" data-speed=\"0.25\">⭐</div><div class=\"pxlayer mid\" data-speed=\"0.55\">🪐</div><main><h1>Keep scrolling</h1><p>Stars drift slow, the planet faster — depth from math alone.</p><div class=\"pxfiller\"></div><h2 class=\"pxend\">You made it through the layers ✨</h2></main></div><script>var layers=document.querySelectorAll('.pxlayer');addEventListener('scroll',function(){var y=scrollY;layers.forEach(function(l){var s=parseFloat(l.dataset.speed);l.style.transform='translateY('+(y*s)+'px)';});},{passive:true});</script></body></html>",
+  "previewHeight": 640,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"pxstage\"><div class=\"pxlayer far\" data-speed=\"0.25\">⭐</div><div class=\"pxlayer mid\" data-speed=\"0.55\">🪐</div><main><h1>Keep scrolling</h1><p>Stars drift slow, the planet faster — depth from math alone.</p><div class=\"pxfiller\"></div><h2 class=\"pxend\">You made it through the layers ✨</h2></main></div>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(700px 500px at 50% 0%,#312e81,transparent 65%),#0b0812;color:#fff;overflow-x:hidden}.pxstage{position:relative}.pxlayer{position:absolute;font-size:3rem;will-change:transform}.far{top:60px;right:12%}.mid{top:340px;left:10%;font-size:4.2rem}main{position:relative;max-width:700px;margin:auto;padding:120px 22px 80px;text-align:center}.pxfiller{height:520px}.pxend{padding:30px 0}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var layers=document.querySelectorAll('.pxlayer');addEventListener('scroll',function(){var y=scrollY;layers.forEach(function(l){var s=parseFloat(l.dataset.speed);l.style.transform='translateY('+(y*s)+'px)';});},{passive:true});"
+   }
+  ],
+  "howto": "translateY = scrollY × speed factor per layer. Clamp with will-change.",
+  "featured": false
+ },
+ {
+  "id": "modal-center",
+  "title": "Center Modal Dialog",
+  "category": "UI Components",
+  "desc": "Backdrop-blur modal with open/close and Escape support.",
+  "icon": "🪟",
+  "difficulty": "Intermediate",
+  "tags": [
+   "modal",
+   "dialog",
+   "popup"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mopen{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:14px 26px;font-weight:900;cursor:pointer}.mback{position:fixed;inset:0;background:rgba(10,6,24,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.mback.show{opacity:1;pointer-events:auto}.mbox{background:#fff;border-radius:24px;padding:32px;width:min(400px,100%);text-align:center;color:#0f172a;transform:translateY(16px) scale(.97);transition:.25s}.mback.show .mbox{transform:none}.mx{font-size:2.6rem}.mbox p{color:#64748b;line-height:1.6}.mbox button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Center Modal</h1><p class=\"sub2\">Open it, then close via button, backdrop or Escape.</p><div class=\"stage\"><button class=\"mopen\" id=\"mOpen\">Open modal</button><div class=\"mback\" id=\"mBack\"><div class=\"mbox\"><span class=\"mx\">🎉</span><h3>You are in!</h3><p>The modal lives centered over a blurred backdrop. Focus, animations and dismissal included.</p><button id=\"mClose\">Lovely, thanks</button></div></div></div></main><script>mOpen.onclick=function(){mBack.classList.add('show');};function closeM(){mBack.classList.remove('show');}mClose.onclick=closeM;mBack.addEventListener('click',function(e){if(e.target===mBack)closeM();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Center Modal</h1><p class=\"sub2\">Open it, then close via button, backdrop or Escape.</p><div class=\"stage\"><button class=\"mopen\" id=\"mOpen\">Open modal</button><div class=\"mback\" id=\"mBack\"><div class=\"mbox\"><span class=\"mx\">🎉</span><h3>You are in!</h3><p>The modal lives centered over a blurred backdrop. Focus, animations and dismissal included.</p><button id=\"mClose\">Lovely, thanks</button></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.mopen{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:14px 26px;font-weight:900;cursor:pointer}.mback{position:fixed;inset:0;background:rgba(10,6,24,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.mback.show{opacity:1;pointer-events:auto}.mbox{background:#fff;border-radius:24px;padding:32px;width:min(400px,100%);text-align:center;color:#0f172a;transform:translateY(16px) scale(.97);transition:.25s}.mback.show .mbox{transform:none}.mx{font-size:2.6rem}.mbox p{color:#64748b;line-height:1.6}.mbox button{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "mOpen.onclick=function(){mBack.classList.add('show');};function closeM(){mBack.classList.remove('show');}mClose.onclick=closeM;mBack.addEventListener('click',function(e){if(e.target===mBack)closeM();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});"
+   }
+  ],
+  "howto": "Backdrop click + Escape both dismiss — cover all exit paths.",
+  "featured": false
+ },
+ {
+  "id": "drawer-right",
+  "title": "Right Slide Drawer",
+  "category": "UI Components",
+  "desc": "Side drawer that slides in over the page with a scrim.",
+  "icon": "↪️",
+  "difficulty": "Intermediate",
+  "tags": [
+   "drawer",
+   "slide",
+   "menu",
+   "panel"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.dopen{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:14px 26px;font-weight:900;cursor:pointer}.dscrim{position:fixed;inset:0;background:rgba(10,6,24,.45);opacity:0;pointer-events:none;transition:.25s;z-index:8}.dscrim.show{opacity:1;pointer-events:auto}.drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);background:#fff;z-index:9;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:24px;text-align:left;color:#0f172a;box-shadow:-20px 0 50px rgba(0,0,0,.2)}.drawer.show{transform:none}.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dhead button{border:0;background:#f1f5f9;width:38px;height:38px;border-radius:50%;cursor:pointer;font-weight:900}.drawer label{display:block;font-weight:800;font-size:.82rem;margin:15px 0 6px}.drawer input,.drawer select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;margin-top:6px}.dsave{width:100%;margin-top:20px;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:14px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Right Drawer</h1><p class=\"sub2\">Open — a settings panel slides from the right.</p><div class=\"stage\"><button class=\"dopen\" id=\"dOpen\">Open drawer →</button><div class=\"dscrim\" id=\"dScrim\"></div><aside class=\"drawer\" id=\"drawer\"><div class=\"dhead\"><b>Settings</b><button id=\"dClose\" aria-label=\"Close\">✕</button></div><label>Display name<input value=\"Atharva\"></label><label>Timezone<select><option>Asia/Kolkata</option><option>UTC</option></select></label><button class=\"dsave\">Save changes</button></aside></div></main><script>function setD(v){drawer.classList.toggle('show',v);dScrim.classList.toggle('show',v);}dOpen.onclick=function(){setD(true);};dClose.onclick=function(){setD(false);};dScrim.onclick=function(){setD(false);};</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Right Drawer</h1><p class=\"sub2\">Open — a settings panel slides from the right.</p><div class=\"stage\"><button class=\"dopen\" id=\"dOpen\">Open drawer →</button><div class=\"dscrim\" id=\"dScrim\"></div><aside class=\"drawer\" id=\"drawer\"><div class=\"dhead\"><b>Settings</b><button id=\"dClose\" aria-label=\"Close\">✕</button></div><label>Display name<input value=\"Atharva\"></label><label>Timezone<select><option>Asia/Kolkata</option><option>UTC</option></select></label><button class=\"dsave\">Save changes</button></aside></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.dopen{border:0;background:#0f172a;color:#fff;border-radius:999px;padding:14px 26px;font-weight:900;cursor:pointer}.dscrim{position:fixed;inset:0;background:rgba(10,6,24,.45);opacity:0;pointer-events:none;transition:.25s;z-index:8}.dscrim.show{opacity:1;pointer-events:auto}.drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);background:#fff;z-index:9;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:24px;text-align:left;color:#0f172a;box-shadow:-20px 0 50px rgba(0,0,0,.2)}.drawer.show{transform:none}.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dhead button{border:0;background:#f1f5f9;width:38px;height:38px;border-radius:50%;cursor:pointer;font-weight:900}.drawer label{display:block;font-weight:800;font-size:.82rem;margin:15px 0 6px}.drawer input,.drawer select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:1rem;margin-top:6px}.dsave{width:100%;margin-top:20px;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:14px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "function setD(v){drawer.classList.toggle('show',v);dScrim.classList.toggle('show',v);}dOpen.onclick=function(){setD(true);};dClose.onclick=function(){setD(false);};dScrim.onclick=function(){setD(false);};"
+   }
+  ],
+  "howto": "translateX(105%) parks it off-screen; scrim click closes.",
+  "featured": false
+ },
+ {
+  "id": "bottom-sheet",
+  "title": "Mobile Bottom Sheet",
+  "category": "UI Components",
+  "desc": "Sheet that rises from the bottom — share/action sheet pattern.",
+  "icon": "📲",
+  "difficulty": "Intermediate",
+  "tags": [
+   "bottom-sheet",
+   "mobile",
+   "share",
+   "sheet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sheetphone{position:relative;width:min(370px,94vw);height:330px;background:#fff;border:1px solid #e2e8f0;border-radius:26px;overflow:hidden;display:grid;place-items:center;align-content:center;gap:14px;color:#475569;font-weight:800}.sheetphone>button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer}.shwrap{position:absolute;inset:0;background:rgba(10,6,24,.4);opacity:0;pointer-events:none;transition:.25s}.shwrap.show{opacity:1;pointer-events:auto}.shsheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 20px 22px;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);text-align:center;color:#0f172a}.shwrap.show .shsheet{transform:none}.grab{display:block;width:44px;height:5px;border-radius:99px;background:#e2e8f0;margin:4px auto 14px}.shrow{display:flex;gap:9px;justify-content:center}.shrow button{flex:1;border:1px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:14px 4px;font-size:1.3rem;cursor:pointer}.shrow small{display:block;font-size:.68rem;font-weight:900;color:#64748b;margin-top:4px}.shcancel{width:100%;margin-top:14px;border:0;background:#f1f5f9;border-radius:13px;padding:13px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Bottom Sheet</h1><p class=\"sub2\">Share sheet slides up on mobile-style framing.</p><div class=\"stage\"><div class=\"sheetphone\"><p>Tap below in the phone frame 👇</p><button id=\"shOpen\">Share post</button><div class=\"shwrap\" id=\"shWrap\"><div class=\"shsheet\"><i class=\"grab\"></i><h3>Share via</h3><div class=\"shrow\"><button>💬<small>Chat</button><button>✉️<small>Email</button><button>🔗<small>Copy link</button><button>𝕏<small>Post</button></div><button class=\"shcancel\" id=\"shCancel\">Cancel</button></div></div></div></div></main><script>shOpen.onclick=function(){shWrap.classList.add('show');};shCancel.onclick=function(){shWrap.classList.remove('show');};shWrap.addEventListener('click',function(e){if(e.target===shWrap)shWrap.classList.remove('show');});</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Bottom Sheet</h1><p class=\"sub2\">Share sheet slides up on mobile-style framing.</p><div class=\"stage\"><div class=\"sheetphone\"><p>Tap below in the phone frame 👇</p><button id=\"shOpen\">Share post</button><div class=\"shwrap\" id=\"shWrap\"><div class=\"shsheet\"><i class=\"grab\"></i><h3>Share via</h3><div class=\"shrow\"><button>💬<small>Chat</button><button>✉️<small>Email</button><button>🔗<small>Copy link</button><button>𝕏<small>Post</button></div><button class=\"shcancel\" id=\"shCancel\">Cancel</button></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.sheetphone{position:relative;width:min(370px,94vw);height:330px;background:#fff;border:1px solid #e2e8f0;border-radius:26px;overflow:hidden;display:grid;place-items:center;align-content:center;gap:14px;color:#475569;font-weight:800}.sheetphone>button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer}.shwrap{position:absolute;inset:0;background:rgba(10,6,24,.4);opacity:0;pointer-events:none;transition:.25s}.shwrap.show{opacity:1;pointer-events:auto}.shsheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 20px 22px;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);text-align:center;color:#0f172a}.shwrap.show .shsheet{transform:none}.grab{display:block;width:44px;height:5px;border-radius:99px;background:#e2e8f0;margin:4px auto 14px}.shrow{display:flex;gap:9px;justify-content:center}.shrow button{flex:1;border:1px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:14px 4px;font-size:1.3rem;cursor:pointer}.shrow small{display:block;font-size:.68rem;font-weight:900;color:#64748b;margin-top:4px}.shcancel{width:100%;margin-top:14px;border:0;background:#f1f5f9;border-radius:13px;padding:13px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "shOpen.onclick=function(){shWrap.classList.add('show');};shCancel.onclick=function(){shWrap.classList.remove('show');};shWrap.addEventListener('click',function(e){if(e.target===shWrap)shWrap.classList.remove('show');});"
+   }
+  ],
+  "howto": "Grab handle + translateY sheet = native mobile feel on web.",
+  "featured": false
+ },
+ {
+  "id": "cookie-banner",
+  "title": "Cookie Consent Banner",
+  "category": "UI Components",
+  "desc": "Bottom consent banner with Accept/Decline and slide-away.",
+  "icon": "🍪",
+  "difficulty": "Beginner",
+  "tags": [
+   "cookie",
+   "banner",
+   "consent"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.phone2{position:relative;width:min(480px,96vw);height:240px;background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;display:grid;place-items:center;color:#94a3b8;font-weight:800}.cookiebar{position:absolute;left:12px;right:12px;bottom:12px;background:#0f172a;color:#e2e8f0;border-radius:16px;padding:15px 17px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:.9rem;transition:.35s;text-align:left}.cookiebar.hide{transform:translateY(140%);opacity:0}.cookiebar button{border:1.5px solid #334155;background:transparent;color:#cbd5e1;border-radius:999px;padding:9px 15px;font-weight:900;cursor:pointer}.cookiebar #ckAccept{background:#f59e0b;border-color:#f59e0b;color:#1c1206}</style></head><body><main><h1>Cookie Banner</h1><p class=\"sub2\">Accept or decline — the banner slides away.</p><div class=\"stage\"><div class=\"phone2\"><p>Content behind the banner…</p><div class=\"cookiebar\" id=\"cookieBar\"><span>🍪 We use cookies to improve your experience.</span><div><button id=\"ckDecline\" class=\"ckghost\">Decline</button><button id=\"ckAccept\">Accept all</button></div></div></div></div></main><script>ckAccept.onclick=function(){cookieBar.classList.add('hide');};ckDecline.onclick=function(){cookieBar.classList.add('hide');};</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Cookie Banner</h1><p class=\"sub2\">Accept or decline — the banner slides away.</p><div class=\"stage\"><div class=\"phone2\"><p>Content behind the banner…</p><div class=\"cookiebar\" id=\"cookieBar\"><span>🍪 We use cookies to improve your experience.</span><div><button id=\"ckDecline\" class=\"ckghost\">Decline</button><button id=\"ckAccept\">Accept all</button></div></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.phone2{position:relative;width:min(480px,96vw);height:240px;background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;display:grid;place-items:center;color:#94a3b8;font-weight:800}.cookiebar{position:absolute;left:12px;right:12px;bottom:12px;background:#0f172a;color:#e2e8f0;border-radius:16px;padding:15px 17px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:.9rem;transition:.35s;text-align:left}.cookiebar.hide{transform:translateY(140%);opacity:0}.cookiebar button{border:1.5px solid #334155;background:transparent;color:#cbd5e1;border-radius:999px;padding:9px 15px;font-weight:900;cursor:pointer}.cookiebar #ckAccept{background:#f59e0b;border-color:#f59e0b;color:#1c1206}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "ckAccept.onclick=function(){cookieBar.classList.add('hide');};ckDecline.onclick=function(){cookieBar.classList.add('hide');};"
+   }
+  ],
+  "howto": "Persist choice in localStorage; check it on load in production.",
+  "featured": false
+ },
+ {
+  "id": "announcement-bar",
+  "title": "Dismissible Announcement Bar",
+  "category": "UI Components",
+  "desc": "Top promo bar with a close button and gradient fill.",
+  "icon": "📢",
+  "difficulty": "Beginner",
+  "tags": [
+   "banner",
+   "announcement",
+   "promo",
+   "topbar"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;font-family:Inter,system-ui,sans-serif}.annbar{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-weight:800;padding:12px 44px 12px 18px;position:relative;text-align:center}.annbar a{color:#fde68a;font-weight:900}.annbar button{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.2);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:900}main{text-align:center;padding:60px 20px;color:#475569}main h1{color:#0f172a;margin:0 0 8px}</style></head><body><div class=\"annbar\" id=\"annBar\"><span>🎉 Festive sale — 20% off everything with code <b>SHIP20</b></span><a href=\"#\">Shop now →</a><button id=\"annClose\" aria-label=\"Dismiss\">✕</button></div><main><h1>Your store</h1><p>The bar sits above everything and dismisses cleanly.</p></main><script>annClose.onclick=function(){annBar.style.display='none';};</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><div class=\"annbar\" id=\"annBar\"><span>🎉 Festive sale — 20% off everything with code <b>SHIP20</b></span><a href=\"#\">Shop now →</a><button id=\"annClose\" aria-label=\"Dismiss\">✕</button></div><main><h1>Your store</h1><p>The bar sits above everything and dismisses cleanly.</p></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;font-family:Inter,system-ui,sans-serif}.annbar{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-weight:800;padding:12px 44px 12px 18px;position:relative;text-align:center}.annbar a{color:#fde68a;font-weight:900}.annbar button{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.2);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:900}main{text-align:center;padding:60px 20px;color:#475569}main h1{color:#0f172a;margin:0 0 8px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "annClose.onclick=function(){annBar.style.display='none';};"
+   }
+  ],
+  "howto": "Flex-wrap keeps it graceful on narrow screens; hide with display:none.",
+  "featured": false
+ },
+ {
+  "id": "popup-newsletter",
+  "title": "Delayed Welcome Popup",
+  "category": "UI Components",
+  "desc": "Popup that appears after a delay, with a friendly close.",
+  "icon": "👋",
+  "difficulty": "Intermediate",
+  "tags": [
+   "popup",
+   "newsletter",
+   "delay",
+   "modal"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ppback{position:fixed;inset:0;background:rgba(10,6,24,.5);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.3s;z-index:9}.ppback.show{opacity:1;pointer-events:auto}.ppbox{position:relative;background:#fff;border-radius:26px;padding:36px 30px;width:min(400px,100%);text-align:center;color:#0f172a;transform:scale(.92);transition:.3s}.ppback.show .ppbox{transform:none}.ppbox>button:first-child{position:absolute;top:12px;right:12px;border:0;background:#f1f5f9;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:900}.ppemoji{font-size:2.8rem}.ppbox p{color:#64748b;line-height:1.6}.ppcta{width:100%;border:0;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;margin:8px 0 12px}.ppbox small{color:#94a3b8;font-weight:700}</style></head><body><main><h1>Welcome Popup</h1><p class=\"sub2\">Wait a second — the popup joins the party.</p><div class=\"stage\"><p style=\"font-weight:800;color:#64748b\">This page pops up by itself after 1 second.</p><div class=\"ppback\" id=\"ppBack\"><div class=\"ppbox\"><button id=\"ppClose\" aria-label=\"Close\">✕</button><span class=\"ppemoji\">🎁</span><h3>Get 10% off your first order</h3><p>Join the list for launches, drops and subscriber-only deals.</p><button class=\"ppcta\" id=\"ppCta\">Claim 10% off</button><small>No spam · Unsubscribe anytime</small></div></div></div></main><script>setTimeout(function(){ppBack.classList.add('show');},1000);ppClose.onclick=function(){ppBack.classList.remove('show');};ppCta.onclick=function(){ppCta.textContent='✓ Use code WELCOME10';};ppBack.addEventListener('click',function(e){if(e.target===ppBack)ppBack.classList.remove('show');});</script></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Welcome Popup</h1><p class=\"sub2\">Wait a second — the popup joins the party.</p><div class=\"stage\"><p style=\"font-weight:800;color:#64748b\">This page pops up by itself after 1 second.</p><div class=\"ppback\" id=\"ppBack\"><div class=\"ppbox\"><button id=\"ppClose\" aria-label=\"Close\">✕</button><span class=\"ppemoji\">🎁</span><h3>Get 10% off your first order</h3><p>Join the list for launches, drops and subscriber-only deals.</p><button class=\"ppcta\" id=\"ppCta\">Claim 10% off</button><small>No spam · Unsubscribe anytime</small></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ppback{position:fixed;inset:0;background:rgba(10,6,24,.5);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.3s;z-index:9}.ppback.show{opacity:1;pointer-events:auto}.ppbox{position:relative;background:#fff;border-radius:26px;padding:36px 30px;width:min(400px,100%);text-align:center;color:#0f172a;transform:scale(.92);transition:.3s}.ppback.show .ppbox{transform:none}.ppbox>button:first-child{position:absolute;top:12px;right:12px;border:0;background:#f1f5f9;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:900}.ppemoji{font-size:2.8rem}.ppbox p{color:#64748b;line-height:1.6}.ppcta{width:100%;border:0;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:14px;font-weight:900;cursor:pointer;margin:8px 0 12px}.ppbox small{color:#94a3b8;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "setTimeout(function(){ppBack.classList.add('show');},1000);ppClose.onclick=function(){ppBack.classList.remove('show');};ppCta.onclick=function(){ppCta.textContent='✓ Use code WELCOME10';};ppBack.addEventListener('click',function(e){if(e.target===ppBack)ppBack.classList.remove('show');});"
+   }
+  ],
+  "howto": "setTimeout drives the delay; fire once per session in production.",
+  "featured": false
+ },
+ {
+  "id": "widget-stat-row",
+  "title": "KPI Stat Cards Row",
+  "category": "Dashboards & Layouts",
+  "desc": "Four KPI cards with deltas — the top of every dashboard.",
+  "icon": "🎛️",
+  "difficulty": "Beginner",
+  "tags": [
+   "dashboard",
+   "stats",
+   "kpi",
+   "cards"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;width:min(760px,96vw)}.kcard{background:#fff;border:1px solid #e2e8f0;border-radius:19px;padding:18px;text-align:left}.kcard .kl{color:#94a3b8;font-size:.7rem;font-weight:900;letter-spacing:.09em}.kcard .kv{font-size:1.55rem;font-weight:900;margin:6px 0 4px}.kcard .kd{font-size:.8rem;font-weight:900}.up2{color:#059669}.down2{color:#dc2626}</style></head><body><main><h1>KPI Row</h1><p class=\"sub2\">Revenue, users, orders and conversion at a glance.</p><div class=\"stage\"><div class=\"krow\" id=\"krow\"></div></div></main><script>var kpis=[['REVENUE','₹84,200','↑ 18.2%','up2'],['ACTIVE USERS','12,408','↑ 6.4%','up2'],['ORDERS','342','↓ 2.1%','down2'],['CONVERSION','2.8%','↑ 0.4%','up2']];krow.innerHTML=kpis.map(function(k){return '<div class=\"kcard\"><div class=\"kl\">'+k[0]+'</div><div class=\"kv\">'+k[1]+'</div><div class=\"kd '+k[3]+'\">'+k[2]+'</div></div>'}).join('');</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>KPI Row</h1><p class=\"sub2\">Revenue, users, orders and conversion at a glance.</p><div class=\"stage\"><div class=\"krow\" id=\"krow\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;width:min(760px,96vw)}.kcard{background:#fff;border:1px solid #e2e8f0;border-radius:19px;padding:18px;text-align:left}.kcard .kl{color:#94a3b8;font-size:.7rem;font-weight:900;letter-spacing:.09em}.kcard .kv{font-size:1.55rem;font-weight:900;margin:6px 0 4px}.kcard .kd{font-size:.8rem;font-weight:900}.up2{color:#059669}.down2{color:#dc2626}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var kpis=[['REVENUE','₹84,200','↑ 18.2%','up2'],['ACTIVE USERS','12,408','↑ 6.4%','up2'],['ORDERS','342','↓ 2.1%','down2'],['CONVERSION','2.8%','↑ 0.4%','up2']];krow.innerHTML=kpis.map(function(k){return '<div class=\"kcard\"><div class=\"kl\">'+k[0]+'</div><div class=\"kv\">'+k[1]+'</div><div class=\"kd '+k[3]+'\">'+k[2]+'</div></div>'}).join('');"
+   }
+  ],
+  "howto": "Map a KPI array into cards — one render line per card.",
+  "featured": false
+ },
+ {
+  "id": "widget-bar-chart",
+  "title": "Animated Bar Chart",
+  "category": "Dashboards & Layouts",
+  "desc": "CSS bar chart growing on load with values on top.",
+  "icon": "📊",
+  "difficulty": "Beginner",
+  "tags": [
+   "chart",
+   "bars",
+   "css",
+   "data"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bchart{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left}.bhead{display:flex;justify-content:space-between;margin-bottom:18px}.bhead span{color:#94a3b8;font-weight:700}.bcols{display:flex;gap:12px;align-items:flex-end;height:190px;border-bottom:2px solid #e2e8f0}.bcol{flex:1;display:grid;justify-items:center;gap:8px;height:100%;align-content:end}.bcol i{display:block;width:100%;max-width:44px;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb);height:var(--h);animation:grow2 .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--dl)}@keyframes grow2{from{height:2%}}.bcol b{font-size:.78rem;color:#475569}.bcol small{color:#94a3b8;font-weight:800}</style></head><body><main><h1>Bar Chart</h1><p class=\"sub2\">Bars grow with stagger — values label themselves.</p><div class=\"stage\"><div class=\"bchart\"><div class=\"bhead\"><b>Weekly sales</b><span>₹ thousands</span></div><div class=\"bcols\" id=\"bcols\"></div></div></div></main><script>var data2=[['Mon',55],['Tue',78],['Wed',44],['Thu',92],['Fri',66],['Sat',84]];bcols.innerHTML=data2.map(function(d,i){return '<div class=\"bcol\"><b>'+d[1]+'</b><i style=\"--h:'+d[1]+'%;--dl:'+(i*0.09)+'s\"></i><small>'+d[0]+'</small></div>'}).join('');</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Bar Chart</h1><p class=\"sub2\">Bars grow with stagger — values label themselves.</p><div class=\"stage\"><div class=\"bchart\"><div class=\"bhead\"><b>Weekly sales</b><span>₹ thousands</span></div><div class=\"bcols\" id=\"bcols\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.bchart{width:min(520px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left}.bhead{display:flex;justify-content:space-between;margin-bottom:18px}.bhead span{color:#94a3b8;font-weight:700}.bcols{display:flex;gap:12px;align-items:flex-end;height:190px;border-bottom:2px solid #e2e8f0}.bcol{flex:1;display:grid;justify-items:center;gap:8px;height:100%;align-content:end}.bcol i{display:block;width:100%;max-width:44px;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb);height:var(--h);animation:grow2 .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--dl)}@keyframes grow2{from{height:2%}}.bcol b{font-size:.78rem;color:#475569}.bcol small{color:#94a3b8;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var data2=[['Mon',55],['Tue',78],['Wed',44],['Thu',92],['Fri',66],['Sat',84]];bcols.innerHTML=data2.map(function(d,i){return '<div class=\"bcol\"><b>'+d[1]+'</b><i style=\"--h:'+d[1]+'%;--dl:'+(i*0.09)+'s\"></i><small>'+d[0]+'</small></div>'}).join('');"
+   }
+  ],
+  "howto": "--h sets height, --dl staggers; grow from 2% reads beautifully.",
+  "featured": false
+ },
+ {
+  "id": "widget-progress-rings",
+  "title": "Progress Rings",
+  "category": "Dashboards & Layouts",
+  "desc": "SVG rings showing completion percentages with center labels.",
+  "icon": "⭕",
+  "difficulty": "Intermediate",
+  "tags": [
+   "rings",
+   "svg",
+   "progress",
+   "stats"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rings{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}.ringwrap{text-align:center}.ringwrap b{display:block;margin-top:9px}.ringwrap small{color:#64748b;font-weight:800}.ringbg{stroke:#e2e8f0}.ringval{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}</style></head><body><main><h1>Progress Rings</h1><p class=\"sub2\">Three goals, three rings, animated stroke fills.</p><div class=\"stage\"><div class=\"rings\" id=\"rings\"></div></div></main><script>var goals=[['Tasks done',78,'#2563eb'],['Study hours',54,'#db2777'],['Savings',91,'#059669']];var C=2*Math.PI*26;rings.innerHTML=goals.map(function(g){return '<div class=\"ringwrap\"><svg width=\"74\" height=\"74\" viewBox=\"0 0 74 74\"><circle class=\"ringbg\" cx=\"37\" cy=\"37\" r=\"26\" fill=\"none\" stroke-width=\"9\"/><circle class=\"ringval\" cx=\"37\" cy=\"37\" r=\"26\" fill=\"none\" stroke=\"'+g[2]+'\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-dasharray=\"'+C+'\" stroke-dashoffset=\"'+C+'\" data-p=\"'+g[1]+'\" transform=\"rotate(-90 37 37)\"/><text x=\"37\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"900\" fill=\"#0f172a\">'+g[1]+'%</text></svg><b>'+g[0]+'</b><small>this week</small></div>'}).join('');setTimeout(function(){rings.querySelectorAll('.ringval').forEach(function(r){r.style.strokeDashoffset=C*(1-r.dataset.p/100);});},150);</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Progress Rings</h1><p class=\"sub2\">Three goals, three rings, animated stroke fills.</p><div class=\"stage\"><div class=\"rings\" id=\"rings\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.rings{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}.ringwrap{text-align:center}.ringwrap b{display:block;margin-top:9px}.ringwrap small{color:#64748b;font-weight:800}.ringbg{stroke:#e2e8f0}.ringval{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var goals=[['Tasks done',78,'#2563eb'],['Study hours',54,'#db2777'],['Savings',91,'#059669']];var C=2*Math.PI*26;rings.innerHTML=goals.map(function(g){return '<div class=\"ringwrap\"><svg width=\"74\" height=\"74\" viewBox=\"0 0 74 74\"><circle class=\"ringbg\" cx=\"37\" cy=\"37\" r=\"26\" fill=\"none\" stroke-width=\"9\"/><circle class=\"ringval\" cx=\"37\" cy=\"37\" r=\"26\" fill=\"none\" stroke=\"'+g[2]+'\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-dasharray=\"'+C+'\" stroke-dashoffset=\"'+C+'\" data-p=\"'+g[1]+'\" transform=\"rotate(-90 37 37)\"/><text x=\"37\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"900\" fill=\"#0f172a\">'+g[1]+'%</text></svg><b>'+g[0]+'</b><small>this week</small></div>'}).join('');setTimeout(function(){rings.querySelectorAll('.ringval').forEach(function(r){r.style.strokeDashoffset=C*(1-r.dataset.p/100);});},150);"
+   }
+  ],
+  "howto": "offset = C × (1 − p/100); animate via CSS transition after paint.",
+  "featured": false
+ },
+ {
+  "id": "widget-activity-feed",
+  "title": "Activity Feed Widget",
+  "category": "Dashboards & Layouts",
+  "desc": "Timeline feed of recent events with icon bubbles.",
+  "icon": "📰",
+  "difficulty": "Beginner",
+  "tags": [
+   "feed",
+   "activity",
+   "timeline"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.feed{width:min(460px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left;position:relative}.feed:before{content:\"\";position:absolute;left:41px;top:30px;bottom:30px;width:2px;background:#e2e8f0}.frow{display:flex;gap:14px;position:relative;padding:9px 0}.fic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #fff;box-shadow:0 4px 12px rgba(15,23,42,.1);z-index:1}.frow p{margin:0;line-height:1.5}.frow small{color:#94a3b8;font-weight:700}</style></head><body><main><h1>Activity Feed</h1><p class=\"sub2\">Events stream down a vertical rail.</p><div class=\"stage\"><div class=\"feed\" id=\"feed\"></div></div></main><script>var ev=[['🚀','<b>Deploy succeeded</b> for movie-flix','2 min ago','#dbeafe'],['⭐','<b>Priya</b> starred your <b>JWT Auth</b> snippet','26 min ago','#fef3c7'],['💬','New comment on <b>Snake Game</b>','1 hr ago','#fae8ff'],['✅','<b>Batch 3</b> DSA problems marked done','3 hrs ago','#dcfce7']];feed.innerHTML=ev.map(function(e){return '<div class=\"frow\"><span class=\"fic\" style=\"background:'+e[3]+'\">'+e[0]+'</span><p>'+e[1]+'<br><small>'+e[2]+'</small></p></div>'}).join('');</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Activity Feed</h1><p class=\"sub2\">Events stream down a vertical rail.</p><div class=\"stage\"><div class=\"feed\" id=\"feed\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.feed{width:min(460px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left;position:relative}.feed:before{content:\"\";position:absolute;left:41px;top:30px;bottom:30px;width:2px;background:#e2e8f0}.frow{display:flex;gap:14px;position:relative;padding:9px 0}.fic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #fff;box-shadow:0 4px 12px rgba(15,23,42,.1);z-index:1}.frow p{margin:0;line-height:1.5}.frow small{color:#94a3b8;font-weight:700}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var ev=[['🚀','<b>Deploy succeeded</b> for movie-flix','2 min ago','#dbeafe'],['⭐','<b>Priya</b> starred your <b>JWT Auth</b> snippet','26 min ago','#fef3c7'],['💬','New comment on <b>Snake Game</b>','1 hr ago','#fae8ff'],['✅','<b>Batch 3</b> DSA problems marked done','3 hrs ago','#dcfce7']];feed.innerHTML=ev.map(function(e){return '<div class=\"frow\"><span class=\"fic\" style=\"background:'+e[3]+'\">'+e[0]+'</span><p>'+e[1]+'<br><small>'+e[2]+'</small></p></div>'}).join('');"
+   }
+  ],
+  "howto": "Rail line via :before; icon bubbles sit above it with z-index.",
+  "featured": false
+ },
+ {
+  "id": "widget-mini-calendar",
+  "title": "Mini Calendar Widget",
+  "category": "Dashboards & Layouts",
+  "desc": "Live current-month calendar built by JS, today highlighted.",
+  "icon": "📅",
+  "difficulty": "Intermediate",
+  "tags": [
+   "calendar",
+   "date",
+   "widget"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cal{width:min(360px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;box-shadow:0 18px 45px rgba(15,23,42,.08)}.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.calhead span{color:#94a3b8;font-weight:800;font-size:.8rem}.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.calgrid b{color:#94a3b8;font-size:.72rem;padding:4px 0}.calgrid span{padding:9px 0;border-radius:11px;font-weight:800;font-size:.9rem}.calgrid span.today{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff}.calgrid span.weekend{color:#db2777}.calgrid span.empty{visibility:hidden}</style></head><body><main><h1>Calendar</h1><p class=\"sub2\">Built for the real current month — today is circled.</p><div class=\"stage\"><div class=\"cal\"><div class=\"calhead\"><b id=\"calTitle\"></b><span>Today highlighted</span></div><div class=\"calgrid\" id=\"calGrid\"></div></div></div></main><script>var now=new Date(),y=now.getFullYear(),m=now.getMonth();calTitle.textContent=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'});var days=['Su','Mo','Tu','We','Th','Fr','Sa'];var first=new Date(y,m,1).getDay();var count=new Date(y,m+1,0).getDate();var html=days.map(function(d){return '<b>'+d+'</b>'}).join('');for(var i=0;i<first;i++)html+='<span class=\"empty\">.</span>';for(var d2=1;d2<=count;d2++){var wd=new Date(y,m,d2).getDay();var cls=d2===now.getDate()?'today':(wd===0||wd===6?'weekend':'');html+='<span class=\"'+cls+'\">'+d2+'</span>';}calGrid.innerHTML=html;</script></body></html>",
+  "previewHeight": 540,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Calendar</h1><p class=\"sub2\">Built for the real current month — today is circled.</p><div class=\"stage\"><div class=\"cal\"><div class=\"calhead\"><b id=\"calTitle\"></b><span>Today highlighted</span></div><div class=\"calgrid\" id=\"calGrid\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.cal{width:min(360px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;box-shadow:0 18px 45px rgba(15,23,42,.08)}.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.calhead span{color:#94a3b8;font-weight:800;font-size:.8rem}.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.calgrid b{color:#94a3b8;font-size:.72rem;padding:4px 0}.calgrid span{padding:9px 0;border-radius:11px;font-weight:800;font-size:.9rem}.calgrid span.today{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff}.calgrid span.weekend{color:#db2777}.calgrid span.empty{visibility:hidden}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var now=new Date(),y=now.getFullYear(),m=now.getMonth();calTitle.textContent=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'});var days=['Su','Mo','Tu','We','Th','Fr','Sa'];var first=new Date(y,m,1).getDay();var count=new Date(y,m+1,0).getDate();var html=days.map(function(d){return '<b>'+d+'</b>'}).join('');for(var i=0;i<first;i++)html+='<span class=\"empty\">.</span>';for(var d2=1;d2<=count;d2++){var wd=new Date(y,m,d2).getDay();var cls=d2===now.getDate()?'today':(wd===0||wd===6?'weekend':'');html+='<span class=\"'+cls+'\">'+d2+'</span>';}calGrid.innerHTML=html;"
+   }
+  ],
+  "howto": "first-day weekday + days-in-month from Date — fully automatic.",
+  "featured": false
+ },
+ {
+  "id": "widget-user-list",
+  "title": "Team Members List",
+  "category": "Dashboards & Layouts",
+  "desc": "Member rows with status dots and role chips.",
+  "icon": "👥",
+  "difficulty": "Beginner",
+  "tags": [
+   "users",
+   "team",
+   "list",
+   "status"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ulist{width:min(440px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:12px;text-align:left}.urow{display:flex;gap:13px;align-items:center;padding:12px 10px;border-radius:15px}.urow:hover{background:#f8fafc}.uav{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}.uav i{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;border:2px solid #fff}.urow b{display:block}.urow small{color:#94a3b8;font-weight:700}.urole{margin-left:auto;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}</style></head><body><main><h1>Team List</h1><p class=\"sub2\">Green dot = online. Roles as chips.</p><div class=\"stage\"><div class=\"ulist\" id=\"ulist\"></div></div></main><script>var mem=[['AS','Atharva Suryawanshi','Founder · dev','#2563eb',1,'#dbeafe','#1d4ed8'],['PS','Priya Sharma','Design lead','#db2777',1,'#fae8ff','#9d174d'],['RV','Rahul Verma','Backend','#059669',0,'#dcfce7','#166534'],['SP','Sneha Patel','ML explorer','#d97706',1,'#fef3c7','#92400e']];ulist.innerHTML=mem.map(function(u){return '<div class=\"urow\"><span class=\"uav\" style=\"background:'+u[3]+'\">'+u[0]+'<i style=\"background:'+(u[4]?'#22c55e':'#cbd5e1')+'\"></i></span><span><b>'+u[1]+'</b><small>'+u[2]+'</small></span><span class=\"urole\" style=\"background:'+u[5]+';color:'+u[6]+'\">'+(u[4]?'Online':'Away')+'</span></div>'}).join('');</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Team List</h1><p class=\"sub2\">Green dot = online. Roles as chips.</p><div class=\"stage\"><div class=\"ulist\" id=\"ulist\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ulist{width:min(440px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:12px;text-align:left}.urow{display:flex;gap:13px;align-items:center;padding:12px 10px;border-radius:15px}.urow:hover{background:#f8fafc}.uav{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}.uav i{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;border:2px solid #fff}.urow b{display:block}.urow small{color:#94a3b8;font-weight:700}.urole{margin-left:auto;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:900}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var mem=[['AS','Atharva Suryawanshi','Founder · dev','#2563eb',1,'#dbeafe','#1d4ed8'],['PS','Priya Sharma','Design lead','#db2777',1,'#fae8ff','#9d174d'],['RV','Rahul Verma','Backend','#059669',0,'#dcfce7','#166534'],['SP','Sneha Patel','ML explorer','#d97706',1,'#fef3c7','#92400e']];ulist.innerHTML=mem.map(function(u){return '<div class=\"urow\"><span class=\"uav\" style=\"background:'+u[3]+'\">'+u[0]+'<i style=\"background:'+(u[4]?'#22c55e':'#cbd5e1')+'\"></i></span><span><b>'+u[1]+'</b><small>'+u[2]+'</small></span><span class=\"urole\" style=\"background:'+u[5]+';color:'+u[6]+'\">'+(u[4]?'Online':'Away')+'</span></div>'}).join('');"
+   }
+  ],
+  "howto": "Status dot positioned on the avatar corner with a white ring.",
+  "featured": false
+ },
+ {
+  "id": "widget-sales-table",
+  "title": "Recent Sales Mini Table",
+  "category": "Dashboards & Layouts",
+  "desc": "Compact sales table with status pills and totals.",
+  "icon": "🧾",
+  "difficulty": "Beginner",
+  "tags": [
+   "table",
+   "sales",
+   "orders",
+   "pills"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.stable{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left;overflow-x:auto}.shead{display:flex;justify-content:space-between;margin-bottom:12px}.shead a{color:#2563eb;font-weight:900;text-decoration:none}.stable table{width:100%;border-collapse:collapse;min-width:440px}.stable th,.stable td{padding:12px 10px;border-bottom:1px solid #f1f5f9;text-align:left}.stable th{color:#94a3b8;font-size:.74rem;letter-spacing:.07em}.spill{border-radius:999px;padding:4px 11px;font-size:.74rem;font-weight:900}.Paid{background:#dcfce7;color:#166534}.Pending{background:#fef3c7;color:#92400e}.Refunded{background:#fee2e2;color:#991b1b}</style></head><body><main><h1>Recent Sales</h1><p class=\"sub2\">Status pills color-coded at a glance.</p><div class=\"stage\"><div class=\"stable\"><div class=\"shead\"><b>Recent sales</b><a href=\"#\">View all →</a></div><table><thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead><tbody id=\"sbody\"></tbody></table></div></div></main><script>var sales=[['#1042','Priya Sharma','₹2,499','Paid'],['#1043','Rahul Verma','₹899','Pending'],['#1044','Sneha Patel','₹4,150','Paid'],['#1045','Arjun Mehta','₹1,299','Refunded']];sbody.innerHTML=sales.map(function(s){return '<tr><td><b>'+s[0]+'</b></td><td>'+s[1]+'</td><td>'+s[2]+'</td><td><span class=\"spill '+s[3]+'\">'+s[3]+'</span></td></tr>'}).join('');</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Recent Sales</h1><p class=\"sub2\">Status pills color-coded at a glance.</p><div class=\"stage\"><div class=\"stable\"><div class=\"shead\"><b>Recent sales</b><a href=\"#\">View all →</a></div><table><thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead><tbody id=\"sbody\"></tbody></table></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.stable{width:min(560px,96vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;text-align:left;overflow-x:auto}.shead{display:flex;justify-content:space-between;margin-bottom:12px}.shead a{color:#2563eb;font-weight:900;text-decoration:none}.stable table{width:100%;border-collapse:collapse;min-width:440px}.stable th,.stable td{padding:12px 10px;border-bottom:1px solid #f1f5f9;text-align:left}.stable th{color:#94a3b8;font-size:.74rem;letter-spacing:.07em}.spill{border-radius:999px;padding:4px 11px;font-size:.74rem;font-weight:900}.Paid{background:#dcfce7;color:#166534}.Pending{background:#fef3c7;color:#92400e}.Refunded{background:#fee2e2;color:#991b1b}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var sales=[['#1042','Priya Sharma','₹2,499','Paid'],['#1043','Rahul Verma','₹899','Pending'],['#1044','Sneha Patel','₹4,150','Paid'],['#1045','Arjun Mehta','₹1,299','Refunded']];sbody.innerHTML=sales.map(function(s){return '<tr><td><b>'+s[0]+'</b></td><td>'+s[1]+'</td><td>'+s[2]+'</td><td><span class=\"spill '+s[3]+'\">'+s[3]+'</span></td></tr>'}).join('');"
+   }
+  ],
+  "howto": "Status pill class = status name — add colors per status once.",
+  "featured": false
+ },
+ {
+  "id": "widget-goals",
+  "title": "Weekly Goals Tracker",
+  "category": "Dashboards & Layouts",
+  "desc": "Goal checklist with animated progress and completion percent.",
+  "icon": "🎯",
+  "difficulty": "Beginner",
+  "tags": [
+   "goals",
+   "progress",
+   "checklist"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.goals{width:min(420px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left}.ghead{display:flex;justify-content:space-between;margin-bottom:12px}.ghead span{font-weight:900;color:#2563eb}.gbar{height:11px;background:#eff6ff;border-radius:99px;overflow:hidden;margin-bottom:16px}.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);border-radius:99px;transition:width .4s}.grow3{display:flex;gap:11px;align-items:center;padding:10px 6px;font-weight:700;cursor:pointer;border-radius:11px}.grow3:hover{background:#f8fafc}.grow3 input{width:19px;height:19px;accent-color:#2563eb}.grow3.done span{text-decoration:line-through;color:#94a3b8}</style></head><body><main><h1>Weekly Goals</h1><p class=\"sub2\">Check items — the bar and percent follow.</p><div class=\"stage\"><div class=\"goals\"><div class=\"ghead\"><b>This week</b><span id=\"gPct\">0%</span></div><div class=\"gbar\"><i id=\"gFill\"></i></div><div id=\"gList\"></div></div></div></main><script>var goals=['Solve 10 DSA problems','Ship one mini project','Record a demo video','Read 40 pages','Plan next week'];function paintGoals(){var boxes=gList.querySelectorAll('input');var done=0;boxes.forEach(function(b){if(b.checked)done++;b.parentElement.classList.toggle('done',b.checked);});var pct=Math.round(done/boxes.length*100);gFill.style.width=pct+'%';gPct.textContent=pct+'%';}gList.innerHTML=goals.map(function(g){return '<label class=\"grow3\"><input type=\"checkbox\"><span>'+g+'</span></label>'}).join('');gList.querySelectorAll('input').forEach(function(b){b.addEventListener('change',paintGoals);});paintGoals();</script></body></html>",
+  "previewHeight": 520,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Weekly Goals</h1><p class=\"sub2\">Check items — the bar and percent follow.</p><div class=\"stage\"><div class=\"goals\"><div class=\"ghead\"><b>This week</b><span id=\"gPct\">0%</span></div><div class=\"gbar\"><i id=\"gFill\"></i></div><div id=\"gList\"></div></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.goals{width:min(420px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left}.ghead{display:flex;justify-content:space-between;margin-bottom:12px}.ghead span{font-weight:900;color:#2563eb}.gbar{height:11px;background:#eff6ff;border-radius:99px;overflow:hidden;margin-bottom:16px}.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);border-radius:99px;transition:width .4s}.grow3{display:flex;gap:11px;align-items:center;padding:10px 6px;font-weight:700;cursor:pointer;border-radius:11px}.grow3:hover{background:#f8fafc}.grow3 input{width:19px;height:19px;accent-color:#2563eb}.grow3.done span{text-decoration:line-through;color:#94a3b8}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var goals=['Solve 10 DSA problems','Ship one mini project','Record a demo video','Read 40 pages','Plan next week'];function paintGoals(){var boxes=gList.querySelectorAll('input');var done=0;boxes.forEach(function(b){if(b.checked)done++;b.parentElement.classList.toggle('done',b.checked);});var pct=Math.round(done/boxes.length*100);gFill.style.width=pct+'%';gPct.textContent=pct+'%';}gList.innerHTML=goals.map(function(g){return '<label class=\"grow3\"><input type=\"checkbox\"><span>'+g+'</span></label>'}).join('');gList.querySelectorAll('input').forEach(function(b){b.addEventListener('change',paintGoals);});paintGoals();"
+   }
+  ],
+  "howto": "Percent derives from checked count — no stored state needed for demo.",
+  "featured": false
+ },
+ {
+  "id": "shop-cart-drawer",
+  "title": "Cart Drawer with Totals",
+  "category": "Commerce UI",
+  "desc": "Add products, open the drawer, adjust quantities — totals live-update.",
+  "icon": "🛒",
+  "difficulty": "Intermediate",
+  "tags": [
+   "cart",
+   "drawer",
+   "shop",
+   "checkout"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.shopgrid{display:flex;gap:11px;flex-wrap:wrap;justify-content:center}.shopitem{background:#fff;border:1px solid #e2e8f0;border-radius:17px;padding:15px;width:128px;text-align:center}.shopitem span{font-size:2.2rem;display:block}.shopitem b{display:block;margin:8px 0 3px;font-size:.9rem}.shopitem small{color:#64748b;font-weight:800}.shopitem button{margin-top:9px;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:8px 13px;font-weight:900;cursor:pointer;font-size:.8rem}.cartopen{border:0;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:14px 24px;font-weight:900;cursor:pointer}.cback{position:fixed;inset:0;background:rgba(10,6,24,.45);opacity:0;pointer-events:none;transition:.25s;z-index:8}.cback.show{opacity:1;pointer-events:auto}.cdrawer{position:fixed;top:0;right:0;bottom:0;width:min(350px,90vw);background:#fff;z-index:9;transform:translateX(105%);transition:transform .3s;color:#0f172a;padding:22px;text-align:left;overflow:auto}.cdrawer.show{transform:none}.cdhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.cdhead button{border:0;background:#f1f5f9;width:37px;height:37px;border-radius:50%;cursor:pointer;font-weight:900}.crow4{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;padding:12px 0}.qtybtns{display:flex;gap:7px;align-items:center}.qtybtns button{width:30px;height:30px;border-radius:50%;border:1px solid #e2e8f0;background:#fff;font-weight:900;cursor:pointer}.ctotal{display:flex;justify-content:space-between;font-size:1.15rem;margin:18px 0}.checkoutbtn{width:100%;border:0;background:#059669;color:#fff;border-radius:999px;padding:15px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Cart Drawer</h1><p class=\"sub2\">Add items, open the cart, tweak quantities.</p><div class=\"stage\"><div class=\"shopgrid\" id=\"shopGrid\"></div><button class=\"cartopen\" id=\"cartOpen\">🛒 View cart (<span id=\"cartN\">0</span>)</button><div class=\"cback\" id=\"cBack\"></div><aside class=\"cdrawer\" id=\"cDrawer\"><div class=\"cdhead\"><b>Your cart</b><button id=\"cClose\">✕</button></div><div id=\"cItems\"></div><div class=\"ctotal\"><span>Total</span><b id=\"cTotal\">₹0</b></div><button class=\"checkoutbtn\">Checkout →</button></aside></div></main><script>var prods=[['🎧','Headphones',2799],['⌚','Smartwatch',4999],['🎒','Backpack',1499]];var cart={};shopGrid.innerHTML=prods.map(function(p,i){return '<div class=\"shopitem\"><span>'+p[0]+'</span><b>'+p[1]+'</b><small>₹'+p[2].toLocaleString('en-IN')+'</small><button data-i=\"'+i+'\">Add +</button></div>'}).join('');function renderCart(){var keys=Object.keys(cart);var total=0,count=0;if(!keys.length){cItems.innerHTML='<p style=\"color:#94a3b8;font-weight:700\">Cart is empty.</p>';}else{cItems.innerHTML=keys.map(function(k){var p=prods[k],q=cart[k];total+=p[2]*q;count+=q;return '<div class=\"crow4\"><span>'+p[0]+' <b>'+p[1]+'</b><br><small>₹'+p[2].toLocaleString('en-IN')+'</small></span><span class=\"qtybtns\"><button data-k=\"'+k+'\" data-d=\"-1\">−</button><b>'+q+'</b><button data-k=\"'+k+'\" data-d=\"1\">+</button></span></div>'}).join('');cItems.querySelectorAll('button').forEach(function(b){b.onclick=function(){var k=b.dataset.k;cart[k]+=Number(b.dataset.d);if(cart[k]<=0)delete cart[k];renderCart();};});}cartN.textContent=count;cTotal.textContent='₹'+total.toLocaleString('en-IN');}shopGrid.querySelectorAll('button').forEach(function(b){b.onclick=function(){var i=b.dataset.i;cart[i]=(cart[i]||0)+1;renderCart();};});cartOpen.onclick=function(){cDrawer.classList.add('show');cBack.classList.add('show');};function closeCart(){cDrawer.classList.remove('show');cBack.classList.remove('show');}cClose.onclick=closeCart;cBack.onclick=closeCart;renderCart();</script></body></html>",
+  "previewHeight": 620,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Cart Drawer</h1><p class=\"sub2\">Add items, open the cart, tweak quantities.</p><div class=\"stage\"><div class=\"shopgrid\" id=\"shopGrid\"></div><button class=\"cartopen\" id=\"cartOpen\">🛒 View cart (<span id=\"cartN\">0</span>)</button><div class=\"cback\" id=\"cBack\"></div><aside class=\"cdrawer\" id=\"cDrawer\"><div class=\"cdhead\"><b>Your cart</b><button id=\"cClose\">✕</button></div><div id=\"cItems\"></div><div class=\"ctotal\"><span>Total</span><b id=\"cTotal\">₹0</b></div><button class=\"checkoutbtn\">Checkout →</button></aside></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.shopgrid{display:flex;gap:11px;flex-wrap:wrap;justify-content:center}.shopitem{background:#fff;border:1px solid #e2e8f0;border-radius:17px;padding:15px;width:128px;text-align:center}.shopitem span{font-size:2.2rem;display:block}.shopitem b{display:block;margin:8px 0 3px;font-size:.9rem}.shopitem small{color:#64748b;font-weight:800}.shopitem button{margin-top:9px;border:0;background:#0f172a;color:#fff;border-radius:999px;padding:8px 13px;font-weight:900;cursor:pointer;font-size:.8rem}.cartopen{border:0;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:14px 24px;font-weight:900;cursor:pointer}.cback{position:fixed;inset:0;background:rgba(10,6,24,.45);opacity:0;pointer-events:none;transition:.25s;z-index:8}.cback.show{opacity:1;pointer-events:auto}.cdrawer{position:fixed;top:0;right:0;bottom:0;width:min(350px,90vw);background:#fff;z-index:9;transform:translateX(105%);transition:transform .3s;color:#0f172a;padding:22px;text-align:left;overflow:auto}.cdrawer.show{transform:none}.cdhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.cdhead button{border:0;background:#f1f5f9;width:37px;height:37px;border-radius:50%;cursor:pointer;font-weight:900}.crow4{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;padding:12px 0}.qtybtns{display:flex;gap:7px;align-items:center}.qtybtns button{width:30px;height:30px;border-radius:50%;border:1px solid #e2e8f0;background:#fff;font-weight:900;cursor:pointer}.ctotal{display:flex;justify-content:space-between;font-size:1.15rem;margin:18px 0}.checkoutbtn{width:100%;border:0;background:#059669;color:#fff;border-radius:999px;padding:15px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var prods=[['🎧','Headphones',2799],['⌚','Smartwatch',4999],['🎒','Backpack',1499]];var cart={};shopGrid.innerHTML=prods.map(function(p,i){return '<div class=\"shopitem\"><span>'+p[0]+'</span><b>'+p[1]+'</b><small>₹'+p[2].toLocaleString('en-IN')+'</small><button data-i=\"'+i+'\">Add +</button></div>'}).join('');function renderCart(){var keys=Object.keys(cart);var total=0,count=0;if(!keys.length){cItems.innerHTML='<p style=\"color:#94a3b8;font-weight:700\">Cart is empty.</p>';}else{cItems.innerHTML=keys.map(function(k){var p=prods[k],q=cart[k];total+=p[2]*q;count+=q;return '<div class=\"crow4\"><span>'+p[0]+' <b>'+p[1]+'</b><br><small>₹'+p[2].toLocaleString('en-IN')+'</small></span><span class=\"qtybtns\"><button data-k=\"'+k+'\" data-d=\"-1\">−</button><b>'+q+'</b><button data-k=\"'+k+'\" data-d=\"1\">+</button></span></div>'}).join('');cItems.querySelectorAll('button').forEach(function(b){b.onclick=function(){var k=b.dataset.k;cart[k]+=Number(b.dataset.d);if(cart[k]<=0)delete cart[k];renderCart();};});}cartN.textContent=count;cTotal.textContent='₹'+total.toLocaleString('en-IN');}shopGrid.querySelectorAll('button').forEach(function(b){b.onclick=function(){var i=b.dataset.i;cart[i]=(cart[i]||0)+1;renderCart();};});cartOpen.onclick=function(){cDrawer.classList.add('show');cBack.classList.add('show');};function closeCart(){cDrawer.classList.remove('show');cBack.classList.remove('show');}cClose.onclick=closeCart;cBack.onclick=closeCart;renderCart();"
+   }
+  ],
+  "howto": "Cart is one object; drawer renders from it — totals can never drift.",
+  "featured": false
+ },
+ {
+  "id": "checkout-summary",
+  "title": "Order Summary with Promo",
+  "category": "Commerce UI",
+  "desc": "Checkout totals card where a promo code discounts the total live.",
+  "icon": "🧾",
+  "difficulty": "Beginner",
+  "tags": [
+   "checkout",
+   "summary",
+   "promo",
+   "commerce"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.osum{width:min(400px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left;box-shadow:0 18px 45px rgba(15,23,42,.08)}.osum h3{margin:0 0 14px}.orow{display:flex;justify-content:space-between;padding:9px 0;font-weight:700}.orow.total2{border-top:1.5px solid #f1f5f9;font-size:1.15rem;margin-top:8px}.ocoupon{display:flex;gap:8px;margin:12px 0 4px}.ocoupon input{flex:1;min-width:0;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;text-transform:uppercase}.ocoupon button{border:0;background:#0f172a;color:#fff;border-radius:12px;padding:0 17px;font-weight:900;cursor:pointer}#promoMsg{min-height:20px;font-weight:800;margin:6px 0}.paybtn{width:100%;margin-top:14px;border:0;background:#059669;color:#fff;border-radius:999px;padding:15px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Order Summary</h1><p class=\"sub2\">Try code SAVE10 for 10% off.</p><div class=\"stage\"><div class=\"osum\"><h3>Order summary</h3><div class=\"orow\"><span>Notebook Pro</span><span>₹1,499</span></div><div class=\"orow\"><span>Shipping</span><span>Free</span></div><div class=\"ocoupon\"><input id=\"promo\" placeholder=\"Promo code (SAVE10)\"><button id=\"promoBtn\">Apply</button></div><p id=\"promoMsg\"></p><div class=\"orow total2\"><span>Total</span><b id=\"oTotal\">₹1,499</b></div><button class=\"paybtn\">Pay now</button></div></div></main><script>var price=1499,discounted=false;promoBtn.onclick=function(){var code=promo.value.trim().toUpperCase();if(code==='SAVE10'){discounted=true;promoMsg.style.color='#059669';promoMsg.textContent='✓ SAVE10 applied — 10% off';}else{discounted=false;promoMsg.style.color='#dc2626';promoMsg.textContent='✕ Invalid code. Try SAVE10.';}oTotal.textContent='₹'+Math.round(discounted?price*0.9:price).toLocaleString('en-IN');};</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Order Summary</h1><p class=\"sub2\">Try code SAVE10 for 10% off.</p><div class=\"stage\"><div class=\"osum\"><h3>Order summary</h3><div class=\"orow\"><span>Notebook Pro</span><span>₹1,499</span></div><div class=\"orow\"><span>Shipping</span><span>Free</span></div><div class=\"ocoupon\"><input id=\"promo\" placeholder=\"Promo code (SAVE10)\"><button id=\"promoBtn\">Apply</button></div><p id=\"promoMsg\"></p><div class=\"orow total2\"><span>Total</span><b id=\"oTotal\">₹1,499</b></div><button class=\"paybtn\">Pay now</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.osum{width:min(400px,94vw);background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;text-align:left;box-shadow:0 18px 45px rgba(15,23,42,.08)}.osum h3{margin:0 0 14px}.orow{display:flex;justify-content:space-between;padding:9px 0;font-weight:700}.orow.total2{border-top:1.5px solid #f1f5f9;font-size:1.15rem;margin-top:8px}.ocoupon{display:flex;gap:8px;margin:12px 0 4px}.ocoupon input{flex:1;min-width:0;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;text-transform:uppercase}.ocoupon button{border:0;background:#0f172a;color:#fff;border-radius:12px;padding:0 17px;font-weight:900;cursor:pointer}#promoMsg{min-height:20px;font-weight:800;margin:6px 0}.paybtn{width:100%;margin-top:14px;border:0;background:#059669;color:#fff;border-radius:999px;padding:15px;font-weight:900;cursor:pointer}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var price=1499,discounted=false;promoBtn.onclick=function(){var code=promo.value.trim().toUpperCase();if(code==='SAVE10'){discounted=true;promoMsg.style.color='#059669';promoMsg.textContent='✓ SAVE10 applied — 10% off';}else{discounted=false;promoMsg.style.color='#dc2626';promoMsg.textContent='✕ Invalid code. Try SAVE10.';}oTotal.textContent='₹'+Math.round(discounted?price*0.9:price).toLocaleString('en-IN');};"
+   }
+  ],
+  "howto": "Promo state is one boolean; total = price × (1 − rate). Demo code SAVE10.",
+  "featured": false
+ },
+ {
+  "id": "coupon-apply",
+  "title": "Coupon Apply Widget",
+  "category": "Commerce UI",
+  "desc": "Compact coupon row with success/error feedback states.",
+  "icon": "🎟️",
+  "difficulty": "Beginner",
+  "tags": [
+   "coupon",
+   "discount",
+   "apply"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.coupon{display:flex;gap:9px;align-items:center;width:min(430px,94vw);background:#fff;border:1.5px dashed #f59e0b;border-radius:16px;padding:12px}.ctag{font-size:1.4rem}.coupon input{flex:1;min-width:0;border:0;outline:0;font-size:1rem;text-transform:uppercase;font-weight:800}.coupon button{border:0;background:#f59e0b;color:#1c1206;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}#cpnMsg{font-weight:900;min-height:24px}</style></head><body><main><h1>Coupon Widget</h1><p class=\"sub2\">WELCOME20 works. Anything else does not.</p><div class=\"stage\"><div class=\"coupon\"><span class=\"ctag\">🎟️</span><input id=\"cpn\" placeholder=\"Coupon code\"><button id=\"cpnBtn\">Apply</button></div><p id=\"cpnMsg\"></p></div></main><script>cpnBtn.onclick=function(){var v=cpn.value.trim().toUpperCase();if(v==='WELCOME20'){cpnMsg.style.color='#059669';cpnMsg.textContent='✓ WELCOME20 applied — 20% off at checkout';}else if(!v){cpnMsg.style.color='#64748b';cpnMsg.textContent='Type a code first — try WELCOME20';}else{cpnMsg.style.color='#dc2626';cpnMsg.textContent='✕ “'+v+'” is not a valid coupon.';}};</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Coupon Widget</h1><p class=\"sub2\">WELCOME20 works. Anything else does not.</p><div class=\"stage\"><div class=\"coupon\"><span class=\"ctag\">🎟️</span><input id=\"cpn\" placeholder=\"Coupon code\"><button id=\"cpnBtn\">Apply</button></div><p id=\"cpnMsg\"></p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.coupon{display:flex;gap:9px;align-items:center;width:min(430px,94vw);background:#fff;border:1.5px dashed #f59e0b;border-radius:16px;padding:12px}.ctag{font-size:1.4rem}.coupon input{flex:1;min-width:0;border:0;outline:0;font-size:1rem;text-transform:uppercase;font-weight:800}.coupon button{border:0;background:#f59e0b;color:#1c1206;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}#cpnMsg{font-weight:900;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "cpnBtn.onclick=function(){var v=cpn.value.trim().toUpperCase();if(v==='WELCOME20'){cpnMsg.style.color='#059669';cpnMsg.textContent='✓ WELCOME20 applied — 20% off at checkout';}else if(!v){cpnMsg.style.color='#64748b';cpnMsg.textContent='Type a code first — try WELCOME20';}else{cpnMsg.style.color='#dc2626';cpnMsg.textContent='✕ “'+v+'” is not a valid coupon.';}};"
+   }
+  ],
+  "howto": "Dashed border is the universal coupon visual language.",
+  "featured": false
+ },
+ {
+  "id": "price-block",
+  "title": "Price Block with Savings",
+  "category": "Commerce UI",
+  "desc": "Strikethrough MRP, sale price, save badge and EMI note.",
+  "icon": "🏷️",
+  "difficulty": "Beginner",
+  "tags": [
+   "price",
+   "sale",
+   "discount",
+   "badge"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pricecard{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;width:min(360px,94vw);text-align:left;position:relative}.psave{position:absolute;top:-12px;right:18px;background:#dc2626;color:#fff;border-radius:999px;padding:6px 13px;font-size:.74rem;font-weight:900}.pricecard s{color:#94a3b8;font-size:1.15rem}.pricecard b{font-size:2rem}.pemi{color:#64748b;font-weight:700;margin:8px 0 4px}.pstock{color:#059669;font-weight:900;margin:0}</style></head><body><main><h1>Price Block</h1><p class=\"sub2\">Everything a price tag needs to convert.</p><div class=\"stage\"><div class=\"pricecard\"><span class=\"psave\">SAVE 38%</span><div><s>₹7,999</s> <b>₹4,999</b></div><p class=\"pemi\">or ₹417/mo × 12, No Cost EMI</p><p class=\"pstock\">● In stock — ships today</p></div></div></main></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Price Block</h1><p class=\"sub2\">Everything a price tag needs to convert.</p><div class=\"stage\"><div class=\"pricecard\"><span class=\"psave\">SAVE 38%</span><div><s>₹7,999</s> <b>₹4,999</b></div><p class=\"pemi\">or ₹417/mo × 12, No Cost EMI</p><p class=\"pstock\">● In stock — ships today</p></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pricecard{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;width:min(360px,94vw);text-align:left;position:relative}.psave{position:absolute;top:-12px;right:18px;background:#dc2626;color:#fff;border-radius:999px;padding:6px 13px;font-size:.74rem;font-weight:900}.pricecard s{color:#94a3b8;font-size:1.15rem}.pricecard b{font-size:2rem}.pemi{color:#64748b;font-weight:700;margin:8px 0 4px}.pstock{color:#059669;font-weight:900;margin:0}"
+   }
+  ],
+  "howto": "MRP strike + % badge + EMI line = the Indian e-commerce formula.",
+  "featured": false
+ },
+ {
+  "id": "wishlist-grid",
+  "title": "Wishlist Heart Grid",
+  "category": "Commerce UI",
+  "desc": "Product tiles with heart toggles and a live wishlist counter.",
+  "icon": "❤️",
+  "difficulty": "Beginner",
+  "tags": [
+   "wishlist",
+   "heart",
+   "products",
+   "toggle"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff1f2;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wlcount{font-weight:900;font-size:1.1rem}.wlgrid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.wlitem{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px;width:132px;text-align:center;position:relative}.wlitem .wemoji{font-size:2.4rem;display:block}.wlitem b{display:block;margin-top:8px;font-size:.9rem}.wlitem small{color:#64748b;font-weight:800}.wlheart{position:absolute;top:9px;right:9px;border:0;background:#f8fafc;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.05rem;color:#94a3b8;transition:.18s}.wlheart.on{color:#e11d48;background:#fff1f2;transform:scale(1.12)}</style></head><body><main><h1>Wishlist</h1><p class=\"sub2\">Tap hearts — the counter follows.</p><div class=\"stage\"><p class=\"wlcount\">❤️ Wishlist · <b id=\"wlN\">0</b></p><div class=\"wlgrid\" id=\"wlGrid\"></div></div></main><script>var items=[['🎧','Headphones','₹2,799'],['⌚','Smartwatch','₹4,999'],['👟','Sneakers','₹3,499']];var wished={};function paintWl(){wlN.textContent=Object.keys(wished).length;}wlGrid.innerHTML=items.map(function(p,i){return '<div class=\"wlitem\"><button class=\"wlheart\" data-i=\"'+i+'\" aria-label=\"Toggle wishlist\">♥</button><span class=\"wemoji\">'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small></div>'}).join('');wlGrid.querySelectorAll('.wlheart').forEach(function(b){b.onclick=function(){var i=b.dataset.i;if(wished[i]){delete wished[i];b.classList.remove('on');}else{wished[i]=1;b.classList.add('on');}paintWl();};});paintWl();</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Wishlist</h1><p class=\"sub2\">Tap hearts — the counter follows.</p><div class=\"stage\"><p class=\"wlcount\">❤️ Wishlist · <b id=\"wlN\">0</b></p><div class=\"wlgrid\" id=\"wlGrid\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff1f2;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.wlcount{font-weight:900;font-size:1.1rem}.wlgrid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.wlitem{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px;width:132px;text-align:center;position:relative}.wlitem .wemoji{font-size:2.4rem;display:block}.wlitem b{display:block;margin-top:8px;font-size:.9rem}.wlitem small{color:#64748b;font-weight:800}.wlheart{position:absolute;top:9px;right:9px;border:0;background:#f8fafc;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.05rem;color:#94a3b8;transition:.18s}.wlheart.on{color:#e11d48;background:#fff1f2;transform:scale(1.12)}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var items=[['🎧','Headphones','₹2,799'],['⌚','Smartwatch','₹4,999'],['👟','Sneakers','₹3,499']];var wished={};function paintWl(){wlN.textContent=Object.keys(wished).length;}wlGrid.innerHTML=items.map(function(p,i){return '<div class=\"wlitem\"><button class=\"wlheart\" data-i=\"'+i+'\" aria-label=\"Toggle wishlist\">♥</button><span class=\"wemoji\">'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small></div>'}).join('');wlGrid.querySelectorAll('.wlheart').forEach(function(b){b.onclick=function(){var i=b.dataset.i;if(wished[i]){delete wished[i];b.classList.remove('on');}else{wished[i]=1;b.classList.add('on');}paintWl();};});paintWl();"
+   }
+  ],
+  "howto": "Heart toggles an id in a set; counter = set size.",
+  "featured": false
+ },
+ {
+  "id": "shop-product-grid4",
+  "title": "Product Grid (4-Up)",
+  "category": "Commerce UI",
+  "desc": "Responsive 4-column shop grid that reflows to 2 and 1.",
+  "icon": "🛍️",
+  "difficulty": "Beginner",
+  "tags": [
+   "shop",
+   "grid",
+   "products",
+   "responsive"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pg4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;width:min(760px,96vw)}@media(max-width:640px){.pg4{grid-template-columns:repeat(2,1fr)}}.pgitem{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:17px 12px;text-align:center;transition:.2s}.pgitem:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,23,42,.1)}.pgitem span{font-size:2.3rem}.pgitem b{display:block;margin:9px 0 3px;font-size:.92rem}.pgitem small{color:#64748b;font-weight:800}</style></head><body><main><h1>Product Grid</h1><p class=\"sub2\">Resize the preview — columns adapt automatically.</p><div class=\"stage\"><div class=\"pg4\" id=\"pg4\"></div></div></main><script>var gp=[['🎧','Headphones','₹2,799'],['⌚','Smartwatch','₹4,999'],['👟','Sneakers','₹3,499'],['🎒','Backpack','₹1,499'],['🕶️','Sunglasses','₹1,299'],['⌨️','Keyboard','₹2,199'],['🖱️','Mouse','₹899'],['🔊','Speaker','₹3,999']];pg4.innerHTML=gp.map(function(p){return '<div class=\"pgitem\"><span>'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small></div>'}).join('');</script></body></html>",
+  "previewHeight": 560,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Product Grid</h1><p class=\"sub2\">Resize the preview — columns adapt automatically.</p><div class=\"stage\"><div class=\"pg4\" id=\"pg4\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.pg4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;width:min(760px,96vw)}@media(max-width:640px){.pg4{grid-template-columns:repeat(2,1fr)}}.pgitem{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:17px 12px;text-align:center;transition:.2s}.pgitem:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,23,42,.1)}.pgitem span{font-size:2.3rem}.pgitem b{display:block;margin:9px 0 3px;font-size:.92rem}.pgitem small{color:#64748b;font-weight:800}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var gp=[['🎧','Headphones','₹2,799'],['⌚','Smartwatch','₹4,999'],['👟','Sneakers','₹3,499'],['🎒','Backpack','₹1,499'],['🕶️','Sunglasses','₹1,299'],['⌨️','Keyboard','₹2,199'],['🖱️','Mouse','₹899'],['🔊','Speaker','₹3,999']];pg4.innerHTML=gp.map(function(p){return '<div class=\"pgitem\"><span>'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small></div>'}).join('');"
+   }
+  ],
+  "howto": "auto-fit fundamentally: repeat(4,1fr) with breakpoints.",
+  "featured": false
+ },
+ {
+  "id": "ui-tooltip-variants",
+  "title": "CSS Tooltip Variants",
+  "category": "UI Components",
+  "desc": "Tooltips on all four sides, pure CSS with data attributes.",
+  "icon": "💬",
+  "difficulty": "Beginner",
+  "tags": [
+   "tooltip",
+   "hover",
+   "css",
+   "labels"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ttrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.tt{position:relative;border:0;background:#0f172a;color:#fff;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer}.tt:after{content:attr(data-tip);position:absolute;background:#111827;color:#fff;font-size:.76rem;font-weight:800;padding:7px 11px;border-radius:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:.18s;z-index:3}.tt:before{content:\"\";position:absolute;border:6px solid transparent;opacity:0;transition:.18s;z-index:3}.tt:hover:after,.tt:hover:before{opacity:1}.tt:after{bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px)}.tt:before{bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);border-top-color:#111827}.tt:hover:after{transform:translateX(-50%)}.tt.bottom:after{bottom:auto;top:calc(100% + 10px)}.tt.bottom:before{bottom:auto;top:calc(100% + 4px);border-top-color:transparent;border-bottom-color:#111827}.tt.left:after{bottom:auto;top:50%;left:auto;right:calc(100% + 10px);transform:translateY(-50%) translateX(4px)}.tt.left:before{bottom:auto;top:50%;left:auto;right:calc(100% + 4px);transform:translateY(-50%);border-top-color:transparent;border-left-color:#111827;border-bottom-color:transparent}.tt.left:hover:after{transform:translateY(-50%)}.tt.right:after{bottom:auto;top:50%;left:calc(100% + 10px);right:auto;transform:translateY(-50%) translateX(-4px)}.tt.right:before{bottom:auto;top:50%;left:calc(100% + 4px);transform:translateY(-50%);border-top-color:transparent;border-right-color:#111827;border-bottom-color:transparent}.tt.right:hover:after{transform:translateY(-50%)}</style></head><body><main><h1>Tooltips</h1><p class=\"sub2\">Hover each button — four directions.</p><div class=\"stage\"><div class=\"ttrow\"><button class=\"tt\" data-tip=\"Tooltip on top\">Top</button><button class=\"tt bottom\" data-tip=\"Tooltip below\">Bottom</button><button class=\"tt left\" data-tip=\"Tooltip left\">Left</button><button class=\"tt right\" data-tip=\"Tooltip right\">Right</button></div></div></main></body></html>",
+  "previewHeight": 460,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Tooltips</h1><p class=\"sub2\">Hover each button — four directions.</p><div class=\"stage\"><div class=\"ttrow\"><button class=\"tt\" data-tip=\"Tooltip on top\">Top</button><button class=\"tt bottom\" data-tip=\"Tooltip below\">Bottom</button><button class=\"tt left\" data-tip=\"Tooltip left\">Left</button><button class=\"tt right\" data-tip=\"Tooltip right\">Right</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.ttrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.tt{position:relative;border:0;background:#0f172a;color:#fff;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer}.tt:after{content:attr(data-tip);position:absolute;background:#111827;color:#fff;font-size:.76rem;font-weight:800;padding:7px 11px;border-radius:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:.18s;z-index:3}.tt:before{content:\"\";position:absolute;border:6px solid transparent;opacity:0;transition:.18s;z-index:3}.tt:hover:after,.tt:hover:before{opacity:1}.tt:after{bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px)}.tt:before{bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);border-top-color:#111827}.tt:hover:after{transform:translateX(-50%)}.tt.bottom:after{bottom:auto;top:calc(100% + 10px)}.tt.bottom:before{bottom:auto;top:calc(100% + 4px);border-top-color:transparent;border-bottom-color:#111827}.tt.left:after{bottom:auto;top:50%;left:auto;right:calc(100% + 10px);transform:translateY(-50%) translateX(4px)}.tt.left:before{bottom:auto;top:50%;left:auto;right:calc(100% + 4px);transform:translateY(-50%);border-top-color:transparent;border-left-color:#111827;border-bottom-color:transparent}.tt.left:hover:after{transform:translateY(-50%)}.tt.right:after{bottom:auto;top:50%;left:calc(100% + 10px);right:auto;transform:translateY(-50%) translateX(-4px)}.tt.right:before{bottom:auto;top:50%;left:calc(100% + 4px);transform:translateY(-50%);border-top-color:transparent;border-right-color:#111827;border-bottom-color:transparent}.tt.right:hover:after{transform:translateY(-50%)}"
+   }
+  ],
+  "howto": "content:attr(data-tip) — text lives in HTML, styles in CSS.",
+  "featured": false
+ },
+ {
+  "id": "ui-avatar-status",
+  "title": "Avatar with Status Dot",
+  "category": "UI Components",
+  "desc": "Avatar sizes with online/away/busy presence dots.",
+  "icon": "🟢",
+  "difficulty": "Beginner",
+  "tags": [
+   "avatar",
+   "status",
+   "presence"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.avrow{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-end}.avitem{text-align:center}.avitem small{display:block;margin-top:6px;font-weight:800;color:#64748b}.pava2{position:relative;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin:auto}.pava2 i{position:absolute;right:0;bottom:0;border-radius:50%;border:2.5px solid #f8fafc}</style></head><body><main><h1>Presence Avatars</h1><p class=\"sub2\">Online, away and busy states at every size.</p><div class=\"stage\"><div class=\"avrow\" id=\"avRow\"></div></div></main><script>var people=[['A',64,'#22c55e','Online'],['P',52,'#f59e0b','Away'],['R',44,'#ef4444','Busy'],['S',36,'#cbd5e1','Offline']];avRow.innerHTML=people.map(function(p){var dot=Math.max(10,p[1]*0.28);return '<div class=\"avitem\"><span class=\"pava2\" style=\"width:'+p[1]+'px;height:'+p[1]+'px;background:#2563eb;font-size:'+(p[1]*0.38)+'px\">'+p[0]+'<i style=\"width:'+dot+'px;height:'+dot+'px;background:'+p[2]+'\"></i></span><small>'+p[3]+'</small></div>'}).join('');</script></body></html>",
+  "previewHeight": 420,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Presence Avatars</h1><p class=\"sub2\">Online, away and busy states at every size.</p><div class=\"stage\"><div class=\"avrow\" id=\"avRow\"></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.avrow{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-end}.avitem{text-align:center}.avitem small{display:block;margin-top:6px;font-weight:800;color:#64748b}.pava2{position:relative;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin:auto}.pava2 i{position:absolute;right:0;bottom:0;border-radius:50%;border:2.5px solid #f8fafc}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var people=[['A',64,'#22c55e','Online'],['P',52,'#f59e0b','Away'],['R',44,'#ef4444','Busy'],['S',36,'#cbd5e1','Offline']];avRow.innerHTML=people.map(function(p){var dot=Math.max(10,p[1]*0.28);return '<div class=\"avitem\"><span class=\"pava2\" style=\"width:'+p[1]+'px;height:'+p[1]+'px;background:#2563eb;font-size:'+(p[1]*0.38)+'px\">'+p[0]+'<i style=\"width:'+dot+'px;height:'+dot+'px;background:'+p[2]+'\"></i></span><small>'+p[3]+'</small></div>'}).join('');"
+   }
+  ],
+  "howto": "Dot scales with avatar; white ring separates it from the photo.",
+  "featured": false
+ },
+ {
+  "id": "ui-star-rating",
+  "title": "Interactive Star Rating",
+  "category": "UI Components",
+  "desc": "Hover to preview, click to rate — with a thank-you message.",
+  "icon": "⭐",
+  "difficulty": "Intermediate",
+  "tags": [
+   "stars",
+   "rating",
+   "reviews",
+   "interactive"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.stars2{display:flex;gap:5px;justify-content:center}.stars2 button{border:0;background:none;font-size:2.2rem;cursor:pointer;color:#cbd5e1;transition:.12s;padding:2px}.stars2 button.lit{color:#f59e0b;transform:scale(1.12)}#starMsg{font-weight:900;color:#b45309;min-height:24px}</style></head><body><main><h1>Star Rating</h1><p class=\"sub2\">Hover the stars, then click to lock your rating.</p><div class=\"stage\"><div class=\"stars2\" id=\"stars2\"></div><p id=\"starMsg\">Tap a star to rate this snippet</p></div></main><script>var rating=0;for(var i=1;i<=5;i++){(function(n){var b=document.createElement('button');b.textContent='★';b.setAttribute('aria-label','Rate '+n);b.onmouseenter=function(){paint(n);};b.onmouseleave=function(){paint(rating);};b.onclick=function(){rating=n;paint(n);starMsg.textContent='You rated it '+n+' star'+(n>1?'s':'')+' — thank you!';};stars2.appendChild(b);})(i);}function paint(n){stars2.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('lit',i<n);});}</script></body></html>",
+  "previewHeight": 440,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Star Rating</h1><p class=\"sub2\">Hover the stars, then click to lock your rating.</p><div class=\"stage\"><div class=\"stars2\" id=\"stars2\"></div><p id=\"starMsg\">Tap a star to rate this snippet</p></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffbeb;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.stars2{display:flex;gap:5px;justify-content:center}.stars2 button{border:0;background:none;font-size:2.2rem;cursor:pointer;color:#cbd5e1;transition:.12s;padding:2px}.stars2 button.lit{color:#f59e0b;transform:scale(1.12)}#starMsg{font-weight:900;color:#b45309;min-height:24px}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var rating=0;for(var i=1;i<=5;i++){(function(n){var b=document.createElement('button');b.textContent='★';b.setAttribute('aria-label','Rate '+n);b.onmouseenter=function(){paint(n);};b.onmouseleave=function(){paint(rating);};b.onclick=function(){rating=n;paint(n);starMsg.textContent='You rated it '+n+' star'+(n>1?'s':'')+' — thank you!';};stars2.appendChild(b);})(i);}function paint(n){stars2.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('lit',i<n);});}"
+   }
+  ],
+  "howto": "Hover paints temporarily; mouseleave restores the locked rating.",
+  "featured": false
+ },
+ {
+  "id": "ui-color-picker",
+  "title": "Color Swatch Picker",
+  "category": "UI Components",
+  "desc": "Palette swatches that recolor a live preview panel.",
+  "icon": "🎨",
+  "difficulty": "Beginner",
+  "tags": [
+   "color",
+   "swatches",
+   "picker",
+   "palette"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.swatches2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.swbtn{width:46px;height:46px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:.15s}.swbtn.on{border-color:#0f172a;transform:scale(1.14)}.swpanel{width:min(360px,92vw);border-radius:20px;padding:26px;color:#fff;background:#2563eb;display:grid;gap:6px;transition:background .3s}.swpanel b{font-size:1.3rem}.swpanel span{font-family:Consolas,monospace;opacity:.9}</style></head><body><main><h1>Color Picker</h1><p class=\"sub2\">Click a swatch — panel and hex update together.</p><div class=\"stage\"><div class=\"swatches2\" id=\"swatches2\"></div><div class=\"swpanel\" id=\"swPanel\"><b id=\"swName\">Ocean Blue</b><span id=\"swHex\">#2563eb</span></div></div></main><script>var cols=[['Ocean Blue','#2563eb'],['Crimson','#dc2626'],['Emerald','#059669'],['Amber','#d97706'],['Violet','#7c3aed'],['Pink','#db2777']];cols.forEach(function(c,i){var b=document.createElement('button');b.className='swbtn'+(i===0?' on':'');b.style.background=c[1];b.title=c[0];b.onclick=function(){swatches2.querySelectorAll('.swbtn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');swPanel.style.background=c[1];swName.textContent=c[0];swHex.textContent=c[1];};swatches2.appendChild(b);});</script></body></html>",
+  "previewHeight": 500,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Color Picker</h1><p class=\"sub2\">Click a swatch — panel and hex update together.</p><div class=\"stage\"><div class=\"swatches2\" id=\"swatches2\"></div><div class=\"swpanel\" id=\"swPanel\"><b id=\"swName\">Ocean Blue</b><span id=\"swHex\">#2563eb</span></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.swatches2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.swbtn{width:46px;height:46px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:.15s}.swbtn.on{border-color:#0f172a;transform:scale(1.14)}.swpanel{width:min(360px,92vw);border-radius:20px;padding:26px;color:#fff;background:#2563eb;display:grid;gap:6px;transition:background .3s}.swpanel b{font-size:1.3rem}.swpanel span{font-family:Consolas,monospace;opacity:.9}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "var cols=[['Ocean Blue','#2563eb'],['Crimson','#dc2626'],['Emerald','#059669'],['Amber','#d97706'],['Violet','#7c3aed'],['Pink','#db2777']];cols.forEach(function(c,i){var b=document.createElement('button');b.className='swbtn'+(i===0?' on':'');b.style.background=c[1];b.title=c[0];b.onclick=function(){swatches2.querySelectorAll('.swbtn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');swPanel.style.background=c[1];swName.textContent=c[0];swHex.textContent=c[1];};swatches2.appendChild(b);});"
+   }
+  ],
+  "howto": "One click handler recolors panel + labels from data.",
+  "featured": false
+ },
+ {
+  "id": "ui-copy-codeblock",
+  "title": "Code Block with Copy Button",
+  "category": "UI Components",
+  "desc": "Snippets sites need this: header, language tag and copy feedback.",
+  "icon": "📋",
+  "difficulty": "Beginner",
+  "tags": [
+   "code",
+   "copy",
+   "clipboard",
+   "snippet"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.codeblock{width:min(520px,96vw);background:#0f172a;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.25)}.cbhead{display:flex;justify-content:space-between;align-items:center;background:#1e293b;color:#cbd5e1;padding:11px 16px;font-weight:800;font-size:.86rem}.cbhead button{border:0;background:#334155;color:#fff;border-radius:9px;padding:7px 13px;font-weight:900;cursor:pointer}.cbhead button.ok{background:#16a34a}.codeblock pre{margin:0;padding:18px;color:#e2e8f0;font-family:Consolas,monospace;line-height:1.65;overflow:auto;font-size:.92rem}</style></head><body><main><h1>Copyable Code</h1><p class=\"sub2\">Click Copy — watch the button confirm.</p><div class=\"stage\"><div class=\"codeblock\"><div class=\"cbhead\"><span>app.js</span><button id=\"cbBtn\">Copy</button></div><pre id=\"cbCode\">const express = require(&quot;express&quot;);\nconst app = express();\napp.get(&quot;/&quot;, (req, res) =&gt; res.send(&quot;Hello!&quot;));\napp.listen(5000);</pre></div></div></main><script>cbBtn.onclick=function(){var txt=document.getElementById('cbCode').innerText;if(navigator.clipboard)navigator.clipboard.writeText(txt);cbBtn.textContent='Copied ✓';cbBtn.classList.add('ok');setTimeout(function(){cbBtn.textContent='Copy';cbBtn.classList.remove('ok');},1500);};</script></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Copyable Code</h1><p class=\"sub2\">Click Copy — watch the button confirm.</p><div class=\"stage\"><div class=\"codeblock\"><div class=\"cbhead\"><span>app.js</span><button id=\"cbBtn\">Copy</button></div><pre id=\"cbCode\">const express = require(&quot;express&quot;);\nconst app = express();\napp.get(&quot;/&quot;, (req, res) =&gt; res.send(&quot;Hello!&quot;));\napp.listen(5000);</pre></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.codeblock{width:min(520px,96vw);background:#0f172a;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 20px 50px rgba(15,23,42,.25)}.cbhead{display:flex;justify-content:space-between;align-items:center;background:#1e293b;color:#cbd5e1;padding:11px 16px;font-weight:800;font-size:.86rem}.cbhead button{border:0;background:#334155;color:#fff;border-radius:9px;padding:7px 13px;font-weight:900;cursor:pointer}.cbhead button.ok{background:#16a34a}.codeblock pre{margin:0;padding:18px;color:#e2e8f0;font-family:Consolas,monospace;line-height:1.65;overflow:auto;font-size:.92rem}"
+   },
+   {
+    "name": "script.js",
+    "lang": "js",
+    "code": "cbBtn.onclick=function(){var txt=document.getElementById('cbCode').innerText;if(navigator.clipboard)navigator.clipboard.writeText(txt);cbBtn.textContent='Copied ✓';cbBtn.classList.add('ok');setTimeout(function(){cbBtn.textContent='Copy';cbBtn.classList.remove('ok');},1500);};"
+   }
+  ],
+  "howto": "innerText grabs the rendered (< decoded) code for a clean paste.",
+  "featured": false
+ },
+ {
+  "id": "ui-empty-state",
+  "title": "Empty State Illustration",
+  "category": "UI Components",
+  "desc": "Friendly empty state with big emoji art and a clear CTA.",
+  "icon": "🗂️",
+  "difficulty": "Beginner",
+  "tags": [
+   "empty",
+   "state",
+   "illustration",
+   "cta"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "preview": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.empty2{background:#fff;border:2px dashed #cbd5e1;border-radius:24px;padding:38px 28px;width:min(420px,94vw);text-align:center}.eArt{font-size:3.8rem;display:block}.empty2 h3{margin:14px 0 7px}.empty2 p{color:#64748b;line-height:1.6}.empty2 button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}</style></head><body><main><h1>Empty State</h1><p class=\"sub2\">No results? Say it beautifully, then offer the next step.</p><div class=\"stage\"><div class=\"empty2\"><span class=\"eArt\">🗂️</span><h3>No snippets yet</h3><p>Start by starring a few gems — they will wait for you right here.</p><button>⭐ Browse snippets</button></div></div></main></body></html>",
+  "previewHeight": 480,
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<body><main><h1>Empty State</h1><p class=\"sub2\">No results? Say it beautifully, then offer the next step.</p><div class=\"stage\"><div class=\"empty2\"><span class=\"eArt\">🗂️</span><h3>No snippets yet</h3><p>Start by starring a few gems — they will wait for you right here.</p><button>⭐ Browse snippets</button></div></div></main>"
+   },
+   {
+    "name": "style.css",
+    "lang": "css",
+    "code": "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:26px 18px;text-align:center}main{width:min(760px,100%)}h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem)}.sub2{opacity:.72;margin:0 0 8px;line-height:1.6}.stage{margin-top:28px;display:grid;gap:16px;justify-items:center}.empty2{background:#fff;border:2px dashed #cbd5e1;border-radius:24px;padding:38px 28px;width:min(420px,94vw);text-align:center}.eArt{font-size:3.8rem;display:block}.empty2 h3{margin:14px 0 7px}.empty2 p{color:#64748b;line-height:1.6}.empty2 button{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer}"
+   }
+  ],
+  "howto": "Dashed border + oversized emoji = the universal empty-state recipe.",
+  "featured": false
  }
 ];
