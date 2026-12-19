@@ -6,7 +6,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/Atharva2565-glitch/codekhazana?style=for-the-badge)](https://github.com/Atharva2565-glitch/codekhazana/stargazers)
 ![License](https://img.shields.io/github/license/Atharva2565-glitch/codekhazana?style=for-the-badge)
 
-![CodeKhazana home: minimal warm-white theme, flat code window, Snippet of the Day card, search bar, stats and category chips](docs/screenshot.png)
+![CodeKhazana home: dark premium theme, glass top bar, glowing code window, Snippet of the Day card, search bar, stats and category chips](docs/screenshot.png)
 
 **Live site:** https://atharva2565-glitch.github.io/codekhazana/
 
@@ -70,7 +70,7 @@
 - **⭐ Treasure chest** — star favorites persist in `localStorage` (with a header count badge); copy counts track *your* usage locally
 - **Honest metadata** — difficulty, tags, requirements in every "How to use" note ("needs Tailwind CDN", "set JWT_SECRET in .env"…)
 - **Shareable deep links** — `?snippet=jwt-auth` opens that snippet directly
-- **Minimal design (v11)** — warm-white surfaces, hairline borders, ink-black primary actions and one amber accent; flat cards, a flat top bar and a dark code window. Fully responsive and an installable offline **PWA**
+- **Dark premium design (v13)** — near-black glass surfaces, violet→cyan gradient accent, floating glass top bar, glowing code window and gradient primary actions; fully responsive and an installable offline **PWA**
 
 ## 🚀 Run locally
 
@@ -98,7 +98,7 @@ python -m http.server 8000
 
 ```
 index.html      # hero (daily gem + code window), toolbar, view modes, grid, how-it-works, FAQ, palette, detail modal
-style.css       # minimal warm-white theme (hairlines, ink primary, amber accent), flat cards, modal, palette
+style.css       # dark premium theme (glass surfaces, violet→cyan accent), cards, modal, palette
 script.js       # rendering + reveals, search/filters/sort/view-modes (incl. Beginner Picks),
                 # detail modal (device toggle, related gems), quick/full copy + confetti,
                 # ZIP download, favorites, Ctrl+K palette, PWA
