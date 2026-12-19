@@ -17449,5 +17449,403 @@ window.CODEKHAZANA_SNIPPETS = [
   "previewHeight": 620,
   "hasPreview": true,
   "featured": true
+ },
+ {
+  "id": "eng-three-galaxy",
+  "title": "Three.js Spiral Galaxy",
+  "category": "Animations & Effects",
+  "desc": "Three.js (CDN) BufferGeometry points — drag the mouse over the page to move the camera.",
+  "icon": "🌌",
+  "difficulty": "Hard",
+  "tags": [
+   "three.js",
+   "particles",
+   "galaxy",
+   "webgl"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 640,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-three-terrain",
+  "title": "Three.js Terrain Flyover",
+  "category": "Animations & Effects",
+  "desc": "PlaneGeometry displaced by a trig height function; manual spherical orbit camera (pointer drag).",
+  "icon": "🏔️",
+  "difficulty": "Hard",
+  "tags": [
+   "three.js",
+   "terrain",
+   "low-poly",
+   "webgl"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 640,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-three-globe",
+  "title": "Three.js Point Globe",
+  "category": "Animations & Effects",
+  "desc": "Golden-angle Fibonacci distribution places evenly spaced points on the sphere.",
+  "icon": "🌍",
+  "difficulty": "Advanced",
+  "tags": [
+   "three.js",
+   "globe",
+   "points",
+   "webgl"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 640,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "eng-three-instanced",
+  "title": "Three.js Instanced Wave",
+  "category": "Animations & Effects",
+  "desc": "InstancedMesh + setColorAt — animate matrices each frame without 900 scene objects.",
+  "icon": "🌊",
+  "difficulty": "Hard",
+  "tags": [
+   "three.js",
+   "instancing",
+   "performance",
+   "webgl"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 640,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "eng-three-island",
+  "title": "Three.js Low-Poly Island",
+  "category": "Animations & Effects",
+  "desc": "Displaced cylinder + cone trees + cloud clusters; spherical drag-orbit camera.",
+  "icon": "🏝️",
+  "difficulty": "Advanced",
+  "tags": [
+   "three.js",
+   "low-poly",
+   "island",
+   "webgl"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 640,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-webgl-plasma",
+  "title": "Raw WebGL Plasma Shader",
+  "category": "Animations & Effects",
+  "desc": "Vertex passthrough + fragment plasma with mouse uniform; two-triangle strip drawn per frame.",
+  "icon": "🌀",
+  "difficulty": "Hard",
+  "tags": [
+   "webgl",
+   "glsl",
+   "shader",
+   "canvas"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 640,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-webgl-cube",
+  "title": "Raw WebGL Cube",
+  "category": "Animations & Effects",
+  "desc": "Perspective/rotation/translation matrices built in JS; normals transformed in the vertex shader.",
+  "icon": "🧊",
+  "difficulty": "Hard",
+  "tags": [
+   "webgl",
+   "glsl",
+   "matrices",
+   "3d"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 640,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-physics-playground",
+  "title": "2D Physics Playground",
+  "category": "Developer Tools",
+  "desc": "Verlet-free impulse collisions with restitution; drag any ball to throw it.",
+  "icon": "🎱",
+  "difficulty": "Hard",
+  "tags": [
+   "physics",
+   "canvas",
+   "simulation",
+   "engine"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "hard-cloth-sim",
+  "title": "Verlet Cloth Simulation",
+  "category": "Developer Tools",
+  "desc": "Verlet integration + 3 relaxation passes per frame; top row pinned, wind slider drives gusts.",
+  "icon": "🧣",
+  "difficulty": "Hard",
+  "tags": [
+   "physics",
+   "verlet",
+   "cloth",
+   "canvas"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-nbody-gravity",
+  "title": "N-Body Gravity Simulator",
+  "category": "Developer Tools",
+  "desc": "O(n²) pairwise gravity with softening; click launches a body tangentially into orbit.",
+  "icon": "🪐",
+  "difficulty": "Advanced",
+  "tags": [
+   "physics",
+   "gravity",
+   "space",
+   "canvas"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-force-graph",
+  "title": "Force-Directed Graph",
+  "category": "Developer Tools",
+  "desc": "Repulsion + spring + centering forces, damped integration each frame.",
+  "icon": "🕸️",
+  "difficulty": "Hard",
+  "tags": [
+   "graph",
+   "physics",
+   "canvas",
+   "simulation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "adv-flow-field",
+  "title": "Flow Field Particles",
+  "category": "Animations & Effects",
+  "desc": "Angle(p) = sin/cos field; short line segments per frame with exponential fade.",
+  "icon": "🌊",
+  "difficulty": "Advanced",
+  "tags": [
+   "canvas",
+   "particles",
+   "flow-field",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "adv-fourier-epicycle",
+  "title": "Fourier Epicycle Drawing",
+  "category": "Animations & Effects",
+  "desc": "Real DFT over 200 path samples; strongest harmonics drawn as rotating vector chains.",
+  "icon": "❤️",
+  "difficulty": "Advanced",
+  "tags": [
+   "fourier",
+   "dft",
+   "canvas",
+   "animation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "adv-code-editor-highlight",
+  "title": "Code Editor with Highlighting",
+  "category": "Developer Tools",
+  "desc": "Transparent textarea over highlighted <pre>; regex tokenizer, synced scroll and line numbers.",
+  "icon": "✍️",
+  "difficulty": "Advanced",
+  "tags": [
+   "editor",
+   "syntax-highlight",
+   "frontend"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "hard-step-sequencer",
+  "title": "Step Sequencer (WebAudio)",
+  "category": "Developer Tools",
+  "desc": "Oscillator+gain envelopes scheduled per step; AudioContext created on first gesture.",
+  "icon": "🎛️",
+  "difficulty": "Hard",
+  "tags": [
+   "webaudio",
+   "sequencer",
+   "music",
+   "frontend"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "adv-audio-visualizer",
+  "title": "Audio Visualizer Synth",
+  "category": "Developer Tools",
+  "desc": "Oscillator melody -> AnalyserNode -> three canvas render modes; wave type switchable live.",
+  "icon": "🔊",
+  "difficulty": "Advanced",
+  "tags": [
+   "webaudio",
+   "analyser",
+   "canvas",
+   "music"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "adv-canvas-chart-tooltip",
+  "title": "Interactive Canvas Chart",
+  "category": "Developer Tools",
+  "desc": "Quadratic-midpoint smoothing, nearest-point hover with snapped crosshair.",
+  "icon": "📈",
+  "difficulty": "Advanced",
+  "tags": [
+   "canvas",
+   "chart",
+   "interaction"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "adv-image-filter-studio",
+  "title": "Image Filter Studio",
+  "category": "Developer Tools",
+  "desc": "ctx.filter pipeline on an offscreen-rendered scene; sliders rebuild the filter string live.",
+  "icon": "🎨",
+  "difficulty": "Advanced",
+  "tags": [
+   "canvas",
+   "image",
+   "filters",
+   "frontend"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "adv-vector-path-editor",
+  "title": "Vector Path Editor",
+  "category": "Developer Tools",
+  "desc": "Midpoint-quadratic smoothing through draggable anchors; live path string + SVG download.",
+  "icon": "✒️",
+  "difficulty": "Advanced",
+  "tags": [
+   "svg",
+   "vector",
+   "editor",
+   "frontend"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "adv-snake-ai",
+  "title": "Self-Playing Snake (BFS AI)",
+  "category": "Games & Fun",
+  "desc": "Every tick recomputes the shortest safe path; tail-chasing fallback when trapped.",
+  "icon": "🐍",
+  "difficulty": "Advanced",
+  "tags": [
+   "game",
+   "ai",
+   "bfs",
+   "canvas"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 660,
+  "hasPreview": true,
+  "featured": true
  }
 ];
