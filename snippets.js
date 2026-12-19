@@ -16072,5 +16072,1382 @@ window.CODEKHAZANA_SNIPPETS = [
   "previewHeight": 520,
   "hasPreview": true,
   "featured": false
+ },
+ {
+  "id": "algo-dijkstra",
+  "title": "Dijkstra Shortest Path",
+  "category": "Advanced Algorithms",
+  "desc": "From A: edges A-B(4), A-C(2), C-B(1), B-D(5), C-D(8), C-E(10), D-E(2), D-F(6), E-F(3).",
+  "icon": "🧭",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "graph",
+   "dijkstra"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "algo-astar-heuristic",
+  "title": "A* Search (heuristic)",
+  "category": "Advanced Algorithms",
+  "desc": "Grid graph A(0,0) to F(4,3) with blocked nodes B and D — A* finds the shortest route.",
+  "icon": "🎯",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "astar",
+   "graph"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-bellman-ford",
+  "title": "Bellman–Ford",
+  "category": "Advanced Algorithms",
+  "desc": "Edges: S-A(6), S-B(7), A-B(8), A-D(5), B-C(-3), B-D(-2), C-E(4), D-E(-1). No negative cycle.",
+  "icon": "🔔",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "graph",
+   "bellman-ford"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-floyd-warshall",
+  "title": "Floyd–Warshall",
+  "category": "Advanced Algorithms",
+  "desc": "4-node graph A,B,C,D — the full distance matrix after Floyd–Warshall.",
+  "icon": "🗺️",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "graph",
+   "floyd-warshall"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-kruskal-mst",
+  "title": "Kruskal MST (Union–Find)",
+  "category": "Advanced Algorithms",
+  "desc": "7 edges over A–E — Kruskal picks the minimum spanning tree (weight + edges).",
+  "icon": "🌉",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "mst",
+   "kruskal",
+   "union-find"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-prim-mst",
+  "title": "Prim MST",
+  "category": "Advanced Algorithms",
+  "desc": "Same weighted graph — Prim builds the MST starting from A.",
+  "icon": "🌱",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "mst",
+   "prim"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-topological-sort",
+  "title": "Topological Sort (Kahn)",
+  "category": "Advanced Algorithms",
+  "desc": "Prerequisites: Math→Physics, Math→CS, Physics→Chemistry, CS→DSA, DSA→AI. A valid order is printed.",
+  "icon": "🎓",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "graph",
+   "topological-sort"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-kosaraju-scc",
+  "title": "Kosaraju SCC",
+  "category": "Advanced Algorithms",
+  "desc": "Graph: A→B→C→A, C→D, D→E→D, E→F. Strongly connected components are grouped.",
+  "icon": "🧩",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "graph",
+   "scc"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-max-flow",
+  "title": "Max Flow (Edmonds–Karp)",
+  "category": "Advanced Algorithms",
+  "desc": "Source S → sink T network — the maximum flow value and bottleneck paths are shown.",
+  "icon": "🌊",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "graph",
+   "max-flow"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-bipartite-check",
+  "title": "Bipartite Check (BFS 2-colouring)",
+  "category": "Advanced Algorithms",
+  "desc": "Graph A-B, B-C, C-D, D-A (even cycle) is bipartite; colours and result shown.",
+  "icon": "🎨",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "graph",
+   "bipartite"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-eulerian-trail",
+  "title": "Eulerian Trail (Hierholzer)",
+  "category": "Advanced Algorithms",
+  "desc": "Graph A-B, B-C, C-A, A-D, D-B has an Eulerian circuit using all 5 edges.",
+  "icon": "🖊️",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "graph",
+   "euler"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-knapsack-01",
+  "title": "0/1 Knapsack (reconstruction)",
+  "category": "Advanced Algorithms",
+  "desc": "Capacity 7, items (w,v): (2,3) (3,4) (4,5) (5,6) (1,1). Best value and the chosen items.",
+  "icon": "💰",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "dp",
+   "knapsack"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "algo-lis-onlogn",
+  "title": "Longest Increasing Subsequence (O(n log n))",
+  "category": "Advanced Algorithms",
+  "desc": "Array [10,9,2,5,3,7,101,18] — length via binary-search piles.",
+  "icon": "📈",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "dp",
+   "lis"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-lcs",
+  "title": "Longest Common Subsequence",
+  "category": "Advanced Algorithms",
+  "desc": "\"ABCBDAB\" vs \"BDCAB\" — the LCS is reconstructed from the table.",
+  "icon": "🔗",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "dp",
+   "lcs"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-coin-change",
+  "title": "Coin Change (min coins)",
+  "category": "Advanced Algorithms",
+  "desc": "Coins [1,2,5,10,20,50], amount 63 — minimum coins and the mix.",
+  "icon": "🪙",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "dp",
+   "coin-change"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-rod-cutting",
+  "title": "Rod Cutting",
+  "category": "Advanced Algorithms",
+  "desc": "Rod length 8, prices [1,5,8,9,10,17,17,20] for lengths 1..8.",
+  "icon": "✂️",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "dp",
+   "rod-cutting"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-word-break",
+  "title": "Word Break (DP)",
+  "category": "Advanced Algorithms",
+  "desc": "\"leetcode\" with dict [leet, code] — segmentation shown.",
+  "icon": "🧱",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "dp",
+   "word-break"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-egg-drop",
+  "title": "Egg Drop",
+  "category": "Advanced Algorithms",
+  "desc": "2 eggs, 36 floors — minimum worst-case trials and the DP table.",
+  "icon": "🥚",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "dp",
+   "egg-drop"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-unique-paths-grid",
+  "title": "Unique Paths with Obstacles",
+  "category": "Advanced Algorithms",
+  "desc": "4x4 grid with two blocked cells (marked X) — number of right/down paths.",
+  "icon": "🛤️",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "dp",
+   "grid"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-kmp-search",
+  "title": "KMP String Search",
+  "category": "Advanced Algorithms",
+  "desc": "Text \"ababcabcababa\", pattern \"ababa\" — π table and match position.",
+  "icon": "🔍",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "strings",
+   "kmp"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-rabin-karp",
+  "title": "Rabin–Karp (rolling hash)",
+  "category": "Advanced Algorithms",
+  "desc": "Text \"hello world hello\", pattern \"hello\" — rolling base-31 hash finds both hits.",
+  "icon": "🪟",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "strings",
+   "rolling-hash"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-z-algorithm",
+  "title": "Z-Algorithm",
+  "category": "Advanced Algorithms",
+  "desc": "\"aabcaabxaaaz\" — Z array printed (Z[i] = longest prefix match starting at i).",
+  "icon": "⚡",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "strings",
+   "z-algorithm"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-horspool",
+  "title": "Boyer–Moore–Horspool",
+  "category": "Advanced Algorithms",
+  "desc": "Text \"HERE IS A SIMPLE EXAMPLE\", pattern \"EXAMPLE\" — shift table and hit index.",
+  "icon": "🐎",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "strings",
+   "boyer-moore"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-majority-vote",
+  "title": "Majority Vote (Boyer–Moore)",
+  "category": "Advanced Algorithms",
+  "desc": "[2,2,1,1,1,2,2] — candidate found by counter voting, then verified by counting.",
+  "icon": "🗳️",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "array",
+   "majority-vote"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-next-permutation",
+  "title": "Next Permutation",
+  "category": "Advanced Algorithms",
+  "desc": "[1,2,3,6,5,4] → next lexicographic permutation shown step by step.",
+  "icon": "🔁",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "array",
+   "permutation"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-merge-intervals",
+  "title": "Merge Intervals",
+  "category": "Advanced Algorithms",
+  "desc": "[[1,3],[2,6],[8,10],[15,18],[9,12]] — merged result.",
+  "icon": "📏",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "intervals"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-kadane-subarray",
+  "title": "Maximum Subarray (Kadane)",
+  "category": "Advanced Algorithms",
+  "desc": "[-2,1,-3,4,-1,2,1,-5,4] — max sum and the winning window.",
+  "icon": "📊",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "array",
+   "kadane"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-union-find",
+  "title": "Union–Find (DSU)",
+  "category": "Advanced Algorithms",
+  "desc": "Unions: 1-2, 2-3, 4-5, 3-4. Finds show flattened parents after compression.",
+  "icon": "🔗",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "union-find",
+   "dsu"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-segment-tree",
+  "title": "Segment Tree",
+  "category": "Advanced Algorithms",
+  "desc": "Array [1,3,5,7,9,11] — sum queries and a point update are shown.",
+  "icon": "🌲",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "segment-tree"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-fenwick-tree",
+  "title": "Fenwick Tree (BIT)",
+  "category": "Advanced Algorithms",
+  "desc": "Array [3,2,1,4,2,5] — prefix sums, range sum, point update.",
+  "icon": "🪜",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "fenwick",
+   "bit"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-sparse-table",
+  "title": "Sparse Table RMQ",
+  "category": "Advanced Algorithms",
+  "desc": "Array [7,2,5,9,1,6,3] — range-min queries answered in O(1).",
+  "icon": "🧱",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "sparse-table",
+   "rmq"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-lca-binary-lifting",
+  "title": "LCA Binary Lifting",
+  "category": "Advanced Algorithms",
+  "desc": "Tree 1-{2,3}, 2-{4,5}, 3-{6,7} — LCA(4,5), LCA(4,6), LCA(6,7) answered.",
+  "icon": "⬆️",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "lca",
+   "binary-lifting",
+   "tree"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-huffman-coding",
+  "title": "Huffman Coding",
+  "category": "Advanced Algorithms",
+  "desc": "\"mississippi\" — code table, encoded bits and space saved.",
+  "icon": "🗜️",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "huffman",
+   "compression"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "algo-heap-kth-largest",
+  "title": "K-th Largest (custom min-heap)",
+  "category": "Advanced Algorithms",
+  "desc": "[3,2,1,5,6,4] with k=2 — min-heap of size 2 ends with the answer on top.",
+  "icon": "⛏️",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "heap",
+   "kth-largest"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-heapsort-trace",
+  "title": "Heap Sort Trace",
+  "category": "Advanced Algorithms",
+  "desc": "[4,10,3,5,1] — heapify then sorted order with the final array.",
+  "icon": "📚",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "heap",
+   "heapsort",
+   "sorting"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-morris-traversal",
+  "title": "Morris Inorder Traversal",
+  "category": "Advanced Algorithms",
+  "desc": "Tree 4-{2,6}, 2-{1,3}, 6-{5,7} — Morris inorder without recursion or stack.",
+  "icon": "🧵",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "tree",
+   "morris"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-bst-operations",
+  "title": "BST Insert / Search / Delete",
+  "category": "Advanced Algorithms",
+  "desc": "Insert [5,3,8,1,4,7,9,2,6], search 7, delete 3 — level-order result.",
+  "icon": "🌳",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "bst",
+   "tree"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-avl-insert",
+  "title": "AVL Tree Insert",
+  "category": "Advanced Algorithms",
+  "desc": "Insert [10,20,30,40,50,25] — each rotation logged, final level order shown.",
+  "icon": "⚖️",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "avl",
+   "tree",
+   "balancing"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-miller-rabin",
+  "title": "Miller–Rabin Primality",
+  "category": "Advanced Algorithms",
+  "desc": "Tests Carmichael numbers 561/1105, 2047 and true primes 97, 104729.",
+  "icon": "🧮",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "math",
+   "primality"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "algo-sieve-primes",
+  "title": "Sieve of Eratosthenes",
+  "category": "Advanced Algorithms",
+  "desc": "Primes ≤ 100 listed, π(100) counted.",
+  "icon": "🪣",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "math",
+   "sieve"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-segmented-sieve",
+  "title": "Segmented Sieve",
+  "category": "Advanced Algorithms",
+  "desc": "Only the window is sieved — memory stays tiny for huge offsets.",
+  "icon": "🎛️",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "math",
+   "segmented-sieve"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-extended-gcd",
+  "title": "Extended Euclidean Algorithm",
+  "category": "Advanced Algorithms",
+  "desc": "egcd(240, 46): gcd plus x,y with 240x + 46y = gcd. Inverse of 3 mod 11.",
+  "icon": "➗",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "math",
+   "extended-gcd"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-fast-powmod",
+  "title": "Binary Exponentiation",
+  "category": "Advanced Algorithms",
+  "desc": "7^256 mod 1000 traced step by step.",
+  "icon": "🚀",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "math",
+   "powmod"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-euler-totient",
+  "title": "Euler Totient (sieve)",
+  "category": "Advanced Algorithms",
+  "desc": "φ counts numbers coprime to n — values and the running sum.",
+  "icon": "φ",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "math",
+   "totient"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-graph-coloring",
+  "title": "Graph Coloring (backtracking)",
+  "category": "Advanced Algorithms",
+  "desc": "5-node graph coloured with 3 colours — first valid assignment found.",
+  "icon": "🖍️",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "graph",
+   "backtracking",
+   "coloring"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-word-ladder",
+  "title": "Word Ladder (BFS)",
+  "category": "Advanced Algorithms",
+  "desc": "\"hit\" → \"cog\" via [hot, dot, dog, lot, log, cog].",
+  "icon": "🪜",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "bfs",
+   "strings"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-radix-sort",
+  "title": "Radix Sort (LSD)",
+  "category": "Advanced Algorithms",
+  "desc": "[170,45,75,90,802,24,2,66] — after each digit pass.",
+  "icon": "🔢",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "sorting",
+   "radix-sort"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-signals-engine",
+  "title": "Reactive Signals Engine",
+  "category": "Developer Tools",
+  "desc": "A computed value + effect log reacting to signal changes.",
+  "icon": "📡",
+  "difficulty": "Hard",
+  "tags": [
+   "signals",
+   "reactivity",
+   "frontend"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-virtual-dom-diff",
+  "title": "Virtual DOM Diff",
+  "category": "Developer Tools",
+  "desc": "Old vs new tree below — text change, prop change, node added.",
+  "icon": "🌳",
+  "difficulty": "Hard",
+  "tags": [
+   "vdom",
+   "diff",
+   "frontend"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-promise-pool-sim",
+  "title": "Promise Pool Simulator",
+  "category": "Developer Tools",
+  "desc": "5 tasks, at most 2 running — simulated start/finish timeline.",
+  "icon": "🏊",
+  "difficulty": "Hard",
+  "tags": [
+   "async",
+   "concurrency",
+   "scheduler"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-token-bucket",
+  "title": "Token Bucket Rate Limiter",
+  "category": "Developer Tools",
+  "desc": "Capacity 5, refill 1 token/sec — requests at t=0,0,1,2,2,5,9.",
+  "icon": "🪣",
+  "difficulty": "Hard",
+  "tags": [
+   "rate-limit",
+   "token-bucket",
+   "systems"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-circuit-breaker",
+  "title": "Circuit Breaker",
+  "category": "Developer Tools",
+  "desc": "Failure threshold 3, cooldown to next minute — watch the states flip.",
+  "icon": "🔌",
+  "difficulty": "Hard",
+  "tags": [
+   "circuit-breaker",
+   "resilience",
+   "systems"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-bloom-filter",
+  "title": "Bloom Filter",
+  "category": "Developer Tools",
+  "desc": "Adds apple/banana/cherry, then checks membership (incl. an absent word).",
+  "icon": "🌸",
+  "difficulty": "Hard",
+  "tags": [
+   "bloom-filter",
+   "hashing",
+   "systems"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-lru-cache",
+  "title": "LRU Cache",
+  "category": "Developer Tools",
+  "desc": "Capacity 3 — puts and gets show hits, misses and evictions.",
+  "icon": "🗄️",
+  "difficulty": "Hard",
+  "tags": [
+   "lru",
+   "cache",
+   "data-structures"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-csv-parser",
+  "title": "CSV Parser (state machine)",
+  "category": "Developer Tools",
+  "desc": "Parses a 3-row CSV with a quoted field containing a comma and doubled quotes.",
+  "icon": "📄",
+  "difficulty": "Advanced",
+  "tags": [
+   "csv",
+   "parser",
+   "strings"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-shunting-yard",
+  "title": "Shunting-Yard Evaluator",
+  "category": "Developer Tools",
+  "desc": "3 + 4 * 2 - 10 / 4 evaluated via RPN.",
+  "icon": "🧮",
+  "difficulty": "Hard",
+  "tags": [
+   "parser",
+   "shunting-yard",
+   "expression"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "hard-regex-matcher",
+  "title": "Backtracking Regex Engine",
+  "category": "Developer Tools",
+  "desc": "Full-match tests: a*ab, a.c, [a-z]+, colou?r and more.",
+  "icon": "🧬",
+  "difficulty": "Hard",
+  "tags": [
+   "regex",
+   "parser",
+   "backtracking"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-json-diff",
+  "title": "JSON Deep Diff",
+  "category": "Developer Tools",
+  "desc": "Diffs two config objects and lists every changed path.",
+  "icon": "🔀",
+  "difficulty": "Advanced",
+  "tags": [
+   "json",
+   "diff",
+   "objects"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-fsm-turnstile",
+  "title": "Finite State Machine",
+  "category": "Developer Tools",
+  "desc": "Events coin,push,push,coin,push,reset run through locked/unlocked states.",
+  "icon": "🚦",
+  "difficulty": "Advanced",
+  "tags": [
+   "fsm",
+   "state-machine",
+   "systems"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 560,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "algo-node-cursor-pagination",
+  "title": "Cursor Pagination API",
+  "category": "Backend Starters",
+  "desc": "GET /items?limit=3&cursor=... — encode the last row as base64url JSON, query gt(cursor), return nextCursor.",
+  "icon": "📄",
+  "difficulty": "Advanced",
+  "tags": [
+   "node",
+   "pagination",
+   "api"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "previewHeight": 520,
+  "hasPreview": false,
+  "featured": false
+ },
+ {
+  "id": "hard-node-idempotency",
+  "title": "Idempotency Keys Middleware",
+  "category": "Backend Starters",
+  "desc": "Client sends Idempotency-Key on POST /payments — duplicates replay the first result.",
+  "icon": "🔑",
+  "difficulty": "Hard",
+  "tags": [
+   "node",
+   "idempotency",
+   "payments",
+   "express"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "previewHeight": 520,
+  "hasPreview": false,
+  "featured": false
+ },
+ {
+  "id": "algo-node-cache-stampede",
+  "title": "Cache Stampede Guard (single-flight)",
+  "category": "Backend Starters",
+  "desc": "In-flight promise map dedupes concurrent cache misses per key.",
+  "icon": "🐘",
+  "difficulty": "Advanced",
+  "tags": [
+   "node",
+   "redis",
+   "cache"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "previewHeight": 520,
+  "hasPreview": false,
+  "featured": false
+ },
+ {
+  "id": "hard-node-socket-rooms",
+  "title": "Socket.io Rooms + Redis Adapter",
+  "category": "Backend Starters",
+  "desc": "room = chat id, presence via adapter — emits reach users on any server instance.",
+  "icon": "💬",
+  "difficulty": "Hard",
+  "tags": [
+   "node",
+   "socket.io",
+   "redis",
+   "realtime"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "previewHeight": 520,
+  "hasPreview": false,
+  "featured": false
+ },
+ {
+  "id": "hard-node-job-queue",
+  "title": "Job Queue with Backoff + DLQ",
+  "category": "Backend Starters",
+  "desc": "attempts 3, exponential backoff 1s→2s→4s, DLQ inspection endpoint.",
+  "icon": "📬",
+  "difficulty": "Hard",
+  "tags": [
+   "node",
+   "queue",
+   "bullmq",
+   "jobs"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "previewHeight": 520,
+  "hasPreview": false,
+  "featured": false
+ },
+ {
+  "id": "algo-node-sliding-window-limit",
+  "title": "Sliding-Window Rate Limit (Redis)",
+  "category": "Backend Starters",
+  "desc": "ZSET of timestamps per user — trim old entries, count, 429 past the limit.",
+  "icon": "⏱️",
+  "difficulty": "Advanced",
+  "tags": [
+   "node",
+   "redis",
+   "rate-limit"
+  ],
+  "stacks": [
+   "node"
+  ],
+  "previewHeight": 520,
+  "hasPreview": false,
+  "featured": false
+ },
+ {
+  "id": "adv-astar-grid",
+  "title": "A* Pathfinding Grid",
+  "category": "Advanced Algorithms",
+  "desc": "Click cells to toggle walls (start green, goal red), press Run A* to animate the route.",
+  "icon": "🧭",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "astar",
+   "pathfinding",
+   "grid"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 620,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "algo-game-of-life",
+  "title": "Conway’s Game of Life",
+  "category": "Developer Tools",
+  "desc": "Toggle cells alive, then Play/Step/Random/Clear. A glider is seeded by default.",
+  "icon": "🌱",
+  "difficulty": "Advanced",
+  "tags": [
+   "simulation",
+   "game-of-life",
+   "cellular-automaton"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 620,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "hard-n-queens-board",
+  "title": "N-Queens Solver",
+  "category": "Advanced Algorithms",
+  "desc": "Choose N=4..8 and Solve — total solution count plus the first solution board.",
+  "icon": "♛",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "backtracking",
+   "n-queens"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 620,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "hard-sudoku-solver",
+  "title": "Sudoku Solver",
+  "category": "Advanced Algorithms",
+  "desc": "A classic puzzle is pre-loaded. Edit givens, press Solve, or reset.",
+  "icon": "🔢",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "backtracking",
+   "sudoku"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 620,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "hard-maze-generator",
+  "title": "Maze Generator + BFS Solver",
+  "category": "Advanced Algorithms",
+  "desc": "Generate a fresh 20×20 maze, then Solve to draw the shortest orange path.",
+  "icon": "🧱",
+  "difficulty": "Hard",
+  "tags": [
+   "algorithm",
+   "maze",
+   "bfs",
+   "canvas"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 760,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "adv-trie-autocomplete",
+  "title": "Trie Autocomplete",
+  "category": "Developer Tools",
+  "desc": "Type a prefix to see matches, or add your own word — suggestions update instantly.",
+  "icon": "🔤",
+  "difficulty": "Advanced",
+  "tags": [
+   "algorithm",
+   "trie",
+   "autocomplete",
+   "search"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 620,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "hard-mandelbrot-explorer",
+  "title": "Mandelbrot Explorer",
+  "category": "Developer Tools",
+  "desc": "Click anywhere on the fractal to zoom in 2×; Reset restores the full set view.",
+  "icon": "🌀",
+  "difficulty": "Hard",
+  "tags": [
+   "canvas",
+   "fractal",
+   "math-visualization"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 620,
+  "hasPreview": true,
+  "featured": true
  }
 ];

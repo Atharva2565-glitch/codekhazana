@@ -120,7 +120,8 @@
     { id: 'animation-pack', title: '✨ Animation Pack', match: function (s) { return s.category === 'Animations & Effects'; } },
     { id: 'beginner-kit', title: '🌱 Beginner Kit', match: function (s) { return String(s.difficulty || '').toLowerCase() === 'beginner'; } },
     { id: 'full-apps', title: '🌐 Full Apps & Pages', match: function (s) { return s.category === 'Full Mini Apps' || s.id.indexOf('full-') === 0 || s.id.indexOf('app-') === 0; } },
-    { id: 'commerce-pack', title: '🛒 Commerce Pack', match: function (s) { return s.category === 'Commerce UI'; } }
+    { id: 'commerce-pack', title: '🛒 Commerce Pack', match: function (s) { return s.category === 'Commerce UI'; } },
+    { id: 'advanced-lab', title: '⚡ Advanced Lab', match: function (s) { var d = String(s.difficulty || '').toLowerCase(); return d === 'advanced' || d === 'hard'; } }
   ];
   var activeCollection = null;
 
@@ -275,6 +276,7 @@
       if (viewMode === 'favorites' && !isFav(s.id)) return false;
       if (viewMode === 'recent' && store.recent.indexOf(s.id) < 0) return false;
       if (viewMode === 'beginner' && String(s.difficulty || '').toLowerCase() !== 'beginner') return false;
+      if (viewMode === 'advanced') { var dd = String(s.difficulty || '').toLowerCase(); if (dd !== 'advanced' && dd !== 'hard') return false; }
       if (viewMode === 'previewable' && !hasPreview(s)) return false;
       if (query && !matchesQuery(s, query)) return false;
       return true;
@@ -340,6 +342,7 @@
     $('emptyState').hidden = list.length > 0;
     var modeLabel = viewMode === 'trending' ? ' · Trending top 12' :
       viewMode === 'beginner' ? ' · Beginner Picks' :
+      viewMode === 'advanced' ? ' · Advanced & Hard' :
       viewMode === 'favorites' ? ' · Your favorites' :
       viewMode === 'recent' ? ' · Recently viewed' :
       viewMode === 'previewable' ? ' · With live preview' : '';

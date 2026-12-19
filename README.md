@@ -6,11 +6,11 @@
 [![GitHub Stars](https://img.shields.io/github/stars/Atharva2565-glitch/codekhazana?style=for-the-badge)](https://github.com/Atharva2565-glitch/codekhazana/stargazers)
 ![License](https://img.shields.io/github/license/Atharva2565-glitch/codekhazana?style=for-the-badge)
 
-![CodeKhazana home: bright aurora-glass theme, floating code window, Snippet of the Day card, search bar, stats and category chips](docs/screenshot.png)
+![CodeKhazana home: minimal warm-white theme, flat code window, Snippet of the Day card, search bar, stats and category chips](docs/screenshot.png)
 
 **Live site:** https://atharva2565-glitch.github.io/codekhazana/
 
-## ✨ What's inside (817 snippets — and growing)
+## ✨ What's inside (889 snippets — and growing)
 
 | Category | Snippets |
 |---|---|
@@ -24,6 +24,7 @@
 | ✉️ Forms & Inputs | Contact Form · Profile Settings · Advanced Search · Wizard · Range Sliders · File Dropzone · Upload Progress · **+ Floating Labels · Underline Inputs · Icon Inputs · Pill Search · Custom Checkboxes · Radio Pills · Toggle Switches · Segmented Tabs · Character Counter · Styled Select** |
 | 🎮 Games & Fun | Snake · Memory Match · Typing Speed · Quiz · Drawing Canvas · Rock-Paper-Scissors · Guess the Number |
 | 🛠️ Developer Tools | JSON Formatter · Markdown Editor/Preview · Color Palette · QR Generator · API Tester · Image Compressor · Password Generator · Weather Widget · Voice Tools · Word Counter · HTML Cheat Sheet · React Fetch |
+| ⚡ Advanced Algorithms | Dijkstra · A* · Bellman–Ford · Floyd–Warshall · Kruskal/Prim · Kosaraju SCC · Max Flow · Knapsack · LIS · LCS · KMP · Rabin–Karp · Segment Tree · Fenwick · Sparse Table · LCA · Huffman · AVL · Miller–Rabin · Systems sims (LRU, token bucket, circuit breaker, Bloom) · A* Grid · Game of Life · N-Queens · Sudoku · Maze · Trie · Mandelbrot |
 | ⚙️ JavaScript Utilities | Counters · Live Search · Debounce · Infinite Scroll · Countdown |
 | 💰 Finance & Math | EMI · BMI · CGPA · Tip Splitter · Unit Converter · Age Calculator · Scientific Calculator · Expense/Budget Trackers |
 | 🍅 Productivity | Pomodoro · Habit Tracker · Stopwatch/Lap Timer · Todo (basic + priority) · Kanban Board/Lite |
@@ -52,8 +53,9 @@
 
 ## 🎯 Features built to be used *frequently*
 
-- **Live previews that actually run** — 765 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
-- **Lazy data loading** — `snippets.js` is a light index (~340 KB, 817 entries); the full per-snippet payloads (files, preview, how-to) are fetched from `data/<id>.json` on demand, so the page loads instantly and each snippet's detail opens without blocking the grid.
+- **Live previews that actually run** — 831 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
+- **Lazy data loading** — `snippets.js` is a light index (~360 KB, 889 entries); the full per-snippet payloads (files, preview, how-to) are fetched from `data/<id>.json` on demand, so the page loads instantly and each snippet's detail opens without blocking the grid.
+- **Advanced Lab** — 97 Advanced/Hard snippets with a dedicated view mode, difficulty filter (incl. Hard), and a downloadable pack: Dijkstra/A\*/Bellman–Ford/Floyd–Warshall, MST, SCC, max-flow, knapsack/LIS/LCS DP, KMP/Rabin–Karp/Z-algorithm, segment tree/Fenwick/sparse table, Huffman, AVL, Miller–Rabin, plus systems sims (LRU, token bucket, circuit breaker, Bloom filter, signals, virtual-DOM diff, regex engine) and interactive A\* grid, Game of Life, N-Queens, Sudoku, maze generator, trie autocomplete and a Mandelbrot explorer.
 - **Advanced & hard algorithms** — Quickselect (k-th smallest), Levenshtein edit distance, Matrix Chain Multiplication, Convex Hull (Andrew monotone chain) and a Container Queries playground (`v10_adv.py`).
 - **Collections (Packs)** — curated packs (Login, Loader, Dashboard, Games, Animation, Beginner Kit, Full Apps, Commerce) as filter chips; click a chip to filter the grid and download the whole pack as a ZIP (JSZip).
 - **Load More** — grid paginates (48 per page); "Show more" reveals the rest without reloading.
@@ -68,7 +70,7 @@
 - **⭐ Treasure chest** — star favorites persist in `localStorage` (with a header count badge); copy counts track *your* usage locally
 - **Honest metadata** — difficulty, tags, requirements in every "How to use" note ("needs Tailwind CDN", "set JWT_SECRET in .env"…)
 - **Shareable deep links** — `?snippet=jwt-auth` opens that snippet directly
-- **Bright aurora-glass design (v3)** — light lavender/cream/gold gradients, cursor-following glow, floating snippet chips, a tilted code window, staggered card reveals, confetti on copy, and hover micro-interactions everywhere; fully responsive and an installable offline **PWA**
+- **Minimal design (v11)** — warm-white surfaces, hairline borders, ink-black primary actions and one amber accent; flat cards, a flat top bar and a dark code window. Fully responsive and an installable offline **PWA**
 
 ## 🚀 Run locally
 
@@ -96,11 +98,11 @@ python -m http.server 8000
 
 ```
 index.html      # hero (daily gem + code window), toolbar, view modes, grid, how-it-works, FAQ, palette, detail modal
-style.css       # bright aurora-glass theme (lavender + gold + pink), cursor glow, floating chips, cards, modal, palette
+style.css       # minimal warm-white theme (hairlines, ink primary, amber accent), flat cards, modal, palette
 script.js       # rendering + reveals, search/filters/sort/view-modes (incl. Beginner Picks),
                 # detail modal (device toggle, related gems), quick/full copy + confetti,
                 # ZIP download, favorites, Ctrl+K palette, PWA
-snippets.js     # the light index: ~817 entries (id, title, category, desc, icon, difficulty, tags, stacks, previewHeight, hasPreview) — generated
+snippets.js     # the light index: ~889 entries (id, title, category, desc, icon, difficulty, tags, stacks, previewHeight, hasPreview) — generated
                   # data/<id>.json per snippet: files, preview, howto (fetched lazily on open)
 sw.js + manifest.webmanifest + icons/   # PWA offline support
 docs/           # screenshot.png, social-preview.png
