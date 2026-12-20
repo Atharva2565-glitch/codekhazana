@@ -21,7 +21,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>CodeKhazana — Ready Code for Developers | Login Pages, Components & Backend Starters</title>
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=14">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -62,6 +62,7 @@
         <nav class="topnav" aria-label="Main navigation">
             <a href="#library">Library</a>
             <a href="#favorites">⭐ Favorites <span class="nav-count" id="navFavCount">0</span></a>
+            <a href="#requests">Request Board</a>
             <a href="#how">How it works</a>
             <a href="#faq">FAQ</a>
         </nav>
@@ -195,6 +196,27 @@
         </div>
     </section>
 
+    <section class="request-board" id="requests">
+        <h2>📌 Snippet Request Board</h2>
+        <p class="band-sub">Missing a snippet? Request it here and vote for others — the most-wanted code gets built first. Requests and votes are saved in this browser.</p>
+        <form id="requestForm" class="request-form">
+            <input id="reqTitle" type="text" maxlength="90" required placeholder="What code do you need? e.g. OTP login with resend timer" aria-label="Request title">
+            <select id="reqCat" aria-label="Request category">
+                <option>UI Components</option>
+                <option>Login &amp; Auth</option>
+                <option>Animations &amp; Effects</option>
+                <option>Games &amp; Fun</option>
+                <option>Backend Starters</option>
+                <option>Developer Tools</option>
+                <option>Other</option>
+            </select>
+            <textarea id="reqDetail" rows="2" maxlength="280" placeholder="Details (optional) — behavior, libraries, links…" aria-label="Request details"></textarea>
+            <button type="submit" class="btn primary" id="reqSubmitBtn">Add request</button>
+        </form>
+        <div id="requestList"></div>
+        <p class="empty-note" id="reqEmpty" hidden>No requests yet — be the first below.</p>
+    </section>
+
     <section class="how" id="how">
         <h2>How it works</h2>
         <div class="how-grid">
@@ -296,7 +318,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="snippets.js?v=13"></script>
-    <script src="script.js?v=13"></script>
+    <script src="snippets.js?v=14"></script>
+    <script src="script.js?v=14"></script>
 </body>
 </html>

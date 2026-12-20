@@ -17847,5 +17847,405 @@ window.CODEKHAZANA_SNIPPETS = [
   "previewHeight": 660,
   "hasPreview": true,
   "featured": true
+ },
+ {
+  "id": "eng-three-showroom",
+  "title": "Three.js Car Showroom",
+  "category": "Animations & Effects",
+  "desc": "Box/cylinder/sphere primitives assembled into a car; paint material shared by body parts.",
+  "icon": "🏎️",
+  "difficulty": "Advanced",
+  "tags": [
+   "three.js",
+   "primitives",
+   "showroom",
+   "webgl"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-three-city",
+  "title": "Three.js Night City",
+  "category": "Animations & Effects",
+  "desc": "CanvasTexture windows as emissiveMap; taller towers cluster at the centre.",
+  "icon": "🌃",
+  "difficulty": "Hard",
+  "tags": [
+   "three.js",
+   "procedural",
+   "city",
+   "canvas-texture"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-three-robot-arm",
+  "title": "Three.js Robot Arm",
+  "category": "Animations & Effects",
+  "desc": "Parent-child THREE.Group hierarchy: each joint rotation compounds down the chain.",
+  "icon": "🦾",
+  "difficulty": "Advanced",
+  "tags": [
+   "three.js",
+   "robotics",
+   "kinematics",
+   "webgl"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-three-solar",
+  "title": "Three.js Solar System",
+  "category": "Animations & Effects",
+  "desc": "Pivot groups per planet; orbit circle LineLoop guides; Saturn gets a torus ring.",
+  "icon": "🪐",
+  "difficulty": "Advanced",
+  "tags": [
+   "three.js",
+   "space",
+   "solar-system",
+   "webgl"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "eng-three-morph",
+  "title": "Three.js Morphing Sphere",
+  "category": "Animations & Effects",
+  "desc": "Store unit directions once; per-frame radius = base × (1 + warp(dir, t)) and recompute normals.",
+  "icon": "🔮",
+  "difficulty": "Hard",
+  "tags": [
+   "three.js",
+   "morph",
+   "vertices",
+   "webgl"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "eng-three-tunnel",
+  "title": "Three.js Tunnel Flight",
+  "category": "Animations & Effects",
+  "desc": "Ring pool recycled when behind the camera — zero allocation in the loop.",
+  "icon": "🌀",
+  "difficulty": "Advanced",
+  "tags": [
+   "three.js",
+   "tunnel",
+   "animation",
+   "webgl"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "eng-three-heart",
+  "title": "Three.js Particle Heart",
+  "category": "Animations & Effects",
+  "desc": "Lerp between Fibonacci-sphere starts and parametric heart targets with smoothstep timing.",
+  "icon": "💗",
+  "difficulty": "Hard",
+  "tags": [
+   "three.js",
+   "particles",
+   "morph",
+   "heart"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-webgl-kaleidoscope",
+  "title": "WebGL Kaleidoscope",
+  "category": "Developer Tools",
+  "desc": "atan/mod fold mirrors the plane into N symmetric wedges each frame.",
+  "icon": "🔮",
+  "difficulty": "Advanced",
+  "tags": [
+   "webgl",
+   "glsl",
+   "shader",
+   "kaleidoscope"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "eng-webgl-raymarch",
+  "title": "WebGL Raymarcher",
+  "category": "Developer Tools",
+  "desc": "Sphere-field tracing with tetrahedron normals, fresnel rim glow.",
+  "icon": "✨",
+  "difficulty": "Hard",
+  "tags": [
+   "webgl",
+   "glsl",
+   "raymarching",
+   "shader"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-canvas-asteroids",
+  "title": "Asteroids Engine",
+  "category": "Games & Fun",
+  "desc": "Classic vector-shooter loop: thrust physics, wrap-around world, rock splitting on bullet hits.",
+  "icon": "☄️",
+  "difficulty": "Advanced",
+  "tags": [
+   "game",
+   "canvas",
+   "physics",
+   "engine"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-canvas-platformer",
+  "title": "Side-Scroller Platformer Engine",
+  "category": "Games & Fun",
+  "desc": "AABB platform collision, coyote-free fixed-step physics, parallax hills and touch buttons.",
+  "icon": "🏃",
+  "difficulty": "Hard",
+  "tags": [
+   "game",
+   "platformer",
+   "physics",
+   "canvas"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "hard-canvas-isometric",
+  "title": "Isometric Tile Map Engine",
+  "category": "Developer Tools",
+  "desc": "Iso projection (i−j, i+j), painter-ordered extrusion, diamond hit-testing.",
+  "icon": "🧊",
+  "difficulty": "Hard",
+  "tags": [
+   "isometric",
+   "canvas",
+   "tiles",
+   "game-engine"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "hard-canvas-water-ripple",
+  "title": "Water Ripple Simulator",
+  "category": "Developer Tools",
+  "desc": "Classic 2D water: v = avg(neighbours)/2 − prev, damped 0.985, shaded by height gradient.",
+  "icon": "💧",
+  "difficulty": "Hard",
+  "tags": [
+   "canvas",
+   "simulation",
+   "ripple",
+   "algorithm"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "eng-canvas-terrain-gen",
+  "title": "Procedural Terrain Generator",
+  "category": "Animations & Effects",
+  "desc": "Iterative midpoint displacement with halving amplitude; deterministic shape from seed display.",
+  "icon": "🏞️",
+  "difficulty": "Advanced",
+  "tags": [
+   "canvas",
+   "procedural",
+   "terrain",
+   "generative"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": false
+ },
+ {
+  "id": "adv-canvas-boids",
+  "title": "Boids Flocking Simulation",
+  "category": "Developer Tools",
+  "desc": "Neighbour steering within a 70px radius; speed clamped, edges wrap.",
+  "icon": "🐦",
+  "difficulty": "Advanced",
+  "tags": [
+   "simulation",
+   "boids",
+   "flocking",
+   "agents"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "adv-canvas-spirograph",
+  "title": "Spirograph Engine",
+  "category": "Animations & Effects",
+  "desc": "Points = (R−r)·e^{it} + d·e^{−i((R−r)/r)t}; drawn progressively with hue shift.",
+  "icon": "🌸",
+  "difficulty": "Advanced",
+  "tags": [
+   "canvas",
+   "spirograph",
+   "math-art",
+   "generative"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "hard-drum-machine",
+  "title": "Drum Machine (synthesized)",
+  "category": "Developer Tools",
+  "desc": "Pitch-dropping sine kick, noise+bandpass snare, high-pass hat — no audio files needed.",
+  "icon": "🥁",
+  "difficulty": "Hard",
+  "tags": [
+   "webaudio",
+   "drum-machine",
+   "synth",
+   "music"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "adv-json-tree-viewer",
+  "title": "JSON Tree Explorer",
+  "category": "Developer Tools",
+  "desc": "Recursive <details> folds; leaf clicks report their full path; substring search highlights rows.",
+  "icon": "🌲",
+  "difficulty": "Advanced",
+  "tags": [
+   "json",
+   "tree",
+   "viewer",
+   "devtools"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "adv-text-diff-viewer",
+  "title": "Text Diff Viewer",
+  "category": "Developer Tools",
+  "desc": "Suffix-LCS DP backtracked into same/add/delete ops with line numbers.",
+  "icon": "🔀",
+  "difficulty": "Advanced",
+  "tags": [
+   "diff",
+   "text",
+   "lcs",
+   "devtools"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": true
+ },
+ {
+  "id": "adv-csv-chart-studio",
+  "title": "CSV Chart Studio",
+  "category": "Developer Tools",
+  "desc": "Naive CSV split + numeric-column detection; canvas bar chart scaled to max.",
+  "icon": "📊",
+  "difficulty": "Advanced",
+  "tags": [
+   "csv",
+   "chart",
+   "table",
+   "devtools"
+  ],
+  "stacks": [
+   "html"
+  ],
+  "previewHeight": 680,
+  "hasPreview": true,
+  "featured": false
  }
 ];

@@ -29,10 +29,12 @@
         favorites: Array.isArray(p.favorites) ? p.favorites : [],
         myCopies: (p.myCopies && typeof p.myCopies === 'object') ? p.myCopies : {},
         recent: Array.isArray(p.recent) ? p.recent : [],
-        notes: (p.notes && typeof p.notes === 'object') ? p.notes : {}
+        notes: (p.notes && typeof p.notes === 'object') ? p.notes : {},
+        requests: Array.isArray(p.requests) ? p.requests : [],
+        requestVotes: Array.isArray(p.requestVotes) ? p.requestVotes : []
       };
     } catch (e) {
-      return { favorites: [], myCopies: {}, recent: [], notes: {} };
+      return { favorites: [], myCopies: {}, recent: [], notes: {}, requests: [], requestVotes: [] };
     }
   }
   var store = loadStore();
@@ -562,6 +564,132 @@
       row.appendChild(chip);
     });
   }
+
+  /* ---------------- snippet request board ---------------- */
+
+  var SEED_REQUESTS = [
+    { id: 'seed-otp-timer', title: 'OTP login with resend timer', cat: 'Login & Auth', detail: '6-box OTP inputs, 30s countdown, resend button that disables until the timer ends.', votes: 214, ts: 1718000000000 },
+    { id: 'seed-three-globe', title: 'Interactive 3D globe with clickable markers', cat: 'Animations & Effects', detail: 'Three.js globe, hover markers pop info cards, smooth drag rotation.', votes: 187, ts: 1719000000000 },
+    { id: 'seed-saas-dashboard', title: 'Dark SaaS analytics dashboard with live charts', cat: 'UI Components', detail: 'Sidebar, KPI cards, animated line chart and a searchable customers table.', votes: 171, ts: 1720000000000 },
+    { id: 'seed-razorpay-ui', title: 'Razorpay-style checkout page (UPI + cards)', cat: 'Commerce UI', detail: 'Payment method tabs, amount summary, processing state and success screen.', votes: 158, ts: 1721000000000 },
+    { id: 'seed-racing-game', title: 'Top-down racing game with laps and rivals', cat: 'Games & Fun', detail: 'Canvas racer: steering physics, rival cars, lap timer and minimap.', votes: 143, ts: 1722000000000 },
+    { id: 'seed-notion-editor', title: 'Notion-style block editor basics', cat: 'Developer Tools', detail: 'Slash menu, heading/bullet blocks, drag handles and localStorage saving.', votes: 121, ts: 1723000000000 }
+  ];
+
+  function allRequests() {
+    var list = SEED_REQUESTS.map(function (r) {
+      var voted = store.requestVotes.indexOf(r.id) >= 0;
+      return { id: r.id, title: r.title, cat: r.cat, detail: r.detail, votes: r.votes + (voted ? 1 : 0), ts: r.ts, mine: false, voted: voted };
+    });
+    store.requests.forEach(function (r) {
+      list.push({ id: r.id, title: r.title, cat: r.cat, detail: r.detail || '', votes: r.votes, ts: r.ts, mine: true, voted: store.requestVotes.indexOf(r.id) >= 0 });
+    });
+    list.sort(function (a, b) { return (b.votes - a.votes) || (b.ts - a.ts); });
+    return list;
+  }
+
+  function voteRequest(id) {
+    var idx = store.requestVotes.indexOf(id);
+    var mine = null;
+    store.requests.forEach(function (r) { if (r.id === id) mine = r; });
+    if (idx >= 0) {
+      store.requestVotes.splice(idx, 1);
+      if (mine) mine.votes = Math.max(0, mine.votes - 1);
+    } else {
+      store.requestVotes.push(id);
+      if (mine) mine.votes += 1;
+    }
+    saveStore();
+    renderRequests();
+  }
+
+  function renderRequests() {
+    var listEl = $('requestList');
+    if (!listEl) return;
+    var all = allRequests();
+    listEl.innerHTML = '';
+    var emptyEl = $('reqEmpty');
+    if (emptyEl) emptyEl.hidden = all.length > 0;
+    all.forEach(function (r) {
+      var row = document.createElement('div');
+      row.className = 'request-row';
+
+      var voteBtn = document.createElement('button');
+      voteBtn.type = 'button';
+      voteBtn.className = 'req-vote' + (r.voted ? ' voted' : '');
+      voteBtn.innerHTML = '<span aria-hidden="true">▲</span><b></b>';
+      voteBtn.children[1].textContent = r.votes;
+      voteBtn.title = r.voted ? 'Remove your vote' : 'Vote for this request';
+      voteBtn.addEventListener('click', function () { voteRequest(r.id); });
+
+      var main = document.createElement('div');
+      main.className = 'req-main';
+      var title = document.createElement('div');
+      title.className = 'req-title';
+      title.textContent = r.title;
+      var meta = document.createElement('div');
+      meta.className = 'req-meta';
+      var catTag = document.createElement('span');
+      catTag.className = 'tag';
+      catTag.textContent = r.cat;
+      meta.appendChild(catTag);
+      if (r.mine) {
+        var mineTag = document.createElement('span');
+        mineTag.className = 'tag req-mine';
+        mineTag.textContent = 'Yours';
+        meta.appendChild(mineTag);
+      }
+      main.appendChild(title);
+      main.appendChild(meta);
+      if (r.detail) {
+        var det = document.createElement('p');
+        det.className = 'req-detail';
+        det.textContent = r.detail;
+        main.appendChild(det);
+      }
+
+      var issueBtn = document.createElement('button');
+      issueBtn.type = 'button';
+      issueBtn.className = 'btn ghost small req-issue';
+      issueBtn.textContent = 'GitHub issue text';
+      issueBtn.title = 'Copy this request as a GitHub issue';
+      issueBtn.addEventListener('click', function () {
+        var md = '### Snippet request: ' + r.title + '\n\n**Category:** ' + r.cat + '\n\n' + (r.detail || '—') + '\n\n_Requested via the CodeKhazana board (' + r.votes + ' votes)._';
+        copyText(md, 'Issue text copied — paste it into a GitHub issue.');
+      });
+
+      row.appendChild(voteBtn);
+      row.appendChild(main);
+      row.appendChild(issueBtn);
+      listEl.appendChild(row);
+    });
+  }
+
+  (function initRequestBoard() {
+    var form = $('requestForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var titleEl = $('reqTitle');
+      var title = titleEl.value.trim();
+      if (title.length < 3) { showToast('Give your request a short title first.'); titleEl.focus(); return; }
+      var id = 'mine-' + Date.now();
+      store.requests.push({
+        id: id,
+        title: title,
+        cat: $('reqCat').value,
+        detail: $('reqDetail').value.trim(),
+        votes: 1,
+        ts: Date.now()
+      });
+      if (store.requestVotes.indexOf(id) < 0) store.requestVotes.push(id);
+      saveStore();
+      $('reqDetail').value = '';
+      titleEl.value = '';
+      renderRequests();
+      showToast('Request added — thanks! It now appears on the board.');
+    });
+  })();
 
   /* ---------------- collections (packs) ---------------- */
 
@@ -1252,6 +1380,7 @@
   renderCollections();
   renderGrid();
   renderFavs();
+  renderRequests();
   renderStats();
   renderDaily();
   setDevice('desktop');
@@ -1293,7 +1422,10 @@
         collections: COLLECTIONS.length,
         recent: store.recent.slice(),
         notesCount: Object.keys(store.notes).length,
-        editing: editing
+        editing: editing,
+        requests: allRequests().length,
+        myRequests: store.requests.length,
+        requestVotes: store.requestVotes.slice()
       };
     },
     openDetail: openDetail,

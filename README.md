@@ -10,7 +10,7 @@
 
 **Live site:** https://atharva2565-glitch.github.io/codekhazana/
 
-## ✨ What's inside (909 snippets — and growing)
+## ✨ What's inside (929 snippets — and growing)
 
 | Category | Snippets |
 |---|---|
@@ -53,9 +53,10 @@
 
 ## 🎯 Features built to be used *frequently*
 
-- **Live previews that actually run** — 851 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
-- **Lazy data loading** — `snippets.js` is a light index (~368 KB, 909 entries); the full per-snippet payloads (files, preview, how-to) are fetched from `data/<id>.json` on demand, so the page loads instantly and each snippet's detail opens without blocking the grid.
-- **Advanced Lab** — 117 Advanced/Hard snippets with a dedicated view mode, difficulty filter (incl. Hard), and a downloadable pack: Dijkstra/A\*/Bellman–Ford/Floyd–Warshall, MST, SCC, max-flow, knapsack/LIS/LCS DP, KMP/Rabin–Karp/Z-algorithm, segment tree/Fenwick/sparse table, Huffman, AVL, Miller–Rabin, systems sims (LRU, token bucket, circuit breaker, Bloom filter, signals, virtual-DOM diff, regex engine), interactive A\* grid / Game of Life / N-Queens / Sudoku / maze / trie / Mandelbrot, plus Three.js galaxy, terrain, point globe, instanced wave and low-poly island, raw WebGL plasma + lit cube, a 2D physics playground, Verlet cloth, N-body gravity, force-directed graph, flow-field particles, Fourier epicycles, a syntax-highlighting code editor, WebAudio step sequencer + visualizer synth, an interactive canvas chart, image filter studio, vector path editor and a self-playing BFS snake AI.
+- **Live previews that actually run** — 871 UI snippets render in a sandbox iframe ("what you see is what you copy"), with a **Desktop/Mobile device toggle** so you can check responsiveness before copying
+- **Lazy data loading** — `snippets.js` is a light index (~377 KB, 929 entries); the full per-snippet payloads (files, preview, how-to) are fetched from `data/<id>.json` on demand, so the page loads instantly and each snippet's detail opens without blocking the grid.
+- **Snippet Request Board** — visitors request missing code and vote on others' requests (saved locally); each request copies out as a ready-made GitHub issue, so the most-wanted snippets get built first.
+- **Advanced Lab** — 137 Advanced/Hard snippets with a dedicated view mode, difficulty filter (incl. Hard), and a downloadable pack: Dijkstra/A\*/Bellman–Ford/Floyd–Warshall, MST, SCC, max-flow, knapsack/LIS/LCS DP, KMP/Rabin–Karp/Z-algorithm, segment tree/Fenwick/sparse table, Huffman, AVL, Miller–Rabin, systems sims (LRU, token bucket, circuit breaker, Bloom filter, signals, virtual-DOM diff, regex engine), interactive A\* grid / Game of Life / N-Queens / Sudoku / maze / trie / Mandelbrot, Three.js galaxy, terrain, point globe, instanced wave, low-poly island, car showroom, night city, robot arm, solar system, morphing sphere, tunnel flight and particle heart, raw WebGL plasma, lit cube, raymarcher and kaleidoscope, a 2D physics playground, Verlet cloth, N-body gravity, force-directed graph, flow-field particles, Fourier epicycles, asteroids + platformer engines, isometric maps, water ripples, procedural terrain, boids, spirograph, a syntax-highlighting code editor, WebAudio step sequencer, drum machine and visualizer synth, an interactive canvas chart, image filter studio, CSV chart studio, vector path editor, a JSON tree explorer, a text diff viewer and a self-playing BFS snake AI.
 - **Advanced & hard algorithms** — Quickselect (k-th smallest), Levenshtein edit distance, Matrix Chain Multiplication, Convex Hull (Andrew monotone chain) and a Container Queries playground (`v10_adv.py`).
 - **Collections (Packs)** — curated packs (Login, Loader, Dashboard, Games, Animation, Beginner Kit, Full Apps, Commerce) as filter chips; click a chip to filter the grid and download the whole pack as a ZIP (JSZip).
 - **Load More** — grid paginates (48 per page); "Show more" reveals the rest without reloading.
@@ -102,7 +103,7 @@ style.css       # dark premium theme (glass surfaces, violet→cyan accent), car
 script.js       # rendering + reveals, search/filters/sort/view-modes (incl. Beginner Picks),
                 # detail modal (device toggle, related gems), quick/full copy + confetti,
                 # ZIP download, favorites, Ctrl+K palette, PWA
-snippets.js     # the light index: ~909 entries (id, title, category, desc, icon, difficulty, tags, stacks, previewHeight, hasPreview) — generated
+snippets.js     # the light index: ~929 entries (id, title, category, desc, icon, difficulty, tags, stacks, previewHeight, hasPreview) — generated
                   # data/<id>.json per snippet: files, preview, howto (fetched lazily on open)
 sw.js + manifest.webmanifest + icons/   # PWA offline support
 docs/           # screenshot.png, social-preview.png
