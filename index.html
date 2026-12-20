@@ -21,7 +21,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>CodeKhazana — Ready Code for Developers | Login Pages, Components & Backend Starters</title>
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=15">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -63,6 +63,7 @@
             <a href="#library">Library</a>
             <a href="#favorites">⭐ Favorites <span class="nav-count" id="navFavCount">0</span></a>
             <a href="#requests">Request Board</a>
+            <a href="#paths">Paths</a>
             <a href="#how">How it works</a>
             <a href="#faq">FAQ</a>
         </nav>
@@ -217,6 +218,39 @@
         <p class="empty-note" id="reqEmpty" hidden>No requests yet — be the first below.</p>
     </section>
 
+    <section class="paths-band" id="paths">
+        <h2>🧭 Learning Paths</h2>
+        <p class="band-sub">Guided routes through the vault — open each step, try it live, tick it off. Progress is saved in this browser.</p>
+        <div class="path-grid" id="pathGrid"></div>
+    </section>
+
+    <section class="quiz-band" id="quiz">
+        <h2>🎓 Quiz Mode</h2>
+        <p class="band-sub">Questions mined from the real library — descriptions, categories and tags. 20 seconds per question.</p>
+        <div class="quiz-card" id="quizCard">
+            <div id="quizSetup" class="quiz-setup">
+                <label>Category <select id="quizCat" aria-label="Quiz category"></select></label>
+                <label>Questions <select id="quizCount" aria-label="Number of questions"><option>5</option><option selected>10</option><option>15</option></select></label>
+                <button type="button" class="btn primary" id="quizStartBtn">Start quiz</button>
+                <span id="quizBest" class="quiz-best"></span>
+            </div>
+            <div id="quizPlay" hidden>
+                <div class="quiz-meta"><span id="quizProgress"></span><span id="quizScore"></span></div>
+                <div class="quiz-timer"><div id="quizTimerBar"></div></div>
+                <p id="quizQuestion"></p>
+                <div id="quizOptions"></div>
+                <p id="quizExplain" class="quiz-explain" hidden></p>
+                <button type="button" class="btn primary" id="quizNextBtn" hidden>Next →</button>
+            </div>
+            <div id="quizEnd" hidden>
+                <h3 id="quizFinal"></h3>
+                <p id="quizFinalSub" class="quiz-final-sub"></p>
+                <div id="quizReview"></div>
+                <button type="button" class="btn primary" id="quizAgainBtn">Play again</button>
+            </div>
+        </div>
+    </section>
+
     <section class="how" id="how">
         <h2>How it works</h2>
         <div class="how-grid">
@@ -318,7 +352,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="snippets.js?v=14"></script>
-    <script src="script.js?v=14"></script>
+    <script src="snippets.js?v=15"></script>
+    <script src="script.js?v=15"></script>
 </body>
 </html>

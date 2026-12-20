@@ -31,10 +31,12 @@
         recent: Array.isArray(p.recent) ? p.recent : [],
         notes: (p.notes && typeof p.notes === 'object') ? p.notes : {},
         requests: Array.isArray(p.requests) ? p.requests : [],
-        requestVotes: Array.isArray(p.requestVotes) ? p.requestVotes : []
+        requestVotes: Array.isArray(p.requestVotes) ? p.requestVotes : [],
+        pathDone: (p.pathDone && typeof p.pathDone === 'object') ? p.pathDone : {},
+        quizBest: (typeof p.quizBest === 'number') ? p.quizBest : 0
       };
     } catch (e) {
-      return { favorites: [], myCopies: {}, recent: [], notes: {}, requests: [], requestVotes: [] };
+      return { favorites: [], myCopies: {}, recent: [], notes: {}, requests: [], requestVotes: [], pathDone: {}, quizBest: 0 };
     }
   }
   var store = loadStore();
@@ -690,6 +692,315 @@
       showToast('Request added — thanks! It now appears on the board.');
     });
   })();
+
+  /* ---------------- learning paths ---------------- */
+
+  var PATHS = [
+    { id: 'js-essentials', icon: '⚡', title: 'JavaScript Essentials', desc: 'Core interactive patterns every frontend dev reaches for daily.', steps: ['counter', 'debounce', 'live-search', 'infinite-scroll', 'countdown-timer'] },
+    { id: 'ui-design', icon: '🎨', title: 'UI & Web Design', desc: 'From first login page to a full dashboard — layout fundamentals.', steps: ['login-glass', 'navbar', 'hero', 'dashboard', 'pricing'] },
+    { id: 'backend-apis', icon: '🛠️', title: 'Backend & APIs', desc: 'Pagination, CRUD, MongoDB and JWT auth — a real API, step by step.', steps: ['pagination-api', 'express-api', 'mongo-crud', 'jwt-auth', 'backend-auth-fullstack'] },
+    { id: 'build-apps', icon: '📦', title: 'Build Games & Apps', desc: 'Ship five complete mini-apps, from todo lists to canvas games.', steps: ['todo-app', 'pomodoro-timer', 'kanban-board', 'snake-game', 'memory-game'] },
+    { id: 'advanced-algorithms', icon: '🧠', title: 'Advanced Algorithms', desc: 'Hard-mode CS: partitioning, graphs, DP and balanced trees.', steps: ['adv-quickselect', 'algo-dijkstra', 'algo-knapsack-01', 'hard-bellman-ford', 'hard-avl-insert', 'hard-miller-rabin'] }
+  ];
+  var expandedPath = null;
+
+  function pathDoneList(pid) {
+    return (store.pathDone && Array.isArray(store.pathDone[pid])) ? store.pathDone[pid] : [];
+  }
+
+  function togglePathStep(pid, sid) {
+    if (!store.pathDone) store.pathDone = {};
+    var list = pathDoneList(pid).slice();
+    var idx = list.indexOf(sid);
+    if (idx >= 0) list.splice(idx, 1); else list.push(sid);
+    store.pathDone[pid] = list;
+    saveStore();
+    renderPaths();
+  }
+
+  function renderPaths() {
+    var grid = $('pathGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    PATHS.forEach(function (p) {
+      var done = pathDoneList(p.id);
+      var card = document.createElement('div');
+      card.className = 'path-card';
+
+      var head = document.createElement('div');
+      head.className = 'path-head';
+      var icon = document.createElement('span');
+      icon.className = 'path-icon';
+      icon.textContent = p.icon;
+      var headMain = document.createElement('div');
+      var h3 = document.createElement('h3');
+      h3.textContent = p.title;
+      var desc = document.createElement('p');
+      desc.textContent = p.desc;
+      headMain.appendChild(h3);
+      headMain.appendChild(desc);
+      head.appendChild(icon);
+      head.appendChild(headMain);
+      card.appendChild(head);
+
+      var prog = document.createElement('div');
+      prog.className = 'path-progress';
+      var bar = document.createElement('div');
+      bar.className = 'path-progress-bar';
+      var fill = document.createElement('div');
+      fill.className = 'path-progress-fill';
+      fill.style.width = (p.steps.length ? (done.length / p.steps.length) * 100 : 0) + '%';
+      bar.appendChild(fill);
+      var progText = document.createElement('span');
+      progText.textContent = done.length + ' / ' + p.steps.length + ' done';
+      prog.appendChild(bar);
+      prog.appendChild(progText);
+      card.appendChild(prog);
+
+      var isOpen = expandedPath === p.id;
+      var stepsWrap = document.createElement('div');
+      stepsWrap.className = 'path-steps';
+      if (!isOpen) stepsWrap.hidden = true;
+      p.steps.forEach(function (sid, i) {
+        var snip = findSnippet(sid);
+        if (!snip) return;
+        var row = document.createElement('div');
+        row.className = 'path-step' + (done.indexOf(sid) >= 0 ? ' done' : '');
+        var check = document.createElement('button');
+        check.type = 'button';
+        check.className = 'path-check' + (done.indexOf(sid) >= 0 ? ' on' : '');
+        check.textContent = done.indexOf(sid) >= 0 ? '✓' : '○';
+        check.title = 'Mark step done';
+        check.addEventListener('click', function () { togglePathStep(p.id, sid); });
+        var openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'path-open';
+        openBtn.innerHTML = '<span class="path-num">' + (i + 1) + '</span><span class="path-step-title"></span><span class="tag ' + diffClass(snip.difficulty) + '"></span>';
+        openBtn.children[1].textContent = snip.title;
+        openBtn.children[2].textContent = snip.difficulty;
+        openBtn.addEventListener('click', function () { openDetail(sid); });
+        row.appendChild(check);
+        row.appendChild(openBtn);
+        stepsWrap.appendChild(row);
+      });
+      card.appendChild(stepsWrap);
+
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'btn ghost small path-toggle';
+      toggle.textContent = isOpen ? 'Hide steps' : 'View steps';
+      toggle.addEventListener('click', function () {
+        expandedPath = expandedPath === p.id ? null : p.id;
+        renderPaths();
+      });
+      card.appendChild(toggle);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------------- quiz mode ---------------- */
+
+  var QUIZ_TIME = 20;
+  var quiz = { active: false, qs: [], idx: 0, score: 0, timer: null, timeLeft: QUIZ_TIME, answered: false, missed: [], correctIndex: -1 };
+
+  function shuffleArr(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function sampleOthers(pool, self, keyFn, count) {
+    var seen = {}, out = [];
+    var others = shuffleArr(pool.filter(function (s) { return s.id !== self.id; }));
+    for (var i = 0; i < others.length && out.length < count; i++) {
+      var v = keyFn(others[i]);
+      if (v && !seen[v]) { seen[v] = 1; out.push(v); }
+    }
+    return out;
+  }
+
+  function buildQuiz(cat, count) {
+    var pool = SNIPPETS.filter(function (s) { return !cat || cat === 'All' || s.category === cat; });
+    if (pool.length < 4) pool = SNIPPETS.slice();
+    var chosen = shuffleArr(pool).slice(0, Math.min(count, pool.length));
+    return chosen.map(function (snip) {
+      var type = Math.floor(Math.random() * 3);
+      var question, options, correctText;
+      if (type === 1) {
+        question = '“' + snip.title + '” lives in which category?';
+        correctText = snip.category;
+        options = [correctText].concat(sampleOthers(SNIPPETS, snip, function (s) { return s.category; }, 3));
+      } else if (type === 2 && snip.tags && snip.tags.length) {
+        var tag = snip.tags[Math.floor(Math.random() * snip.tags.length)];
+        question = 'Which tag belongs to “' + snip.title + '”?';
+        correctText = tag;
+        options = [correctText].concat(sampleOthers(SNIPPETS, snip, function (s) {
+          if (!s.tags || !s.tags.length) return null;
+          var t2 = s.tags[Math.floor(Math.random() * s.tags.length)];
+          return snip.tags.indexOf(t2) >= 0 ? null : t2;
+        }, 3));
+      } else {
+        question = 'Which snippet is this?';
+        correctText = snip.title;
+        question = 'Which snippet matches this description?\n“' + snip.desc + '”';
+        options = [correctText].concat(sampleOthers(SNIPPETS, snip, function (s) { return s.title; }, 3));
+      }
+      options = shuffleArr(options);
+      return {
+        snippetId: snip.id,
+        question: question,
+        options: options,
+        correctIndex: options.indexOf(correctText),
+        explain: '“' + snip.title + '” (' + snip.category + ') — ' + snip.desc
+      };
+    });
+  }
+
+  function quizStopTimer() {
+    if (quiz.timer) { clearInterval(quiz.timer); quiz.timer = null; }
+  }
+
+  function quizStartTimer() {
+    quizStopTimer();
+    quiz.timeLeft = QUIZ_TIME;
+    var bar = $('quizTimerBar');
+    if (bar) bar.style.width = '100%';
+    quiz.timer = setInterval(function () {
+      quiz.timeLeft -= 0.1;
+      if (bar) bar.style.width = Math.max(0, (quiz.timeLeft / QUIZ_TIME) * 100) + '%';
+      if (quiz.timeLeft <= 0) quizTimeout();
+    }, 100);
+  }
+
+  function quizRenderQuestion() {
+    var q = quiz.qs[quiz.idx];
+    if (!q) return;
+    quiz.answered = false;
+    quiz.correctIndex = q.correctIndex;
+    $('quizProgress').textContent = 'Question ' + (quiz.idx + 1) + ' of ' + quiz.qs.length;
+    $('quizScore').textContent = 'Score ' + quiz.score;
+    $('quizQuestion').textContent = q.question;
+    var box = $('quizOptions');
+    box.innerHTML = '';
+    q.options.forEach(function (opt, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-opt';
+      b.textContent = opt;
+      b.addEventListener('click', function () { quizAnswer(i); });
+      box.appendChild(b);
+    });
+    $('quizExplain').hidden = true;
+    $('quizNextBtn').hidden = true;
+    quizStartTimer();
+  }
+
+  function quizReveal(chosenIdx, timedOut) {
+    quiz.answered = true;
+    quizStopTimer();
+    var q = quiz.qs[quiz.idx];
+    var btns = $('quizOptions').children;
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === q.correctIndex) btns[i].classList.add('correct');
+      else if (i === chosenIdx) btns[i].classList.add('wrong');
+    }
+    var isCorrect = chosenIdx === q.correctIndex;
+    if (isCorrect) quiz.score += 1;
+    else quiz.missed.push(q);
+    $('quizScore').textContent = 'Score ' + quiz.score;
+    var ex = $('quizExplain');
+    ex.hidden = false;
+    ex.textContent = (timedOut ? 'Time up! ' : isCorrect ? 'Correct! ' : 'Not quite. ') + q.explain;
+    ex.className = 'quiz-explain ' + (isCorrect ? 'ok' : 'bad');
+    $('quizNextBtn').hidden = false;
+    $('quizNextBtn').textContent = quiz.idx >= quiz.qs.length - 1 ? 'See results →' : 'Next →';
+  }
+
+  function quizAnswer(i) {
+    if (quiz.answered || !quiz.active) return;
+    quizReveal(i, false);
+  }
+
+  function quizTimeout() {
+    if (quiz.answered || !quiz.active) return;
+    quizReveal(-1, true);
+  }
+
+  function quizFinish() {
+    quiz.active = false;
+    quizStopTimer();
+    $('quizPlay').hidden = true;
+    $('quizEnd').hidden = false;
+    var total = quiz.qs.length;
+    var pct = total ? Math.round((quiz.score / total) * 100) : 0;
+    var isBest = quiz.score > (store.quizBest || 0);
+    if (isBest) { store.quizBest = quiz.score; saveStore(); }
+    $('quizFinal').textContent = 'You scored ' + quiz.score + ' / ' + total + ' (' + pct + '%)' + (isBest && total > 0 ? ' — new best!' : '');
+    $('quizFinalSub').textContent = 'Best score: ' + store.quizBest + (quiz.missed.length ? ' · Review the ones you missed below — open them to learn.' : ' · Perfect — every answer right!');
+    var rev = $('quizReview');
+    rev.innerHTML = '';
+    quiz.missed.forEach(function (q) {
+      var row = document.createElement('div');
+      row.className = 'quiz-review-row';
+      var txt = document.createElement('span');
+      txt.textContent = q.question.replace(/\n/g, ' ') + ' → ' + q.options[q.correctIndex];
+      var openBtn = document.createElement('button');
+      openBtn.type = 'button';
+      openBtn.className = 'btn ghost small';
+      openBtn.textContent = 'Open snippet';
+      openBtn.addEventListener('click', function () { openDetail(q.snippetId); });
+      row.appendChild(txt);
+      row.appendChild(openBtn);
+      rev.appendChild(row);
+    });
+    quizRenderBest();
+  }
+
+  function quizRenderBest() {
+    var el = $('quizBest');
+    if (el) el.textContent = store.quizBest ? 'Best: ' + store.quizBest : '';
+  }
+
+  function initQuiz() {
+    var catSel = $('quizCat');
+    if (!catSel) return;
+    categories().forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c;
+      o.textContent = c === 'All' ? 'All categories' : c;
+      catSel.appendChild(o);
+    });
+    quizRenderBest();
+    $('quizStartBtn').addEventListener('click', function () { quizStart(); });
+    $('quizAgainBtn').addEventListener('click', function () {
+      $('quizEnd').hidden = true;
+      $('quizSetup').hidden = false;
+    });
+    $('quizNextBtn').addEventListener('click', function () {
+      quiz.idx += 1;
+      if (quiz.idx >= quiz.qs.length) quizFinish();
+      else quizRenderQuestion();
+    });
+  }
+
+  function quizStart() {
+    var cat = $('quizCat').value;
+    var count = parseInt($('quizCount').value, 10) || 10;
+    quiz.qs = buildQuiz(cat, count);
+    if (!quiz.qs.length) return;
+    quiz.idx = 0;
+    quiz.score = 0;
+    quiz.missed = [];
+    quiz.active = true;
+    $('quizSetup').hidden = true;
+    $('quizEnd').hidden = true;
+    $('quizPlay').hidden = false;
+    quizRenderQuestion();
+  }
 
   /* ---------------- collections (packs) ---------------- */
 
@@ -1381,6 +1692,8 @@
   renderGrid();
   renderFavs();
   renderRequests();
+  renderPaths();
+  initQuiz();
   renderStats();
   renderDaily();
   setDevice('desktop');
@@ -1425,7 +1738,20 @@
         editing: editing,
         requests: allRequests().length,
         myRequests: store.requests.length,
-        requestVotes: store.requestVotes.slice()
+        requestVotes: store.requestVotes.slice(),
+        paths: PATHS.length,
+        pathDoneCount: Object.keys(store.pathDone || {}).reduce(function (acc, k) { return acc + (store.pathDone[k] || []).length; }, 0),
+        quizBest: store.quizBest || 0,
+        quizState: function () {
+          return {
+            active: quiz.active,
+            index: quiz.idx,
+            total: quiz.qs.length,
+            score: quiz.score,
+            correctIndex: quiz.correctIndex,
+            answered: quiz.answered
+          };
+        }
       };
     },
     openDetail: openDetail,
